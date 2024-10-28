@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Lista de Mascotas</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/body.css" rel="stylesheet">
+    <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <style>
+        .pet-card {
+            margin-bottom: 20px;
+            /* Espaciado entre tarjetas */
+            height: 380px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            /* Asegúrate de que todas las tarjetas tengan la misma altura */
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* Centra verticalmente el contenido */
+            align-items: center;
+            /* Centra horizontalmente el contenido */
+            min-height: 250px;
+            /* Ajusta este valor según tus necesidades */
+        }
+
+
+        .pet-image {
+            border-radius: 20px;
+            max-height: 300px;
+            max-width: 165px;
+            object-fit: cover;
+            /* Asegura que la imagen cubra el área */
+            border: 5px solid rgb(0, 0, 0);
+            /* Borde blanco difuso */
+        }
+
+        .img-thumbnail {
+            padding: 5px;
+            /* Espacio alrededor de la imagen */
+            background-color: rgba(255, 255, 255, 0);
+            /* Fondo ligero */
+            border: 5px;
+            /* Quita el borde predeterminado */
+            border-radius: 20px;
+            /* Asegura que el borde de la imagen también sea redondeado */
+        }
+
+        .pet-title {
+            font-size: 2rem;
+            /* Tamaño de letra para el título */
+            font-weight: bold;
+            /* Negrita para el título */
+        }
+
+        .pet-info {
+            margin-left: 10px;
+            font-size: 1.3rem;
+            /* Tamaño de letra para la información */
+        }
+
+        .info-container {
+            display: flex;
+            /* Usar flexbox para alinear elementos */
+            align-items: center;
+            /* Centrar verticalmente */
+        }
+
+        .btn-info {
+            margin-top: 10px;
+            /* Espaciado superior para el botón */
+        }
+
+        .title-centered {
+            text-align: center;
+            /* Centrar el texto */
+            font-size: 3rem;
+            /* Tamaño más grande */
+        }
+
+        .d-flex {
+            display: flex;
+            align-items: center;
+            /* Centra verticalmente el contenido */
+        }
+
+        .switch {
+            margin-right: 10px;
+            /* Espaciado a la derecha del slider */
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .carousel-inner {
+            height: 300px;
+            /* Ajusta esta altura según tus imágenes */
+            overflow: hidden;
+            /* Evita que las imágenes excedan el contenedor */
+            display: flex;
+            /* Habilita flexbox */
+            align-items: center;
+            /* Centra verticalmente el contenido */
+        }
+
+        .carousel-item img {
+            height: 100%;
+            /* Asegúrate de que la imagen llene todo el contenedor */
+            object-fit: cover;
+            /* Mantiene la proporción de la imagen */
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+
+
+            <hr class="sidebar-divider">
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register">Registrar usuario</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
+                    aria-expanded="true" aria-controls="collapseMascotas">
+                    <i class="fas fa-fw fa-dog"></i>
+                    <span>Mascotas</span>
+                </a>
+                <div id="collapseMascotas" class="collapse" aria-labelledby="headingMascotas"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
+                        <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
+                        {{ if eq .user_type "Veterinario" }}
+                        <a class="collapse-item" href="/manage-pets">Gestionar Mascotas</a>
+                        <a class="collapse-item" href="/vet-reports">Informes Veterinarios</a>
+                        {{ end }}
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-4 text-gray-800 title-centered">Mascotas</h1>
+
+                    <div class="row">
+                        {{ range .pets }}
+                        <div class="col-md-4 pet-card" data-uid="{{ .UID }}">
+                            <div class="card shadow">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem;">{{ .Nombre }}
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="info-container">
+                                        <!-- Carrusel para las imágenes -->
+                                        <div id="image-container-{{ .UID }}" class="image-container">
+                                            <img src="" class="img-fluid pet-image img-thumbnail"
+                                                alt="Foto de {{ .UID }}" id="main-image-{{ .UID }}">
+                                        </div>
+
+                                        <div class="pet-info">
+                                            <p><strong>Especie:&nbsp;</strong> {{ .Especie }}</p>
+                                            <p><strong>Raza:&nbsp;</strong> {{ .Raza }}</p>
+                                            <p class="birth-date">
+                                                <strong>Nacimiento:&nbsp;</strong> <span class="date-value">{{
+                                                    .FechaNacimiento }}</span>
+                                            </p>
+                                            <div class="d-flex align-items-center">
+                                                <strong>¿Extraviado?&nbsp;</strong>
+                                                <label class="switch">
+                                                    <input type="checkbox" data-username="{{ $.nombre_usuario }}"
+                                                        data-nombre="{{ .Nombre }}" onchange="updateExtraviado(this)" {{
+                                                        if .Extraviado }}checked{{ end }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                            <a href="/pet-details?token={{ .UID }}" class="btn btn-info btn-sm">Ver
+                                                detalles</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; NFC Tag System 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <script>
+            function updateExtraviado(checkbox) {
+                const username = checkbox.dataset.username; // Obtiene el nombre de usuario
+                const nombre = checkbox.dataset.nombre; // Obtiene el nombre de la mascota
+                const extraviado = checkbox.checked; // true si está marcado, false si no
+
+                console.log('Checkbox marcado:', extraviado); // Verifica el estado del checkbox
+
+                // Crea un objeto con los datos a enviar
+                const data = {
+                    username: username,
+                    nombre_m: nombre,
+                    extraviado: extraviado
+                };
+
+                console.log('Datos a enviar:', data); // Log para verificar los datos
+
+                // Enviar la solicitud a la API
+                fetch('http://localhost:8080/mascotas/extraviado', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.text().then(text => {
+                                console.error('Error de respuesta:', text);
+                                throw new Error(text);
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Éxito:', data);
+                        alert('Estado actualizado correctamente');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error al actualizar el estado: ' + error.message);
+                    });
+            }
+
+            function formatDate(dateString) {
+                console.log("Fecha original:", dateString);
+                const date = new Date(dateString);
+
+                if (isNaN(date.getTime())) {
+                    console.error("Fecha inválida:", dateString);
+                    return "Fecha inválida"; // Manejo de fecha inválida
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses empiezan desde 0
+                const year = date.getFullYear();
+
+                return `${day}-${month}-${year}`; // Formato DD-MM-AAAA
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const petInfos = document.querySelectorAll('.pet-info');
+
+                petInfos.forEach(info => {
+                    const birthDateElement = info.querySelector('.date-value');
+                    if (birthDateElement) {
+                        const originalDate = birthDateElement.textContent.trim();
+                        console.log("Fecha antes de formatear:", originalDate);
+                        const formattedDate = formatDate(originalDate);
+                        birthDateElement.textContent = formattedDate;
+                    }
+                });
+
+                // Carga de imágenes
+                const petCards = document.querySelectorAll('.pet-card');
+                petCards.forEach(card => {
+                    const uid = card.dataset.uid; // Asegúrate de que cada tarjeta tenga un atributo data-uid
+                    if (!uid) {
+                        console.error("UID no encontrado para la tarjeta de mascota", card);
+                        return; // Salir si no hay UID
+                    }
+
+                    fetch(`/images/${uid}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            const imageContainer = document.querySelector(`#image-container-${uid}`);
+                            if (data.files.length > 0) {
+                                // Solo cargar la primera imagen
+                                const imgUrl = data.files[0]; // Tomar solo la primera imagen
+                                const mainImage = document.createElement('img');
+                                mainImage.src = imgUrl; // Establecer la fuente de la imagen
+                                mainImage.className = 'd-block w-100 pet-image img-thumbnail'; // Estilos
+                                mainImage.alt = `Foto de ${uid}`;
+                                imageContainer.innerHTML = ''; // Limpiar el contenedor antes de añadir la nueva imagen
+                                imageContainer.appendChild(mainImage); // Añadir la imagen al contenedor
+                            } else {
+                                // Manejar el caso donde no hay imágenes
+                                console.warn(`No hay imágenes disponibles para la mascota con UID: ${uid}`);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching images:', error);
+                        });
+                });
+            });
+        </script>
+</body>
+
+</html>

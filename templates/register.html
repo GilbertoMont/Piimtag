@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Registro de Cuenta</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+        }
+
+        .bg-register-image {
+            display: block;
+            margin: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 100%;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Asegúrate de que esté en 'center' */
+            height: 65vh;
+            /* Usa 100vh para que ocupe toda la altura de la ventana */
+            width: 100vh;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+            font-size: 1.5rem;
+            /* Ajusta el tamaño de la fuente aquí */
+            padding: 0.75rem;
+            /* Aumenta el padding para mayor área de clic */
+        }
+
+        .form-control:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+        }
+
+        .btn-user {
+            border-radius: 5px;
+        }
+
+        .text-gray-900 {
+            color: #333 !important;
+        }
+
+        .btn-primary {
+            background-color: #1cc88a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #17a673;
+        }
+
+        .btn-danger {
+            background-color: #e74a3b;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .status,
+        .error {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .available {
+            color: green;
+        }
+
+        .unavailable {
+            color: red;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .border-red {
+            border-color: red !important;
+        }
+
+        .border-green {
+            border-color: green !important;
+        }
+
+        .input-centrado {
+            text-align: center;
+            /* Centra el texto dentro de los inputs */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card-body p-0">
+                <div class="row">
+                    <div class="col-lg-6 d-none d-lg-flex logo-container">
+                        <img src="/img/logo.png" alt="Descripción de la imagen" class="bg-register-image">
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">Crear una cuenta</h1>
+                            </div>
+                            <form class="user" method="POST" action="/register" id="registration-form">
+                                <div class="form-group">
+                                    <input type="email" class="form-control form-control-user" id="email" name="email"
+                                        placeholder="Correo electrónico" required
+                                        style="font-size: 1.1rem; padding: 0.75rem;">
+                                    <span id="email-status" class="status"></span>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control form-control-user input-centrado"
+                                            id="uidTag" name="uidTag" placeholder="UID TAG" required
+                                            style="font-size: 1.1rem; padding: 0.75rem;">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control form-control-user input-centrado"
+                                            id="confirmUidTag" name="confirmUidTag" placeholder="Confirmar UID TAG"
+                                            required style="font-size: 1.1rem; padding: 0.75rem;">
+                                    </div>
+                                    <span id="uid-status" class="status" style="margin-left: 20px;"></span>
+                                    <span id="uid-error" class="error" style="margin-left: 20px;">Los UID TAG no coinciden o el UID TAG no
+                                        existe.</span>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-user" id="nombre" name="nombre"
+                                        placeholder="Nombre completo" required
+                                        style="font-size: 1.1rem; padding: 0.75rem;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-user" id="direccion"
+                                        name="direccion" placeholder="Dirección" required
+                                        style="font-size: 1.1rem; padding: 0.75rem;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" class="form-control form-control-user" id="telefono"
+                                        name="telefono" placeholder="Teléfono" required
+                                        style="font-size: 1.1rem; padding: 0.75rem;">
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="password" class="form-control form-control-user input-centrado"
+                                            id="password" name="password" placeholder="Contraseña" required
+                                            style="font-size: 1.1rem; padding: 0.75rem;">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="password" class="form-control form-control-user input-centrado"
+                                            id="repeatPassword" placeholder="Repetir contraseña" required
+                                            style="font-size: 1.1rem; padding: 0.75rem;">
+                                        <span id="password-error" class="error">Las contraseñas no coinciden.</span>
+                                    </div>
+                                </div>
+                                <!-- Checkbox para términos y condiciones -->
+                                <div class="form-group text-center" style="margin-bottom: 5px;">
+                                    <div class="custom-control custom-checkbox d-inline-block">
+                                        <input type="checkbox" class="custom-control-input" id="termsCheckbox" required>
+                                        <label class="custom-control-label" for="termsCheckbox">
+                                            Acepto los <a href="/terminos" target="_blank">términos y condiciones</a>.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group text-center">
+                                    <div class="custom-control custom-checkbox d-inline-block">
+                                        <input type="checkbox" class="custom-control-input" id="privacyCheckbox"
+                                            required>
+                                        <label class="custom-control-label" for="privacyCheckbox">
+                                            He leído el <a href="/privacidad" target="_blank">aviso de privacidad</a>.
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-user btn-block" id="register-button"
+                                    disabled style="font-size: 1.1rem; padding: 0.75rem;">
+                                    Registrar cuenta
+                                </button>
+                                <a href="/home" class="btn btn-danger btn-user btn-block mt-3"
+                                    style="font-size: 1.1rem; padding: 0.75rem;">Regresar</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        function validateForm() {
+            const emailAvailable = !$('#email-status').hasClass('unavailable');
+            const uidMatch = $('#uidTag').val() === $('#confirmUidTag').val();
+            const uidAvailable = $('#uid-status').hasClass('available');
+            const passwordsMatch = $('#password').val() === $('#repeatPassword').val();
+
+            // Verifica que todos los campos requeridos no estén vacíos
+            const allFieldsFilled = $('#registration-form input').toArray().every(input => {
+                return input.value.trim() !== ''; // Verifica que el campo no esté vacío
+            });
+
+            const termsAccepted = $('#termsCheckbox').is(':checked');
+            const privacyAccepted = $('#privacyCheckbox').is(':checked');
+
+            const isFormValid = emailAvailable && uidMatch && uidAvailable && passwordsMatch && allFieldsFilled && termsAccepted && privacyAccepted;
+
+            $('#register-button').prop('disabled', !isFormValid);
+        }
+
+        $(document).ready(function () {
+            // Verificación del correo electrónico
+            $('#email').on('blur', function () {
+                const email = $(this).val();
+                if (email) {
+                    $.get(`/verificar_email?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#email-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
+                            $('#email').addClass('border-red').removeClass('border-green');
+                        } else {
+                            $('#email-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
+                            $('#email').addClass('border-green').removeClass('border-red');
+                        }
+                        validateForm();
+                    }).fail(function () {
+                        $('#email-status').text('Error en la verificación.').removeClass('available').addClass('unavailable').show();
+                        $('#email').addClass('border-red').removeClass('border-green');
+                        validateForm();
+                    });
+                } else {
+                    $('#email-status').hide();
+                    $('#email').addClass('border-red');
+                    validateForm();
+                }
+            });
+
+            // Validación y verificación del UID TAG
+            $('#uidTag, #confirmUidTag').on('blur', function () {
+                const uidTag = $('#uidTag').val();
+                const confirmUidTag = $('#confirmUidTag').val();
+
+                if (uidTag && confirmUidTag) {
+                    if (uidTag !== confirmUidTag) {
+                        $('#uid-error').text('Los UID TAG no coinciden.').show();
+                        $('#uidTag').addClass('border-red').removeClass('border-green');
+                        $('#confirmUidTag').addClass('border-red').removeClass('border-green');
+                        $('#uid-status').text('').hide(); // Limpiar el mensaje de disponibilidad
+                    } else {
+                        $('#uid-error').hide();
+                        $('#uidTag').removeClass('border-red');
+
+                        // Verificar si el UID TAG existe en la base de datos
+                        $.get(`/verificar_uid?uid=${uidTag}`, function (data) {
+                            $('#uid-status').text('').hide(); // Limpiar el mensaje anterior
+                            if (data.exists) {
+                                $('#uid-status').text('El UID TAG está disponible.').removeClass('unavailable').addClass('available').show();
+                                $('#uidTag').addClass('border-green').removeClass('border-red');
+                                $('#confirmUidTag').addClass('border-green').removeClass('border-red');
+                            } else {
+                                $('#uid-status').text('El UID TAG no existe.').removeClass('available').addClass('unavailable').show();
+                                $('#uidTag').addClass('border-red').removeClass('border-green');
+                                $('#confirmUidTag').addClass('border-red').removeClass('border-green');
+                            }
+                            validateForm();
+                        }).fail(function () {
+                            $('#uid-status').text('Error en la verificación.').removeClass('available').addClass('unavailable').show();
+                            $('#uidTag').addClass('border-red').removeClass('border-green');
+                            validateForm();
+                        });
+                    }
+                } else {
+                    $('#uid-error').hide();
+                    $('#uidTag').removeClass('border-red border-green');
+                    $('#confirmUidTag').removeClass('border-red border-green');
+                    $('#uid-status').text('').hide(); // Limpiar el mensaje de disponibilidad
+                }
+                validateForm();
+            });
+
+            // Validación de contraseñas
+            $('#password, #repeatPassword').on('input', function () {
+                const password = $('#password').val();
+                const repeatPassword = $('#repeatPassword').val();
+
+                if (password && repeatPassword) {
+                    if (password !== repeatPassword) {
+                        $('#password-error').show();
+                        $('#password, #repeatPassword').addClass('border-red').removeClass('border-green');
+                    } else {
+                        $('#password-error').hide();
+                        $('#password, #repeatPassword').addClass('border-green').removeClass('border-red');
+                    }
+                } else {
+                    $('#password-error').hide();
+                    $('#password, #repeatPassword').removeClass('border-red border-green');
+                }
+                validateForm();
+            });
+            $('#nombre, #direccion, #telefono').on('blur', function () {
+                const input = $(this);
+                if (input.val()) {
+                    input.addClass('border-green').removeClass('border-red');
+                } else {
+                    input.addClass('border-red').removeClass('border-green');
+                }
+                validateForm();
+            });
+        });
+
+        $('#registration-form').on('submit', function (e) {
+            e.preventDefault(); // Evita el envío estándar del formulario
+
+            $.post($(this).attr('action'), $(this).serialize())
+                .done(function (response) {
+                    alert('¡Cuenta creada con éxito!'); // Mensaje de éxito
+                    // Opcionalmente, redirigir a otra página
+                    window.location.href = '/home';
+                })
+                .fail(function (xhr) {
+                    // Puedes personalizar el mensaje de error basado en la respuesta
+                    let errorMessage = 'Ocurrió un error al crear la cuenta.';
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        errorMessage = xhr.responseJSON.error; // Mensaje de error del servidor
+                    }
+                    alert(errorMessage); // Mensaje de error
+                });
+        });
+
+        $('#termsCheckbox, #privacyCheckbox').on('change', function () {
+            validateForm(); // Llama a la función de validación
+        });
+
+        $('#nombre, #direccion, #telefono, #email, #uidTag, #confirmUidTag, #password, #repeatPassword').on('blur', function () {
+            const input = $(this);
+            if (input.val().trim()) {
+                input.addClass('border-green').removeClass('border-red');
+            } else {
+                input.addClass('border-red').removeClass('border-green');
+            }
+            validateForm();
+        });
+    </script>
+
+</body>
+
+</html>

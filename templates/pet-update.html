@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Editar Mascota</title>
+
+    <!-- Carga de CSS -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+</head>
+<body id="page-top">
+    <div id="wrapper">
+         <!-- Sidebar -->
+         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+            
+
+            <hr class="sidebar-divider">
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes" aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register">Registrar usuario</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas" aria-expanded="true" aria-controls="collapseMascotas">
+                    <i class="fas fa-fw fa-dog"></i>
+                    <span>Mascotas</span>
+                </a>
+                <div id="collapseMascotas" class="collapse" aria-labelledby="headingMascotas" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
+                        <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
+                        {{ if eq .user_type "Veterinario" }}
+                        <a class="collapse-item" href="/manage-pets">Gestionar Mascotas</a>
+                        <a class="collapse-item" href="/vet-reports">Informes Veterinarios</a>
+                        {{ end }}
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                 aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-4 text-gray-800">Editar Mascota</h1>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">{{ .mascota.NombreM }}</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="editPetForm">
+                                <input type="hidden" name="uid" id="uid" value="{{ .mascota.Uid }}">
+                                <div class="form-group">
+                                    <label for="especie">Especie</label>
+                                    <input type="text" class="form-control" id="especie" name="especie" value="{{ .mascota.Especie }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="raza">Raza</label>
+                                    <input type="text" class="form-control" id="raza" name="raza" value="{{ .mascota.Raza }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sexo">Sexo</label>
+                                    <select class="form-control" id="sexo" name="sexo" required>
+                                        <option value="M" {{ if eq .mascota.Sexo "M" }}selected{{ end }}>Macho</option>
+                                        <option value="F" {{ if eq .mascota.Sexo "F" }}selected{{ end }}>Hembra</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="talla">Talla</label>
+                                    <input type="text" class="form-control" id="talla" name="talla" value="{{ .mascota.Talla }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                                    <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" value="{{ .mascota.FechaNacimiento }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vacunacion">Vacunación</label>
+                                    <input type="number" class="form-control" id="vacunacion" name="vacunacion" value="{{ .mascota.Vacunacion }}" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ultimaVezVisto">Última Vez Visto</label>
+                                    <input type="date" class="form-control" id="ultimaVezVisto" name="ultimaVezVisto" value="{{ .mascota.UltimaVezVisto }}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rasgosEspecificos">Rasgos Específicos</label>
+                                    <textarea class="form-control" id="rasgosEspecificos" name="rasgosEspecificos">{{ .mascota.RasgosEspecificos }}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="caracteristicas">Características</label>
+                                    <textarea class="form-control" id="caracteristicas" name="caracteristicas">{{ .mascota.Caracteristicas }}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recomendaciones">Recomendaciones</label>
+                                    <textarea class="form-control" id="recomendaciones" name="recomendaciones">{{ .mascota.Recomendaciones }}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="condicionMedica">Condición Médica</label>
+                                    <textarea class="form-control" id="condicionMedica" name="condicionMedica">{{ .mascota.CondicionMedica }}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="extraviado">Extraviado</label>
+                                    <select class="form-control" id="extraviado" name="extraviado" required>
+                                        <option value="0" {{ if not .mascota.Extraviado }}selected{{ end }}>No</option>
+                                        <option value="1" {{ if .mascota.Extraviado }}selected{{ end }}>Sí</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <footer class="sticky-footer bg-white">
+                        <div class="container my-auto">
+                            <div class="copyright text-center my-auto">
+                                <span>Copyright &copy; NFC Tag System 2024</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+        <script>
+            document.getElementById('editPetForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const data = {
+                    Uid: document.getElementById('uid').value,
+                    Especie: document.getElementById('especie').value,
+                    Raza: document.getElementById('raza').value,
+                    Sexo: document.getElementById('sexo').value,
+                    Talla: document.getElementById('talla').value,
+                    FechaNacimiento: document.getElementById('fechaNacimiento').value,
+                    Vacunacion: document.getElementById('vacunacion').value,
+                    UltimaVezVisto: document.getElementById('ultimaVezVisto').value,
+                    RasgosEspecificos: document.getElementById('rasgosEspecificos').value,
+                    Caracteristicas: document.getElementById('caracteristicas').value,
+                    Recomendaciones: document.getElementById('recomendaciones').value,
+                    CondicionMedica: document.getElementById('condicionMedica').value,
+                    Extraviado: document.getElementById('extraviado').value === "1"
+                };
+
+                fetch(`http://localhost:8080/mascotas/actualizar`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        alert('Mascota actualizada correctamente');
+                        // Redirigir o actualizar la interfaz aquí
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Ocurrió un error al actualizar la mascota');
+                });
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Sistema de Etiquetas NFC - Registro de Usuario</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <style>
+        /* Estilos personalizados */
+        body {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            /* Ajusta el ancho del formulario */
+            margin: auto;
+            /* Centra el formulario */
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #1cc88a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #17a673;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .input-centrado {
+            text-align: center;
+            /* Centra el texto dentro de los inputs */
+        }
+
+        .status {
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .available {
+            color: green;
+            /* Color verde para disponible */
+        }
+
+        .unavailable {
+            color: red;
+            /* Color rojo para no disponible */
+        }
+
+        .input-valid {
+            border: 2px solid green;
+            /* Borde verde para disponible */
+        }
+
+        .input-invalid {
+            border: 2px solid red;
+            /* Borde rojo para no disponible */
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+        <!-- Barra lateral -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/superusuario-home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <!-- User Management -->
+            <li class="nav-item">
+                <a class="nav-link" href="/user-list">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Gestionar Usuarios</span>
+                </a>
+            </li>
+
+            <!-- Tag Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTags"
+                    aria-expanded="true" aria-controls="collapseTags">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Gestión de Tags</span>
+                </a>
+                <div id="collapseTags" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="http://localhost:8080/UrlGenerate">Crear Nuevo Tag</a>
+                        <a class="collapse-item" href="/tag-list">Lista de Tags</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Barra de navegación superior -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar sesión
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Registro de Usuario</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-body">
+                                    <!-- Formulario de registro -->
+                                    <form class="user" method="POST" action="/register-SuperUsuario"
+                                        id="registration-form">
+                                        <div class="form-group">
+                                            <input type="email" class="form-control form-control-user" id="email"
+                                                name="email" placeholder="Correo electrónico" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                            <span id="email-status" class="status"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="nombre"
+                                                name="nombre" placeholder="Nombre completo" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="direccion"
+                                                name="direccion" placeholder="Dirección" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="tel" class="form-control form-control-user" id="telefono"
+                                                name="telefono" placeholder="Teléfono" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <select class="form-control form-control-user" id="userType" name="userType"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                                <option value="">Seleccionar tipo de usuario</option>
+                                                <option value="Veterinario">Veterinario</option>
+                                                <option value="SuperUsuario">SuperUsuario</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="password"
+                                                    class="form-control form-control-user input-centrado" id="password"
+                                                    name="password" placeholder="Contraseña" required
+                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input type="password"
+                                                    class="form-control form-control-user input-centrado"
+                                                    id="repeatPassword" placeholder="Repetir contraseña" required
+                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                        </div>
+                                        <div id="password-error" class="error">Las contraseñas no coinciden.</div>
+                                        <button type="submit" class="btn btn-primary btn-user btn-block"
+                                            id="register-button" disabled style="font-size: 1.1rem; padding: 0.75rem;">
+                                            Registrar cuenta
+                                        </button>
+                                        <a href="/superusuario-home" class="btn btn-danger btn-user btn-block mt-3"
+                                            style="font-size: 1.1rem; padding: 0.75rem;">Regresar</a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; Sistema de Etiquetas NFC 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Modal de cierre de sesión -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">¿Listo para salir?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Selecciona "Cerrar sesión" a continuación si estás listo para cerrar tu sesión
+                    actual.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-primary" href="/logout">Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        function validateForm() {
+            const emailAvailable = !$('#email-status').hasClass('unavailable');
+            const passwordsMatch = $('#password').val() === $('#repeatPassword').val();
+            const allFieldsFilled = $('#registration-form input, #userType').toArray().every(input => input.value);
+
+            $('#register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+        }
+
+        $(document).ready(function () {
+            // Agregar y quitar clase de enfoque en todos los campos de entrada
+            $('#registration-form input').on('focus', function () {
+                $(this).addClass('input-focus');
+            }).on('blur', function () {
+                $(this).removeClass('input-focus');
+                // Validar si el campo está lleno
+                if ($(this).val()) {
+                    $(this).removeClass('input-invalid').addClass('input-valid'); // Borde verde si está lleno
+                } else {
+                    $(this).removeClass('input-valid'); // Eliminar borde verde si está vacío
+                }
+            });
+
+            // Verificación del correo electrónico
+            $('#email').on('blur', function () {
+                const email = $(this).val();
+                if (email) {
+                    $.get(`/verificar_email?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#email-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
+                            $('#email').removeClass('input-valid').addClass('input-invalid'); // Borde rojo
+                        } else {
+                            $('#email-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
+                            $('#email').removeClass('input-invalid').addClass('input-valid'); // Borde verde
+                        }
+                        validateForm();
+                    });
+                }
+            });
+
+            // Validación de contraseñas
+            $('#password, #repeatPassword').on('input', function () {
+                const password = $('#password').val();
+                const repeatPassword = $('#repeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#password-error').show();
+                } else {
+                    $('#password-error').hide();
+                }
+                validateForm();
+            });
+        });
+
+        $('#registration-form').on('submit', function (e) {
+            e.preventDefault(); // Evita el envío estándar del formulario
+
+            $.post($(this).attr('action'), $(this).serialize())
+                .done(function (response) {
+                    alert('¡Cuenta creada con éxito!'); // Mensaje de éxito
+                    // Opcionalmente, redirigir a otra página
+                    window.location.href = '/superusuario-home';
+                })
+                .fail(function (xhr) {
+                    // Puedes personalizar el mensaje de error basado en la respuesta
+                    let errorMessage = 'Ocurrió un error al crear la cuenta.';
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        errorMessage = xhr.responseJSON.error; // Mensaje de error del servidor
+                    }
+                    alert(errorMessage); // Mensaje de error
+                });
+        });
+
+    </script>
+</body>
+
+</html>

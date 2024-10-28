@@ -1,0 +1,66 @@
+/* Estilos para la Sidebar */
+.sidebar {
+    background-color: #4e73df; /* Color de fondo */
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center; /* Centra verticalmente el logo y el texto */
+}
+
+.sidebar-brand-icon {
+    flex: 1; /* Toma 1 parte del espacio total */
+    max-width: 33.33%; /* Máximo un tercio del ancho del sidebar */
+}
+
+.sidebar-brand-icon img {
+    width: 90%; /* El logo ocupa todo el contenedor */
+    height: auto; /* Mantiene la proporción del logo */
+}
+
+.sidebar-brand-text {
+    flex: 2; /* Toma 2 partes del espacio total */
+    font-size: 1rem; /* Tamaño de letra del texto */
+    color: white; /* Color del texto */
+    margin-left: 10px; /* Espaciado entre el logo y el texto */
+}
+
+.sidebar .nav-link {
+    font-size: 1.5rem; /* Tamaño de letra para la marca */
+    color: rgba(255, 255, 255, 0.8); /* Color de los enlaces */
+}
+
+.sidebar .nav-link:hover {
+    color: white; /* Color de los enlaces al pasar el mouse */
+    background-color: rgba(255, 255, 255, 0.2); /* Fondo al pasar el mouse */
+}
+
+/* Estilos para la Topbar */
+.topbar {
+    background-color: white; /* Color de fondo del topbar */
+    border-bottom: 1px solid #e3e6f0; /* Línea inferior */
+}
+
+.topbar .nav-item .nav-link {
+    font-size: 1.2rem; /* Aumenta el tamaño del texto */
+}
+
+.topbar .img-profile {
+    width: 50px; /* Ajusta el tamaño del ícono de perfil */
+    height: 50px; /* Ajusta el tamaño del ícono de perfil */
+}
+
+.topbar .navbar-nav .nav-link:hover {
+    color: #1cc88a; /* Color al pasar el mouse */
+}
+
+/* Estilos para botones */
+.btn-primary {
+    background-color: #4e73df; /* Color de fondo de los botones primarios */
+    border-color: #4e73df; /* Color del borde */
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9; /* Color de fondo al pasar el mouse */
+    border-color: #265a88; /* Color del borde al pasar el mouse */
+}

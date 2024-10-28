@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Detalles de Mascota</title>
+
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/body.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fc;
+            /* Fondo suave */
+        }
+
+        .card {
+            border-radius: 10px;
+            /* Bordes redondeados */
+        }
+
+        .card-header {
+            border-bottom: 2px solid #4e73df;
+            /* Borde inferior */
+            background-color: #f8f9fc;
+            /* Color claro para el fondo */
+        }
+
+        h1,
+        h6 {
+            color: #4e73df;
+            /* Color de texto para títulos */
+        }
+
+        p {
+            margin-bottom: 15px;
+            /* Espaciado inferior en párrafos */
+            display: flex;
+            /* Usar flexbox en el párrafo */
+            align-items: center;
+            /* Centrar verticalmente */
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            /* Color de botón de advertencia */
+            border-color: #ffc107;
+            /* Bordes del botón */
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            /* Color principal */
+            border-color: #007bff;
+        }
+
+        .carousel-item {
+            height: 600px;
+            /* Altura fija del carrusel */
+            width: 100%;
+            /* Asegura que ocupe todo el ancho del contenedor */
+            position: relative;
+            /* Necesario para el posicionamiento absoluto */
+            border-radius: 20px;
+        }
+
+        .carousel-item img {
+            max-height: 100%;
+            /* Limita la altura al 100% del contenedor */
+            width: 100%;
+            /* Asegura que la imagen ocupe todo el ancho disponible */
+            object-fit: contain;
+            /* Mantiene la proporción */
+            position: absolute;
+            /* Permite centrar la imagen */
+            top: 50%;
+            /* Centra verticalmente */
+            left: 50%;
+            /* Centra horizontalmente */
+            transform: translate(-50%, -50%);
+            /* Ajusta la posición */
+        }
+
+        .footer {
+            background-color: #ffffff;
+            /* Fondo del pie de página */
+            border-top: 1px solid #e3e6f0;
+            /* Línea superior */
+        }
+
+        .styled-select {
+            padding: 10px;
+            /* Espaciado interno */
+            border: 1px solid #ced4da;
+            /* Borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            font-size: 1.2rem;
+            /* Tamaño de fuente */
+            background-color: #f8f9fc;
+            /* Color de fondo */
+            width: 40%;
+            /* Opcional: ancho completo */
+        }
+
+
+        .styled-select:hover {
+            border-color: #007bff;
+            /* Color del borde al pasar el mouse */
+        }
+
+        .styled-select:focus {
+            outline: none;
+            /* Quitar contorno predeterminado */
+            border-color: #007bff;
+            /* Color del borde al enfocar */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            /* Sombra al enfocar */
+        }
+
+        .styled-date {
+            width: 25%;
+            /* Ancho más pequeño */
+            height: 40px;
+            /* Altura más pequeña */
+            padding: 5px;
+            /* Espaciado interno reducido */
+            border: 1px solid #ced4da;
+            /* Borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            font-size: 1.2rem;
+            /* Tamaño de fuente ajustado */
+            background-color: #f8f9fc;
+            /* Color de fondo */
+            text-align: center;
+            /* Centrar texto */
+            appearance: none;
+            /* Eliminar el estilo predeterminado */
+            -webkit-appearance: none;
+            /* Eliminar estilo en WebKit */
+            outline: none;
+            /* Sin contorno */
+        }
+
+        .styled-date::-webkit-calendar-picker-indicator {
+            background: #4e73df;
+            /* Color del ícono del calendario */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            padding: 5px;
+            /* Espaciado */
+        }
+
+        /* Opcional: Cambiar el color del borde al tener foco */
+        .styled-date:focus {
+            border-color: #007bff;
+            /* Color del borde al enfocar */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            /* Sombra */
+        }
+
+        .value {
+            margin-left: 10px;
+            /* Adjust the value as needed */
+            white-space: pre-wrap;
+            /* Mantiene los saltos de línea */
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+            <hr class="sidebar-divider">
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register">Registrar usuario</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
+                    aria-expanded="true" aria-controls="collapseMascotas">
+                    <i class="fas fa-fw fa-dog"></i>
+                    <span>Mascotas</span>
+                </a>
+                <div id="collapseMascotas" class="collapse" aria-labelledby="headingMascotas"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
+                        <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
+                        {{ if eq .user_type "Veterinario" }}
+                        <a class="collapse-item" href="/manage-pets">Gestionar Mascotas</a>
+                        <a class="collapse-item" href="/vet-reports">Informes Veterinarios</a>
+                        {{ end }}
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-4 text-gray-800">Detalles de la Mascota</h1>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem; color: #4e73df;">{{
+                                .mascota.NombreM }}</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Especie:</strong>
+                                        <span class="view value" id="especie">{{ .mascota.Especie }}</span>
+                                        <input type="text" class="edit" id="especieInput" value="{{ .mascota.Especie }}"
+                                            style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Raza:</strong>
+                                        <span class="view value" id="raza">{{ .mascota.Raza }}</span>
+                                        <input type="text" class="edit" id="razaInput" value="{{ .mascota.Raza }}"
+                                            style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Sexo:</strong>
+                                        <span class="view value" id="sexo">{{ .mascota.Sexo }}</span>
+                                        <select class="edit styled-select" id="sexoInput" style="display:none;">
+                                            <option value="Macho" {{ if eq .mascota.Sexo "Macho" }}selected{{ end }}>
+                                                Macho</option>
+                                            <option value="Hembra" {{ if eq .mascota.Sexo "Hembra" }}selected{{ end }}>
+                                                Hembra</option>
+                                        </select>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Talla:</strong>
+                                        <span class="view value" id="talla">{{ .mascota.Talla }}</span>
+                                        <input type="text" class="edit" id="tallaInput" value="{{ .mascota.Talla }}"
+                                            style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Fecha de
+                                            Nacimiento:</strong>
+                                        <span class="view value" id="fechaNacimiento">{{ if
+                                            .mascota.FechaNacimiento }}{{ .mascota.FechaNacimiento }}{{ else
+                                            }}N/A{{ end }}</span>
+                                        <input type="date" class="edit styled-date" id="fechaNacimientoInput"
+                                            value="{{ if .mascota.FechaNacimiento }}{{ .mascota.FechaNacimiento }}{{ else }}{{ end }}"
+                                            style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Vacunación:</strong>
+                                        <span class="view value" id="vacunacion">{{ .mascota.Vacunacion
+                                            }}</span>
+                                        <select class="edit styled-select" id="vacunacionInput" style="display:none;">
+                                            <option value="" {{ if eq .mascota.Vacunacion 0 }}selected{{ end }}>
+                                            </option>
+                                            <option value="2024" {{ if eq .mascota.Vacunacion 1 }}selected{{ end }}>2024
+                                            </option>
+                                            <option value="2025" {{ if eq .mascota.Vacunacion 2 }}selected{{ end }}>2025
+                                            </option>
+                                            <option value="2026" {{ if eq .mascota.Vacunacion 3 }}selected{{ end }}>2026
+                                            </option>
+                                            <option value="2027" {{ if eq .mascota.Vacunacion 4 }}selected{{ end }}>2027
+                                            </option>
+                                            <option value="2028" {{ if eq .mascota.Vacunacion 5 }}selected{{ end }}>2028
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Última Vez
+                                            Visto:</strong>
+                                        <span class="view value" id="ultimaVezVisto">{{ if
+                                            .mascota.UltimaVezVisto }}{{ .mascota.UltimaVezVisto }}{{ else
+                                            }}N/A{{ end }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Rasgos
+                                            Específicos:</strong>
+                                        <span class="view value" id="rasgosEspecificos">{{
+                                            .mascota.RasgosEspecificos }}</span>
+                                        <input type="text" class="edit" id="rasgosEspecificosInput"
+                                            value="{{ .mascota.RasgosEspecificos }}" style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Condición
+                                            Médica:</strong>
+                                        <span class="view value" id="condicionMedica">{{
+                                            .mascota.CondicionMedica }}</span>
+                                        <input type="text" class="edit" id="condicionMedicaInput"
+                                            value="{{ .mascota.CondicionMedica }}" style="display:none;">
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Extraviado:</strong>
+                                        <span class="view value" id="extraviado">{{ if .mascota.Extraviado
+                                            }}Sí{{ else }}No{{ end }}</span>
+                                        <select class="edit styled-select" id="extraviadoInput" style="display:none;">
+                                            <option value="true" {{ if .mascota.Extraviado }}selected{{ end }}>
+                                                Sí</option>
+                                            <option value="false" {{ if not .mascota.Extraviado }}selected{{ end }}>No
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 1rem;">
+                                        <strong>Características:</strong>
+                                        <span class="view value" id="caracteristicas"
+                                            style="display: block; text-align: justify;">{{
+                                            .mascota.Caracteristicas }}</span>
+                                        <textarea class="edit" id="caracteristicasInput"
+                                            style="display:none; width: 100%; height: 100px;">{{ .mascota.Caracteristicas }}</textarea>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 1rem;">
+                                        <strong>Recomendaciones:</strong>
+                                        <span class="view value" id="recomendaciones"
+                                            style="display: block; text-align: justify;">{{
+                                            .mascota.Recomendaciones }}</span>
+                                        <textarea class="edit" id="recomendacionesInput"
+                                            style="display:none; width: 100%; height: 100px;">{{ .mascota.Recomendaciones }}</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div id="carousel-{{ .mascota.UID }}" class="carousel slide" data-ride="carousel"
+                                        data-interval="3000">
+                                        <div class="carousel-inner" id="carousel-inner-{{ .mascota.UID }}">
+                                            <!-- Las imágenes se cargarán aquí -->
+                                        </div>
+                                        <a class="carousel-control-prev" href="#carousel-{{ .mascota.UID }}" role="button"
+                                            data-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="sr-only">Previous</span>
+                                        </a>
+                                        <a class="carousel-control-next" href="#carousel-{{ .mascota.UID }}" role="button"
+                                            data-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="sr-only">Next</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button id="editButton" class="btn btn-warning" onclick="enableEdit()">Editar
+                                    Datos</button>
+                                <a href="/pet-list" id="petlist" class="btn btn-primary">Volver a la Lista de
+                                    Mascotas</a>
+                                <a href="/pet-view?uid={{ .mascota.UID }}" id="petview" class="btn btn-primary">Landing
+                                    Page</a>
+                                <button id="cancelButton" class="btn btn-danger" style="display: none;"
+                                    onclick="cancelEdit()">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="sticky-footer bg-white">
+                        <div class="container my-auto">
+                            <div class="copyright text-center my-auto">
+                                <span>Copyright &copy; NFC Tag System 2024</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <script>
+            // Función para habilitar la edición
+            function enableEdit() {
+                const views = document.querySelectorAll('.view');
+                const edits = document.querySelectorAll('.edit');
+                const button = document.getElementById('editButton');
+                const petlist = document.getElementById('petlist');
+                const petview = document.getElementById('petview');
+                const cancelButton = document.getElementById('cancelButton');
+
+                button.innerText = 'Guardar';
+                button.setAttribute('onclick', 'saveChanges()'); // Cambiar la función del botón
+                petlist.style.display = 'none';
+                petview.style.display = 'none';
+                cancelButton.style.display = 'inline'; // Mostrar botón de cancelar
+
+                views.forEach((view, index) => {
+                    view.style.display = 'none'; // Ocultar vista
+                    edits[index].style.display = 'inline'; // Mostrar input
+                });
+            }
+
+            // Función para cancelar la edición
+            function cancelEdit() {
+                const views = document.querySelectorAll('.view');
+                const edits = document.querySelectorAll('.edit');
+                const button = document.getElementById('editButton');
+                const petlist = document.getElementById('petlist');
+                const petview = document.getElementById('petview');
+                const cancelButton = document.getElementById('cancelButton');
+
+                button.innerText = 'Editar Datos';
+                button.setAttribute('onclick', 'enableEdit()'); // Restaurar la función del botón
+                petlist.style.display = 'inline';
+                petview.style.display = 'inline';
+                cancelButton.style.display = 'none'; // Ocultar botón de cancelar
+
+                views.forEach((view, index) => {
+                    view.style.display = 'inline'; // Mostrar vista
+                    edits[index].style.display = 'none'; // Ocultar input
+                });
+            }
+
+            // Función para guardar cambios
+            function saveChanges() {
+                const mascota = {
+                    Especie: document.getElementById('especieInput').value,
+                    Raza: document.getElementById('razaInput').value,
+                    Sexo: document.getElementById('sexoInput').value,
+                    Talla: document.getElementById('tallaInput').value,
+                    FechaNacimiento: document.getElementById('fechaNacimientoInput').value,
+                    Vacunacion: parseInt(document.getElementById('vacunacionInput').value),
+                    RasgosEspecificos: document.getElementById('rasgosEspecificosInput').value,
+                    Caracteristicas: document.getElementById('caracteristicasInput').value,
+                    Recomendaciones: document.getElementById('recomendacionesInput').value,
+                    CondicionMedica: document.getElementById('condicionMedicaInput').value,
+                    Extraviado: document.getElementById('extraviadoInput').checked,
+                };
+
+                const mascotaId = '{{ .mascota.UID }}';
+
+                fetch(`http://localhost:8080/mascotas/actualizar/${mascotaId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ mascota }),
+                })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Error en la actualización');
+                        return response.json();
+                    })
+                    .then(data => {
+                        alert(data.message); // Mensaje de éxito
+                        updateView(mascota); // Actualizar vista con nuevos valores
+                    })
+                    .catch(error => {
+                        alert('Error: ' + error.message);
+                    });
+            }
+
+            // Función para actualizar la vista después de guardar cambios
+            function updateView(mascota) {
+                document.getElementById('especie').innerText = mascota.Especie;
+                document.getElementById('raza').innerText = mascota.Raza;
+                document.getElementById('sexo').innerText = mascota.Sexo;
+                document.getElementById('talla').innerText = mascota.Talla;
+                document.getElementById('fechaNacimiento').innerText = mascota.FechaNacimiento;
+                document.getElementById('vacunacion').innerText = mascota.Vacunacion;
+                document.getElementById('rasgosEspecificos').innerText = mascota.RasgosEspecificos;
+                document.getElementById('caracteristicas').innerText = mascota.Caracteristicas;
+                document.getElementById('recomendaciones').innerText = mascota.Recomendaciones;
+                document.getElementById('condicionMedica').innerText = mascota.CondicionMedica;
+                document.getElementById('extraviado').innerText = mascota.Extraviado ? 'Sí' : 'No';
+
+                // Mostrar vista y ocultar inputs
+                const views = document.querySelectorAll('.view');
+                const edits = document.querySelectorAll('.edit');
+                views.forEach((view, index) => {
+                    view.style.display = 'inline'; // Mostrar vista
+                    if (edits[index]) {
+                        edits[index].style.display = 'none'; // Ocultar input
+                    }
+                });
+
+                const button = document.getElementById('editButton');
+                const cancelButton = document.getElementById('cancelButton');
+                const petlist = document.getElementById('petlist');
+                const petview = document.getElementById('petview');
+                button.innerText = 'Editar Datos';
+                button.setAttribute('onclick', 'enableEdit()'); // Restaurar la función
+                petlist.style.display = 'inline';
+                petview.style.display = 'inline';
+                cancelButton.style.display = 'none'; // Ocultar botón de cancelar
+            }
+
+            function loadImages() {
+                const uid = '{{ .mascota.UID }}'; // Asegúrate de que esto sea correcto
+                fetch(`/images/${uid}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const carouselInner = document.getElementById(`carousel-inner-${uid}`);
+                        carouselInner.innerHTML = ''; // Limpiar contenido anterior
+
+                        if (data.files.length > 0) {
+                            data.files.forEach((imgUrl, index) => {
+                                const activeClass = index === 0 ? 'active' : '';
+                                const carouselItem = `
+                        <div class="carousel-item ${activeClass}">
+                            <img src="${imgUrl}" class="d-block w-100" alt="Foto de ${uid}">
+                        </div>
+                    `;
+                                carouselInner.innerHTML += carouselItem; // Agregar cada imagen al carrusel
+                            });
+
+                            // Inicializa el carrusel después de agregar todas las imágenes
+                            $(carouselInner.parentElement).carousel();
+                        } else {
+                            console.warn(`No hay imágenes disponibles para la mascota con UID: ${uid}`);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching images:', error);
+                    });
+            }
+
+            // Llama a la función al cargar el documento
+            document.addEventListener("DOMContentLoaded", function () {
+                loadImages(); // Cargar imágenes al iniciar la página
+            });
+
+        </script>
+</body>
+
+</html>

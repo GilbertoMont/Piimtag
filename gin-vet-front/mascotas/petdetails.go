@@ -1,0 +1,43 @@
+package mascotas
+
+import (
+	"net/http"
+
+	bd "Vet-Unificado/gin-vet-front/BaseDeDatos"
+
+	"github.com/gin-contrib/sessions"
+	"github.com/gin-gonic/gin"
+)
+
+// HandlePetDetails maneja la solicitud para obtener y mostrar los detalles de una mascota.
+func HandlePetDetails(c *gin.Context) {
+	token := c.Query("token")
+
+	session := sessions.Default(c)
+	name := session.Get("nombre")
+
+	// Validar el token
+	if token == "" {
+		c.HTML(http.StatusBadRequest, "404.html", gin.H{
+			"error": "Token no proporcionado",
+		})
+		return
+	}
+
+	// Intentar obtener la información de la mascota
+	pet, err := bd.FetchPetInfo(token)
+	if err != nil {
+		// Loguear el error para diagnóstico
+		// Utiliza un paquete de logging aquí si es posible
+		c.HTML(http.StatusInternalServerError, "404.html", gin.H{
+			"error": "No se pudo obtener la información de la mascota: " + err.Error(),
+		})
+		return
+	}
+
+	// Renderizar la página de detalles de la mascota
+	c.HTML(http.StatusOK, "pet-details.html", gin.H{
+		"nombre_usuario": name,
+		"mascota":        pet,
+	})
+}

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Agregar Nueva Mascota - NFC Tag System</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <style>
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        #petForm {
+            font-size: 18px;
+            /* Tamaño de letra estándar para el formulario */
+            line-height: 1.5;
+            /* Interlineado */
+        }
+
+        /* Estandarizar los inputs, selects y textareas */
+        #petForm input,
+        #petForm select,
+        #petForm textarea {
+            font-size: inherit;
+            /* Hereda el tamaño de letra del formulario */
+            line-height: inherit;
+            /* Hereda el interlineado del formulario */
+        }
+
+        /* Estilos para el foco en los inputs */
+        #petForm input:focus,
+        #petForm select:focus,
+        #petForm textarea:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #1cc88a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #17a673;
+        }
+
+        .status,
+        .error {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .error {
+            color: red;
+        }
+
+        .status {
+            color: green;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .unavailable,
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .border-red {
+            border-color: red !important;
+        }
+
+        .border-green {
+            border-color: green !important;
+        }
+
+        #imagePreviewContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #previewImagenMascota {
+            max-width: 300px;
+            max-height: 350px;
+            border-radius: 0.5rem;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .img-thumbnail {
+            padding: 5px;
+            /* Espacio alrededor de la imagen */
+            background-color: rgba(255, 255, 255, 0);
+            /* Fondo ligero */
+            border: 5px;
+            /* Quita el borde predeterminado */
+            border-radius: 20px;
+            /* Borde redondeado */
+        }
+
+        .carousel-item img {
+            max-width: 300px;
+            /* Limitar el ancho máximo */
+            max-height: 350px;
+            /* Limitar la altura máxima */
+            width: auto;
+            /* Mantener proporción */
+            height: auto;
+            /* Mantener proporción */
+            object-fit: contain;
+            /* Ajustar la imagen sin recortarla */
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .form-column {
+            flex: 1;
+            min-width: 250px;
+            margin-right: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group textarea.form-control {
+            padding-top: 5px;
+            /* Ajusta según sea necesario */
+            resize: none;
+            /* Opcional */
+            border-radius: 25px;
+        }
+
+        .flatpickr-calendar {
+            font-size: 1.25rem;
+            /* Aumenta el tamaño de la fuente */
+        }
+        
+        .container-fluid label{
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+
+
+            <hr class="sidebar-divider">
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register">Registrar usuario</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
+                    aria-expanded="true" aria-controls="collapseMascotas">
+                    <i class="fas fa-fw fa-dog"></i>
+                    <span>Mascotas</span>
+                </a>
+                <div id="collapseMascotas" class="collapse" aria-labelledby="headingMascotas"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
+                        <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
+                        {{ if eq .user_type "Veterinario" }}
+                        <a class="collapse-item" href="/manage-pets">Gestionar Mascotas</a>
+                        <a class="collapse-item" href="/vet-reports">Informes Veterinarios</a>
+                        {{ end }}
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    <div class="card o-hidden border-0 shadow-lg my-5">
+                        <div class="card-body p-0">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="p-5">
+                                        <div class="text-center">
+                                            <h1 class="h4 text-gray-900 mb-4" style="font-size: 30px;">Agregar Nueva
+                                                Mascota</h1>
+                                        </div>
+                                        <form class="user" method="post" action="/add-pet" enctype="multipart/form-data"
+                                            id="petForm">
+                                            <div class="form-row">
+                                                <div class="form-column">
+                                                    <div class="form-group">
+                                                        <label for="UidTag">UID Tag</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="UID" name="UID" placeholder="UID" required>
+                                                        <div id="uid-status" class="text" style="display: none;"></div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="form-group" style="flex: 1;">
+                                                            <label for="NombreM">Nombre</label>
+                                                            <input type="text" class="form-control form-control-user"
+                                                                id="NombreM" name="NombreM" placeholder="Nombre"
+                                                                required>
+                                                        </div>
+                                                        <div class="form-group" style="flex: 1; margin-left: 10px;">
+                                                            <label for="NombreMConfirm">Confirmar Nombre</label>
+                                                            <input type="text" class="form-control form-control-user"
+                                                                id="NombreMConfirm" name="NombreMConfirm"
+                                                                placeholder="Confirmar Nombre" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Especie">Especie</label>
+                                                        <select class="form-control form-control-user" id="Especie"
+                                                            name="Especie" required>
+                                                            <option value="" disabled selected>Especie</option>
+                                                            <option value="Perro">Perro</option>
+                                                            <option value="Gato">Gato</option>
+                                                            <option value="Otro">Otro</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Raza">Raza</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="Raza" name="Raza" placeholder="Raza" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Talla">Talla</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="Talla" name="Talla" placeholder="Talla" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="FechaNacimiento">Fecha de nacimiento</label>
+                                                        <input type="date" class="form-control form-control-user"
+                                                            id="FechaNacimiento" name="FechaNacimiento" required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-column">
+                                                    <div class="form-group">
+                                                        <label for="Sexo">Sexo</label>
+                                                        <select class="form-control form-control-user" id="Sexo"
+                                                            name="Sexo" required>
+                                                            <option value="" disabled selected>Sexo</option>
+                                                            <option value="Macho">Macho</option>
+                                                            <option value="Hembra">Hembra</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="RasgosEspecificos">Rasgos específicos</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="RasgosEspecificos" name="RasgosEspecificos"
+                                                            placeholder="Rasgos específicos">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Vacunacion">Vigencia de vacunación (año)</label>
+                                                        <select class="form-control form-control-user" id="Vacunacion"
+                                                            name="Vacunacion" required></select>
+
+                                                        <script>
+                                                            const select = document.getElementById('Vacunacion');
+                                                            const currentYear = new Date().getFullYear();
+
+                                                            for (let i = 0; i <= 6; i++) {
+                                                                const year = currentYear + i;
+                                                                const option = document.createElement('option');
+                                                                option.value = year;
+                                                                option.textContent = year;
+                                                                select.appendChild(option);
+                                                            }
+                                                        </script>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Caracteristicas">Características</label>
+                                                        <textarea class="form-control form-control-user"
+                                                            id="Caracteristicas" name="Caracteristicas"
+                                                            placeholder="Características" required></textarea>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="Recomendaciones">Recomendaciones</label>
+                                                        <textarea class="form-control form-control-user"
+                                                            id="Recomendaciones" name="Recomendaciones"
+                                                            placeholder="Recomendaciones" required></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="form-column">
+                                                    <div class="form-group">
+                                                        <label for="CondicionMedica">Condición médica</label>
+                                                        <textarea class="form-control form-control-user"
+                                                            id="CondicionMedica" name="CondicionMedica"
+                                                            placeholder="Condición médica" required></textarea>
+                                                    </div>
+                                                    <div class="form-group" id="imagePreviewContainer">
+                                                        <label for="foto">Foto de la mascota</label>
+                                                        <input type="file" class="form-control" name="files"
+                                                            accept="image/*" id="imagenMascotaInput" multiple required
+                                                            style="border: 0;">
+                                                        <small class="form-text text-muted">Formato: JPG, PNG. Tamaño
+                                                            máximo: 5MB.</small>
+                                                        <small class="form-text text-muted">Maximo 5 archivos.</small>
+
+                                                        <!-- Contenedor para el slider -->
+                                                        <div id="imageSlider" class="carousel slide mt-3"
+                                                            data-ride="carousel" style="display: none;">
+                                                            <div class="carousel-inner" id="carouselImages"></div>
+                                                            <a class="carousel-control-prev" href="#imageSlider"
+                                                                role="button" data-slide="prev">
+                                                                <span class="carousel-control-prev-icon"
+                                                                    aria-hidden="true"></span>
+                                                                <span class="sr-only">Previous</span>
+                                                            </a>
+                                                            <a class="carousel-control-next" href="#imageSlider"
+                                                                role="button" data-slide="next">
+                                                                <span class="carousel-control-next-icon"
+                                                                    aria-hidden="true"></span>
+                                                                <span class="sr-only">Next</span>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <input type="hidden" id="Nombre" name="Nombre" value="{{.nombre_usuario}}">
+                                    <input type="hidden" id="Email" name="Email" value="{{.email}}">
+
+                                    <button type="submit" class="btn btn-primary btn-user btn-block"
+                                        style="font-size: 18px;" disabled>Agregar
+                                        Mascota</button>
+                                    <a href="/home" class="btn btn-danger btn-user btn-block mt-3"
+                                        style="font-size: 18px;">Regresar</a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; NFC Tag System 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- jQuery -->
+    <script src="vendor/jquery/jquery.min.js"></script> <!-- Asegúrate de que este es el jQuery completo -->
+    <!-- Popper.js (necesario para Bootstrap) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <!-- Bootstrap Bundle (incluye jQuery) -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Script de tu aplicación -->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const uidInput = $('#UID');
+
+            // Validate name confirmation
+            $('#NombreM, #NombreMConfirm').on('input', function () {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                if (name === confirmName && name !== "") {
+                    $('#NombreM, #NombreMConfirm').addClass('border-green').removeClass('border-red');
+                } else {
+                    $('#NombreM, #NombreMConfirm').addClass('border-red').removeClass('border-green');
+                }
+                enableSubmitButton(); // Verificar si se debe habilitar el botón de envío
+            });
+
+            // Verify UID Tag
+            uidInput.on('input', function () {
+                const uidTag = uidInput.val().trim(); // Trim para eliminar espacios
+                if (uidTag) {
+                    // Primero verificar si el UID existe
+                    $.get(`/verificar_uid?uid=${uidTag}`, function (data) {
+                        $('#uid-status').text('').hide(); // Limpiar el mensaje anterior
+                        if (data.exists) {
+                            // Si existe, verificar su disponibilidad
+                            $.get(`/check-uid?uid=${uidTag}`, function (data) {
+                                if (data.exists) {
+                                    $('#uid-status').text('El UID TAG pertenece a otra mascota.').removeClass('available').addClass('unavailable').show();
+                                    uidInput.addClass('border-red').removeClass('border-green');
+                                } else {
+                                    $('#uid-status').text('El UID TAG está disponible.').removeClass('unavailable').addClass('available').show();
+                                    uidInput.addClass('border-green').removeClass('border-red');
+                                }
+                                enableSubmitButton(); // Verificar si habilitar el botón de envío
+                            });
+                        } else {
+                            $('#uid-status').text('El UID TAG no existe.').removeClass('available').addClass('unavailable').show();
+                            uidInput.addClass('border-red').removeClass('border-green');
+                            enableSubmitButton(); // Verificar si habilitar el botón de envío
+                        }
+                    }).fail(function () {
+                        $('#uid-status').text('Error en la verificación.').removeClass('available').addClass('unavailable').show();
+                        uidInput.addClass('border-red').removeClass('border-green');
+                        enableSubmitButton();
+                    });
+                } else {
+                    $('#uid-status').hide();
+                    uidInput.removeClass('border-green border-red');
+                    enableSubmitButton(); // Verificar si habilitar el botón de envío
+                }
+            });
+
+            function enableSubmitButton() {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                const isUIDAvailable = $('#UID').hasClass('border-green');
+
+                // Habilita el botón solo si ambos campos coinciden y el UID está disponible
+                if (name === confirmName && isUIDAvailable) {
+                    $('button[type="submit"]').prop('disabled', false);
+                } else {
+                    $('button[type="submit"]').prop('disabled', true);
+                }
+            }
+
+            $('#petForm').on('submit', function () {
+                $('#Nombre').val('{{.nombre_usuario}}');
+                $('#Email').val('{{.email}}');
+                console.log('Nombre:', $('#Nombre').val());
+                console.log('Email:', $('#Email').val());
+            });
+
+            // Carga de imágenes
+            document.getElementById('imagenMascotaInput').addEventListener('change', function (event) {
+                const files = event.target.files;
+                const carouselImages = document.getElementById('carouselImages');
+                carouselImages.innerHTML = ''; // Limpiar las imágenes anteriores
+
+                if (files.length > 0) {
+                    document.getElementById('imageSlider').style.display = 'block'; // Mostrar el slider
+
+                    for (let i = 0; i < files.length; i++) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            const activeClass = i === 0 ? 'active' : ''; // Clase activa para el primer elemento
+                            carouselImages.innerHTML += `
+                            <div class="carousel-item ${activeClass}">
+                                <img src="${e.target.result}" class="img-thumbnail" alt="Imagen ${i + 1}">
+                            </div>
+                        `;
+                        }
+                        reader.readAsDataURL(files[i]);
+                    }
+                } else {
+                    document.getElementById('imageSlider').style.display = 'none'; // Ocultar el slider si no hay imágenes
+                }
+            });
+        });
+    </script>
+
+    </div>
+</body>
+
+</html>

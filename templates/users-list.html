@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Lista de Usuarios</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+
+    <style>
+        .btn-create {
+            white-space: nowrap;
+            /* Evita que el texto se divida */
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            border-radius: 50%;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+        }
+
+        /* Rounded sliders */
+        .slider.round {
+            border-radius: 20px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/superusuario-home">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
+                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
+                    <span>NFC Tag</span>
+                    <span>System</span>
+                </div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <!-- User Management -->
+            <li class="nav-item">
+                <a class="nav-link" href="/user-list">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Gestionar Usuarios</span>
+                </a>
+            </li>
+
+            <!-- Tag Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTags"
+                    aria-expanded="true" aria-controls="collapseTags">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Gestión de Tags</span>
+                </a>
+                <div id="collapseTags" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="http://localhost:8080/UrlGenerate">Crear Nuevo Tag</a>
+                        <a class="collapse-item" href="/tag-list">Lista de Tags</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-4 text-gray-800">Lista de Usuarios</h1>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Datos de Usuarios</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="userTypeSelect">Filtrar por tipo de usuario:</label>
+                                <div class="d-flex align-items-center">
+                                    <select id="userTypeSelect" class="form-control mr-2" onchange="filterUsers()">
+                                        <option value="all">Todos</option>
+                                        <option value="Veterinario">Veterinario</option>
+                                        <option value="SuperUsuario">SuperUsuario</option>
+                                    </select>
+                                    <a href="/register-SuperUsuario" class="btn btn-success btn-create">Crear Nuevo
+                                        Usuario</a>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Nombre</th>
+                                            <th>Dirección</th>
+                                            <th>Teléfono</th>
+                                            <th>Tipo de Usuario</th>
+                                            <th>Activo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- Las filas se llenarán dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; NFC Tag System 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+        <script src="vendor/datatables/jquery.dataTables.min.js"></script>
+        <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                loadUsers();
+            });
+
+            function loadUsers(usertype = '') {
+                const url = `http://localhost:8080/UserList`; // Endpoint para obtener usuarios
+                fetch(url)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error al cargar los usuarios');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        const usersTableBody = document.getElementById('usersTableBody');
+                        usersTableBody.innerHTML = '';
+
+                        data.forEach(user => {
+                            if (usertype === '' || user.usertype === usertype) { // Filtrar por tipo de usuario
+                                const row = document.createElement('tr');
+                                row.innerHTML = `
+                                    <td>${user.nombre}</td>
+                                    <td>${user.direccion || 'N/A'}</td>
+                                    <td>${user.telefono || 'N/A'}</td>
+                                    <td>${user.usertype}</td>
+                                    <td>
+                                        <label class="switch">
+                                            <input type="checkbox" onchange="updateStatus(this, '${user.email}')" ${user.status ? 'checked' : ''}>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </td>
+                                `;
+                                usersTableBody.appendChild(row);
+                            }
+                        });
+
+                        // Inicializar DataTables después de llenar las filas
+                        $('#dataTable').DataTable({
+                            language: {
+                                "sEmptyTable": "No hay datos disponibles en la tabla",
+                                "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                                "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                                "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                                "sLengthMenu": "Mostrar _MENU_ entradas",
+                                "sLoadingRecords": "Cargando...",
+                                "sProcessing": "Procesando...",
+                                "sSearch": "Buscar:",
+                                "sZeroRecords": "No se encontraron resultados",
+                                "oPaginate": {
+                                    "sFirst": "Primero",
+                                    "sLast": "Último",
+                                    "sNext": "Siguiente",
+                                    "sPrevious": "Anterior"
+                                },
+                                "oAria": {
+                                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                }
+                            }
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('No se pudieron cargar los usuarios.');
+                    });
+            }
+
+            function filterUsers() {
+                const filterValue = document.getElementById('userTypeSelect').value;
+                loadUsers(filterValue === 'all' ? '' : filterValue);
+            }
+
+            function updateStatus(checkbox, email) {
+                const activo = checkbox.checked; // Estado del checkbox
+
+                // Preparar el objeto de datos a enviar
+                const data = {
+                    email: email,
+                    status_field: "Status",
+                    status: activo
+                };
+
+                // Enviar la solicitud a la API
+                fetch('http://localhost:8080/Usuarios/Status', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error al actualizar el estado');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Éxito:', data);
+                        alert('Estado actualizado correctamente');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('No se pudo actualizar el estado.');
+                    });
+            }
+
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+/* styles.css */
+
+/* Estilo global para el body */
+body {
+    font-family: 'Nunito', sans-serif; /* Fuente uniforme */
+    background-color: #f8f9fc; /* Color de fondo suave */
+    color: #212529; /* Color de texto */
+    line-height: 1.5; /* Altura de línea para mejor legibilidad */
+    margin: 0; /* Eliminar márgenes por defecto */
+    padding: 0; /* Eliminar relleno por defecto */
+}
+
+.container-fluid {
+    padding: 20px; /* Relleno para contener el contenido */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 15px; /* Espaciado inferior en encabezados */
+}
+
+h6 {
+    display: block; /* Asegúrate de que no sea 'none' */
+}
+
+p {
+    margin-bottom: 10px; /* Espaciado inferior en párrafos */
+    display: flex; /* Usar flexbox en el párrafo */
+    align-items: center; /* Centrar verticalmente */
+    height: 40px; /* Altura del párrafo */
+}
+
+.card {
+    border-radius: 10px; /* Bordes redondeados para tarjetas */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+.card-header {
+    background-color: #ffffff; /* Fondo blanco para el encabezado */
+    border-bottom: 1px solid #e3e6f0; /* Línea inferior para separación */
+}
+
+.card-body {
+    background-color: #f8f9fc; /* Fondo para el cuerpo de la tarjeta */
+}

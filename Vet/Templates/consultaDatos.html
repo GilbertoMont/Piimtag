@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Consulta de Datos de Mascota</title>
+    <style>
+      /* Add your styles here */
+
+      .badge {
+        background-color: white;
+        color: #1155CC;
+        padding: 4px 8px;
+        text-align: center;
+        border-radius: 25px;
+      }
+
+      .o_sans,
+      .o_heading {
+        font-family: Helvetica, Arial, sans-serif;
+      }
+
+      .o_heading {
+        font-weight: bold;
+      }
+
+      .o_sans,
+      .o_heading,
+      .o_sans p,
+      .o_sans li {
+        margin-top: 0px;
+        margin-bottom: 0px;
+      }
+
+      a {
+        text-decoration: none;
+        outline: none;
+      }
+
+      .o_underline {
+        text-decoration: underline;
+      }
+
+      .o_linethrough {
+        text-decoration: line-through;
+      }
+
+      .o_nowrap {
+        white-space: nowrap;
+      }
+
+      .o_caps {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .o_nowrap {
+        white-space: nowrap;
+      }
+
+      .o_text-xxs {
+        font-size: 12px;
+        line-height: 19px;
+      }
+
+      .o_text-xs {
+        font-size: 14px;
+        line-height: 21px;
+      }
+
+      .o_text {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .o_text-md {
+        font-size: 19px;
+        line-height: 28px;
+      }
+
+      .o_text-lg {
+        font-size: 24px;
+        line-height: 30px;
+      }
+
+      h1.o_heading {
+        font-size: 36px;
+        line-height: 47px;
+      }
+
+      h2.o_heading {
+        font-size: 30px;
+        line-height: 39px;
+      }
+
+      h3.o_heading {
+        font-size: 24px;
+        line-height: 31px;
+      }
+
+      h4.o_heading {
+        font-size: 18px;
+        line-height: 23px;
+      }
+
+      body,
+      .e_body {
+        width: 100%;
+        margin: 0px;
+        padding: 0px;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+
+      .o_re {
+        font-size: 0;
+        vertical-align: top;
+      }
+
+      .o_block {
+        max-width: 632px;
+        margin: 0 auto;
+      }
+
+      .o_block-lg {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .o_block-xs {
+        max-width: 432px;
+        margin: 0 auto;
+      }
+
+      .o_col,
+      .o_col_i {
+        display: inline-block;
+        vertical-align: top;
+      }
+
+      .o_col {
+        width: 100%;
+      }
+
+      .o_col-1 {
+        max-width: 100px;
+      }
+
+      .o_col-o {
+        max-width: 132px;
+      }
+
+      .o_col-2 {
+        max-width: 200px;
+      }
+
+      .o_col-3 {
+        max-width: 300px;
+      }
+
+      .o_col-4 {
+        max-width: 400px;
+      }
+
+      .o_col-oo {
+        max-width: 468px;
+      }
+
+      .o_col-5 {
+        max-width: 500px;
+      }
+
+      .o_col-6s {
+        max-width: 584px;
+      }
+
+      .o_col-6 {
+        max-width: 600px;
+      }
+
+      img {
+        -ms-interpolation-mode: bicubic;
+        vertical-align: middle;
+        border: 0;
+        line-height: 100%;
+        height: auto;
+        outline: none;
+        text-decoration: none;
+      }
+
+      .o_img-full {
+        width: 100%;
+      }
+
+      .o_inline {
+        display: inline-block;
+      }
+
+      .o_btn {
+        mso-padding-alt: 12px 24px;
+      }
+
+      .o_btn a {
+        display: block;
+        padding: 12px 24px;
+        mso-text-raise: 3px;
+      }
+
+      .o_btn-o {
+        mso-padding-alt: 8px 20px;
+      }
+
+      .o_btn-o a {
+        display: block;
+        padding: 8px 20px;
+        mso-text-raise: 3px;
+      }
+
+      .o_btn-xs {
+        mso-padding-alt: 7px 16px;
+      }
+
+      .o_btn-xs a {
+        display: block;
+        padding: 7px 16px;
+        mso-text-raise: 3px;
+      }
+
+      .o_btn-b {
+        mso-padding-alt: 7px 8px;
+      }
+
+      .o_btn-b a {
+        display: block;
+        padding: 7px 8px;
+        font-weight: bold;
+      }
+
+      .o_btn-b span {
+        mso-text-raise: 6px;
+        display: inline;
+      }
+
+      .img_fix {
+        mso-text-raise: 6px;
+        display: inline;
+      }
+
+      .o_bg-light {
+        background-color: #dbe5ea;
+      }
+
+      .o_bg-ultra_light {
+        background-color: #ebf5fa;
+      }
+
+      .o_bg-white {
+        background-color: #ffffff;
+      }
+
+      .o_bg-dark {
+        background-color: #ffffff;
+      }
+
+      .o_bg-primary {
+        background: rgb(94,0,0);
+        background: linear-gradient(0deg, rgba(94,0,0,1) 24%, rgba(222,0,0,1) 100%);
+      }
+
+      .o_bg-secondary {
+        background-color: #424651;
+      }
+
+      .o_bg-success {
+        background-color: #c00e0e;
+      }
+
+      .o_text-primary,
+      a.o_text-primary span,
+      a.o_text-primary strong,
+      .o_text-primary.o_link a {
+        color: #ffffff;
+      }
+
+      .o_text-secondary,
+      a.o_text-secondary span,
+      a.o_text-secondary strong,
+      .o_text-secondary.o_link a {
+        color: #424651;
+      }
+
+      .o_text-dark,
+      a.o_text-dark span,
+      a.o_text-dark strong,
+      .o_text-dark.o_link a {
+        color: #242b3d;
+      }
+
+      .o_text-dark_light,
+      a.o_text-dark_light span,
+      a.o_text-dark_light strong,
+      .o_text-dark_light.o_link a {
+        color: #a0a3ab;
+      }
+
+      .o_text-white,
+      a.o_text-white span,
+      a.o_text-white strong,
+      .o_text-white.o_link a {
+        color: #ffffff;
+      }
+
+      .o_text-light,
+      a.o_text-light span,
+      a.o_text-light strong,
+      .o_text-light.o_link a {
+        color: #82899a;
+      }
+
+      .o_text-success,
+      a.o_text-success span,
+      a.o_text-success strong,
+      .o_text-success.o_link a {
+        color: #0ec06e;
+      }
+
+      .o_b-primary {
+        border: 2px solid #126de5;
+      }
+
+      .o_bb-primary {
+        border-bottom: 1px solid #126de5;
+      }
+
+      .o_b-secondary {
+        border: 2px solid #424651;
+      }
+
+      .o_bx-secondary {
+        border: 1px solid #424651;
+      }
+
+      .o_bb-secondary {
+        border-bottom: 1px solid #424651;
+      }
+
+      .o_b-dark {
+        border: 2px solid #242b3d;
+      }
+
+      .o_b-light {
+        border: 1px solid #d3dce0;
+      }
+
+      .o_bb-light {
+        border-bottom: 1px solid #d3dce0;
+      }
+
+      .o_bt-light {
+        border-top: 1px solid #d3dce0;
+      }
+
+      .o_br-light {
+        border-right: 4px solid #d3dce0;
+      }
+
+      .o_bb-ultra_light {
+        border-bottom: 1px solid #b6c0c7;
+      }
+
+      .o_bb-dark_light {
+        border-bottom: 1px solid #4a5267;
+      }
+
+      .o_br {
+        border-radius: 4px;
+      }
+
+      .o_br-lg {
+        border-radius: 8px;
+      }
+
+      .o_br-xl {
+        border-radius: 12px;
+      }
+
+      .o_br-none {
+        border-radius: 0px;
+      }
+
+      .o_center {
+        text-align: center;
+      }
+
+      .o_align-middle {
+        vertical-align: middle;
+      }
+
+      .o_p {
+        padding: 24px;
+      }
+
+      .o_p-md {
+        padding: 24px 36px;
+      }
+
+      .o_p-sm {
+        padding: 16px;
+      }
+
+      .o_p-xs {
+        padding: 12px;
+      }
+
+      .o_m {
+        margin: 0;
+      }
+
+      .o_m-lg {
+        margin: 0;
+      }
+
+      .o_m-sm {
+        margin: 0;
+      }
+
+      .o_m-xs {
+        margin: 0;
+      }
+
+      .o_pt {
+        padding-top: 16px;
+      }
+
+      .o_pb {
+        padding-bottom: 16px;
+      }
+
+      .o_table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .o_table th,
+      .o_table td {
+        padding: 8px;
+        border: 1px solid #e6e6e6;
+      }
+
+      .o_table th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+      }
+
+      .o_table tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      .o_table td img {
+        max-width: 100%;
+      }
+
+      .o_block {
+        width: 100%;
+      }
+
+      .o_block-lg {
+        width: 100%;
+      }
+
+      .o_block-xs {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="e_body" style="margin: 0; padding: 0; background-color: #f4f4f4;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="o_block">
+      <tr>
+        <td>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="o_block-lg">
+            <tr>
+              <td class="o_p o_center" style="padding: 24px; text-align: center;">
+                <h1 class="o_heading" style="font-size: 36px; line-height: 47px; color: #333333;">Consulta de Datos de Mascota</h1>
+                <p class="o_text" style="font-size: 16px; line-height: 24px; color: #333333;">Hola,</p>
+                <p class="o_text" style="font-size: 16px; line-height: 24px; color: #333333;">
+                  Hemos recibido que se realizo un consulta de los datos de tu mascota. A continuación, encontrarás el enlace a Google Maps con la ubicación registrada:
+                </p>
+                <p class="o_text o_text-lg" style="font-size: 16px; line-height: 24px; color: #1155CC; font-weight: bold;">
+                  <a href="{{ .GoogleMapsURL }}" style="color: #1155CC; text-decoration: none;">Ver ubicación en Google Maps</a>
+                </p>
+                <p class="o_text" style="font-size: 16px; line-height: 24px; color: #333333;">
+                  Saludos cordiales,<br>
+                  El equipo de Vet
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td class="o_p o_center" style="padding: 24px; text-align: center;">
+                <p class="o_text-xs" style="font-size: 12px; line-height: 19px; color: #999999;">
+                  Este es un mensaje automatizado, por favor no respondas a este correo. Si necesitas asistencia, contáctanos a [correo de contacto].
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

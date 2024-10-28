@@ -1,0 +1,212 @@
+package basededatos
+
+import (
+	"errors"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+
+	models "Vet-Unificado/Vet/Models"
+	setup "Vet-Unificado/Vet/Setup"
+	utils "Vet-Unificado/Vet/Utils"
+
+	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
+)
+
+const (
+	uploadBaseDir = "C:/Users/Administrator/Documents/Vet/Uploads" // Cambia la ruta a tu directorio deseado
+	maxFileSize   = 5 * 1024 * 1024                                // 5 MB
+	dateLayout    = "2006-01-02"
+	maxFiles      = 5 // Límite de archivos
+)
+
+func uidExists(uid string) bool {
+	var mascota models.Mascotas
+	return setup.DB.Where("uid = ?", uid).First(&mascota).Error == nil
+}
+
+func handleError(c *gin.Context, err error, status int) {
+	log.Println(err)
+	c.JSON(status, gin.H{"error": err.Error()})
+}
+
+func InsertarMascota(c *gin.Context) {
+	var req models.MascotaRequest
+
+	if err := c.ShouldBind(&req); err != nil {
+		handleError(c, err, http.StatusBadRequest)
+		return
+	}
+
+	log.Printf("Número de archivos recibidos: %d", len(req.Files))
+	for _, file := range req.Files {
+		log.Printf("Archivo recibido: %s", file.Filename)
+	}
+
+	// Validar formato de la fecha de nacimiento
+	if _, err := time.Parse(dateLayout, req.FechaNacimiento); err != nil {
+		handleError(c, errors.New("Formato de fecha de nacimiento no válido"), http.StatusBadRequest)
+		return
+	}
+
+	// Procesar la fecha de última vez visto
+	var ultimaVezVisto *time.Time
+	if req.UltimaVezVisto != "" {
+		parsedTime, err := time.Parse(dateLayout, req.UltimaVezVisto)
+		if err != nil {
+			handleError(c, errors.New("Formato de fecha de última vez visto no válido"), http.StatusBadRequest)
+			return
+		}
+		ultimaVezVisto = &parsedTime
+	}
+
+	// Validar vacunación
+	var vacunacionInt int
+	if req.Vacunacion != "" {
+		var err error
+		vacunacionInt, err = strconv.Atoi(req.Vacunacion)
+		if err != nil {
+			handleError(c, errors.New("Error al convertir vacunación a int: "+err.Error()), http.StatusBadRequest)
+			return
+		}
+	}
+
+	// Verificar si el usuario existe
+	var usuario models.Usuario
+	if err := setup.DB.Where("email = ?", req.Email).First(&usuario).Error; err != nil {
+		handleError(c, errors.New("El usuario no existe"), http.StatusBadRequest)
+		return
+	}
+
+	// Validar que el UID no exista
+	if uidExists(req.UID) {
+		handleError(c, errors.New("El UID ya existe"), http.StatusBadRequest)
+		return
+	}
+
+	// Crear un directorio específico para la mascota
+	mascotaDir := filepath.Join(uploadBaseDir, req.UID)
+	if err := os.MkdirAll(mascotaDir, os.ModePerm); err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Verificar el número de archivos
+	if len(req.Files) > maxFiles {
+		handleError(c, errors.New("Se permite un máximo de 5 archivos"), http.StatusBadRequest)
+		return
+	}
+
+	// Guardar múltiples imágenes
+	for _, fileHeader := range req.Files {
+		// Debugging: imprimir la cantidad de archivos recibidos
+		log.Printf("Recibiendo archivo: %s (tamaño: %d bytes)", fileHeader.Filename, fileHeader.Size)
+
+		if fileHeader.Size > maxFileSize {
+			handleError(c, errors.New("El archivo "+fileHeader.Filename+" es demasiado grande. El tamaño máximo permitido es de 5 MB."), http.StatusBadRequest)
+			return
+		}
+
+		// Crear un nombre de archivo único
+		extension := filepath.Ext(fileHeader.Filename)
+		nombreArchivo := strings.ToLower(req.UID + "-" + req.Email + "-" + utils.GenerarContraseña(12) + extension)
+		filePath := filepath.Join(mascotaDir, nombreArchivo)
+
+		// Guardar el archivo en el directorio de la mascota
+		if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
+			handleError(c, err, http.StatusInternalServerError)
+			return
+		}
+		log.Println("Imagen guardada en:", filePath)
+	}
+
+	// Crear la mascota
+	mascota := models.Mascotas{
+		UID:               req.UID,
+		NombreM:           req.NombreM,
+		Nombre:            req.Nombre,
+		Email:             req.Email,
+		Especie:           req.Especie,
+		Raza:              req.Raza,
+		Sexo:              req.Sexo,
+		Talla:             req.Talla,
+		RasgosEspecificos: req.RasgosEspecificos,
+		FechaNacimiento:   req.FechaNacimiento,
+		Vacunacion:        vacunacionInt,
+		UltimaVezVisto:    ultimaVezVisto,
+		Caracteristicas:   req.Caracteristicas,
+		Recomendaciones:   req.Recomendaciones,
+		CondicionMedica:   req.CondicionMedica,
+		Extraviado:        req.Extraviado,
+		RutaImagen:        mascotaDir, // Solo guardar la ruta del directorio
+		CreatedAt:         time.Now(),
+		UpdatedAt:         time.Now(),
+		DeletedAt:         gorm.DeletedAt{},
+	}
+
+	// Insertar la nueva mascota en la base de datos
+	if err := setup.DB.Create(&mascota).Error; err != nil {
+		log.Println("Error al insertar la mascota en la base de datos:", err)
+		// Limpiar los archivos en caso de error
+		os.RemoveAll(mascotaDir)
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	log.Println("Mascota insertada con éxito:", mascota)
+	c.JSON(http.StatusOK, gin.H{"mascota": mascota})
+}
+
+func ServeImages(c *gin.Context) {
+	uid := c.Param("uid")
+	log.Printf("Request received for UID: %s", uid)
+	mascotaDir := filepath.Join(uploadBaseDir, uid)
+
+	files, err := os.ReadDir(mascotaDir)
+	if err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	validImageExtensions := []string{".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
+	var imageUrls []string
+	for _, file := range files {
+		if !file.IsDir() {
+			extension := filepath.Ext(file.Name())
+			for _, validExt := range validImageExtensions {
+				if strings.EqualFold(extension, validExt) {
+					imageUrl := fmt.Sprintf("http://%s/images/%s/%s", c.Request.Host, uid, file.Name())
+					imageUrls = append(imageUrls, imageUrl)
+					break
+				}
+			}
+		}
+	}
+
+	if len(imageUrls) == 0 {
+		handleError(c, errors.New("No hay archivos de imagen para mostrar"), http.StatusNotFound)
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"files": imageUrls})
+}
+
+func ServeImage(c *gin.Context) {
+	uid := c.Param("uid")
+	imageName := c.Param("imageName")
+	imagePath := filepath.Join(uploadBaseDir, uid, imageName)
+
+	// Verificar si el archivo existe antes de enviarlo
+	if _, err := os.Stat(imagePath); os.IsNotExist(err) {
+		handleError(c, errors.New("La imagen no existe"), http.StatusNotFound)
+		return
+	}
+
+	c.File(imagePath) // Envía el archivo de imagen al cliente
+}
