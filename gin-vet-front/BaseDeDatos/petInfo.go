@@ -125,14 +125,20 @@ func FetchUserAndPetInfo(uid string) (UserMascotaResponse, error) {
 	if userPetResponse.Mascota.FechaNacimiento != "" {
 		fechaNacimiento, err := time.Parse(time.RFC3339, userPetResponse.Mascota.FechaNacimiento)
 		if err == nil {
-			userPetResponse.Mascota.FechaNacimiento = fechaNacimiento.Format("2006-01-02")
+			userPetResponse.Mascota.FechaNacimiento = fechaNacimiento.Format("02-01-2006")
+		}
+	}
+	if userPetResponse.Mascota.FechaExtraviado != "" {
+		fechaExtraviado, err := time.Parse(time.RFC3339, userPetResponse.Mascota.FechaExtraviado)
+		if err == nil {
+			userPetResponse.Mascota.FechaExtraviado = fechaExtraviado.Format("02-01-2006")
 		}
 	}
 	if userPetResponse.Mascota.UltimaVezVisto != nil {
 		// Formatear la fecha a la representación deseada (en este caso "2006-01-02")
-		formattedDate := userPetResponse.Mascota.UltimaVezVisto.Format("2006-01-02")
+		formattedDate := userPetResponse.Mascota.UltimaVezVisto.Format("02-01-2006")
 
-		parsedDate, err := time.Parse("2006-01-02", formattedDate)
+		parsedDate, err := time.Parse("02-01-2006", formattedDate)
 		if err == nil {
 			userPetResponse.Mascota.UltimaVezVisto = &parsedDate // Asignar puntero a parsedDate
 		}

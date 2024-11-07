@@ -44,6 +44,7 @@ func ActualizarExtraviado(c *gin.Context) {
 	if req.Extraviado {
 		now := time.Now() // Fecha y hora actuales
 		fechaExtraviado = &now
+
 	} else {
 		fechaExtraviado = nil // Null si no está extraviado
 	}
