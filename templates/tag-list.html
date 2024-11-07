@@ -225,8 +225,14 @@
                             const row = document.createElement('tr');
                             row.setAttribute('data-assigned', tag.Asignado);
                             row.innerHTML = `
-                                <td class="copy-uid">${tag.UID} <span class="copy-icon" style="display:none; cursor: pointer;">&#x1F4CB;</span></td>
-                                <td class="copy-url">${tag.URL} <span class="copy-icon" style="display:none; cursor: pointer;">&#x1F4CB;</span></td>
+                                <td class="copy-uid">
+                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4CB;</span>
+                                    ${tag.UID}
+                                </td>
+                                <td class="copy-url">
+                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4CB;</span>
+                                    ${tag.URL}
+                                </td>
                                 <td>
                                     <label class="switch">
                                         <input type="checkbox" onchange="updateAssigned(this)" ${tag.Asignado ? 'checked' : ''}>
@@ -286,31 +292,17 @@
                 const uids = document.querySelectorAll('.copy-uid');
                 const urls = document.querySelectorAll('.copy-url');
 
-                // Mostrar el ícono cuando el ratón pasa por encima
+                // Agregar el evento de clic para copiar al portapapeles
                 uids.forEach(function (uidCell) {
-                    uidCell.addEventListener('mouseover', function () {
-                        const icon = uidCell.querySelector('.copy-icon');
-                        icon.style.display = 'inline';
-                    });
-                    uidCell.addEventListener('mouseout', function () {
-                        const icon = uidCell.querySelector('.copy-icon');
-                        icon.style.display = 'none';
-                    });
-                    uidCell.querySelector('.copy-icon').addEventListener('click', function () {
+                    const icon = uidCell.querySelector('.copy-icon');
+                    icon.addEventListener('click', function () {
                         copiarAlPortapapeles(uidCell.textContent.trim());
                     });
                 });
 
                 urls.forEach(function (urlCell) {
-                    urlCell.addEventListener('mouseover', function () {
-                        const icon = urlCell.querySelector('.copy-icon');
-                        icon.style.display = 'inline';
-                    });
-                    urlCell.addEventListener('mouseout', function () {
-                        const icon = urlCell.querySelector('.copy-icon');
-                        icon.style.display = 'none';
-                    });
-                    urlCell.querySelector('.copy-icon').addEventListener('click', function () {
+                    const icon = urlCell.querySelector('.copy-icon');
+                    icon.addEventListener('click', function () {
                         copiarAlPortapapeles(urlCell.textContent.trim());
                     });
                 });
@@ -324,6 +316,7 @@
                     alert('Error al copiar: ' + error);
                 });
             }
+
 
             function filterTags() {
                 const filterValue = document.getElementById('filterSelect').value;

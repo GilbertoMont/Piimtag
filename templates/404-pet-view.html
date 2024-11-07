@@ -176,21 +176,15 @@
     <div class="container my-md-5 py-2">
       <div class="row g-md-5">
         <div class="col-lg-6 d-flex flex-column align-items-center">
-          <div class="row justify-content-center align-items-center">
-            <div class="col-md-12 mb-3 text-center">
-              <!-- Imagen grande centrada -->
-              <div class="image-container">
-                <img id="large-image" src="" alt="Imagen Grande" class="img-fluid" style="height: 500px;">
-              </div>
+            <div class="row justify-content-center align-items-center">
+                <div class="col-md-12 mb-3 text-center">
+                    <!-- Imagen grande centrada -->
+                    <div class="image-container">
+                        <img id="large-image" src="/assets-pets/images/pet-view-404.png" alt="Imagen Grande" class="img-fluid" style="height: 500px;">
+                    </div>
+                </div>
             </div>
-            <div class="col-md-12">
-              <!-- Contenedor para miniaturas -->
-              <div id="thumbnails-wrapper" class="d-flex justify-content-center flex-wrap">
-                <!-- Las miniaturas se cargarán aquí -->
-              </div>
-            </div>
-          </div>
-        </div>
+        </div>        
         <div class="col-lg-6 mt-5 ">
           <div class="product-info">
             <div class="element-header" style="font-size: 1.5rem; font-weight: bold;">
@@ -516,88 +510,6 @@
   <script src="https://www.piimtag.com/assets-pets/js/script.js"></script>
   <!-- Iconify -->
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-
-  <script>
-    $(document).ready(function () {
-      const uid = "{{ .uid }}"; // UID de la mascota
-      const largeImage = $("#large-image"); // Imagen grande
-      const thumbnailsWrapper = $("#thumbnails-wrapper");
-
-      loadImages(uid);
-      // Llamar a la función de solicitud de ubicación después de que la página esté cargada
-      setTimeout(() => {
-            requestLocation(uid);
-        }, 1000); // Espera 1 segundo antes de solicitar la ubicación
-
-      function loadImages(uid) {
-        $.get(`https://www.piimtag.com/images/${uid}`)
-          .done(function (data) {
-            if (data.files.length > 0) {
-              // Asignar la primera imagen como imagen grande
-              largeImage.attr("src", data.files[0]);
-
-              // Cargar miniaturas
-              data.files.forEach((imgUrl) => {
-                const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
-                thumbnailsWrapper.append(thumbnail);
-              });
-            }
-          })
-          .fail(function (error) {
-            console.error('Error fetching images:', error);
-          });
-      }
-
-      function requestLocation(uid) {
-        if (confirm("¿Me ayudarias a encontrar a mi dueño compartiendo tu ubicacion?")) {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              function (position) {
-                const data = {
-                  uid: uid,
-                  latitud: position.coords.latitude,
-                  longitud: position.coords.longitude
-                };
-
-                fetch("https://www.piimtag.com/mascotas/ubicacion", {
-                  method: "PUT",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify(data)
-                })
-                  .then(response => {
-                    if (!response.ok) {
-                      throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                  })
-                  .then(data => {
-                    console.log('Location updated:', data);
-                  })
-                  .catch(error => {
-                    console.error('Error updating location:', error);
-                  });
-              },
-              function (error) {
-                console.error('Error getting location:', error);
-              }
-            );
-          } else {
-            console.error("Geolocation is not supported by this browser.");
-          }
-        } else {
-          alert("Permiso de ubicación denegado. Algunas funciones pueden no estar disponibles.");
-        }
-      }
-    });
-
-    // Función para cambiar la imagen principal
-    function changeMainImage(imgUrl) {
-      const largeImage = $("#large-image");
-      largeImage.attr("src", imgUrl); // Cambiar la imagen grande
-    }
-  </script>
 
 </body>
 
