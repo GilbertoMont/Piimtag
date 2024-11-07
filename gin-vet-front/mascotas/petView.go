@@ -18,13 +18,13 @@ type UserMascotaResponse struct {
 func ShowPetView(c *gin.Context) {
 	uid := c.Query("uid")
 
-	// Imprimir el valor del token en la consola
-	fmt.Println("Token:", uid)
+	shortUid := uid[:6]
 
+    	fmt.Println("Short UID:", shortUid)
 	var userPetResponse bd.UserMascotaResponse
 
 	// Llamar a fetchUserAndPetInfo para obtener la información del usuario y la mascota
-	userPetResponse, err := bd.FetchUserAndPetInfo(uid)
+	userPetResponse, err := bd.FetchUserAndPetInfo(shortUid)
 	if err != nil {
 		c.HTML(http.StatusInternalServerError, "error.html", gin.H{
 			"error": "Error al obtener la información de la mascota",

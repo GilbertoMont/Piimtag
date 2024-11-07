@@ -3,12 +3,14 @@ package main
 import (
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
 
 	handlers "Vet-Unificado/Vet/Handlers"
 	setup "Vet-Unificado/Vet/Setup"
+	utils "Vet-Unificado/Vet/Utils"
 	bd "Vet-Unificado/Vet/baseDeDatos"
 	bdf "Vet-Unificado/gin-vet-front/BaseDeDatos"
 	user "Vet-Unificado/gin-vet-front/Usuarios"
@@ -78,7 +80,7 @@ func main() {
 	router.GET("/tag-list", showTagList)
 
 	// Ruta para ver la vista de la mascota
-	router.GET("/pet-view", mas.ShowPetView)
+	router.GET("/api/v1/resource", mas.ShowPetView)
 	router.GET("/pet-details", mas.HandlePetDetails)
 	router.GET("/pet-edit", mas.HandleEditPet)
 	router.GET("/add-form-pet", showAddPetPage)
@@ -130,6 +132,7 @@ func main() {
 	router.POST("/Login", bd.Login)
 	router.PUT("/mascotas/extraviado", bd.ActualizarExtraviado)
 	router.PUT("/mascotas/actualizar/:id", bd.ActualizarMascota)
+	router.PUT("/mascotas/ubicacion", utils.UpdateLocationHandler(setup.DB))
 	router.PUT("/usuarios/actualizar", bd.ActualizarUsuario)
 	router.GET("/images/:uid", bd.ServeImages)
 	router.GET("/images/:uid/:imageName", bd.ServeImage)
@@ -142,22 +145,39 @@ func main() {
 	router.GET("/check-uid", bd.CheckUID)
 	router.POST("/Usuarios/Rango", bd.GetUsersCountByDateRange)
 
-	router.Run("0.0.0.0:8080")
+	go func() {
+		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
+		})); err != nil {
+			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
+		}
+	}()
+
+	// Rutas SSL
+	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
+	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
+
+	// Inicia el servidor en HTTPS
+	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
+		log.Fatalf("Error al iniciar el servidor: %v", err)
+	}
 }
 
 func performLogout(c *gin.Context) {
-	session := sessions.Default(c)
+    session := sessions.Default(c)
 
-	// Eliminar los datos de la sesión
-	session.Delete("email")
-	session.Delete("user_type")
-	err := session.Save() // Asegúrate de guardar la sesión después de eliminar los datos
+    // Eliminar los datos de la sesión
+    session.Delete("email")
+    session.Delete("user_type")
+    err := session.Save() // Guarda la sesión después de eliminar los datos
 
-	if err != nil {
-		fmt.Println("Error al guardar la sesión:", err)
-	}
+    if err != nil {
+        fmt.Println("Error al guardar la sesión:", err)
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al cerrar sesión"})
+        return
+    }
 
-	c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+    c.JSON(http.StatusOK, gin.H{"message": "Sesión cerrada con éxito"})
 }
 
 func showTagList(c *gin.Context) {

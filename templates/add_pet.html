@@ -1,63 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
     <title>Agregar Nueva Mascota - NFC Tag System</title>
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap"
         rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link href="css/sidebar.css" rel="stylesheet">
     <style>
+        @media (max-width: 768px) {
+	    .container-fluid {
+		padding-left: 0;
+    	        padding-right: 0
+	    }
+	}		
         .card {
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 0.625rem;
+            /* 10px */
+            box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
             max-width: 90%;
             margin: auto;
-            padding: 20px;
+            padding: 1.25rem;
+            /* 20px */
         }
 
         #petForm {
-            font-size: 18px;
-            /* Tamaño de letra estándar para el formulario */
+            font-size: 1.125rem;
+            /* 18px */
             line-height: 1.5;
-            /* Interlineado */
         }
 
-        /* Estandarizar los inputs, selects y textareas */
         #petForm input,
         #petForm select,
         #petForm textarea {
             font-size: inherit;
-            /* Hereda el tamaño de letra del formulario */
             line-height: inherit;
-            /* Hereda el interlineado del formulario */
         }
 
-        /* Estilos para el foco en los inputs */
         #petForm input:focus,
         #petForm select:focus,
         #petForm textarea:focus {
             border-color: #1cc88a;
-            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+            box-shadow: 0 0 0.3125rem rgba(28, 200, 170, 0.5);
+            /* 5px */
         }
 
         .form-control {
-            border-radius: 5px;
+            appearance: none;
+            /* Eliminar el estilo predeterminado del navegador */
+            -webkit-appearance: none;
+            /* Para Safari */
+            -moz-appearance: none;
+            /* Para Firefox */
+            border-radius: 0.3125rem;
+            /* Ajustar según tu diseño */
             border: 1px solid #ddd;
-            transition: border-color 0.3s;
+            padding: 0.625rem;
+            /* Espaciado interno */
+            font-size: inherit;
+            /* Hereda el tamaño de fuente */
+            background-color: white;
+            /* Fondo blanco */
+            background-image: url('data:image/png;base64,...');
+            /* Puedes agregar una flecha aquí */
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            /* Ajusta la posición de la flecha */
+            background-size: 1rem;
+            /* Tamaño de la flecha */
+	    width: 100%;
         }
 
         .form-control:focus {
             border-color: #1cc88a;
-            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+            box-shadow: 0 0 0.3125rem rgba(28, 200, 170, 0.5);
+            /* 5px */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            /* Asegura que los hijos se apilen verticalmente */
         }
 
         .btn-primary {
@@ -71,21 +100,18 @@
 
         .status,
         .error {
-            margin-top: 10px;
+            margin-top: 0.625rem;
+            /* 10px */
             font-weight: bold;
             font-size: 0.9rem;
             display: none;
-            /* Oculto por defecto */
         }
 
         .error {
             color: red;
         }
 
-        .status {
-            color: green;
-        }
-
+        .status,
         .available {
             color: green;
         }
@@ -112,35 +138,35 @@
         }
 
         #previewImagenMascota {
-            max-width: 300px;
-            max-height: 350px;
-            border-radius: 0.5rem;
+            max-width: 18.75rem;
+            /* 300px */
+            max-height: 21.875rem;
+            /* 350px */
+            border-radius: 0.3125rem;
+            /* 5px */
             display: none;
-            margin-top: 10px;
+            margin-top: 0.625rem;
+            /* 10px */
         }
 
         .img-thumbnail {
-            padding: 5px;
-            /* Espacio alrededor de la imagen */
+            padding: 0.3125rem;
+            /* 5px */
             background-color: rgba(255, 255, 255, 0);
-            /* Fondo ligero */
-            border: 5px;
-            /* Quita el borde predeterminado */
-            border-radius: 20px;
-            /* Borde redondeado */
+            border: 0.3125rem solid transparent;
+            /* Cambia a un borde transparente */
+            border-radius: 1.25rem;
+            /* 20px */
         }
 
         .carousel-item img {
-            max-width: 300px;
-            /* Limitar el ancho máximo */
-            max-height: 350px;
-            /* Limitar la altura máxima */
+            max-width: 18.75rem;
+            /* 300px */
+            max-height: 21.875rem;
+            /* 350px */
             width: auto;
-            /* Mantener proporción */
             height: auto;
-            /* Mantener proporción */
             object-fit: contain;
-            /* Ajustar la imagen sin recortarla */
         }
 
         .form-row {
@@ -149,65 +175,86 @@
             flex-wrap: wrap;
         }
 
-        .form-column {
+        .col-4 {
             flex: 1;
-            min-width: 250px;
-            margin-right: 20px;
             display: flex;
             flex-direction: column;
         }
 
         .form-group textarea.form-control {
-            padding-top: 5px;
-            /* Ajusta según sea necesario */
+            padding-top: 0.3125rem;
+            /* 5px */
             resize: none;
-            /* Opcional */
-            border-radius: 25px;
+            border-radius: 1.5625rem;
+            /* 25px */
+	    height: 7rem;
         }
 
         .flatpickr-calendar {
             font-size: 1.25rem;
-            /* Aumenta el tamaño de la fuente */
         }
-        
-        .container-fluid label{
+
+        .container-fluid label {
             font-weight: bold;
         }
+
+        .select2-container--default .select2-selection--single {
+            border: 1px solid #ddd;
+            /* Color del borde */
+            border-radius: 20rem;
+            /* Bordes redondeados */
+            padding: .5rem;
+            /* Quita el padding para que se ajuste mejor */
+            height: auto;
+            /* Permite que la altura se ajuste automáticamente */
+            min-height: 3rem;
+            width: 100%;
+            font-size: 1.2rem;
+            box-sizing: border-box;
+            /* Altura específica */
+            background-color: white;
+            /* Fondo blanco */
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 3rem;
+            /* Altura de línea igual a la altura del select */
+            font-size: 1.2rem;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 3rem;
+            /* Altura de la flecha */
+        }
+
+        /* Estilo del placeholder */
+        .select2-container--default .select2-selection--single .select2-selection__placeholder {
+            color: #999;
+            /* Color del placeholder */
+        }
+
+        /* Para el dropdown */
+        .select2-container--default .select2-results__option {
+            font-size: 1.2rem;
+            /* Tamaño de letra en el dropdown */
+        }
     </style>
+
 </head>
 
 <body id="page-top">
 
     <div id="wrapper">
-        <!-- Sidebar -->
+        <!-- Sidebar -->	
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-            <a class="sidebar-brand d-flex align-items-center" href="/home">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
-                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
-                </div>
-                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
-                    <span>NFC Tag</span>
-                    <span>System</span>
+            <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
 
-
             <hr class="sidebar-divider">
-
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
-                    aria-expanded="true" aria-controls="collapseClientes">
-                    <i class="fas fa-fw fa-user"></i>
-                    <span>Clientes</span>
-                </a>
-                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/register">Registrar usuario</a>
-                    </div>
-                </div>
-            </li>
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
@@ -256,15 +303,16 @@
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/home">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
+                                    Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <a class="dropdown-item" href="#" onclick="logout()">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
+                                    Cerrar Sesión
                                 </a>
+
                             </div>
                         </li>
                     </ul>
@@ -274,9 +322,9 @@
                 <div class="container-fluid">
                     <div class="card o-hidden border-0 shadow-lg my-5">
                         <div class="card-body p-0">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="p-5">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-12 p-5">
+
                                         <div class="text-center">
                                             <h1 class="h4 text-gray-900 mb-4" style="font-size: 30px;">Agregar Nueva
                                                 Mascota</h1>
@@ -284,21 +332,21 @@
                                         <form class="user" method="post" action="/add-pet" enctype="multipart/form-data"
                                             id="petForm">
                                             <div class="form-row">
-                                                <div class="form-column">
+                                                <div class="col-md-4 col-sm-12 mb-3">
                                                     <div class="form-group">
                                                         <label for="UidTag">UID Tag</label>
                                                         <input type="text" class="form-control form-control-user"
                                                             id="UID" name="UID" placeholder="UID" required>
                                                         <div id="uid-status" class="text" style="display: none;"></div>
                                                     </div>
-                                                    <div class="form-row">
-                                                        <div class="form-group" style="flex: 1;">
+                                                    <div class="form-row" style="margin-bottom: .5rem;">
+                                                        <div class="col-sm-6 mb-3 mb-sm-0">
                                                             <label for="NombreM">Nombre</label>
                                                             <input type="text" class="form-control form-control-user"
                                                                 id="NombreM" name="NombreM" placeholder="Nombre"
                                                                 required>
                                                         </div>
-                                                        <div class="form-group" style="flex: 1; margin-left: 10px;">
+                                                        <div class="col-sm-6">
                                                             <label for="NombreMConfirm">Confirmar Nombre</label>
                                                             <input type="text" class="form-control form-control-user"
                                                                 id="NombreMConfirm" name="NombreMConfirm"
@@ -308,7 +356,7 @@
                                                     <div class="form-group">
                                                         <label for="Especie">Especie</label>
                                                         <select class="form-control form-control-user" id="Especie"
-                                                            name="Especie" required>
+                                                            name="Especie" style="width:100%" required>
                                                             <option value="" disabled selected>Especie</option>
                                                             <option value="Perro">Perro</option>
                                                             <option value="Gato">Gato</option>
@@ -332,11 +380,11 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="form-column">
+                                                <div class="col-md-4 col-sm-12 mb-3">
                                                     <div class="form-group">
                                                         <label for="Sexo">Sexo</label>
                                                         <select class="form-control form-control-user" id="Sexo"
-                                                            name="Sexo" required>
+                                                            name="Sexo" style="width:100%" required>
                                                             <option value="" disabled selected>Sexo</option>
                                                             <option value="Macho">Macho</option>
                                                             <option value="Hembra">Hembra</option>
@@ -351,7 +399,7 @@
                                                     <div class="form-group">
                                                         <label for="Vacunacion">Vigencia de vacunación (año)</label>
                                                         <select class="form-control form-control-user" id="Vacunacion"
-                                                            name="Vacunacion" required></select>
+                                                            name="Vacunacion" style="width:100%" required></select>
 
                                                         <script>
                                                             const select = document.getElementById('Vacunacion');
@@ -379,8 +427,8 @@
                                                             placeholder="Recomendaciones" required></textarea>
                                                     </div>
                                                 </div>
-                                                <div class="form-column">
-                                                    <div class="form-group">
+                                                <div class="col-md-4 col-sm-12 mb-3">
+						    <div class="form-group">
                                                         <label for="CondicionMedica">Condición médica</label>
                                                         <textarea class="form-control form-control-user"
                                                             id="CondicionMedica" name="CondicionMedica"
@@ -390,8 +438,8 @@
                                                         <label for="foto">Foto de la mascota</label>
                                                         <input type="file" class="form-control" name="files"
                                                             accept="image/*" id="imagenMascotaInput" multiple required
-                                                            style="border: 0;">
-                                                        <small class="form-text text-muted">Formato: JPG, PNG. Tamaño
+                                                            style="border: 0; align-items: center; padding: 0%;">
+                                                        <small class="form-text text-muted" style="text-align: center">Formato: JPG, PNG. Tamaño
                                                             máximo: 5MB.</small>
                                                         <small class="form-text text-muted">Maximo 5 archivos.</small>
 
@@ -415,7 +463,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                    </div>
 
                                     <input type="hidden" id="Nombre" name="Nombre" value="{{.nombre_usuario}}">
                                     <input type="hidden" id="Email" name="Email" value="{{.email}}">
@@ -435,7 +482,7 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; NFC Tag System 2024</span>
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
                         </div>
                     </div>
                 </footer>
@@ -457,6 +504,8 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <!-- Script de tu aplicación -->
     <script src="js/sb-admin-2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
     <script>
         $(document).ready(function () {
@@ -472,6 +521,12 @@
                     $('#NombreM, #NombreMConfirm').addClass('border-red').removeClass('border-green');
                 }
                 enableSubmitButton(); // Verificar si se debe habilitar el botón de envío
+            });
+
+            $('select.form-control-user').select2({
+                placeholder: "Selecciona una opción",
+                allowClear: true,
+                minimumResultsForSearch: Infinity // Desactiva el campo de búsqueda si no es necesario
             });
 
             // Verify UID Tag
@@ -522,6 +577,26 @@
                     $('button[type="submit"]').prop('disabled', true);
                 }
             }
+
+	    function logout() {
+		    fetch('/logout', {
+		        method: 'GET', // Método para cerrar sesión
+		    })
+		    .then(response => {
+		        if (response.ok) {
+		            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+		            window.location.href = '/'; // Cambia '/' a la ruta deseada
+		        } else {
+		            // Manejar el error, si es necesario
+		            alert('Error al cerrar sesión. Intenta nuevamente.');
+		        }
+		    })
+		    .catch(error => {
+		        console.error('Error:', error);
+		        alert('Error de red. Intenta nuevamente.');
+		    });
+		}
+
 
             $('#petForm').on('submit', function () {
                 $('#Nombre').val('{{.nombre_usuario}}');

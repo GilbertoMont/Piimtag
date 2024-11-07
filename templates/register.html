@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -18,6 +18,8 @@
 
     <!-- Custom styles for this template-->
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
     <style>
         body {
             background: linear-gradient(to right, #4e73df, #1cc88a);
@@ -26,7 +28,7 @@
         .bg-register-image {
             display: block;
             margin: auto;
-            max-width: 100%;
+            width: 90%;
             height: auto;
             max-height: 100%;
         }
@@ -54,7 +56,18 @@
             /* Ajusta el tamaño de la fuente aquí */
             padding: 0.75rem;
             /* Aumenta el padding para mayor área de clic */
+            width: 100%;
+            /* Asegúrate de que los inputs ocupen el 100% de su columna */
         }
+        
+
+        .input-centrado {
+            text-align: center;
+            /* Centra el texto dentro de los inputs */
+            width: 100%;
+            /* Asegúrate de que ocupe todo el ancho */
+        }
+
 
         .form-control:focus {
             border-color: #1cc88a;
@@ -115,11 +128,6 @@
         .border-green {
             border-color: green !important;
         }
-
-        .input-centrado {
-            text-align: center;
-            /* Centra el texto dentro de los inputs */
-        }
     </style>
 </head>
 
@@ -130,7 +138,7 @@
             <div class="card-body p-0">
                 <div class="row">
                     <div class="col-lg-6 d-none d-lg-flex logo-container">
-                        <img src="/img/logo.png" alt="Descripción de la imagen" class="bg-register-image">
+                        <img src="assets-pets/images/file_2024-10-30_19.44.36.png" alt="Descripción de la imagen" class="bg-register-image">
                     </div>
                     <div class="col-lg-6">
                         <div class="p-5">
@@ -145,7 +153,7 @@
                                     <span id="email-status" class="status"></span>
                                 </div>
                                 <div class="form-group row">
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text" class="form-control form-control-user input-centrado"
                                             id="uidTag" name="uidTag" placeholder="UID TAG" required
                                             style="font-size: 1.1rem; padding: 0.75rem;">
@@ -155,9 +163,9 @@
                                             id="confirmUidTag" name="confirmUidTag" placeholder="Confirmar UID TAG"
                                             required style="font-size: 1.1rem; padding: 0.75rem;">
                                     </div>
-                                    <span id="uid-status" class="status" style="margin-left: 20px;"></span>
-                                    <span id="uid-error" class="error" style="margin-left: 20px;">Los UID TAG no coinciden o el UID TAG no
-                                        existe.</span>
+                                    <span id="uid-status" class="status col-12" style="margin-left: 20px;"></span>
+                                    <span id="uid-error" class="error col-12" style="margin-left: 20px;">Los UID TAG no
+                                        coinciden o el UID TAG no existe.</span>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" class="form-control form-control-user" id="nombre" name="nombre"

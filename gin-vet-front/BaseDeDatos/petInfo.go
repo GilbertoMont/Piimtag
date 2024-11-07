@@ -19,7 +19,7 @@ type UserMascotaResponse struct {
 
 // FetchPetInfo retrieves pet information from the backend based on the given UID.
 func FetchPetInfo(uid string) (models.Pet, error) {
-	url := "http://localhost:8080/getMascota"
+	url := "https://www.piimtag.com/getMascota"
 
 	// Create the request body as JSON
 	requestBody, err := json.Marshal(map[string]string{"uid": uid})
@@ -81,7 +81,7 @@ func FetchPetInfo(uid string) (models.Pet, error) {
 
 // FetchUserAndPetInfo retrieves user and pet information from the backend based on the given UID.
 func FetchUserAndPetInfo(uid string) (UserMascotaResponse, error) {
-	url := "http://localhost:8080/petView"
+	url := "https://www.piimtag.com/petView"
 
 	// Create the request body as JSON
 	requestBody, err := json.Marshal(map[string]string{"uid": uid})

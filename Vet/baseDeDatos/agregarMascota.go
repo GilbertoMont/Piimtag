@@ -144,9 +144,7 @@ func InsertarMascota(c *gin.Context) {
 		Recomendaciones:   req.Recomendaciones,
 		CondicionMedica:   req.CondicionMedica,
 		Extraviado:        req.Extraviado,
-		RutaImagen:        mascotaDir, // Solo guardar la ruta del directorio
-		CreatedAt:         time.Now(),
-		UpdatedAt:         time.Now(),
+		RutaImagen:        mascotaDir,
 		DeletedAt:         gorm.DeletedAt{},
 	}
 

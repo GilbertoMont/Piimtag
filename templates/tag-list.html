@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -72,13 +72,9 @@
 <body id="page-top">
     <div id="wrapper">
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-            <a class="sidebar-brand d-flex align-items-center" href="/superusuario-home">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
-                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
-                </div>
-                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
-                    <span>NFC Tag</span>
-                    <span>System</span>
+            <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
             <hr class="sidebar-divider my-0">
@@ -99,7 +95,7 @@
                 </a>
                 <div id="collapseTags" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="http://localhost:8080/UrlGenerate">Crear Nuevo Tag</a>
+                        <a class="collapse-item" href="https://www.piimtag.com/UrlGenerate">Crear Nuevo Tag</a>
                         <a class="collapse-item" href="/tag-list">Lista de Tags</a>
                     </div>
                 </div>
@@ -120,6 +116,19 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
                                 <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
+			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/superusuario-home">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
                         </li>
                     </ul>
                 </nav>
@@ -167,7 +176,7 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; NFC Tag System 2024</span>
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
                         </div>
                     </div>
                 </footer>
@@ -191,7 +200,7 @@
             });
 
             function loadTags(asignado = '') {
-                const url = `http://localhost:8080/TagList?asignado=${asignado}`;
+                const url = `https://www.piimtag.com/TagList?asignado=${asignado}`;
                 console.log('Cargando tags desde:', url);
                 fetch(url)
                     .then(response => {
@@ -273,36 +282,49 @@
                 loadTags(filterValue === 'all' ? '' : filterValue === 'assigned' ? 'true' : 'false');
             }
 
-            function updateAssigned(checkbox) {
-                // Obtener el UID de la fila que contiene el checkbox
-                const row = checkbox.closest('tr'); // Encuentra la fila más cercana
-                const uid = row.cells[0].innerText; // Extrae el UID de la primera celda
-                const assigned = checkbox.checked; // Estado del checkbox
+            function handleResponse(response) {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+                return response.json();
+            }
 
-                // Preparar el objeto de datos a enviar
+            function updateAssigned(checkbox) {
+                console.log('updateAssigned called');
+
+                const row = checkbox.closest('tr');
+                const uid = row.cells[0].innerText;
+                const assigned = checkbox.checked;
+
                 const data = {
                     uid: uid,
                     asignado: assigned
                 };
 
-                // Enviar la solicitud a la API
-                fetch('http://localhost:8080/Tag/Assigned', {
+                console.log('Data to send:', data);
+
+                fetch('https://www.piimtag.com/Tag/Assigned', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify(data),
                 })
-                    .then(handleResponse) // Maneja la respuesta en una función separada
+                    .then(handleResponse)
                     .then(data => {
                         console.log('Éxito:', data);
                         alert('Estado actualizado correctamente');
+                        console.log('Recargando página...');
+                        location.reload();
                     })
-                    .catch(handleError); // Maneja los errores en una función separada
+                    .catch(error => {
+                        console.error('Error:', error);
+                        handleError(error);
+                    });
             }
 
             function createNewTag() {
-                fetch('http://localhost:8080/UrlGenerate')
+                fetch('https://www.piimtag.com/UrlGenerate')
                     .then(response => {
                         if (!response.ok) {
                             throw new Error('Error al crear el tag');
@@ -332,6 +354,25 @@
 
                 return `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`;
             }
+	
+	    function logout() {
+		    fetch('/logout', {
+		        method: 'GET', // Método para cerrar sesión
+		    })
+		    .then(response => {
+		        if (response.ok) {
+		            // Si el cierre de sesión fue exitoso, redirigir a la página de login
+		            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
+		        } else {
+		            // Manejar el error, si es necesario
+		            alert('Error al cerrar sesión. Intenta nuevamente.');
+		        }
+		    })
+		    .catch(error => {
+		        console.error('Error:', error);
+		        alert('Error de red. Intenta nuevamente.');
+		    });
+		}
 
         </script>
 </body>

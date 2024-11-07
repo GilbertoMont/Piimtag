@@ -39,7 +39,7 @@ func ActualizarExtraviado(c *gin.Context) {
 
 	// Intentar actualizar solo el campo extraviado
 	result := setup.DB.Model(&models.Mascotas{}).
-		Where("username = ? AND NombreM = ?", req.Username, req.NombreM).
+		Where("Email = ? AND NombreM = ?", req.Username, req.NombreM).
 		Update("Extraviado", req.Extraviado)
 
 	// Log para verificar si la consulta se ejecutó

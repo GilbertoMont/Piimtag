@@ -48,8 +48,6 @@ type Usuario struct {
 	StatusEmail     bool           `gorm:"default:0;column:StatusEmail" json:"status_email"`
 	StatusDireccion bool           `gorm:"default:0;column:StatusDireccion" json:"status_direccion"`
 	StatusTelefono  bool           `gorm:"default:0;column:StatusTelefono" json:"status_telefono"`
-	CreatedAt       time.Time      `gorm:"column:CreatedAt;autoCreateTime" json:"created_at"`
-	UpdatedAt       time.Time      `gorm:"column:UpdatedAt;autoUpdateTime" json:"updated_at"`
 	DeletedAt       gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"`
 }
 
@@ -67,14 +65,14 @@ type Mascotas struct {
 	FechaNacimiento   string         `gorm:"type:date;column:FechaNacimiento" json:"fechanacimiento"` // Formato YYYY-MM-DD
 	Vacunacion        int            `gorm:"type:year;column:Vacunacion" json:"vacunacion"`           // Asumido como un año
 	UltimaVezVisto    *time.Time     `gorm:"type:date;column:UltimaVezVisto" json:"ultimavezvisto,omitempty"`
-	Ubicaion          string         `gorm:"type:varchar(64);column:Ubicacion" json:"ubicaion,omitempty"`
+	Ubicacion         string         `gorm:"type:varchar(128);column:Ubicacion" json:"ubicaion,omitempty"`
+	Latitud           float64        `gorm:"type:float;column:Latitud" json:"latitud,omitempty"`
+	Longitud          float64        `gorm:"type:float;column:Longitud" json:"longitud,omitempty"`
 	Caracteristicas   string         `gorm:"type:varchar(256);column:Caracteristicas" json:"caracteristicas,omitempty"`
 	Recomendaciones   string         `gorm:"type:varchar(256);column:Recomendaciones" json:"recomendaciones,omitempty"`
 	CondicionMedica   string         `gorm:"type:varchar(256);column:CondicionMedica" json:"condicionmedica,omitempty"`
 	Extraviado        bool           `gorm:"column:Extraviado" json:"extraviado"`
-	RutaImagen        string         `gorm:"type:varchar(256);column:RutaImagen" json:"ruta_imagen,omitempty"` // Nueva ruta para la imagen
-	CreatedAt         time.Time      `gorm:"column:CreatedAt;autoCreateTime" json:"created_at"`
-	UpdatedAt         time.Time      `gorm:"column:UpdatedAt;autoUpdateTime" json:"updated_at"`
+	RutaImagen        string         `gorm:"type:varchar(256);column:RutaImagen" json:"ruta_imagen,omitempty"`
 	DeletedAt         gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"` // Soporte para soft delete (opcional)
 }
 
@@ -119,6 +117,6 @@ type Tag struct {
 	UID             string     `gorm:"primaryKey;type:varchar(8);collate:utf8mb4_general_ci"`
 	URL             string     `gorm:"uniqueIndex;type:varchar(256);collate:utf8mb4_general_ci"`
 	Asignado        bool       `gorm:"default:0"`
-	FechaAsignacion *time.Time `gorm:"column:FechaAsignacion;type:datetime;default:null"`
+	FechaAsignacion *time.Time `gorm:"column:FechaAsignacion;type:date;default:null"`
 	FechaCreacion   *time.Time `gorm:"column:FechaCreacion;type:datetime;default:CURRENT_TIMESTAMP"`
 }

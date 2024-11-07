@@ -52,7 +52,7 @@ func ShowPetList(c *gin.Context) {
 	}
 
 	// Crear el URL del endpoint
-	endpoint := "http://localhost:8080/MascotaList"
+	endpoint := "https://www.piimtag.com/MascotaList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	petListParams := map[string]string{
@@ -105,5 +105,6 @@ func ShowPetList(c *gin.Context) {
 	c.HTML(http.StatusOK, "pet-list.html", gin.H{
 		"nombre_usuario": name,
 		"pets":           pets,
+		"email": 	  userEmail,
 	})
 }

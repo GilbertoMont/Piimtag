@@ -19,7 +19,7 @@ func GenerateAndSaveURL(c *gin.Context) {
 	token := utils.GenerarContraseña(15)
 
 	// Crear la URL compleja
-	generatedURL := fmt.Sprintf("http://example.com/api/v1/resource?uid=%s&timestamp=%d&token=%s", uid, timestamp, token)
+	generatedURL := fmt.Sprintf("https://piimtag.com/api/v1/resource?uid=%s&timestamp=%d&token=%s", uid, timestamp, token)
 
 	// Crear la URL en la base de datos
 	url := mo.Tag{UID: uid, URL: generatedURL}

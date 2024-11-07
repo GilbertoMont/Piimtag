@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -8,6 +8,10 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <title>NFC Tag System</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -17,44 +21,66 @@
     <style>
         body {
             font-family: 'Nunito', sans-serif;
-            font-size: 20px;
+            font-size: 1.25rem;
+            /* 20px */
             line-height: 1.5;
         }
 
         h5 {
-            font-size: 25px;
-            margin-bottom: 10px;
+            font-size: 1.5625rem;
+            /* 25px */
+            margin-bottom: 0.625rem;
+            /* 10px */
             font-weight: bold;
+	    color: #2196F3;
         }
 
         .form-check {
-            margin-bottom: 15px;
+            margin-bottom: 0.9375rem;
+            /* 15px */
         }
 
         .pet-thumbnail {
-            width: 130px;
-            height: 130px;
+            width: 8.125rem;
+            /* 130px */
+            height: 8.125rem;
+            /* 130px */
             object-fit: cover;
-            border-radius: 10px;
-            margin-right: 10px;
+            border-radius: 0.625rem;
+            /* 10px */
         }
 
         .user-info,
         .pet-info,
         .consent-info {
             background-color: #f8f9fc;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
+            padding: 1.25rem;
+            /* 20px */
+            border-radius: 0.625rem;
+            /* 10px */
+            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1);
+            /* 0 4px 10px */
+            margin-bottom: 1.25rem;
+            /* 20px */
         }
+	
+	.user-info strong{
+	    color: salmon;
+	}
+
+	.pet-info p{
+	    color: salmon;
+	}
 
         .switch {
-            margin-right: 10px;
+            margin-right: 0.625rem;
+            /* 10px */
             position: relative;
             display: inline-block;
-            width: 34px;
-            height: 20px;
+            width: 2.125rem;
+            /* 34px */
+            height: 1.25rem;
+            /* 20px */
         }
 
         .switch input {
@@ -71,67 +97,50 @@
             right: 0;
             bottom: 0;
             background-color: #ccc;
-            transition: .4s;
-            border-radius: 20px;
+            transition: 0.4s;
+            border-radius: 1.25rem;
+            /* 20px */
         }
 
         .slider:before {
             position: absolute;
             content: "";
-            height: 14px;
-            width: 14px;
-            left: 3px;
-            bottom: 3px;
+            height: 0.875rem;
+            /* 14px */
+            width: 0.875rem;
+            /* 14px */
+            left: 0.1875rem;
+            /* 3px */
+            bottom: 0.1875rem;
+            /* 3px */
             background-color: white;
-            transition: .4s;
+            transition: 0.4s;
             border-radius: 50%;
         }
 
         /* Estilo para el estado checked */
         .switch input:checked+.slider {
-            background-color: #2196F3;
+            background-color: salmon;
             /* Color del slider cuando está activado */
         }
 
         .switch input:checked+.slider:before {
-            transform: translateX(14px);
+            transform: translateX(0.875rem);
             /* Mueve el círculo a la derecha */
         }
-
-        /* Asegúrate de que esta regla sea correcta */
-        .switch input:checked+.slider {
-            background-color: #2196F3;
-            /* Color del slider cuando está activado */
-        }
     </style>
+
 </head>
 
 <body id="page-top">
     <div id="wrapper">
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-            <a class="sidebar-brand d-flex align-items-center" href="/home">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 33.33%;">
-                    <img src="img/logo-sidebar.png" alt="Logo" style="width: 90%; height: auto;">
-                </div>
-                <div class="sidebar-brand-text d-flex flex-column" style="flex: 2;">
-                    <span>NFC Tag</span>
-                    <span>System</span>
+            <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
             <hr class="sidebar-divider">
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
-                    aria-expanded="true" aria-controls="collapseClientes">
-                    <i class="fas fa-fw fa-user"></i>
-                    <span>Clientes</span>
-                </a>
-                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/register">Registrar usuario</a>
-                    </div>
-                </div>
-            </li>
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
                     aria-expanded="true" aria-controls="collapseMascotas">
@@ -143,10 +152,7 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
                         <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
-                        {{ if eq .usuario.UserType "Veterinario" }}
-                        <a class="collapse-item" href="/manage-pets">Gestionar Mascotas</a>
-                        <a class="collapse-item" href="/vet-reports">Informes Veterinarios</a>
-                        {{ end }}
+                        <!-- Aquí puedes agregar más elementos condicionalmente -->
                     </div>
                 </div>
             </li>
@@ -167,19 +173,19 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
                                 <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/profile">
+                                <a class="dropdown-item" href="/home">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <a class="dropdown-item" href="#" onclick="logout()">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Cerrar Sesion
+                                    Cerrar Sesión
                                 </a>
-                            </div>
-                        </li>
+
+                            </div>                        </li>
                     </ul>
                 </nav>
 
@@ -237,7 +243,7 @@
                     <!-- Pet Thumbnails Section -->
                     <div class="pet-info">
                         <h5>Mascotas ({{ len .pets }})</h5>
-                        <div class="d-flex flex-wrap">
+                        <div class="d-flex flex-wrap justify-content-center">
                             {{ range .pets }}
                             <div class="mr-3 text-center" id="pet-{{ .UID }}">
                                 <a href="/pet-details?token={{ .UID }}">
@@ -252,7 +258,7 @@
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; NFC Tag System 2024</span>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
                             </div>
                         </div>
                     </footer>
@@ -283,8 +289,7 @@
             </div>
         </div>
 
-        <script src="vendor/jquery/jquery.min.js"></script>
-        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
         <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
 
@@ -326,7 +331,7 @@
                     status: activo
                 };
 
-                fetch('http://localhost:8080/Usuarios/Status', {
+                fetch('https://www.piimtag.com/Usuarios/Status', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -349,6 +354,26 @@
                         alert('No se pudo actualizar el estado.');
                     });
             }
+
+	    function logout() {
+		    fetch('/logout', {
+		        method: 'GET', // Método para cerrar sesión
+		    })
+		    .then(response => {
+		        if (response.ok) {
+		            // Si el cierre de sesión fue exitoso, redirigir a la página de login
+		            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
+		        } else {
+		            // Manejar el error, si es necesario
+		            alert('Error al cerrar sesión. Intenta nuevamente.');
+		        }
+		    })
+		    .catch(error => {
+		        console.error('Error:', error);
+		        alert('Error de red. Intenta nuevamente.');
+		    });
+		}
+
         </script>
 </body>
 

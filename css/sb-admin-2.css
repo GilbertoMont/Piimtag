@@ -10860,6 +10860,13 @@ a:focus {
   }
 }
 
+@media (max-width: 768px) {
+  #accordionSidebar {
+      display: none;
+      /* Oculta la barra lateral en dispositivos móviles */
+  }
+}
+
 .bg-login-image {
   background: url("https://source.unsplash.com/K4mSJ7kc0As/600x800");
   background-position: center;
