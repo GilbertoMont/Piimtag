@@ -1,12 +1,14 @@
 package basededatos
 
 import (
-	models "Vet-Unificado/Vet/Models"
-	setup "Vet-Unificado/Vet/Setup"
-	"bytes"
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"time"
+
+	models "Vet-Unificado/Vet/Models"
+	setup "Vet-Unificado/Vet/Setup"
+	"bytes"
 
 	"github.com/gin-gonic/gin"
 )
@@ -37,10 +39,22 @@ func ActualizarExtraviado(c *gin.Context) {
 	// Log para verificar los valores recibidos
 	fmt.Println("Recibido:", req)
 
-	// Intentar actualizar solo el campo extraviado
+	// Determinar el valor para la columna FechaExtraviado
+	var fechaExtraviado *time.Time
+	if req.Extraviado {
+		now := time.Now() // Fecha y hora actuales
+		fechaExtraviado = &now
+	} else {
+		fechaExtraviado = nil // Null si no está extraviado
+	}
+
+	// Intentar actualizar los campos en la base de datos
 	result := setup.DB.Model(&models.Mascotas{}).
 		Where("Email = ? AND NombreM = ?", req.Username, req.NombreM).
-		Update("Extraviado", req.Extraviado)
+		Updates(map[string]interface{}{
+			"Extraviado":      req.Extraviado,
+			"FechaExtraviado": fechaExtraviado,
+		})
 
 	// Log para verificar si la consulta se ejecutó
 	if result.Error != nil {
