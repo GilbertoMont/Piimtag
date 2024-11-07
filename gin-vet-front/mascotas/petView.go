@@ -20,15 +20,14 @@ func ShowPetView(c *gin.Context) {
 
 	shortUid := uid[:6]
 
-    	fmt.Println("Short UID:", shortUid)
+	fmt.Println("Short UID:", shortUid)
 	var userPetResponse bd.UserMascotaResponse
 
 	// Llamar a fetchUserAndPetInfo para obtener la información del usuario y la mascota
 	userPetResponse, err := bd.FetchUserAndPetInfo(shortUid)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "error.html", gin.H{
-			"error": "Error al obtener la información de la mascota",
-		})
+		// Si hay un error, simplemente renderizas la página sin mensaje de error
+		c.HTML(http.StatusInternalServerError, "404-pet-view.html", gin.H{})
 		return
 	}
 
@@ -69,6 +68,7 @@ func ShowPetView(c *gin.Context) {
 		"fecha_nacimiento":   pet.FechaNacimiento,
 		"vacunacion":         pet.Vacunacion,
 		"extraviado":         pet.Extraviado,
+		"fecha_extraviado":   pet.FechaExtraviado,
 		"rutaImagen":         pet.RutaImagen,
 		"email":              email,     // Solo se incluye si es válido
 		"telefono":           telefono,  // Solo se incluye si es válido

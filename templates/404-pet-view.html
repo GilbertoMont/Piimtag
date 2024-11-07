@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <title>VET - Pet Information</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="TemplatesJungle">
+  <meta name="keywords" content="ecommerce, pet, shop">
+  <meta name="description" content="Free eCommerce Pet Shop HTML Website Template">
+</head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+  integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="https://www.piimtag.com/assets-pets/css/vendor.css">
+<link rel="stylesheet" type="text/css" href="https://www.piimtag.com/assets-pets/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Montserrat:wght@300;400;500&display=swap"
+  rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+<style>
+  body {
+    line-height: 1.6;
+    color: #333;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #007bff;
+  }
+
+  p {
+    margin: 0 0 15px;
+  }
+
+  a {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  #selling-product .swiper {
+    width: 100%;
+    max-width: 300px;
+    /* Adjust as needed */
+  }
+
+  .product-large-slider {
+    margin-bottom: 20px;
+    /* Espacio entre la imagen grande y las miniaturas */
+  }
+
+  .product-large-slider .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .product-thumbnail-slider .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .product-info {
+    margin: 20px;
+    /* Ajusta el valor según lo necesites */
+  }
+
+  /* O para márgenes individuales */
+  .meta-item {
+    margin: 10px;
+    /* Ajusta este valor según lo necesites */
+  }
+
+  /* Si necesitas aplicar márgenes a cada elemento dentro de .meta-product */
+  .meta-product>.meta-item {
+    margin: 10px;
+    /* Igual para todos los elementos dentro de meta-product */
+  }
+
+  .image-container {
+    /*display: flex;*/
+    justify-content: center;
+    /* Centrar horizontalmente */
+    align-items: center;
+    /* Centrar verticalmente */
+    height: 500px;
+    /* Altura del contenedor */
+    overflow: hidden;
+    border-radius: 20px;
+    /* Bordes redondeados opcionales */
+  }
+
+  #large-image {
+    max-width: 100%;
+    /* Mantener el ancho máximo del 100% */
+    max-height: 100%;
+    /* Mantener la altura máxima del 100% */
+    object-fit: contain;
+    /* Ajustar la imagen sin recortarla */
+    border-radius: 20px;
+  }
+
+  .thumbnail {
+    height: 150px;
+    /* Altura fija */
+    width: auto;
+    /* Ancho automático para mantener la proporción */
+    margin: 5px;
+    /* Espaciado entre miniaturas */
+    cursor: pointer;
+    /* Cambiar cursor para indicar clickeable */
+    object-fit: contain;
+    /* Ajusta la imagen sin recortarla */
+  }
+
+  .thumbnail:hover {
+    opacity: 0.7;
+    /* Efecto al pasar el mouse */
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="preloader-wrapper">
+    <div class="preloader">
+    </div>
+  </div>
+
+  <header style="width: 100%; position: relative;">
+    <div class="container-fluid py-1">
+      <div class="row py-2 pb-0 align-items-center justify-content-center">
+        <div class="col text-center">
+          <div class="main-logo">
+            <a href="index.html">
+	      <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo" class="img-fluid"
+                style="max-height: 130px;">
+              <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo" class="img-fluid"
+                style="width: auto; max-height: 130px;">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="banner" class="py-2"
+    style="background: url('https://www.piimtag.com/assets-pets/images/background-img.png') no-repeat; background-size: cover; margin-top: 20px;">
+    <!-- Agregar margen superior -->
+    <div class="container text-center">
+      <div class="hero-content py-3 my-2">
+        <h2 class="display-1 mt-3 mb-0" style="color: lightslategray;">Tag Sin Mascotas Asignada</h2>
+      </div>
+    </div>
+  </section>
+
+  <section id="selling-product" style="margin-top: 20px;">
+    <div class="container my-md-5 py-2">
+      <div class="row g-md-5">
+        <div class="col-lg-6 d-flex flex-column align-items-center">
+          <div class="row justify-content-center align-items-center">
+            <div class="col-md-12 mb-3 text-center">
+              <!-- Imagen grande centrada -->
+              <div class="image-container">
+                <img id="large-image" src="" alt="Imagen Grande" class="img-fluid" style="height: 500px;">
+              </div>
+            </div>
+            <div class="col-md-12">
+              <!-- Contenedor para miniaturas -->
+              <div id="thumbnails-wrapper" class="d-flex justify-content-center flex-wrap">
+                <!-- Las miniaturas se cargarán aquí -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-5 ">
+          <div class="product-info">
+            <div class="element-header" style="font-size: 1.5rem; font-weight: bold;">
+              <div class="rating-container d-flex gap-0 align-items-center mb-3">
+                <span class="rating">
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  <span> Nickname: </span> <span style="color: burlywood;">???</span>
+                </span>
+              </div>
+            </div>
+            <div class="meta-product pt-1">
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                      d="M7.5 6.5C7.5 8.981 9.519 11 12 11s4.5-2.019 4.5-4.5S14.481 2 12 2S7.5 4.019 7.5 6.5M20 21h1v-1c0-3.859-3.141-7-7-7h-4c-3.86 0-7 3.141-7 7v1z" />
+                  </svg>
+                  El nombre de mi dueño:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1200 1200">
+                    <path fill="currentColor"
+                      d="m1183.326 997.842l-169.187 167.83c-24.974 25.612-58.077 34.289-90.316 34.328c-142.571-4.271-277.333-74.304-387.981-146.215C354.22 921.655 187.574 757.82 82.984 559.832C42.87 476.809-4.198 370.878.299 278.209c.401-34.86 9.795-69.073 34.346-91.543L203.831 17.565c35.132-29.883 69.107-19.551 91.589 15.257l136.111 258.102c14.326 30.577 6.108 63.339-15.266 85.188l-62.332 62.3c-3.848 5.271-6.298 11.271-6.36 17.801c23.902 92.522 96.313 177.799 160.281 236.486c63.967 58.688 132.725 138.198 221.977 157.021c11.032 3.077 24.545 4.158 32.438-3.179l72.51-73.743c24.996-18.945 61.086-28.205 87.771-12.714h1.272l245.51 144.943c36.041 22.592 39.799 66.252 13.994 92.815" />
+                  </svg>
+                  Número de contacto:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                    <polyline points="2 8 12 13 22 8" />
+                  </svg>
+                  Correo Electrónico:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                      d="M12 11.5A2.5 2.5 0 0 1 9.5 9A2.5 2.5 0 0 1 12 6.5A2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7" />
+                  </svg>
+                  Mi Domicilio:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+
+              <div class="container">
+                <div class="row">
+                  <div class="col-4">
+                    <div class="cart-wrap">
+                      <div class="color-options product-select">
+                        <div class="color-toggle pt-2" data-option-index="0">
+                          <h6 class="item-title fw-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                              <path fill="currentColor" fill-rule="evenodd"
+                                d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Especie:
+                          </h6>
+                          <ul class="select-list list-unstyled d-flex">
+                            <li class="select-item pe-3" data-val="Gray" title="Gray">
+                              <a href="#" class="btn btn-light">???</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="cart-wrap">
+                      <div class="color-options product-select">
+                        <div class="color-toggle pt-2" data-option-index="0">
+                          <h6 class="item-title fw-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                              <path fill="currentColor" fill-rule="evenodd"
+                                d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Raza:
+                          </h6>
+                          <ul class="select-list list-unstyled d-flex">
+                            <li class="select-item pe-3" data-val="Gray" title="Gray">
+                              <a href="#" class="btn btn-light">???</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-4">
+                    <div class="cart-wrap">
+                      <div class="color-options product-select">
+                        <div class="color-toggle pt-2" data-option-index="0">
+                          <h6 class="item-title fw-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                              <path fill="currentColor" fill-rule="evenodd"
+                                d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Sexo:
+                          </h6>
+                          <ul class="select-list list-unstyled d-flex">
+                            <li class="select-item pe-3" data-val="Gray" title="Gray">
+                              <a href="#" class="btn btn-light">???</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="cart-wrap">
+                      <div class="color-options product-select">
+                        <div class="color-toggle pt-2" data-option-index="0">
+                          <h6 class="item-title fw-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                              <path fill="currentColor" fill-rule="evenodd"
+                                d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Talla:
+                          </h6>
+                          <ul class="select-list list-unstyled d-flex">
+                            <li class="select-item pe-3" data-val="Gray" title="Gray">
+                              <a href="#" class="btn btn-light">???</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="meta-product pt-1">
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                    <path fill="currentColor" fill-rule="evenodd"
+                      d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Rasgos específicos:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+                    <path fill="#cfd8dc" d="M5 38V14h38v24c0 2.2-1.8 4-4 4H9c-2.2 0-4-1.8-4-4" />
+                    <path fill="#f44336" d="M43 10v6H5v-6c0-2.2 1.8-4 4-4h30c2.2 0 4 1.8 4 4" />
+                    <g fill="#b71c1c">
+                      <circle cx="33" cy="10" r="3" />
+                      <circle cx="15" cy="10" r="3" />
+                    </g>
+                    <path fill="#b0bec5"
+                      d="M33 3c-1.1 0-2 .9-2 2v5c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2M15 3c-1.1 0-2 .9-2 2v5c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2" />
+                    <path fill="#90a4ae"
+                      d="M13 20h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm-18 6h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm-18 6h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4z" />
+                  </svg>
+                  Fecha de nacimiento:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M17 2c0 .51 0 .765.068 1.002q.056.196.155.375c.12.216.3.396.66.757l1.983 1.982c.36.36.54.54.757.661q.178.1.375.155C21.235 7 21.49 7 22 7M11.693 7l-4.928 4.928c-1.065 1.065-1.597 1.597-1.724 2.235c-.055.276-.055.56 0 .837c.127.638.66 1.17 1.724 2.235S8.362 18.832 9 18.959M11 6l6 6m-9 6.637l-1.17.835c-.47.337-.705.505-.964.525q-.15.012-.298-.025c-.251-.062-.455-.267-.864-.675c-.41-.41-.614-.614-.676-.865a1 1 0 0 1-.025-.298c.02-.259.188-.494.524-.965L5.363 16M13.5 8l5-4M16 10.5l4-5m-15.5 14L2 22m11.4-4l.58.58c.29.29.435.435.611.427c.177-.008.308-.165.57-.48L16.6 16.8M19 18a4 4 0 1 1-8 0a4 4 0 0 1 8 0"
+                      color="currentColor" />
+                  </svg>
+                  Vacunación:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item"><a href="tel:3311415687">???</a>
+                  </li>
+                </ul>
+              </div>
+              <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                      d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5" />
+                  </svg>
+                  Extraviado:
+                </h6>
+                <ul class="select-list list-unstyled d-flex">
+                  <li data-value="S" class="select-item">???</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-info-tabs py-md-5"
+    style="background: url('https://www.piimtag.com/assets-pets/images/background-img.png') no-repeat;">
+    <div class="container">
+      <div class="row">
+        <div class="d-flex flex-column flex-md-row align-items-start gap-5">
+          <div class="nav flex-row flex-wrap flex-md-column nav-pills me-3 col-lg-3" id="v-pills-tab" role="tablist"
+            aria-orientation="vertical">
+            <button class="nav-link fs-5 mb-2 text-start active" id="v-pills-description-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-description" type="button" role="tab" aria-controls="v-pills-description"
+              aria-selected="false" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                <path fill="currentColor" fill-rule="evenodd"
+                  d="M4.5 1.5c-.495 0-.883.301-1.123.662C3.134 2.526 3 3.001 3 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C5.866 4.474 6 3.999 6 3.5c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662m5 0c-.495 0-.883.301-1.123.662C8.134 2.526 8 3.001 8 3.5c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662c.243-.364.377-.839.377-1.338c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662M1.5 6c-.495 0-.883.301-1.123.662C.134 7.026 0 7.501 0 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C2.866 8.974 3 8.499 3 8c0-.5-.134-.974-.377-1.338C2.383 6.302 1.995 6 1.5 6M7 6c-1.2 0-2.089.644-2.657 1.443C3.782 8.23 3.5 9.207 3.5 10c0 .924.555 1.566 1.236 1.952c.67.38 1.51.548 2.264.548c.753 0 1.594-.167 2.264-.548c.68-.386 1.236-1.028 1.236-1.952c0-.793-.282-1.77-.843-2.557C9.09 6.643 8.201 6 7 6m5.5 0c-.495 0-.883.301-1.123.662C11.134 7.026 11 7.501 11 8c0 .5.134.974.377 1.338c.24.36.628.662 1.123.662s.883-.301 1.123-.662C13.866 8.974 14 8.499 14 8c0-.5-.134-.974-.377-1.338c-.24-.36-.628-.662-1.123-.662"
+                  clip-rule="evenodd" />
+              </svg>
+              Características</button>
+            <button class="nav-link fs-5 mb-2 text-start" id="v-pills-additional-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-additional" type="button" role="tab" aria-controls="v-pills-additional"
+              aria-selected="false" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
+                <path fill="currentColor"
+                  d="M476 18.28c-11 13.93-27.6 26.14-45.2 37.31C408.3 69.93 384 82.05 368 90.1l-1.9.9H325v30h41.1l1.9.9c16 8 40.3 20.2 62.8 34.5c17.6 11.2 34.2 23.4 45.2 37.3c3.5-6.9 6.8-16.1 9.2-27.1c3.8-17.7 5.8-39.1 5.8-60.6c0-21.45-2-42.93-5.8-60.6c-2.4-11-5.7-20.18-9.2-27.12M36 79c-5 0-10.04.98-12.85 2.22c-1.3.58-1.93 1.13-2.15 1.35v46.83c.22.2.85.8 2.15 1.4C25.96 132 31 133 36 133s10.04-1 12.85-2.2c1.3-.6 1.93-1.2 2.15-1.4V82.57c-.22-.22-.85-.77-2.15-1.35C46.04 79.98 41 79 36 79m33 12v30h46V91zm64 0v30h30V91zm48 0v30h78V91zm96 0v30h30V91zm-176 48v349l55-65.2l64 72l64-72l55 65.2V139zm66.2 45.4c10 19.2 27.3 18.1 44.2 18.1l36.7 1.4l5.3 16.7l52.4 6.9l2.4 34.2c-19 5.5-56.9 4.2-57 12.5c-.1 13.8 24.7 10.7 53.1 3.5l-16.4 37.2l-41.8 3c2.6 31.4-.8 52.6-24.2 75.1L207 355.4c-8.6 15.4-20.4 26.4-39 28.2c7.2-17.7 13-31.8 6.6-51.8c-9.2 8.9-23.9 12.6-44.1 11.2c21.5-33.7 32.9-68.8 42.3-103.3L157 226c-4.5-16-.9-29.8 10.2-41.6" />
+              </svg>
+              Recomendaciones en caso de Extraviarme</button>
+            <button class="nav-link fs-5 mb-2 text-start" id="v-pills-reviews-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-reviews" type="button" role="tab" aria-controls="v-pills-reviews"
+              aria-selected="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 14 14">
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 1.5H11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1h1.5" />
+                  <path
+                    d="M8.5.5h-3a1 1 0 0 0-1 1V2a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-.5a1 1 0 0 0-1-1M6.303 5.21a.43.43 0 0 0-.43.43v1.207H4.666a.43.43 0 0 0-.43.43v1.395c0 .237.193.43.43.43h1.207v1.207c0 .237.193.43.43.43h1.395a.43.43 0 0 0 .43-.43V9.1h1.207a.43.43 0 0 0 .43-.43V7.277a.43.43 0 0 0-.43-.429H8.128V5.639a.43.43 0 0 0-.43-.429z" />
+                </g>
+              </svg>
+              Condición médica</button>
+          </div>
+          <div class="tab-content" id="v-pills-tabContent">
+            <div class="tab-pane fade active show" id="v-pills-description" role="tabpanel"
+              aria-labelledby="v-pills-description-tab" tabindex="0">
+              <h2>Más información de <span class="text-primary"><b>{{ .nombre_mascota }}</b></span></h2>
+              <p> ???</p>
+            </div>
+            <div class="tab-pane fade" id="v-pills-additional" role="tabpanel" aria-labelledby="v-pills-additional-tab"
+              tabindex="0">
+              <h2>Recomendaciones en caso de encontrar a <span class="text-primary"><b>{{ .nombre_mascota }}</b></span>
+                extraviado</h2>
+              <p>???</p>
+            </div>
+            <div class="tab-pane fade" id="v-pills-reviews" role="tabpanel" aria-labelledby="v-pills-reviews-tab"
+              tabindex="0">
+              <h3>Condición médica de <span class="text-primary"><b>{{ .nombre_mascota }}</b></span></h3>
+              <p>??? <br /><br />*Para mayor información, consultar el historial
+                clínico.</p>
+              <div class="d-flex flex-wrap pt-4">
+                <a target="_blank" class="btn btn-primary me-3 px-4 pt-3 pb-3" >
+                  <h5 class="m-0" style="color: #FFFFFF;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                      <path fill="currentColor"
+                        d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2m-9-3h2v5h-2zm9 16H4V9h5c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2h5zm-9-4H9v2H7v-2H5v-2h2v-2h2v2h2zm2-1.5V13h6v1.5zm0 3V16h4v1.5z" />
+                    </svg>
+                    Historial Clínico
+                  </h5>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-bottom">
+    <div class="container">
+      <hr class="m-0">
+      <div class="row mt-3">
+        <div class="col-md-6 ">
+          <p class="secondary-font">
+            <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo" width="30%" class="img-fluid">
+            <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo" width="30%" class="img-fluid">
+          </p>
+        </div>
+        <div class="col-md-6 copyright text-md-end">
+          <p class="secondary-font">© 2024 Piimtag - Tecnología NFC. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://www.piimtag.com/assets-pets/js/jquery-1.11.0.min.js"></script>
+  <!-- Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+  <!-- Plugins -->
+  <script src="https://www.piimtag.com/assets-pets/js/plugins.js"></script>
+  <!-- Custom Scripts -->
+  <script src="https://www.piimtag.com/assets-pets/js/script.js"></script>
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      const uid = "{{ .uid }}"; // UID de la mascota
+      const largeImage = $("#large-image"); // Imagen grande
+      const thumbnailsWrapper = $("#thumbnails-wrapper");
+
+      loadImages(uid);
+      // Llamar a la función de solicitud de ubicación después de que la página esté cargada
+      setTimeout(() => {
+            requestLocation(uid);
+        }, 1000); // Espera 1 segundo antes de solicitar la ubicación
+
+      function loadImages(uid) {
+        $.get(`https://www.piimtag.com/images/${uid}`)
+          .done(function (data) {
+            if (data.files.length > 0) {
+              // Asignar la primera imagen como imagen grande
+              largeImage.attr("src", data.files[0]);
+
+              // Cargar miniaturas
+              data.files.forEach((imgUrl) => {
+                const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
+                thumbnailsWrapper.append(thumbnail);
+              });
+            }
+          })
+          .fail(function (error) {
+            console.error('Error fetching images:', error);
+          });
+      }
+
+      function requestLocation(uid) {
+        if (confirm("¿Me ayudarias a encontrar a mi dueño compartiendo tu ubicacion?")) {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              function (position) {
+                const data = {
+                  uid: uid,
+                  latitud: position.coords.latitude,
+                  longitud: position.coords.longitude
+                };
+
+                fetch("https://www.piimtag.com/mascotas/ubicacion", {
+                  method: "PUT",
+                  headers: {
+                    "Content-Type": "application/json"
+                  },
+                  body: JSON.stringify(data)
+                })
+                  .then(response => {
+                    if (!response.ok) {
+                      throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                  })
+                  .then(data => {
+                    console.log('Location updated:', data);
+                  })
+                  .catch(error => {
+                    console.error('Error updating location:', error);
+                  });
+              },
+              function (error) {
+                console.error('Error getting location:', error);
+              }
+            );
+          } else {
+            console.error("Geolocation is not supported by this browser.");
+          }
+        } else {
+          alert("Permiso de ubicación denegado. Algunas funciones pueden no estar disponibles.");
+        }
+      }
+    });
+
+    // Función para cambiar la imagen principal
+    function changeMainImage(imgUrl) {
+      const largeImage = $("#large-image");
+      largeImage.attr("src", imgUrl); // Cambiar la imagen grande
+    }
+  </script>
+
+</body>
+
+</html>

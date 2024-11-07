@@ -72,6 +72,7 @@ type Mascotas struct {
 	Recomendaciones   string         `gorm:"type:varchar(256);column:Recomendaciones" json:"recomendaciones,omitempty"`
 	CondicionMedica   string         `gorm:"type:varchar(256);column:CondicionMedica" json:"condicionmedica,omitempty"`
 	Extraviado        bool           `gorm:"column:Extraviado" json:"extraviado"`
+	FechaExtraviado   string         `grom:"type:date;column:FechaExtraviado" json:"fecha_extraviado"`
 	RutaImagen        string         `gorm:"type:varchar(256);column:RutaImagen" json:"ruta_imagen,omitempty"`
 	DeletedAt         gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"` // Soporte para soft delete (opcional)
 }

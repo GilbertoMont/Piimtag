@@ -116,7 +116,7 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
                                 <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
-			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="/superusuario-home">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
@@ -225,8 +225,8 @@
                             const row = document.createElement('tr');
                             row.setAttribute('data-assigned', tag.Asignado);
                             row.innerHTML = `
-                                <td>${tag.UID}</td>
-                                <td>${tag.URL}</td>
+                                <td class="copy-uid">${tag.UID} <span class="copy-icon" style="display:none; cursor: pointer;">&#x1F4CB;</span></td>
+                                <td class="copy-url">${tag.URL} <span class="copy-icon" style="display:none; cursor: pointer;">&#x1F4CB;</span></td>
                                 <td>
                                     <label class="switch">
                                         <input type="checkbox" onchange="updateAssigned(this)" ${tag.Asignado ? 'checked' : ''}>
@@ -239,6 +239,7 @@
                             tagsTableBody.appendChild(row);
                         });
 
+                        // Inicializar DataTable
                         if ($.fn.dataTable.isDataTable('#dataTable')) {
                             $('#dataTable').DataTable().clear().destroy();
                         }
@@ -270,11 +271,58 @@
                                 }
                             }
                         });
+
+                        // Agregar funcionalidad de copiar al portapapeles
+                        addCopyFunctionality();
                     })
                     .catch(error => {
                         console.error('Error:', error);
                         alert('No se pudieron cargar los tags.');
                     });
+            }
+
+            // Función para agregar la funcionalidad de copiar al portapapeles
+            function addCopyFunctionality() {
+                const uids = document.querySelectorAll('.copy-uid');
+                const urls = document.querySelectorAll('.copy-url');
+
+                // Mostrar el ícono cuando el ratón pasa por encima
+                uids.forEach(function (uidCell) {
+                    uidCell.addEventListener('mouseover', function () {
+                        const icon = uidCell.querySelector('.copy-icon');
+                        icon.style.display = 'inline';
+                    });
+                    uidCell.addEventListener('mouseout', function () {
+                        const icon = uidCell.querySelector('.copy-icon');
+                        icon.style.display = 'none';
+                    });
+                    uidCell.querySelector('.copy-icon').addEventListener('click', function () {
+                        copiarAlPortapapeles(uidCell.textContent.trim());
+                    });
+                });
+
+                urls.forEach(function (urlCell) {
+                    urlCell.addEventListener('mouseover', function () {
+                        const icon = urlCell.querySelector('.copy-icon');
+                        icon.style.display = 'inline';
+                    });
+                    urlCell.addEventListener('mouseout', function () {
+                        const icon = urlCell.querySelector('.copy-icon');
+                        icon.style.display = 'none';
+                    });
+                    urlCell.querySelector('.copy-icon').addEventListener('click', function () {
+                        copiarAlPortapapeles(urlCell.textContent.trim());
+                    });
+                });
+            }
+
+            // Función para copiar al portapapeles
+            function copiarAlPortapapeles(texto) {
+                navigator.clipboard.writeText(texto).then(function () {
+                    alert('¡Texto copiado al portapapeles!');
+                }).catch(function (error) {
+                    alert('Error al copiar: ' + error);
+                });
             }
 
             function filterTags() {
@@ -354,25 +402,25 @@
 
                 return `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`;
             }
-	
-	    function logout() {
-		    fetch('/logout', {
-		        method: 'GET', // Método para cerrar sesión
-		    })
-		    .then(response => {
-		        if (response.ok) {
-		            // Si el cierre de sesión fue exitoso, redirigir a la página de login
-		            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
-		        } else {
-		            // Manejar el error, si es necesario
-		            alert('Error al cerrar sesión. Intenta nuevamente.');
-		        }
-		    })
-		    .catch(error => {
-		        console.error('Error:', error);
-		        alert('Error de red. Intenta nuevamente.');
-		    });
-		}
+
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de login
+                            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
+                        } else {
+                            // Manejar el error, si es necesario
+                            alert('Error al cerrar sesión. Intenta nuevamente.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error de red. Intenta nuevamente.');
+                    });
+            }
 
         </script>
 </body>

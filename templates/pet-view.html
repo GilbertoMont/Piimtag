@@ -425,7 +425,7 @@
                 <ul class="select-list list-unstyled d-flex">
                   <li data-value="S" class="select-item">
                     <a href="tel:3311415687">
-                      {{ if .extraviado }}Perdido{{ else }}Actualmente en casa{{ end }}
+                      {{ if .extraviado }}Desde {{ .fecha_extraviado }} {{ else }}Actualmente en casa{{ end }}
                     </a>
                   </li>
                 </ul>
