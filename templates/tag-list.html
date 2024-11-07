@@ -297,7 +297,7 @@
                     const icon = uidCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
                         // Copiar solo el texto de la celda sin el ícono
-                        copiarAlPortapapeles(uidCell.textContent.trim());
+                        copiarAlPortapapeles(uidCell.innerText.trim());
                     });
                 });
 
@@ -305,7 +305,7 @@
                     const icon = urlCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
                         // Copiar solo el texto de la celda sin el ícono
-                        copiarAlPortapapeles(urlCell.textContent.trim());
+                        copiarAlPortapapeles(urlCell.innerText.trim());
                     });
                 });
             }
