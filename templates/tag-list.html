@@ -226,11 +226,11 @@
                             row.setAttribute('data-assigned', tag.Asignado);
                             row.innerHTML = `
                                 <td class="copy-uid">
-                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4CE;</span> <!-- Cambié el ícono aquí -->
+                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4BE;</span>
                                     ${tag.UID}
                                 </td>
                                 <td class="copy-url">
-                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4CE;</span> <!-- Cambié el ícono aquí también -->
+                                    <span class="copy-icon" style="cursor: pointer;">&#x1F4BE;</span>
                                     ${tag.URL}
                                 </td>
                                 <td>
@@ -296,6 +296,7 @@
                 uids.forEach(function (uidCell) {
                     const icon = uidCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
+                        // Copiar solo el texto de la celda sin el ícono
                         copiarAlPortapapeles(uidCell.textContent.trim());
                     });
                 });
@@ -303,6 +304,7 @@
                 urls.forEach(function (urlCell) {
                     const icon = urlCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
+                        // Copiar solo el texto de la celda sin el ícono
                         copiarAlPortapapeles(urlCell.textContent.trim());
                     });
                 });
@@ -316,7 +318,6 @@
                     alert('Error al copiar: ' + error);
                 });
             }
-
 
             function filterTags() {
                 const filterValue = document.getElementById('filterSelect').value;
