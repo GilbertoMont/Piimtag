@@ -296,16 +296,30 @@
                 uids.forEach(function (uidCell) {
                     const icon = uidCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
-                        copiarAlPortapapeles(uidCell.innerText.trim());
+                        // Copiar solo el texto de la celda sin el ícono
+                        copiarAlPortapapeles(getTextWithoutIcon(uidCell));
                     });
                 });
 
                 urls.forEach(function (urlCell) {
                     const icon = urlCell.querySelector('.copy-icon');
                     icon.addEventListener('click', function () {
-                        copiarAlPortapapeles(urlCell.innerText.trim());
+                        // Copiar solo el texto de la celda sin el ícono
+                        copiarAlPortapapeles(getTextWithoutIcon(urlCell));
                     });
                 });
+            }
+
+            // Función para obtener el texto de la celda sin el ícono
+            function getTextWithoutIcon(cell) {
+                // Extraemos solo el texto que está fuera de los elementos `span` (íconos)
+                let textContent = '';
+                cell.childNodes.forEach(function (node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        textContent += node.textContent.trim();
+                    }
+                });
+                return textContent;
             }
 
             // Función para copiar al portapapeles
