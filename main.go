@@ -63,6 +63,7 @@ func main() {
 	router.NoRoute(HandleNotFound)
 
 	// Rutas
+	router.GET("/", showLandingHome)
 	router.GET("/login", showLoginPage)
 	router.POST("/login", RedirectIfAuthenticated(), bdf.PerformLogin)
 	router.GET("/home", AuthRequired("Cliente", "Veterinario"), user.ShowUserAndPetList)
