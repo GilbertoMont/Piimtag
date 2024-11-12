@@ -164,24 +164,28 @@ func main() {
 }
 
 func performLogout(c *gin.Context) {
-    session := sessions.Default(c)
+	session := sessions.Default(c)
 
-    // Eliminar los datos de la sesión
-    session.Delete("email")
-    session.Delete("user_type")
-    err := session.Save() // Guarda la sesión después de eliminar los datos
+	// Eliminar los datos de la sesión
+	session.Delete("email")
+	session.Delete("user_type")
+	err := session.Save() // Guarda la sesión después de eliminar los datos
 
-    if err != nil {
-        fmt.Println("Error al guardar la sesión:", err)
-        c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al cerrar sesión"})
-        return
-    }
+	if err != nil {
+		fmt.Println("Error al guardar la sesión:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al cerrar sesión"})
+		return
+	}
 
-    c.JSON(http.StatusOK, gin.H{"message": "Sesión cerrada con éxito"})
+	c.JSON(http.StatusOK, gin.H{"message": "Sesión cerrada con éxito"})
 }
 
 func showTagList(c *gin.Context) {
 	c.HTML(http.StatusOK, "tag-list.html", nil)
+}
+
+func showLandingHome(c *gin.Context) {
+	c.HTML(http.StatusOK, "index-home.html", nil)
 }
 
 func showLoginPage(c *gin.Context) {
