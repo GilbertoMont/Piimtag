@@ -23,26 +23,31 @@ func PerformLogin(c *gin.Context) {
 
 	fmt.Println("Solicitud de inicio de sesión:", loginRequest)
 
+	// Crear el cuerpo de la solicitud JSON
 	requestBody, err := json.Marshal(loginRequest)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creando la solicitud"})
 		return
 	}
 
-	resp, err := http.Post("https://www.piimtag.com/Login", "application/json", bytes.NewBuffer(requestBody))
+	// Enviar la solicitud al backend
+	resp, err := http.Post("http://127.0.0.1:8080/Login", "application/json", bytes.NewBuffer(requestBody))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al realizar la solicitud"})
 		return
 	}
 	defer resp.Body.Close()
 
+	// Decodificar la respuesta
 	var responseBody map[string]interface{}
 	if err := json.NewDecoder(resp.Body).Decode(&responseBody); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al decodificar la respuesta"})
 		return
 	}
 
+	// Verificar la respuesta del backend
 	if resp.StatusCode == http.StatusOK {
+		// Si el status es false, significa que la cuenta está deshabilitada o inactiva
 		if status, ok := responseBody["status"].(bool); ok {
 			if !status {
 				// Limpiar la sesión si el usuario está deshabilitado
@@ -53,15 +58,17 @@ func PerformLogin(c *gin.Context) {
 					fmt.Println("Sesión limpiada y guardada exitosamente.")
 				}
 
-				// Redirigir a la página de login usando GET
-				c.Redirect(http.StatusFound, "/login?error=El%20usuario%20está%20deshabilitado.")
+				// Redirigir a la página de login con mensaje de cuenta inactiva
+				c.Redirect(http.StatusFound, "/login?error=La%20cuenta%20está%20inactiva.")
 				return
 			}
 		} else {
+			// Si no se recibe un status válido, hay un error con la respuesta del servidor
 			c.HTML(http.StatusInternalServerError, "login.html", gin.H{"error": "Error en la respuesta del servidor."})
 			return
 		}
 
+		// Guardar la información del usuario en la sesión
 		session.Set("email", loginRequest.Email)
 		if nombre, ok := responseBody["nombre"].(string); ok {
 			session.Set("nombre", nombre)
@@ -69,21 +76,38 @@ func PerformLogin(c *gin.Context) {
 		if userType, ok := responseBody["tipo"].(string); ok {
 			session.Set("user_type", userType)
 		}
+		if UIDVets, ok := responseBody["UIDVets"].(string); ok {
+			session.Set("UIDVets", UIDVets)
+		}
 
+		// Guardar la sesión después de actualizarla
 		if err := session.Save(); err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la sesión"})
 			return
 		}
 
+		// Redirigir al usuario según su tipo
 		switch session.Get("user_type").(string) {
 		case "SuperUsuario":
 			c.Redirect(http.StatusFound, "/superusuario-home")
-		case "Cliente", "Veterinario":
-			c.Redirect(http.StatusFound, "/home")
+		case "Veterinario", "Veterinaria":
+			c.Redirect(http.StatusFound, "/Vet-home")
 		default:
 			c.Redirect(http.StatusFound, "/home")
 		}
 	} else {
-		c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "Credenciales inválidas"})
+		// Si la respuesta no es 200 OK, tratar el caso de error
+		if message, ok := responseBody["error"].(string); ok {
+			// Si la respuesta contiene el mensaje de "Cuenta inactiva"
+			if message == "La cuenta está inactiva" {
+				c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "La cuenta está inactiva"})
+			} else {
+				// De lo contrario, mostrar "Credenciales inválidas"
+				c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "Credenciales inválidas"})
+			}
+		} else {
+			// Si no se encuentra un mensaje en la respuesta
+			c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "Credenciales inválidas"})
+		}
 	}
 }

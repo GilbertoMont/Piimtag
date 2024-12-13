@@ -14,6 +14,7 @@
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 
     <style>
@@ -133,6 +134,7 @@
                 </nav>
 
                 <div class="container-fluid">
+                    <div id="alertContainer"></div>
                     <h1 class="h3 mb-4 text-gray-800">Lista de Tags</h1>
 
                     <div class="card shadow mb-4">
@@ -199,7 +201,7 @@
             });
 
             function loadTags(asignado = '') {
-                const url = `https://www.piimtag.com/TagList?asignado=${asignado}`;
+                const url = `/TagList?asignado=${asignado}`;
                 console.log('Cargando tags desde:', url);
                 fetch(url)
                     .then(response => {
@@ -282,7 +284,7 @@
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('No se pudieron cargar los tags.');
+                        showAlert('No se pudieron cargar los tags.', 'danger');
                     });
             }
 
@@ -324,9 +326,9 @@
             // Función para copiar al portapapeles
             function copiarAlPortapapeles(texto) {
                 navigator.clipboard.writeText(texto).then(function () {
-                    alert('¡Texto copiado al portapapeles!');
+                    showAlert('¡Texto copiado al portapapeles!', 'success');
                 }).catch(function (error) {
-                    alert('Error al copiar: ' + error);
+                    showAlert('Error al copiar: ' + error, 'danger');
                 });
             }
 
@@ -347,7 +349,7 @@
                 console.log('updateAssigned called');
 
                 const row = checkbox.closest('tr');
-                const uid = row.cells[0].innerText;
+                const uid = row.cells[0].innerText.replace(/[^\w\s]/g, '').trim();
                 const assigned = checkbox.checked;
 
                 const data = {
@@ -357,7 +359,7 @@
 
                 console.log('Data to send:', data);
 
-                fetch('https://www.piimtag.com/Tag/Assigned', {
+                fetch('/Tag/Assigned', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -367,7 +369,7 @@
                     .then(handleResponse)
                     .then(data => {
                         console.log('Éxito:', data);
-                        alert('Estado actualizado correctamente');
+                        showAlert('Estado actualizado correctamente', 'success');
                         console.log('Recargando página...');
                         location.reload();
                     })
@@ -378,7 +380,7 @@
             }
 
             function createNewTag() {
-                fetch('https://www.piimtag.com/UrlGenerate')
+                fetch('/UrlGenerate')
                     .then(response => {
                         if (!response.ok) {
                             throw new Error('Error al crear el tag');
@@ -391,7 +393,7 @@
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('No se pudo crear el tag.');
+                        showAlert('No se pudo crear el tag.', 'danger');
                     });
             }
 
@@ -409,23 +411,57 @@
                 return `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`;
             }
 
+            // Función para cerrar sesión
             function logout() {
                 fetch('/logout', {
                     method: 'GET', // Método para cerrar sesión
                 })
                     .then(response => {
                         if (response.ok) {
-                            // Si el cierre de sesión fue exitoso, redirigir a la página de login
-                            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
                         } else {
-                            // Manejar el error, si es necesario
-                            alert('Error al cerrar sesión. Intenta nuevamente.');
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Error de red. Intenta nuevamente.');
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
                     });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
             }
 
         </script>

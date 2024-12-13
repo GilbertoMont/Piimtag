@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>NFC Tag System - Veterinaria</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+
+    <style>
+        .icono-grande {
+            font-size: 50px;
+            /* Cambia el tamaño a lo que necesites */
+        }
+
+        /* Estilos con !important para asegurarse que se apliquen */
+        .bg-green-important {
+            background-color: #d1fae5 !important;
+        }
+
+        .border-green-important {
+            border-color: #4caf50 !important;
+        }
+
+        .bg-yellow-important {
+            background-color: #fef3c7 !important;
+        }
+
+        .border-yellow-important {
+            border-color: #ca8a04 !important;
+        }
+
+        .bg-orange-important {
+            background-color: #ffedd5 !important;
+        }
+
+        .border-orange-important {
+            border-color: #ea580c !important;
+        }
+
+        .bg-red-important {
+            background-color: #fee2e2 !important;
+        }
+
+        .border-red-important {
+            border-color: #ef4444 !important;
+        }
+
+        .bg-gray-important {
+            background-color: #f3f4f6 !important;
+        }
+
+        .text-gray-important {
+            color: #6b7280 !important;
+        }
+
+        .border-gray-important {
+            border-color: #d1d5db !important;
+        }
+
+        .action-items {
+            margin-bottom: .5rem;
+        }
+
+        .action-items label {
+            margin-bottom: 0;
+        }
+
+        .dataTables_length select {
+            padding: 7px !important;
+        }
+
+        .dataTables_length,
+        .dataTables_filter {
+            flex: 1;
+        }
+
+        .dataTables_filter input {
+            padding: 6px !important;
+        }
+
+        .dates-filters-container {
+            align-items: center;
+            flex: 2;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .date-container {
+            align-items: center;
+            display: inline-flex;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .date-container label {
+            margin: 0;
+        }
+
+        .date-container input {
+            width: 140px;
+        }
+
+        .action-items {
+            display: flex;
+        }
+
+        /* Botón Reprogramar - Agregar un borde redondeado */
+        .btn-reprogramar {
+            border-radius: 15px;
+            padding: 10px 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Botón Ver Detalles - Agregar un borde sutil y sombra */
+        .btn-ver-detalles {
+            border: 2px solid #007bff;
+            background-color: #e2e6ea;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Cambiar el color cuando el mouse pasa por encima */
+        .btn-ver-detalles:hover {
+            background-color: #007bff;
+            color: white;
+            box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope fa-4x"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
+                        <a class="collapse-item" href="/register-Veterinario">Lista Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/clientes-list">Lista de Clientes</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+
+
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Vet-home">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+
+                    <!-- Card para mostrar citas -->
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0 font-weight-bold text-primary mb-0" style="font-size: 1.75rem;">Citas
+                                    </h6>
+                                    <a href="/register-Date" class="btn btn-primary py-3 px-4 fs-5">
+                                        <i class="fas fa-calendar"></i> Agendar Cita
+                                    </a>                                    
+                                </div>
+                                <div class="card-body">
+                                    <!-- Tabla de citas -->
+                                    <table id="citasTable" class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Hora</th>
+                                                <th>Cliente</th>
+                                                <th>Email Cliente</th>
+                                                <th>Mascota</th>
+                                                <th>Veterinario</th>
+                                                <th>Descripción</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th> <!-- Columna para el botón de reprogramar -->
+                                            </tr>
+                                        </thead>
+                                        <tbody id="citasTableBody">
+                                            <!-- Las filas de citas se agregarán aquí dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal para reprogramar cita -->
+                    <div class="modal fade" id="reprogramarCitaModal" tabindex="-1"
+                        aria-labelledby="reprogramarCitaModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="reprogramarCitaModalLabel">Reprogramar Cita</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="reprogramarCitaForm">
+                                        <!-- Campo de Cliente -->
+                                        <div class="mb-3">
+                                            <label for="cliente" class="form-label">Cliente</label>
+                                            <input type="text" class="form-control" id="cliente" readonly>
+                                        </div>
+                                        <!-- Campo de Email Cliente -->
+                                        <div class="mb-3">
+                                            <label for="emailCliente" class="form-label">Email Cliente</label>
+                                            <input type="email" class="form-control" id="emailCliente" readonly>
+                                        </div>
+                                        <!-- Campo de Mascota -->
+                                        <div class="mb-3">
+                                            <label for="mascota" class="form-label">Mascota</label>
+                                            <input type="text" class="form-control" id="mascota" readonly>
+                                        </div>
+                                        <!-- Campo de Veterinario -->
+                                        <div class="mb-3">
+                                            <label for="veterinario" class="form-label">Veterinario</label>
+                                            <input type="text" class="form-control" id="veterinario" readonly>
+                                        </div>
+                                        <!-- Campo de Descripción -->
+                                        <div class="mb-3">
+                                            <label for="descripcion" class="form-label">Descripción</label>
+                                            <textarea class="form-control" id="descripcion" rows="3"
+                                                readonly></textarea>
+                                        </div>
+                                        <!-- Campo de Fecha -->
+                                        <div class="mb-3">
+                                            <label for="fechaCita" class="form-label">Fecha</label>
+                                            <input type="date" class="form-control" id="fechaCita">
+                                        </div>
+                                        <!-- Campo de Hora -->
+                                        <div class="mb-3">
+                                            <label for="horaCita" class="form-label">Hora</label>
+                                            <input type="time" class="form-control" id="horaCita">
+                                        </div>
+                                        <!-- Campo de Estado (Hidden) -->
+                                        <input type="hidden" id="estado" value="Reprogramada">
+                                        <!-- Botón para guardar cambios -->
+                                        <div class="d-flex justify-content-end">
+                                            <button type="submit" class="btn btn-primary">Reprogramar Cita</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+    <!-- Cargar Bootstrap 5 (CSS y JS) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let strEndDate = "";
+        let strStartDate = "";
+
+        const defaultTableSettings = {
+            language: {
+                "sEmptyTable": "No hay datos disponibles en la tabla",
+                "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                "sLengthMenu": "Mostrar _MENU_ entradas",
+                "sLoadingRecords": "Cargando...",
+                "sProcessing": "Procesando...",
+                "sSearch": "Buscar:",
+                "sZeroRecords": "No se encontraron resultados",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            columns: [
+                { data: 'FechaFormateada' },
+                { data: 'HoraFormateada' },
+                { data: 'Cliente' },
+                { data: 'EmailCliente' },
+                { data: 'Mascota' },
+                { data: 'Veterinario' },
+                { data: 'Descripcion' },
+                { data: 'Status' },
+                { data: 'Actions' },
+            ],
+            createdRow: function (row, cita) {
+                switch (cita.Status) {
+                    case 'Completada':
+                        statusBadgeClass = {
+                            background: 'bg-green-important',
+                            text: 'text-gray-important',
+                            border: 'border-green-important',
+                            statusText: 'Completada'
+                        };
+                        break;
+                    case 'Programada':
+                        statusBadgeClass = {
+                            background: 'bg-yellow-important',
+                            text: 'text-gray-important',
+                            border: 'border-yellow-important',
+                            statusText: 'Programada'
+                        };
+                        break;
+                    case 'Reprogramada':
+                        statusBadgeClass = {
+                            background: 'bg-orange-important',
+                            text: 'text-gray-important',
+                            border: 'border-orange-important',
+                            statusText: 'Reprogramada'
+                        };
+                        break;
+                    case 'Cancelada':
+                        statusBadgeClass = {
+                            background: 'bg-red-important',
+                            text: 'text-gray-important',
+                            border: 'border-red-important',
+                            statusText: 'Cancelada'
+                        };
+                        break;
+                    default:
+                        statusBadgeClass = {
+                            background: 'bg-gray-important',
+                            text: 'text-gray-important',
+                            border: 'border-gray-important',
+                            statusText: 'Desconocido'
+                        };
+                        break;
+                }
+                $(row).addClass(`border ${statusBadgeClass.background} ${statusBadgeClass.text} ${statusBadgeClass.border}`);
+            },
+            initComplete: () => {
+                $("#citasTable_length").before("<div id='actionItems' class='action-items'></div>");
+                $("#actionItems").append($("#citasTable_length,#citasTable_filter"));
+                $("#citasTable_length").after(`
+                    <div class="dates-filters-container">
+                        <div class="date-container" id="filterContainer">
+                            <label for="filterFechaInicio" class="form-label">Fecha de inicio</label>
+                            <input type="date" id="filterFechaInicio" class="form-control" ${strStartDate ? `value="${strStartDate}"` : ''}>
+                        </div>
+                        <div class="date-container" id="filterContainer">
+                            <label for="filterFechaFin" class="form-label">Fecha de fin</label>
+                            <input type="date" id="filterFechaFin" class="form-control" ${strEndDate ? `value="${strEndDate}"` : ''}>
+                        </div>                        
+                    </div>`);
+
+                $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
+            },
+            columnDefs: [
+                {
+                    targets: [0, 1, 2, 3, 4, 5, 6, 7, 8], // Afecta solo a las columnas de datos (excluye los filtros)
+                    className: 'text-center align-middle' // Centra el contenido y alinea verticalmente
+                }
+            ]
+        };
+
+        let citasTable = $('#citasTable').DataTable(defaultTableSettings);
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
+
+        let citasBkp = [];
+        let citas = [];
+
+        function handleOnChangeDate() {
+            // Obtener los valores de las fechas de los filtros
+            strStartDate = $('#filterFechaInicio').val();
+            strEndDate = $('#filterFechaFin').val();
+            console.log({ strStartDate, strEndDate });
+
+            // Verificar si ambos valores de fecha son nulos o vacíos
+            if (!strStartDate && !strEndDate) {
+                // Si ambos son nulos o vacíos, mostrar todas las citas
+                citas = citasBkp;
+            } else if (strStartDate && strEndDate) {
+                // Si ambos valores están presentes, filtrar por el rango de fechas
+                const startDate = new Date(strStartDate);
+                const endDate = new Date(strEndDate);
+                endDate.setUTCHours(23, 59, 59, 999);
+                console.log({ startDate, endDate });
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate });
+                    return citaDate >= startDate && citaDate <= endDate;
+                });
+            } else if (strStartDate) {
+                // Si solo startDate está presente, filtrar citas después de esa fecha
+                const startDate = new Date(strStartDate);
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate, startDate });
+                    return citaDate >= startDate;
+                });
+            } else {
+                // Si solo endDate está presente, filtrar citas antes de esa fecha
+                const endDate = new Date(strEndDate);
+                endDate.setUTCHours(23, 59, 59, 999);
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate });
+                    return citaDate <= endDate;
+                });
+            }
+
+            // Refrescar la tabla de citas con los datos filtrados
+            citasTable.destroy();
+            citasTable = $('#citasTable').DataTable({
+                ...defaultTableSettings,
+                data: citas,
+            });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            // Realizamos la solicitud AJAX cuando la página se carga
+            $.ajax({
+                url: '/citas/obtain',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",  // Usar el ID o variable adecuada
+                    Limit: 0
+                }),
+                success: function (response) {
+                    response.forEach(cita => {
+                        const citaFecha = new Date(cita.Fecha);
+                        const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
+
+                        const day = String(citaFechaLocal.getDate()).padStart(2, '0');
+                        const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');
+                        const year = citaFechaLocal.getFullYear();
+
+                        const hours = String(citaFechaLocal.getHours()).padStart(2, '0');
+                        const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');
+                        cita["FechaFormateada"] = `${day}-${month}-${year}`;
+                        cita["HoraFormateada"] = `${hours}:${minutes}`;
+                        cita['Actions'] = `
+                            <div class="d-flex flex-column align-items-center">  <!-- Flexbox para alinear verticalmente y centrar -->
+                                <!-- Botón Reprogramar -->
+                                <button class="btn btn-sm mb-2 reprogramar-btn" 
+                                        data-cita-id="${cita.ID}" 
+                                        data-fecha="${cita.Fecha}" 
+                                        data-hora="${cita.HoraFormateada}" 
+                                        data-cliente="${cita.Cliente}" 
+                                        data-email="${cita.EmailCliente}" 
+                                        data-mascota="${cita.Mascota}" 
+                                        data-veterinario="${cita.Veterinario}" 
+                                        data-descripcion="${cita.Descripcion}"
+                                        ${cita.Status === "Completada" || cita.Status === "Cancelada" ? 'disabled' : ''}
+                                        style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50;">
+                                    <i class="fas fa-sync-alt"></i> Reprogramar
+                                </button>
+                                
+                                <!-- Botón Ver Detalles -->
+                                <button class="btn btn-info btn-sm ver-detalles-btn" 
+                                        data-cita-id="${cita.ID}">
+                                    <i class="fas fa-eye"></i> Ver Detalles
+                                </button>
+                            </div>
+                        `;
+                    });
+
+                    citasBkp = [...response];
+                    citas = [...response]
+
+                    $('#citasTableBody').empty();
+
+                    if (citas && citas.length > 0) {
+                        // Inicializar DataTables
+                        citasTable.destroy();
+                        citasTable = $('#citasTable').DataTable({
+                            ...defaultTableSettings,
+                            data: citas,
+                        });
+
+                    } else {
+                        $('#citasTableBody').append('<tr><td colspan="9">No hay citas registradas.</td></tr>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error al obtener citas:', error);
+                    $('#citasTableBody').append('<tr><td colspan="9">Hubo un error al obtener las citas.</td></tr>');
+                }
+            });
+
+            // Evento para abrir el modal al hacer clic en el botón "Reprogramar"
+            $('#citasTable').on('click', '.reprogramar-btn', function () {
+                const citaId = $(this).data('cita-id');
+                const fecha = $(this).data('fecha');
+                const hora = $(this).data('hora');
+                const cliente = $(this).data('cliente');
+                const email = $(this).data('email');
+                const mascota = $(this).data('mascota');
+                const veterinario = $(this).data('veterinario');
+                const descripcion = $(this).data('descripcion');
+
+                // Cargar los valores de la cita en los campos del modal
+                $('#cliente').val(cliente);
+                $('#emailCliente').val(email);
+                $('#mascota').val(mascota);
+                $('#veterinario').val(veterinario);
+                $('#descripcion').val(descripcion);
+                // Convertir la fecha en un formato compatible con el input de fecha (yyyy-mm-dd)
+                const citaFecha = new Date(fecha);
+                const fechaFormateada = citaFecha.toISOString().split('T')[0];  // Formato "yyyy-mm-dd"
+                $('#fechaCita').val(fechaFormateada);
+
+                $('#horaCita').val(hora);
+
+                // Establecer el ID de la cita en un campo oculto
+                $('#reprogramarCitaForm').data('cita-id', citaId);
+
+                // Mostrar el modal
+                $('#reprogramarCitaModal').modal('show');
+            });
+
+            // Manejar el envío del formulario para reprogramar la cita
+            $('#reprogramarCitaForm').on('submit', function (event) {
+                event.preventDefault(); // Prevenir el comportamiento por defecto del formulario
+
+                const citaId = $('#reprogramarCitaForm').data('cita-id'); // Obtener el ID de la cita
+                const nuevaFecha = $('#fechaCita').val();
+                const nuevaHora = $('#horaCita').val();
+
+                // Enviar los nuevos datos de fecha y hora al backend
+                $.ajax({
+                    url: `/citas/actualizar/${citaId}`, // Asumimos que la ruta es PUT /citas/:id
+                    method: 'PUT',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        Fecha: nuevaFecha,  // Nueva fecha en formato "YYYY-MM-DD"
+                        Hora: nuevaHora,    // Nueva hora en formato "HH:mm"
+                    }),
+                    success: function (response) {
+                        console.log('Cita reprogramada con éxito:', response);
+                        // Cerrar el modal
+                        $('#reprogramarCitaModal').modal('hide');
+                        // Recargar la tabla o realizar alguna acción para mostrar los datos actualizados
+                        showAlert('Cita reprogramada', 'success')
+                        window.location.reload(); // Esto recarga los datos en la tabla de citas
+                    },
+                    error: function (xhr, status, error) {
+                        console.log('Error al reprogramar la cita:', error);
+                        showAlert('Hubo un error al reprogramar la cita.', 'danger');
+                    }
+                });
+            });
+
+            $('#citasTable').on('click', '.ver-detalles-btn', function () {
+                const citaId = $(this).data('cita-id');
+
+                // Redirigir a la página de detalles de la cita
+                window.location.href = `cita-details-${citaId}`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

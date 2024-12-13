@@ -89,9 +89,77 @@ func ShowUserAndPetList(c *gin.Context) {
 	})
 }
 
+func ShowClientDetails(c *gin.Context) {
+	fmt.Println("ShowClientDetails called") // Log para confirmar que la función fue llamada
+
+	// Obtener el email desde los parámetros de la URL
+	userEmail := c.DefaultQuery("email", "") // `email` es el parámetro en la URL
+
+	if userEmail == "" {
+		// Log si el email está vacío
+		fmt.Println("El email está vacío")
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "El email es obligatorio.",
+		})
+		return
+	}
+
+	// Obtener la información del usuario usando el email
+	userInfo, err := FetchUserInfo(userEmail)
+	if err != nil {
+		// Log en caso de error al obtener la información del usuario
+		fmt.Println("Error al obtener la información del usuario:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Error al obtener la información del usuario.",
+		})
+		return
+	}
+
+	// Log para verificar que la información del usuario ha sido obtenida correctamente
+	fmt.Println("Información del usuario obtenida:", userInfo)
+
+	// Obtener la lista de mascotas asociadas al usuario
+	pets, err := FetchPetList(userEmail)
+	if err != nil {
+		// Log en caso de error al obtener la lista de mascotas
+		fmt.Println("Error al obtener la lista de mascotas:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Error al obtener la lista de mascotas.",
+		})
+		return
+	}
+
+	// Log para verificar que la lista de mascotas ha sido obtenida correctamente
+	fmt.Println("Lista de mascotas obtenida:", pets)
+
+	// Imprimir la información del usuario para depuración
+	fmt.Printf("Usuario completo: %+v\n", userInfo)
+
+	// Verificar si hay mascotas antes de proceder con la plantilla
+	if len(pets) == 0 {
+		fmt.Println("El usuario no tiene mascotas asociadas.")
+	}
+
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	// Renderizar la plantilla HTML con los datos obtenidos del usuario y las mascotas
+	c.HTML(http.StatusOK, "vet-client-details.html", gin.H{
+		"usuario":        userInfo,
+		"pets":           pets,
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
 // FetchUserInfo obtiene la información del usuario a partir de su email
 func FetchUserInfo(email string) (Usuario, error) {
-	url := "https://www.piimtag.com/getUser"
+	url := "http://127.0.0.1:8080/getUser"
 
 	requestBody, err := json.Marshal(map[string]string{"email": email})
 	if err != nil {
@@ -127,7 +195,7 @@ func FetchUserInfo(email string) (Usuario, error) {
 
 // FetchPetsByEmail obtiene la lista de mascotas asociadas a un email
 func FetchPetList(email string) ([]Pet, error) {
-	url := "https://www.piimtag.com/MascotaList"
+	url := "http://127.0.0.1:8080/MascotaList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	requestBody, err := json.Marshal(map[string]string{"email": email})

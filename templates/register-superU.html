@@ -14,6 +14,7 @@
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
     <style>
         /* Estilos personalizados */
         body {
@@ -135,7 +136,7 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
                                 <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
- 			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="/superusuario-home">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
@@ -148,72 +149,133 @@
                                 </a>
 
                             </div>
-			 </li>
+                        </li>
                     </ul>
                 </nav>
 
                 <div class="container-fluid">
+                    <div id="alertContainer"></div>
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Registro de Usuario</h1>
+                        <h1 class="h3 mb-0 text-gray-800">Registros</h1>
                     </div>
 
                     <div class="row">
                         <div class="col-xl-12 col-lg-12">
                             <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Formulario de Registro</h6>
+                                </div>
                                 <div class="card-body">
-                                    <!-- Formulario de registro -->
+                                    <!-- Slider para seleccionar SuperUsuario o Veterinaria -->
+                                    <div class="form-group text-center">
+                                        <label for="userType" class="w-100 mb-3">Seleccione tipo de usuario:</label>
+                                        <div class="d-flex justify-content-center">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="userType"
+                                                    id="superUserOption" value="SuperUsuario" checked>
+                                                <label class="form-check-label"
+                                                    for="superUserOption">SuperUsuario</label>
+                                            </div>
+                                            <div class="form-check form-check-inline ml-4">
+                                                <input class="form-check-input" type="radio" name="userType"
+                                                    id="veterinariaOption" value="Veterinaria">
+                                                <label class="form-check-label"
+                                                    for="veterinariaOption">Veterinaria</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Formulario para SuperUsuario -->
                                     <form class="user" method="POST" action="/register-SuperUsuario"
-                                        id="registration-form">
+                                        id="superUsuarioForm" style="display: block;">
                                         <div class="form-group">
-                                            <input type="email" class="form-control form-control-user" id="email"
-                                                name="email" placeholder="Correo electrónico" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
-                                            <span id="email-status" class="status"></span>
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" id="nombre"
-                                                name="nombre" placeholder="Nombre completo" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" id="direccion"
-                                                name="direccion" placeholder="Dirección" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="tel" class="form-control form-control-user" id="telefono"
-                                                name="telefono" placeholder="Teléfono" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
-                                        </div>
-                                        <div class="form-group">
-                                            <select class="form-control form-control-user" id="userType" name="userType"
+                                            <input type="email" class="form-control form-control-user"
+                                                id="superUsuarioEmail" name="email" placeholder="Correo electrónico"
                                                 required style="font-size: 1.1rem; padding: 0.75rem;">
-                                                <option value="">Seleccionar tipo de usuario</option>
-                                                <option value="Veterinario">Veterinario</option>
-                                                <option value="SuperUsuario">SuperUsuario</option>
-                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="superUsuarioNombre" name="nombre" placeholder="Nombre completo"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="superUsuarioDireccion" name="direccion" placeholder="Dirección"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="tel" class="form-control form-control-user"
+                                                id="superUsuarioTelefono" name="telefono" placeholder="Teléfono"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="password"
-                                                    class="form-control form-control-user input-centrado" id="password"
-                                                    name="password" placeholder="Contraseña" required
-                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                                <input type="password" class="form-control form-control-user"
+                                                    id="superUsuarioPassword" name="password" placeholder="Contraseña"
+                                                    required style="font-size: 1.1rem; padding: 0.75rem;">
                                             </div>
                                             <div class="col-sm-6">
-                                                <input type="password"
-                                                    class="form-control form-control-user input-centrado"
-                                                    id="repeatPassword" placeholder="Repetir contraseña" required
+                                                <input type="password" class="form-control form-control-user"
+                                                    id="superUsuarioRepeatPassword" name="repeatPassword"
+                                                    placeholder="Repetir contraseña" required
                                                     style="font-size: 1.1rem; padding: 0.75rem;">
                                             </div>
                                         </div>
-                                        <div id="password-error" class="error">Las contraseñas no coinciden.</div>
+                                        <div id="superUsuario-password-error" class="error" style="display:none;">Las
+                                            contraseñas no coinciden.</div>
                                         <button type="submit" class="btn btn-primary btn-user btn-block"
-                                            id="register-button" disabled style="font-size: 1.1rem; padding: 0.75rem;">
-                                            Registrar cuenta
-                                        </button>
-                                        <a href="/superusuario-home" class="btn btn-danger btn-user btn-block mt-3"
-                                            style="font-size: 1.1rem; padding: 0.75rem;">Regresar</a>
+                                            id="superUsuario-register-button" disabled
+                                            style="font-size: 1.1rem; padding: 0.75rem;">Registrar cuenta</button>
+                                    </form>
+
+                                    <!-- Formulario para Veterinaria -->
+                                    <form class="user" method="POST" action="/veterinarias/register"
+                                        id="veterinariaForm" style="display: none;">
+                                        <div class="form-group">
+                                            <input type="email" class="form-control form-control-user"
+                                                id="veterinariaEmail" name="email" placeholder="Correo electrónico"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="veterinariaNombre" name="nombre" placeholder="Nombre" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="veterinariaEncargado" name="encargado"
+                                                placeholder="Nombre del Encargado" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="veterinariaDireccion" name="direccion" placeholder="Dirección"
+                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="tel" class="form-control form-control-user"
+                                                id="veterinariaTelefono" name="telefono"
+                                                placeholder="Teléfono (10 dígitos)" required pattern="^\d{10}$"
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="password" class="form-control form-control-user"
+                                                    id="veterinariaPassword" name="password" placeholder="Contraseña"
+                                                    required style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input type="password" class="form-control form-control-user"
+                                                    id="veterinariaRepeatPassword" name="repeatPassword"
+                                                    placeholder="Repetir contraseña" required
+                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                        </div>
+                                        <div id="veterinaria-password-error" class="error" style="display:none;">Las
+                                            contraseñas no coinciden.</div>
+                                        <button type="submit" class="btn btn-primary btn-user btn-block"
+                                            id="veterinaria-register-button" disabled
+                                            style="font-size: 1.1rem; padding: 0.75rem;">Registrar cuenta</button>
                                     </form>
                                 </div>
                             </div>
@@ -247,7 +309,8 @@
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body">Selecciona "Cerrar sesión" a continuación si estás listo para cerrar tu sesión
+                <div class="modal-body">Selecciona "Cerrar sesión" a continuación si estás listo para cerrar tu
+                    sesión
                     actual.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
@@ -263,41 +326,98 @@
     <script src="js/sb-admin-2.min.js"></script>
 
     <script>
-        function validateForm() {
-            const emailAvailable = !$('#email-status').hasClass('unavailable');
-            const passwordsMatch = $('#password').val() === $('#repeatPassword').val();
-            const allFieldsFilled = $('#registration-form input, #userType').toArray().every(input => input.value);
+        // Función para validar el formulario de SuperUsuario
+        function validateSuperUsuarioForm() {
+            console.log('Validando formulario de SuperUsuario');
 
-            $('#register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+            const emailAvailable = !$('#superUsuarioEmail').hasClass('unavailable'); // Verificar disponibilidad del correo
+            const passwordsMatch = $('#superUsuarioPassword').val() === $('#superUsuarioRepeatPassword').val(); // Validar si las contraseñas coinciden
+            const allFieldsFilled = $('#superUsuarioForm input').toArray().every(input => $(input).val()); // Verificar si todos los campos están llenos
+
+            console.log(`Correo disponible: ${emailAvailable}`);
+            console.log(`Contraseñas coinciden: ${passwordsMatch}`);
+            console.log(`Todos los campos llenos: ${allFieldsFilled}`);
+
+            // Habilitar o deshabilitar el botón de registro según la validación
+            $('#superUsuario-register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
         }
 
-	function logout() {
-	    fetch('/logout', {
-	        method: 'GET', // Método para cerrar sesión
-	    })
-	    .then(response => {
-	        if (response.ok) {
-	            // Si el cierre de sesión fue exitoso, redirigir a la página de login
-	            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
-	        } else {
-	            // Manejar el error, si es necesario
-	            alert('Error al cerrar sesión. Intenta nuevamente.');
-	        }
-	    })
-	    .catch(error => {
-	        console.error('Error:', error);
-	        alert('Error de red. Intenta nuevamente.');
-	    });
-	}
+        // Función para validar el formulario de Veterinaria
+        function validateVeterinariaForm() {
+            console.log('Validando formulario de Veterinaria');
 
+            const emailAvailable = !$('#veterinariaEmail').hasClass('unavailable'); // Verificar disponibilidad del correo
+            const passwordsMatch = $('#veterinariaPassword').val() === $('#veterinariaRepeatPassword').val(); // Validar si las contraseñas coinciden
+            const allFieldsFilled = $('#veterinariaForm input').toArray().every(input => $(input).val()); // Verificar si todos los campos están llenos
+
+            console.log(`Correo disponible: ${emailAvailable}`);
+            console.log(`Contraseñas coinciden: ${passwordsMatch}`);
+            console.log(`Todos los campos llenos: ${allFieldsFilled}`);
+
+            // Habilitar o deshabilitar el botón de registro según la validación
+            $('#veterinaria-register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const Container = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
 
         $(document).ready(function () {
-            // Agregar y quitar clase de enfoque en todos los campos de entrada
-            $('#registration-form input').on('focus', function () {
+            // Agregar y quitar clase de enfoque en los campos de entrada
+            $('#superUsuarioForm input, #veterinariaForm input').on('focus', function () {
                 $(this).addClass('input-focus');
             }).on('blur', function () {
                 $(this).removeClass('input-focus');
-                // Validar si el campo está lleno
+                // Verificar si el campo está lleno
                 if ($(this).val()) {
                     $(this).removeClass('input-invalid').addClass('input-valid'); // Borde verde si está lleno
                 } else {
@@ -305,56 +425,155 @@
                 }
             });
 
-            // Verificación del correo electrónico
-            $('#email').on('blur', function () {
+            // Verificación del correo electrónico para SuperUsuario
+            $('#superUsuarioEmail').on('blur', function () {
                 const email = $(this).val();
-                if (email) {
-                    $.get(`/verificar_email?email=${email}`, function (data) {
+                console.log(`Email ingresado en SuperUsuario: ${email}`);
+                if (email && $('#superUsuarioForm').is(':visible')) {
+                    $.get(`/verificaciones/email?email=${email}`, function (data) {
                         if (data.exists) {
-                            $('#email-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
-                            $('#email').removeClass('input-valid').addClass('input-invalid'); // Borde rojo
+                            $('#superUsuarioEmail').addClass('input-invalid').removeClass('input-valid');
+                            $('#superUsuarioEmail-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
                         } else {
-                            $('#email-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
-                            $('#email').removeClass('input-invalid').addClass('input-valid'); // Borde verde
+                            $('#superUsuarioEmail').addClass('input-valid').removeClass('input-invalid');
+                            $('#superUsuarioEmail-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
                         }
-                        validateForm();
+                        // Ejecutar validación del formulario de SuperUsuario
+                        validateSuperUsuarioForm();
                     });
                 }
             });
 
-            // Validación de contraseñas
-            $('#password, #repeatPassword').on('input', function () {
-                const password = $('#password').val();
-                const repeatPassword = $('#repeatPassword').val();
-                if (password !== repeatPassword) {
-                    $('#password-error').show();
-                } else {
-                    $('#password-error').hide();
+            // Verificación del correo electrónico para Veterinaria
+            $('#veterinariaEmail').on('blur', function () {
+                const email = $(this).val();
+                console.log(`Email ingresado en Veterinaria: ${email}`);
+                if (email && $('#veterinariaForm').is(':visible')) {
+                    $.get(`/verificaciones/emailVet?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#veterinariaEmail').addClass('input-invalid').removeClass('input-valid');
+                            $('#veterinariaEmail-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
+                        } else {
+                            $('#veterinariaEmail').addClass('input-valid').removeClass('input-invalid');
+                            $('#veterinariaEmail-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
+                        }
+                        // Ejecutar validación del formulario de Veterinaria
+                        validateVeterinariaForm();
+                    });
                 }
-                validateForm();
+            });
+
+            // Validación de contraseñas para SuperUsuario y Veterinaria
+            $('#superUsuarioPassword, #superUsuarioRepeatPassword').on('input', function () {
+                const password = $('#superUsuarioPassword').val();
+                const repeatPassword = $('#superUsuarioRepeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#superUsuario-password-error').show();
+                } else {
+                    $('#superUsuario-password-error').hide();
+                }
+
+                // Validar solo el formulario visible
+                if ($('#superUsuarioForm').is(':visible')) {
+                    validateSuperUsuarioForm(); // Revalidar formulario de SuperUsuario
+                } else if ($('#veterinariaForm').is(':visible')) {
+                    validateVeterinariaForm(); // Revalidar formulario de Veterinaria
+                }
+            });
+
+            // Validación de contraseñas para Veterinaria
+            $('#veterinariaPassword, #veterinariaRepeatPassword').on('input', function () {
+                const password = $('#veterinariaPassword').val();
+                const repeatPassword = $('#veterinariaRepeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#veterinaria-password-error').show();
+                } else {
+                    $('#veterinaria-password-error').hide();
+                }
+
+                // Validar solo el formulario visible
+                if ($('#superUsuarioForm').is(':visible')) {
+                    validateSuperUsuarioForm(); // Revalidar formulario de SuperUsuario
+                } else if ($('#veterinariaForm').is(':visible')) {
+                    validateVeterinariaForm(); // Revalidar formulario de Veterinaria
+                }
+            });
+
+            // Mostrar y ocultar los formularios dependiendo del tipo de usuario seleccionado
+            $('input[name="userType"]').on('change', function () {
+                const userType = $(this).val();  // Obtiene el valor seleccionado del radio button
+
+                console.log(`Tipo de usuario seleccionado: ${userType}`);
+
+                if (userType === 'SuperUsuario') {
+                    $('#superUsuarioForm').show();  // Muestra el formulario de SuperUsuario
+                    $('#veterinariaForm').hide();   // Oculta el formulario de Veterinaria
+                    validateSuperUsuarioForm(); // Ejecutar validación solo para el formulario de SuperUsuario
+                } else if (userType === 'Veterinaria') {
+                    $('#veterinariaForm').show();   // Muestra el formulario de Veterinaria
+                    $('#superUsuarioForm').hide();  // Oculta el formulario de SuperUsuario
+                    validateVeterinariaForm(); // Ejecutar validación solo para el formulario de Veterinaria
+                } else {
+                    console.log("No se seleccionó un tipo de usuario válido");
+                }
+            });
+
+            // Verifica si se está seleccionando un tipo de usuario y muestra el formulario correspondiente al cargar la página
+            const initialUserType = $('input[name="userType"]:checked').val(); // Obtiene el valor del radio button seleccionado inicialmente
+            console.log(`Tipo de usuario inicial seleccionado: ${initialUserType}`);
+
+            if (initialUserType === 'SuperUsuario') {
+                $('#superUsuarioForm').show();
+                $('#veterinariaForm').hide();
+                validateSuperUsuarioForm(); // Ejecutar validación solo para el formulario de SuperUsuario
+            } else if (initialUserType === 'Veterinaria') {
+                $('#veterinariaForm').show();
+                $('#superUsuarioForm').hide();
+                validateVeterinariaForm(); // Ejecutar validación solo para el formulario de Veterinaria
+            } else {
+                console.log("No se ha seleccionado un tipo de usuario inicial válido");
+            }
+
+            // Enviar el formulario (POST) al hacer clic en el botón de registro
+            $('#superUsuarioForm, #veterinariaForm').on('submit', function (e) {
+                e.preventDefault(); // Evitar el envío tradicional del formulario
+
+                const form = $(this);
+                const actionUrl = form.attr('action');
+
+                // Recopilar los datos del formulario
+                const formData = {
+                    nombre: $('#veterinariaNombre').val(), // Asumiendo que el ID de este campo es correcto
+                    direccion: $('#veterinariaDireccion').val(),
+                    telefono: $('#veterinariaTelefono').val(),
+                    encargado: $('#veterinariaEncargado').val(),
+                    email: $('#veterinariaEmail').val(),
+                    password: $('#veterinariaPassword').val()
+                };
+
+                // Enviar los datos al backend como JSON usando AJAX
+                $.ajax({
+                    url: actionUrl,
+                    type: 'POST',
+                    contentType: 'application/json',  // Establece el tipo de contenido como JSON
+                    data: JSON.stringify(formData),  // Convierte los datos a JSON
+                    success: function (response) {
+                        showAlert('¡Cuenta creada con éxito!', 'success');
+                        // Redirigir siempre a la página de inicio del SuperUsuario
+                        window.location.href = '/superusuario-home';
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Ocurrió un error al crear la cuenta.';
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMessage = xhr.responseJSON.error; // Mostrar el mensaje de error del servidor
+                        }
+                        showAlert(errorMessage, 'danger'); // Mostrar el mensaje de error al usuario
+                    }
+                });
             });
         });
-
-        $('#registration-form').on('submit', function (e) {
-            e.preventDefault(); // Evita el envío estándar del formulario
-
-            $.post($(this).attr('action'), $(this).serialize())
-                .done(function (response) {
-                    alert('¡Cuenta creada con éxito!'); // Mensaje de éxito
-                    // Opcionalmente, redirigir a otra página
-                    window.location.href = '/superusuario-home';
-                })
-                .fail(function (xhr) {
-                    // Puedes personalizar el mensaje de error basado en la respuesta
-                    let errorMessage = 'Ocurrió un error al crear la cuenta.';
-                    if (xhr.responseJSON && xhr.responseJSON.error) {
-                        errorMessage = xhr.responseJSON.error; // Mensaje de error del servidor
-                    }
-                    alert(errorMessage); // Mensaje de error
-                });
-        });
-
     </script>
+
 </body>
 
 </html>

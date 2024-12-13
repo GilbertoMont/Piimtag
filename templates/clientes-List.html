@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>NFC Tag System - Veterinaria</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        .icono-grande {
+            font-size: 50px;
+            /* Cambia el tamaño a lo que necesites */
+        }
+
+        /* Estilos con !important para asegurarse que se apliquen */
+        .bg-green-important {
+            background-color: #d1fae5 !important;
+        }
+
+        .text-green-important {
+            color: #4caf50 !important;
+        }
+
+        .border-green-important {
+            border-color: #4caf50 !important;
+        }
+
+
+        .bg-red-important {
+            background-color: #fee2e2 !important;
+        }
+
+        .text-red-important {
+            color: #ef4444 !important;
+        }
+
+        .border-red-important {
+            border-color: #ef4444 !important;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope fa-4x"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
+                        <a class="collapse-item" href="/register-Veterinario">Lista Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/clientes-list">Lista de Clientes</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+
+
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Vet-home">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+
+                    <!-- Card para mostrar clientes -->
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Clientes</h6>
+                                </div>
+                                <div class="card-body">
+                                    <form id="newClientForm" method="POST" action="/accesos/register"
+                                        style="margin-bottom: 1rem;">
+                                        <div class="input-group">
+                                            <input type="email" class="form-control" id="clientEmail" name="cliente"
+                                                placeholder="Ingresa el correo del Cliente" required>
+                                            <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-primary" type="submit" id="submitButton"
+                                                    disabled>Registrar</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <table id="clientesTable" class="display">
+                                        <thead>
+                                            <tr>
+                                                <th>Nombre</th>
+                                                <th>Email</th>
+                                                <th>Fecha</th>
+                                                <th>Autorización</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Las filas serán agregadas dinámicamente aquí -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery (necesario para DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+    <script>
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            // Definir el campo de email y el botón de submit
+            const emailInput = $('#clientEmail');
+            const submitButton = $('#submitButton');
+
+            // Función para habilitar el botón de submit
+            function toggleSubmitButton() {
+                if (emailInput.val().trim() !== "") {
+                    submitButton.prop('disabled', false); // Habilitar el botón
+                } else {
+                    submitButton.prop('disabled', true); // Deshabilitar el botón
+                }
+            }
+
+            // Ejecutar la validación cuando el usuario escriba en el campo de email
+            emailInput.on('input', function () {
+                toggleSubmitButton(); // Verificar si el campo no está vacío
+            });
+
+            // Validar el botón de submit al cargar la página
+            toggleSubmitButton();
+
+            // Enviar el formulario utilizando AJAX
+            $('#newClientForm').on('submit', function (e) {
+                e.preventDefault(); // Prevenir el comportamiento predeterminado (enviar el formulario)
+                console.log("Formulario enviado"); // Verificar en consola si se está ejecutando
+
+                // Obtener los datos del formulario
+                const formData = $(this).serialize();
+                console.log("Datos del formulario:", formData); // Verificar los datos que se están enviando
+
+                // Realizar la solicitud AJAX
+                $.ajax({
+                    url: $(this).attr('action'), // URL de la acción del formulario
+                    method: 'POST', // Método POST
+                    data: formData, // Datos serializados
+                    success: function (response) {
+                        // Mostrar alerta de éxito utilizando showAlert
+                        showAlert('Cliente registrado con éxito.', 'success');
+                        console.log(response); // Ver la respuesta del servidor en consola
+                    },
+                    error: function (xhr, status, error) {
+                        // En caso de error, se maneja de la siguiente manera
+                        let errorMessage = 'Ocurrió un error al registrar el cliente.';
+
+                        // Verificar si el servidor ha enviado un mensaje de error
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMessage = xhr.responseJSON.error; // Mostrar el error enviado por el servidor
+                        } else {
+                            console.log("Detalles del error:", xhr.responseText); // Ver más detalles del error en consola
+                        }
+
+                        // Mostrar el mensaje de error al usuario utilizando showAlert
+                        showAlert(errorMessage, 'danger');
+
+                        // Mostrar detalles del error en la consola para depuración
+                        console.log('Error de la solicitud:', errorMessage);
+                        console.log('Detalles del error:', xhr.responseText);
+                    }
+                });
+            });
+
+            var table = $('#clientesTable').DataTable({
+                language: {
+                    "sEmptyTable": "No hay datos disponibles en la tabla",
+                    "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                    "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                    "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                    "sLengthMenu": "Mostrar _MENU_ entradas",
+                    "sLoadingRecords": "Cargando...",
+                    "sProcessing": "Procesando...",
+                    "sSearch": "Buscar:",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                }
+            });  // Inicializamos DataTable fuera de la llamada AJAX
+
+            $.ajax({
+                url: '/accesos/obtain',  // URL para obtener los accesos
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                    Limit: 0  // Sin límite
+                }),
+                success: function (response) {
+                    console.log("Respuesta del servidor:", response);  // Depuración para verificar la respuesta
+
+                    const accesos = response.accesos;  // Asumimos que la respuesta es un array de accesos
+                    console.log("Accesos:", accesos);  // Verificar que el array de accesos se recibe correctamente
+
+                    // Limpiar la tabla antes de agregar nuevos accesos
+                    $('#clientesTable tbody').empty();  // Limpiar las filas de la tabla
+
+                    if (accesos && accesos.length > 0) {
+                        // Iterar sobre los accesos
+                        accesos.forEach(function (acceso) {
+                            console.log("Acceso:", acceso);  // Depuración para ver cada acceso
+
+                            // Convertir la fecha en el formato "dd-mm-aaaa"
+                            const fecha = new Date(acceso.Fecha);
+                            const day = String(fecha.getDate()).padStart(2, '0');
+                            const month = String(fecha.getMonth() + 1).padStart(2, '0');
+                            const year = fecha.getFullYear();
+                            const formattedDate = `${day}-${month}-${year}`;
+
+                            // Cambiar el valor de Autorizacion: true -> "Autorizado", false -> "Pendiente"
+                            const autorizacion = acceso.Autorizacion ? "Autorizado" : "Pendiente";
+
+                            // Definir las clases de fondo para el tr (fila) basadas en el estado de Autorizacion
+                            let trClass = '';
+                            let badgeClass = '';
+                            let badgeText = '';
+                            if (acceso.Autorizacion) {
+                                // Si está autorizado, usamos verde
+                                trClass = 'bg-green-important text-green-important';
+                                badgeClass = 'bg-green-important text-green-important border-green-important';
+                                badgeText = 'Autorizado';
+                            } else {
+                                // Si no está autorizado, usamos rojo
+                                trClass = 'bg-red-important text-red-important';
+                                badgeClass = 'bg-red-important text-red-important border-red-important';
+                                badgeText = 'Pendiente';
+                            }
+
+                            // Hacer el fetch para obtener el nombre del cliente
+                            fetch('/clientes/obtainName', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    email: acceso.Cliente  // Enviar el correo del cliente como email
+                                })
+                            })
+                                .then(response => response.json())  // Convertir la respuesta a JSON
+                                .then(data => {
+                                    // Si el fetch es exitoso, obtenemos el nombre del cliente
+                                    const clienteNombre = data.nombre || acceso.Cliente; // Si no se obtiene nombre, usar el correo
+
+                                    // Crear la fila con las clases y estilos de acuerdo al status
+                                    const citaRow = `
+                            <tr class="border ${trClass}">
+                                <td class="px-4 py-2">${clienteNombre}</td> <!-- Nombre del cliente -->
+                                <td class="px-4 py-2">${acceso.Cliente}</td> <!-- Correo del cliente -->
+                                <td class="px-4 py-2">${formattedDate}</td> <!-- Fecha -->
+                                <td class="px-4 py-2">
+                                    <span class="inline-block py-1 px-3 rounded-full text-sm font-semibold ${badgeClass}">
+                                        ${badgeText}
+                                    </span>
+                                </td> <!-- Estado (Autorizado/Pendiente) -->
+                            </tr>
+                        `;
+
+                                    // Agregar la fila al cuerpo de la tabla usando append
+                                    $('#clientesTable tbody').append(citaRow);
+                                })
+                                .catch(error => {
+                                    console.error('Error al obtener el nombre del cliente:', error);
+                                    // En caso de error, añadir los datos con el correo
+                                    const citaRow = `
+                            <tr class="border ${trClass}">
+                                <td class="px-4 py-2">${acceso.Cliente}</td> <!-- Correo del cliente -->
+                                <td class="px-4 py-2">${acceso.Cliente}</td> <!-- Correo del cliente -->
+                                <td class="px-4 py-2">${formattedDate}</td> <!-- Fecha -->
+                                <td class="px-4 py-2">
+                                    <span class="inline-block py-1 px-3 rounded-full text-sm font-semibold ${badgeClass}">
+                                        ${badgeText}
+                                    </span>
+                                </td> <!-- Estado (Autorizado/Pendiente) -->
+                            </tr>
+                        `;
+                                    $('#clientesTable tbody').append(citaRow);
+                                });
+                        });
+                    } else {
+                        // Si no hay accesos, agregar una fila indicando que no hay datos
+                        const noDataRow = `
+                <tr>
+                    <td colspan="4" class="text-center py-2">No hay datos disponibles</td>
+                </tr>
+            `;
+                        $('#clientesTable tbody').append(noDataRow);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error al obtener los accesos:', error);
+                    // En caso de error, mostrar mensaje de error en la tabla
+                    const errorRow = `
+            <tr>
+                <td colspan="4" class="text-center py-2">Hubo un error al obtener los accesos</td>
+            </tr>
+        `;
+                    $('#clientesTable tbody').append(errorRow);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

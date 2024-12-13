@@ -16,6 +16,7 @@
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/body.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
@@ -263,6 +264,7 @@
                 <!-- End of Topbar -->
 
                 <div class="container-fluid">
+                    <div id="alertContainer"></div>
                     <h1 class="h3 mb-4 text-gray-800">Detalles de la Mascota</h1>
 
                     <div class="card shadow mb-4">
@@ -509,7 +511,7 @@
 
                 const mascotaId = '{{ .mascota.UID }}';
 
-                fetch(`https://www.piimtag.com/mascotas/actualizar/${mascotaId}`, {
+                fetch(`/mascotas/actualizar/${mascotaId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -566,7 +568,7 @@
 
             function loadImages() {
                 const uid = '{{ .mascota.UID }}'; // Asegúrate de que esto sea correcto
-                fetch(`https://www.piimtag.com/images/${uid}`)
+                fetch(`/images/${uid}`)
                     .then(response => response.json())
                     .then(data => {
                         const carouselInner = document.getElementById(`carousel-inner-${uid}`);
@@ -599,25 +601,58 @@
                 loadImages(); // Cargar imágenes al iniciar la página
             });
 	
-	    function logout() {
-		    fetch('/logout', {
-		        method: 'GET', // Método para cerrar sesión
-		    })
-		    .then(response => {
-		        if (response.ok) {
-		            // Si el cierre de sesión fue exitoso, redirigir a la página de login
-		            window.location.href = '/login'; // Cambia esto a la ruta de tu página de login
-		        } else {
-		            // Manejar el error, si es necesario
-		            alert('Error al cerrar sesión. Intenta nuevamente.');
-		        }
-		    })
-		    .catch(error => {
-		        console.error('Error:', error);
-		        alert('Error de red. Intenta nuevamente.');
-		    });
-		}
+	    // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
 
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
         </script>
 </body>
 

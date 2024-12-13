@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>NFC Tag System</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.25rem;
+            /* 20px */
+            line-height: 1.5;
+        }
+
+        h5 {
+            font-size: 1.5625rem;
+            /* 25px */
+            margin-bottom: 0.625rem;
+            /* 10px */
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .form-check {
+            margin-bottom: 0.9375rem;
+            /* 15px */
+        }
+
+        .pet-thumbnail {
+            width: 8.125rem;
+            /* 130px */
+            height: 8.125rem;
+            /* 130px */
+            object-fit: cover;
+            border-radius: 0.625rem;
+            /* 10px */
+        }
+
+        .user-info,
+        .pet-info,
+        .consent-info {
+            background-color: #f8f9fc;
+            padding: 1.25rem;
+            /* 20px */
+            border-radius: 0.625rem;
+            /* 10px */
+            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1);
+            /* 0 4px 10px */
+            margin-bottom: 1.25rem;
+            /* 20px */
+        }
+
+        .user-info strong {
+            color: salmon;
+        }
+
+        .pet-info p {
+            color: salmon;
+        }
+
+        .switch {
+            margin-right: 0.625rem;
+            /* 10px */
+            position: relative;
+            display: inline-block;
+            width: 2.125rem;
+            /* 34px */
+            height: 1.25rem;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 1.25rem;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 0.875rem;
+            /* 14px */
+            width: 0.875rem;
+            /* 14px */
+            left: 0.1875rem;
+            /* 3px */
+            bottom: 0.1875rem;
+            /* 3px */
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        /* Estilo para el estado checked */
+        .switch input:checked+.slider {
+            background-color: salmon;
+            /* Color del slider cuando está activado */
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem);
+            /* Mueve el círculo a la derecha */
+        }
+    </style>
+
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
+                        <a class="collapse-item" href="/register-Veterinario">Lista Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/Client-List">Lista de Clientes</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/home">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Bienvenido, {{ .usuario.Nombre }}</h1>
+                    </div>
+
+                    <!-- User Information Section -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="user-info">
+                                <h5>Información del Usuario</h5>
+                                <p><strong>Nombre:</strong> {{ .usuario.Nombre }}</p>
+                                <p><strong>Email:</strong> {{ .usuario.Email }}</p>
+                                <p><strong>Teléfono:</strong> {{ .usuario.Telefono }}</p>
+                                <p><strong>Dirección:</strong> {{ .usuario.Direccion }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pet Thumbnails Section -->
+                    <div class="pet-info">
+                        <h5>Mascotas ({{ len .pets }})</h5>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            {{ range .pets }}
+                            <div class="mr-3 text-center" id="pet-{{ .UID }}">
+                                <a href="/vet-pet-details?token={{ .UID }}">
+                                    <img src="" alt="{{ .Nombre }}" class="pet-thumbnail">
+                                </a>
+                                <p>{{ .Nombre }}</p>
+                            </div>
+                            {{ end }}
+                        </div>
+                    </div>
+
+                    <footer class="sticky-footer bg-white">
+                        <div class="container my-auto">
+                            <div class="copyright text-center my-auto">
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">¿Listo para salir?</h5>
+                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">Selecciona "Logout" si estás listo para cerrar tu sesión actual.</div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                        <a class="btn btn-primary" href="login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Obtener todas las mascotas
+                const petDivs = document.querySelectorAll('.mr-3.text-center');
+                console.log(`Se encontraron ${petDivs.length} divs de mascotas.`);  // Debug: muestra cuántos divs de mascotas se encontraron
+
+                petDivs.forEach((div, index) => {
+                    const uid = div.id.split('-')[1]; // Extraer el UID del id del div
+                    console.log(`Procesando mascota con UID: ${uid}`);  // Debug: muestra el UID de la mascota que se está procesando
+
+                    // Realizar el fetch para obtener la imagen
+                    fetch(`/images/${uid}`)
+                        .then(response => {
+                            console.log(`Respuesta del servidor para /images/${uid}:`, response);  // Debug: mostrar la respuesta del fetch
+                            if (!response.ok) {
+                                throw new Error(`Error al obtener la imagen para UID: ${uid}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log(`Datos recibidos para el UID ${uid}:`, data);  // Debug: muestra los datos recibidos
+
+                            if (data.files.length > 0) {
+                                console.log(`Imagen encontrada para el UID ${uid}: ${data.files[0]}`);  // Debug: muestra la URL de la imagen
+                                div.querySelector('img').src = data.files[0]; // Asignar la primera imagen
+                            } else {
+                                console.log(`No se encontraron imágenes para el UID ${uid}.`);  // Debug: si no se encuentran imágenes
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error en fetch para UID ' + uid + ':', error);  // Debug: muestra el error en caso de fallo en el fetch
+                        });
+                });
+            });
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+        </script>
+</body>
+
+</html>

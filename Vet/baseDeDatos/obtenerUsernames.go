@@ -20,3 +20,96 @@ func GetUsers(c *gin.Context) {
 
 	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
 }
+
+func GetUsersVet(c *gin.Context) {
+	var usuarios []models.Usuario // Cambiado a Usuario
+
+	// Consultar todos los usuarios de tipo Veterinario y SuperUsuario
+	if err := setup.DB.Where("usertype IN ?", []string{"Veterinario"}).Find(&usuarios).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+}
+
+func BuscarUsuarioHandler(c *gin.Context) {
+	var request models.BuscarMascotasRequest
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	var usuario models.Usuario
+	// Busca al usuario por su correo electrónico
+	if err := setup.DB.Where("email = ?", request.Email).First(&usuario).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+		return
+	}
+
+	// Crear una respuesta con solo el nombre del usuario
+	response := models.UsuarioResponse{
+		Nombre: usuario.Nombre,
+	}
+
+	c.JSON(http.StatusOK, response)
+}
+
+func BuscarPetNameHandler(c *gin.Context) {
+	var request models.BuscarMascotaNameRequest
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	var mascota models.Mascotas
+	// Busca al usuario por su correo electrónico
+	if err := setup.DB.Where("email = ? AND NombreM = ?", request.Email, request.NombreM).First(&mascota).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Mascota no encontrada"})
+		return
+	}
+
+	// Crear una respuesta con solo el nombre del usuario
+	response := models.UidRequest{
+		Uid: mascota.UID,
+	}
+
+	c.JSON(http.StatusOK, response)
+}
+
+func BuscarVetNameHandler(c *gin.Context) {
+	var request struct {
+		UIDVets string `json:"UIDVets" binding:"required"` // UIDVets es obligatorio
+	}
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	var Veterinaria models.Veterinarias
+	// Busca al usuario por su correo electrónico
+	if err := setup.DB.Where("UIDVets = ? ", request.UIDVets).First(&Veterinaria).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Mascota no encontrada"})
+		return
+	}
+
+	// Crear una respuesta con solo el nombre del usuario
+	response := models.NameResponse{
+		Nombre: Veterinaria.Nombre,
+	}
+
+	c.JSON(http.StatusOK, response)
+}
+
+func BuscarEmailMascota(uid string) (string, error) {
+	var mascota models.Mascotas
+
+	// Buscar la mascota por UID
+	if err := setup.DB.Where("UID = ?", uid).First(&mascota).Error; err != nil {
+		// Retorna error si no se encuentra o hay algún problema
+		return "", err
+	}
+
+	// Retorna el email de la mascota encontrado
+	return mascota.Email, nil
+}

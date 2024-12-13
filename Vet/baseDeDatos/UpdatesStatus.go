@@ -4,10 +4,12 @@ import (
 	mo "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 )
 
 // UpdateAssignedStatus actualiza el campo Asignado de un Tag específico por UID.
@@ -31,10 +33,18 @@ func UpdateAssignedStatus(c *gin.Context) {
 		return
 	}
 
-	// Actualizar el campo Asignado y FechaAsignacion
+	// Actualizar el campo Asignado
 	tag.Asignado = input.Asignado
-	currentTime := time.Now()
-	tag.FechaAsignacion = &currentTime // Establecer la fecha actual
+
+	// Establecer FechaAsignacion según el valor de Asignado
+	if input.Asignado {
+		// Si Asignado es true, se establece la fecha actual
+		currentTime := time.Now()
+		tag.FechaAsignacion = &currentTime
+	} else {
+		// Si Asignado es false, se establece FechaAsignacion a nil (null)
+		tag.FechaAsignacion = nil
+	}
 
 	// Guardar los cambios en la base de datos
 	if err := setup.DB.Save(&tag).Error; err != nil {
@@ -74,4 +84,131 @@ func UpdateUserStatus(c *gin.Context) {
 
 	// Responder con un mensaje de éxito
 	c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente"})
+}
+
+func UpdateAccountStatus(c *gin.Context) {
+	var input struct {
+		Email  string `json:"email" binding:"required"`
+		Status bool   `json:"status"`
+	}
+
+	// Leer el cuerpo de la solicitud
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Imprimir el email para depuración
+	fmt.Println("Email a buscar:", input.Email)
+
+	// Comienza la búsqueda y actualización de estado anidada
+	if err := updateStatusInTable(&mo.Usuario{}, input.Email, input.Status); err != nil {
+		// Si hay un error en la tabla Usuarios
+		if err.Error() == "not found" {
+			// Si no se encuentra en Usuarios, buscar en Veterinarios
+			if err := updateStatusInTable(&mo.Veterinarios{}, input.Email, input.Status); err != nil {
+				// Si no se encuentra en Veterinarios, buscar en Veterinarias
+				if err := updateStatusInTable(&mo.Veterinarias{}, input.Email, input.Status); err != nil {
+					// Si no se encuentra en ninguna tabla
+					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
+				} else {
+					// Éxito al actualizar en Veterinarias
+					c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarias"})
+				}
+			} else {
+				// Éxito al actualizar en Veterinarios
+				c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarios"})
+			}
+		} else {
+			// Error en la tabla Usuarios
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado en Usuarios"})
+		}
+	} else {
+		// Éxito al actualizar en Usuarios
+		c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Usuarios"})
+	}
+}
+
+// Función para actualizar el estado en la tabla correspondiente
+func updateStatusInTable(table interface{}, email string, status bool) error {
+	// Intenta actualizar el estado en la tabla
+	if err := setup.DB.Model(table).
+		Where("email = ?", email).
+		Update("Status", status).Error; err != nil {
+		// Si no se encuentra el registro, retorna "not found"
+		if err.Error() == "record not found" {
+			return fmt.Errorf("not found")
+		}
+		// Si ocurre otro error, se retorna el error
+		return err
+	}
+	// Si la actualización es exitosa, retorna nil (sin error)
+	return nil
+}
+
+func UpdatePassword(c *gin.Context) {
+	var input struct {
+		Email    string `json:"email" binding:"required"`
+		Password string `json:"password" binding:"required"`
+	}
+
+	// Leer el cuerpo de la solicitud
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Encriptar la nueva contraseña
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.Password), bcrypt.DefaultCost)
+	if err != nil {
+		log.Println("Error al encriptar la contraseña:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error interno del servidor"})
+		return
+	}
+
+	// Convertir el hashedPassword []byte a un string
+	hashedPasswordStr := string(hashedPassword)
+
+	// Comienza la búsqueda y actualización de la contraseña
+	if err := updatePasswordInTable(&mo.Usuario{}, input.Email, hashedPasswordStr); err != nil {
+		// Si no se encuentra en Usuarios, buscar en Veterinarios
+		if err.Error() == "not found" {
+			if err := updatePasswordInTable(&mo.Veterinarios{}, input.Email, hashedPasswordStr); err != nil {
+				// Si no se encuentra en Veterinarios, buscar en Veterinarias
+				if err := updatePasswordInTable(&mo.Veterinarias{}, input.Email, hashedPasswordStr); err != nil {
+					// Si no se encuentra en ninguna tabla
+					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
+				} else {
+					// Éxito al actualizar en Veterinarias
+					c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Veterinarias"})
+				}
+			} else {
+				// Éxito al actualizar en Veterinarios
+				c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Veterinarios"})
+			}
+		} else {
+			// Error en la tabla Usuarios
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar la contraseña en Usuarios"})
+		}
+	} else {
+		// Éxito al actualizar en Usuarios
+		c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Usuarios"})
+	}
+}
+
+// Función para actualizar la contraseña en la tabla correspondiente
+func updatePasswordInTable(table interface{}, email string, password string) error {
+	// Actualizamos la contraseña en la tabla
+	if err := setup.DB.Model(table).
+		Where("email = ?", email).
+		Update("Password", password).Error; err != nil {
+		// Si no se encuentra el registro, retorna "not found"
+		if err.Error() == "record not found" {
+			return fmt.Errorf("not found")
+		}
+		// Si ocurre otro error, se retorna el error
+		return err
+	}
+	// Si la actualización es exitosa, retorna nil (sin error)
+	return nil
 }

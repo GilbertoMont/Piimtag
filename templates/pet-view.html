@@ -18,14 +18,15 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
   integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
 
-<link rel="stylesheet" type="text/css" href="https://www.piimtag.com/assets-pets/css/vendor.css">
-<link rel="stylesheet" type="text/css" href="https://www.piimtag.com/assets-pets/style.css">
+<link rel="stylesheet" type="text/css" href="http://127.0.0.1:8080/assets-pets/css/vendor.css">
+<link rel="stylesheet" type="text/css" href="http://127.0.0.1:8080/assets-pets/style.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Montserrat:wght@300;400;500&display=swap"
   rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+<link href="http://127.0.0.1:8080/css/alerts.css" rel="stylesheet">
 
 <style>
   body {
@@ -140,6 +141,8 @@
 
 <body>
 
+  <!-- Contenedor para las alertas -->
+  <div id="alertContainer" class="position-fixed top-0 start-50 translate-middle-x z-index-1050"></div>
   <div class="preloader-wrapper">
     <div class="preloader">
     </div>
@@ -151,10 +154,10 @@
         <div class="col text-center">
           <div class="main-logo">
             <a href="index.html">
-	      <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo" class="img-fluid"
-                style="max-height: 130px;">
-              <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo" class="img-fluid"
-                style="width: auto; max-height: 130px;">
+              <img src="http://127.0.0.1:8080/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo"
+                class="img-fluid" style="max-height: 130px;">
+              <img src="http://127.0.0.1:8080/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo"
+                class="img-fluid" style="width: auto; max-height: 130px;">
             </a>
           </div>
         </div>
@@ -163,7 +166,7 @@
   </header>
 
   <section id="banner" class="py-2"
-    style="background: url('https://www.piimtag.com/assets-pets/images/background-img.png') no-repeat; background-size: cover; margin-top: 20px;">
+    style="background: url('http://127.0.0.1:8080/assets-pets/images/background-img.png') no-repeat; background-size: cover; margin-top: 20px;">
     <!-- Agregar margen superior -->
     <div class="container text-center">
       <div class="hero-content py-3 my-2">
@@ -433,12 +436,78 @@
             </div>
           </div>
         </div>
+
+        <!-- Modal para solicitar acceso al historial clínico -->
+        <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel"
+          aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="fileUploadModalLabel">Acceso al Historial Clínico</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"
+                  onclick="hideAccessModal()">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div id="requestAccessFormContainer" style="display:block; margin-bottom: .7rem;">
+                  <form id="accessRequestForm">
+                    <div class="form-group row align-items-center">
+                      <div class="col-md-8" style="padding-right: 0;">
+                        <input type="email" class="form-control" id="email" name="email"
+                          placeholder="Introduce tu correo electrónico" required style="height: 45px; font-size: 16px;">
+                      </div>
+                      <div class="col-md-4" style="padding-left: 0;">
+                        <button type="button" class="btn btn-primary w-100" onclick="requestAccess()"
+                          style="height: 45px; font-size: 16px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                          Solicitar Acceso
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+
+                <!-- Vista previa y habilitación del historial -->
+                <div id="enablePreviewFormContainer" style="display:block;">
+                  <form id="enablePreviewForm">
+                    <div class="form-group row align-items-center">
+                      <div class="col-md-8" style="padding-right: 0;">
+                        <input type="text" class="form-control" id="id" name="id"
+                          placeholder="Introduce el ID de acceso" required style="height: 45px; font-size: 16px;">
+                      </div>
+                      <div class="col-md-4" style="padding-left: 0;">
+                        <button type="button" class="btn btn-success w-100" onclick="enablePreview()"
+                          style="height: 45px; font-size: 16px; padding-left: 15px; padding-right: 15px;">Habilitar
+                          Vista Previa</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Contenedor de la vista previa -->
+                <div id="filePreviewContainer" style="display:none;">
+                  <button class="btn btn-danger" onclick="closePreview()">Cerrar Vista Previa</button>
+                  <h6>Vista Previa del Historial Clínico:</h6>
+                  <div id="filePreview"></div>
+                </div>
+
+                <!-- Lista de archivos subidos -->
+                <div id="uploadedFilesListContainer" style="display:none;">
+                  <h6>Archivos Subidos:</h6>
+                  <ul id="uploadedFilesList" class="list-group"></ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="product-info-tabs py-md-5"
-    style="background: url('https://www.piimtag.com/assets-pets/images/background-img.png') no-repeat;">
+    style="background: url('http://127.0.0.1:8080/assets-pets/images/background-img.png') no-repeat;">
     <div class="container">
       <div class="row">
         <div class="d-flex flex-column flex-md-row align-items-start gap-5">
@@ -491,8 +560,8 @@
               <p>{{ .condicion_medica }} <br /><br />*Para mayor información, consultar el historial
                 clínico.</p>
               <div class="d-flex flex-wrap pt-4">
-                <a href="https://www.veterinariadelbosque.com/mascota/docs/articulos/historia-clinica.pdf"
-                  target="_blank" class="btn btn-primary me-3 px-4 pt-3 pb-3">
+                <!-- Cambiar el enlace <a> por un botón <button> -->
+                <button class="btn btn-primary me-3 px-4 pt-3 pb-3" onclick="showAccessModal()">
                   <h5 class="m-0" style="color: #FFFFFF;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                       <path fill="currentColor"
@@ -500,7 +569,7 @@
                     </svg>
                     Historial Clínico
                   </h5>
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -515,8 +584,10 @@
       <div class="row mt-3">
         <div class="col-md-6 ">
           <p class="secondary-font">
-            <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo" width="30%" class="img-fluid">
-            <img src="https://www.piimtag.com/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo" width="30%" class="img-fluid">
+            <img src="http://127.0.0.1:8080/assets-pets/images/file_2024-10-30_19.45.36.png" alt="logo" width="30%"
+              class="img-fluid">
+            <img src="http://127.0.0.1:8080/assets-pets/images/file_2024-10-30_19.42.18.png" alt="logo" width="30%"
+              class="img-fluid">
           </p>
         </div>
         <div class="col-md-6 copyright text-md-end">
@@ -527,7 +598,7 @@
   </div>
 
   <!-- jQuery -->
-  <script src="https://www.piimtag.com/assets-pets/js/jquery-1.11.0.min.js"></script>
+  <script src="http://127.0.0.1:8080/assets-pets/js/jquery-1.11.0.min.js"></script>
   <!-- Swiper -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
   <!-- Bootstrap -->
@@ -535,91 +606,433 @@
     integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
     crossorigin="anonymous"></script>
   <!-- Plugins -->
-  <script src="https://www.piimtag.com/assets-pets/js/plugins.js"></script>
+  <script src="http://127.0.0.1:8080/assets-pets/js/plugins.js"></script>
   <!-- Custom Scripts -->
-  <script src="https://www.piimtag.com/assets-pets/js/script.js"></script>
+  <script src="http://127.0.0.1:8080/assets-pets/js/script.js"></script>
   <!-- Iconify -->
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 
   <script>
-    $(document).ready(function () {
-      const uid = "{{ .uid }}"; // UID de la mascota
-      const largeImage = $("#large-image"); // Imagen grande
-      const thumbnailsWrapper = $("#thumbnails-wrapper");
-
-      loadImages(uid);
-      // Llamar a la función de solicitud de ubicación después de que la página esté cargada
-      setTimeout(() => {
-            requestLocation(uid);
-        }, 1000); // Espera 1 segundo antes de solicitar la ubicación
-
-      function loadImages(uid) {
-        $.get(`https://www.piimtag.com/images/${uid}`)
-          .done(function (data) {
-            if (data.files.length > 0) {
-              // Asignar la primera imagen como imagen grande
-              largeImage.attr("src", data.files[0]);
-
-              // Cargar miniaturas
-              data.files.forEach((imgUrl) => {
-                const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
-                thumbnailsWrapper.append(thumbnail);
-              });
-            }
-          })
-          .fail(function (error) {
-            console.error('Error fetching images:', error);
-          });
-      }
-
-      function requestLocation(uid) {
-        if (confirm("¿Me ayudarias a encontrar a mi dueño compartiendo tu ubicacion?")) {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              function (position) {
-                const data = {
-                  uid: uid,
-                  latitud: position.coords.latitude,
-                  longitud: position.coords.longitude
-                };
-
-                fetch("https://www.piimtag.com/mascotas/ubicacion", {
-                  method: "PUT",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify(data)
-                })
-                  .then(response => {
-                    if (!response.ok) {
-                      throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                  })
-                  .then(data => {
-                    console.log('Location updated:', data);
-                  })
-                  .catch(error => {
-                    console.error('Error updating location:', error);
-                  });
-              },
-              function (error) {
-                console.error('Error getting location:', error);
-              }
-            );
+    // Función para cerrar sesión
+    function logout() {
+      fetch('/logout', {
+        method: 'GET', // Método para cerrar sesión
+      })
+        .then(response => {
+          if (response.ok) {
+            // Si el cierre de sesión fue exitoso, redirigir a la página de login
+            window.location.href = '/login'; // Cambia '/' a la ruta deseada
           } else {
-            console.error("Geolocation is not supported by this browser.");
+            // Si hubo un error, mostrar una alerta estilizada
+            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
           }
-        } else {
-          alert("Permiso de ubicación denegado. Algunas funciones pueden no estar disponibles.");
-        }
-      }
-    });
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          // Si hay un error de red, mostrar una alerta estilizada
+          showAlert('Error de red. Intenta nuevamente.', 'danger');
+        });
+    }
 
-    // Función para cambiar la imagen principal
+    function showAlert(message, type) {
+      const alertContainer = document.getElementById('alertContainer');
+
+      // Verificar que el tipo de alerta es válido (success, error, info, etc.)
+      const validTypes = ['success', 'danger', 'info', 'warning'];
+      if (!validTypes.includes(type)) {
+        console.error("Tipo de alerta no válido:", type);
+        return;
+      }
+
+      // Crear un div de alerta con las clases de Bootstrap
+      const alertDiv = document.createElement('div');
+      alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+      alertDiv.setAttribute('role', 'alert');
+
+      // Contenido de la alerta con el logo y el nombre de la app centrados
+      alertDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <img src="https://piimtag.com/assets-pets/images/logo 2.png" alt="Logo" class="alert-logo me-2" style="width: 30px; height: 30px;">
+            <div class="alert-text">
+                <strong>${message}</strong>
+            </div>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    `;
+
+      // Agregar la alerta al contenedor
+      alertContainer.appendChild(alertDiv);
+
+      // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+      setTimeout(() => {
+        alertDiv.classList.remove('show');
+        alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+      }, 5000);
+    }
+
+    // Cuando la página esté completamente cargada
+    window.onload = function () {
+      $(document).ready(function () {
+        // Pasamos las variables directamente a JavaScript desde Go
+        const uid = "{{ .uid }}"; // UID de la mascota
+        const nombreDueño = "{{ .nombre_usuario }}"; // Nombre del dueño
+        const nombreMascota = "{{ .nombre_mascota }}"; // Nombre de la mascota
+        const especieMascota = "{{ .especie_mascota }}"; // Especie de la mascota
+        const razaMascota = "{{ .raza_mascota }}"; // Raza de la mascota
+        const fotoMascotaURL = "{{ .rutaImagen }}"; // URL de la foto de la mascota
+        const email = "{{ .email }}"; // Email del dueño
+        const telefono = "{{ .telefono }}"; // Teléfono del dueño
+
+        loadImages(uid);
+
+        // Función para cargar las imágenes de la mascota
+        function loadImages(uid) {
+          $.get(`/images/${uid}`)
+            .done(function (data) {
+              if (data.files.length > 0) {
+                // Asignar la primera imagen como imagen grande
+                $("#large-image").attr("src", data.files[0]);
+
+                // Cargar miniaturas
+                data.files.forEach((imgUrl) => {
+                  const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
+                  $("#thumbnails-wrapper").append(thumbnail);
+                });
+              }
+            })
+            .fail(function (error) {
+              console.error('Error fetching images:', error);
+            });
+        }
+
+        // Llamar a la función de solicitud de ubicación
+        setTimeout(() => {
+          requestLocation(uid, nombreDueño, nombreMascota, especieMascota, razaMascota, fotoMascotaURL);
+        }, 2000); // Espera 1 segundo antes de solicitar la ubicación
+
+        // Función para solicitar la ubicación
+        function requestLocation(uid, nombreDueño, nombreMascota, especieMascota, razaMascota, fotoMascotaURL) {
+          let data = {
+            nombre_dueño: nombreDueño,
+            nombre_mascota: nombreMascota,
+            especie_mascota: especieMascota,
+            raza_mascota: razaMascota,
+            codigo_placa: uid, // Suponemos que el UID es el código de la placa
+            foto_mascota_url: fotoMascotaURL
+          };
+
+          // Confirmar si el usuario desea compartir su ubicación
+          if (confirm("¿Me ayudarías a encontrar a mi dueño compartiendo tu ubicación?")) {
+            console.log("Usuario aceptó compartir su ubicación.");
+            if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition(
+                function (position) {
+                  // Si la geolocalización fue exitosa, agregar latitud y longitud a los datos
+                  data.latitud = position.coords.latitude;
+                  data.longitud = position.coords.longitude;
+                  console.log(data.latitud);
+                  console.log(data.longitud);
+
+                  // Enviar los datos con la ubicación
+                  sendNotification(data);
+
+                  // Agregar el fetch para actualizar la ubicación en el servidor
+                  updateLocation(uid, data.latitud, data.longitud);
+                },
+                function (error) {
+                  console.error('Error al obtener la ubicación:', error);
+                  // Si el usuario deniega la ubicación, enviar solo los otros datos
+                  sendNotification(data);
+                }
+              );
+            } else {
+              console.error("La geolocalización no es soportada por este navegador.");
+              // Si la geolocalización no está disponible, enviar solo los datos
+              sendNotification(data);
+            }
+          } else {
+            console.log("Usuario no aceptó compartir su ubicación.");
+            // Si el usuario no quiere compartir su ubicación, enviar solo los otros datos
+            sendNotification(data);
+          }
+        }
+
+        // Función para hacer la solicitud PUT al endpoint del servidor
+        function updateLocation(uid, latitud, longitud) {
+          // Crear el objeto de datos que se enviará al servidor
+          let locationData = {
+            UID: uid,
+            Latitud: latitud,
+            Longitud: longitud
+          };
+
+          // Hacer la solicitud fetch al endpoint
+          fetch('/mascotas/ubicacion', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(locationData), // Convertir el objeto a JSON
+          })
+            .then(response => response.json())  // Asumimos que el backend devuelve una respuesta en formato JSON
+            .then(data => {
+              console.log('Ubicación actualizada:', data);
+            })
+            .catch(error => {
+              console.error('Error al actualizar la ubicación:', error);
+            });
+        }
+
+        // Función para enviar la notificación con los datos al servidor
+        function sendNotification(data) {
+          fetch("/send-notification", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+          })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('Error al enviar la notificación');
+              }
+              return response.json();
+            })
+            .then(responseData => {
+              console.log('Notificación enviada:', responseData);
+            })
+            .catch(error => {
+              console.error('Error enviando la notificación:', error);
+            });
+        }
+      });
+    };
+
+    // Función para cambiar la imagen principal al hacer clic en una miniatura
     function changeMainImage(imgUrl) {
       const largeImage = $("#large-image");
       largeImage.attr("src", imgUrl); // Cambiar la imagen grande
+    }
+
+    function requestAccess() {
+      const email = document.getElementById("email").value;
+      const UID = "{{ .uid }}";      // Aquí debes obtener el UID de la mascota de alguna manera
+      const nombre = "{{ .nombre_usuario }}"; // Aquí deberías obtener el nombre del propietario
+
+      // Validar que el campo de correo no esté vacío
+      if (!email) {
+        alert("Por favor, ingresa tu correo electrónico.");
+        return;
+      }
+
+      // Realizar la solicitud POST al backend
+      fetch('/solicitar-acceso', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          to: email,
+          nombre: nombre,
+          UID: UID
+        })
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.message) {
+            // Si la respuesta contiene un mensaje de éxito, mostrar el mensaje
+            showAlert(data.message, 'success');
+          } else if (data.error) {
+            // Si la respuesta contiene un error, mostrar el mensaje de error
+            showAlert(data.error, 'error');
+          } else {
+            // Si no hay mensaje o error, mostrar un mensaje genérico
+            showAlert('Hubo un problema al procesar tu solicitud. Inténtalo nuevamente.', 'error');
+          }
+        })
+        .catch(error => {
+          // Manejar errores de red
+          showAlert('Hubo un error de red. Inténtalo nuevamente.', 'error');
+          console.error('Error al realizar la solicitud:', error);
+        });
+    }
+
+    // Función para mostrar el modal
+    function showAccessModal() {
+      $('#fileUploadModal').modal('show');
+    }
+
+    function hideAccessModal() {
+      $('#fileUploadModal').modal('hide');
+    }
+
+    // Función para verificar el ID y mostrar los archivos
+    function enablePreview() {
+      const id = document.getElementById("id").value;
+
+      if (!id) {
+        showAlert("Por favor, ingresa el ID de acceso.", "warning");
+        return;
+      }
+
+      // Realizar la solicitud para verificar el token
+      fetch(`/verificar-token/${id}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.message) {
+            // Si la respuesta es positiva, cargamos los archivos de la mascota
+            showAlert("Token válido. Cargando archivos...", "success");
+
+            // Aquí se asume que el UID de la mascota está disponible en la respuesta
+            const uid = "{{ .uid }}"; // El UID debería ser parte de la respuesta de verificación
+
+            // Ocultar los formularios de ID y correo y mostrar los archivos
+            document.getElementById("requestAccessFormContainer").style.display = "none";
+            document.getElementById("enablePreviewFormContainer").style.display = "none";
+            document.getElementById("uploadedFilesListContainer").style.display = "block";  // Mostrar la lista de archivos
+
+            // Cargar los archivos subidos
+            loadUploadedFiles(uid);
+          } else if (data.error) {
+            showAlert(data.error, "danger");  // Si el token es inválido
+          }
+        })
+        .catch(error => {
+          console.error("Error al verificar el token:", error);
+          showAlert("Hubo un problema al verificar el ID de acceso.", "danger");
+        });
+    }
+
+    // Función para mostrar la vista previa de un archivo dado por su URL
+    function previewFile(fileUrl) {
+      console.log("URL del archivo a previsualizar:", fileUrl);
+
+      var previewContainer = document.getElementById('filePreviewContainer');
+      var previewElement = document.getElementById('filePreview');
+      var uploadedFilesListContainer = document.getElementById('uploadedFilesListContainer');
+
+      // Ocultar la lista de archivos y mostrar la vista previa
+      uploadedFilesListContainer.style.display = 'none';
+      previewContainer.style.display = 'block';  // Asegurarnos de que la vista previa se muestre
+
+      previewElement.innerHTML = '';  // Limpiar el contenido previo de la vista previa
+
+      var fileType = getFileType(fileUrl); // Obtener el tipo de archivo basado en la URL
+
+      if (fileType.startsWith('image/')) {
+        var img = document.createElement('img');
+        img.src = fileUrl;
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '700px';
+        previewElement.appendChild(img);
+      } else if (fileType === 'application/pdf') {
+        var iframe = document.createElement('iframe');
+        iframe.src = fileUrl;
+        iframe.style.width = '100%';
+        iframe.style.height = '700px';
+        iframe.style.border = 'none';
+        previewElement.appendChild(iframe);
+      } else if (fileType === 'text/plain') {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          var pre = document.createElement('pre');
+          pre.textContent = e.target.result;
+          previewElement.appendChild(pre);
+        };
+
+        fetch(fileUrl)
+          .then(response => response.text())
+          .then(text => {
+            reader.onload = function () {
+              var pre = document.createElement('pre');
+              pre.textContent = text;
+              previewElement.appendChild(pre);
+            };
+            reader.readAsText(text);
+          })
+          .catch(error => {
+            console.log("Error al cargar el archivo de texto:", error);
+            previewElement.innerHTML = "<p>No se pudo cargar el archivo de texto.</p>";
+          });
+      } else {
+        previewElement.innerHTML = '<p>No se puede previsualizar este tipo de archivo.</p>';
+      }
+    }
+
+    // Función para determinar el tipo de archivo basado en la URL
+    function getFileType(fileUrl) {
+      const extension = fileUrl.split('.').pop().toLowerCase();
+
+      if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(extension)) {
+        return 'image/' + extension;
+      } else if (extension === 'pdf') {
+        return 'application/pdf';
+      } else if (extension === 'txt') {
+        return 'text/plain';
+      } else {
+        return 'unknown';
+      }
+    }
+
+    function loadUploadedFiles(uid) {
+      console.log("Cargando archivos para la mascota con UID:", uid);
+
+      fetch(`/mascotas/historial/${uid}`)
+        .then(response => response.json())
+        .then(data => {
+          var uploadedFilesList = document.getElementById('uploadedFilesList');
+          uploadedFilesList.innerHTML = '';  // Limpiar la lista actual
+
+          if (data && data.fileUrls && data.fileUrls.length > 0) {
+            data.fileUrls.forEach(fileUrl => {
+              var listItem = document.createElement('li');
+              listItem.classList.add('list-group-item');
+              listItem.style.display = 'flex';
+              listItem.style.justifyContent = 'space-between';
+              listItem.style.alignItems = 'center';
+
+              // Extraer el nombre del archivo de la URL (por ejemplo, "historial1.pdf" de "https://example.com/files/historial1.pdf")
+              var fileName = fileUrl.split('/').pop();  // Tomamos la última parte de la URL como el nombre del archivo
+
+              // Crear el nombre del archivo
+              var fileNameElement = document.createElement('span');
+              fileNameElement.textContent = fileName || 'Nombre del archivo no disponible';  // Si no se puede extraer el nombre
+              fileNameElement.style.flex = 1;  // Permite que el nombre del archivo ocupe el espacio disponible
+
+              // Crear el botón de vista previa
+              var previewButton = document.createElement('button');
+              previewButton.classList.add('btn', 'btn-primary');
+              previewButton.textContent = 'Ver archivo';
+              previewButton.style.marginLeft = '10px';  // Espaciado entre el nombre del archivo y el botón
+              previewButton.style.height = '35px';  // Ajustar la altura del botón
+              previewButton.style.fontSize = '14px';  // Tamaño de la fuente del botón
+              previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
+              previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
+              previewButton.style.alignItems = 'center';  // Centrar verticalmente
+              previewButton.onclick = function () {
+                previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
+              };
+
+              // Añadir los elementos a la lista
+              listItem.appendChild(fileNameElement);
+              listItem.appendChild(previewButton);
+              uploadedFilesList.appendChild(listItem);
+            });
+          } else {
+            uploadedFilesList.innerHTML = '<li class="list-group-item">No hay archivos disponibles.</li>';
+          }
+        })
+        .catch(error => {
+          console.error('Error al cargar archivos:', error);
+        });
+    }
+
+    // Función para cerrar la vista previa y mostrar de nuevo los archivos
+    function closePreview() {
+      document.getElementById('filePreviewContainer').style.display = 'none';
+      document.getElementById('uploadedFilesListContainer').style.display = 'block';
     }
   </script>
 

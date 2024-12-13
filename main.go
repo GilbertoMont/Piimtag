@@ -2,16 +2,13 @@ package main
 
 import (
 	"fmt"
-	"io"
-	"log"
 	"net/http"
-	"os"
-	"path/filepath"
 
-	handlers "Vet-Unificado/Vet/Handlers"
+	ha "Vet-Unificado/Vet/Handlers"
 	setup "Vet-Unificado/Vet/Setup"
 	utils "Vet-Unificado/Vet/Utils"
 	bd "Vet-Unificado/Vet/baseDeDatos"
+	email "Vet-Unificado/Vet/emailServices"
 	bdf "Vet-Unificado/gin-vet-front/BaseDeDatos"
 	user "Vet-Unificado/gin-vet-front/Usuarios"
 	mas "Vet-Unificado/gin-vet-front/mascotas"
@@ -66,17 +63,28 @@ func main() {
 	// Rutas
 	router.GET("/", showLandingHome)
 	router.GET("/login", showLoginPage)
+	router.GET("/reset-password", showResetPasswordPage)
 	router.POST("/login", RedirectIfAuthenticated(), bdf.PerformLogin)
-	router.GET("/home", AuthRequired("Cliente", "Veterinario"), user.ShowUserAndPetList)
+	router.GET("/home", AuthRequired("Cliente"), user.ShowUserAndPetList)
+	router.GET("/Vet-home", AuthRequired("Veterinario", "Veterinaria"), showVetHomePage)
 	router.GET("/superusuario-home", AuthRequired("SuperUsuario"), showSuperUserHome)
 	router.GET("/register", showRegisterPage)
 	router.POST("/register", bdf.HandleRegister)
 	router.GET("/register-SuperUsuario", AuthRequired(), showSuperUserRegisterPage)
 	router.POST("/register-SuperUsuario", AuthRequired(), bdf.HandleSuperUserRegister)
+	router.GET("/register-Veterinario", AuthRequired(), showVetRegisterPage)
+	router.GET("/register-Date", AuthRequired(), showVetRegisterDate)
+	router.GET("/Date-List", AuthRequired(), showVetDateList)
+	router.GET("/Cliente-Date-List", AuthRequired(), showClientDateList)
+	router.GET("/Client-List", AuthRequired(), showVetClientList)
 	router.GET("/fetch-usernames", bdf.FetchUsernames)
+	router.GET("/cita-details-:id", bd.CitaDetalles)
 	//router.GET("/profile", user.ShowUserAndPetList)
 	router.GET("/user-list", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "users-list.html", nil)
+	})
+	router.GET("/Vets-list", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "vet-List.html", nil)
 	})
 
 	router.GET("/tag-list", showTagList)
@@ -84,6 +92,8 @@ func main() {
 	// Ruta para ver la vista de la mascota
 	router.GET("/api/v1/resource", mas.ShowPetView)
 	router.GET("/pet-details", mas.HandlePetDetails)
+	router.GET("/vet-pet-details", AuthRequired(), mas.HandleVetPetDetails)
+	router.GET("/vet-client-details", AuthRequired(), user.ShowClientDetails)
 	router.GET("/pet-edit", mas.HandleEditPet)
 	router.GET("/add-form-pet", showAddPetPage)
 	router.POST("/add-pet", bdf.HandleAddPet)
@@ -93,43 +103,15 @@ func main() {
 	// Ruta para cerrar sesión
 	router.GET("/logout", performLogout)
 
-	router.POST("/upload", func(c *gin.Context) {
-		file, _, err := c.Request.FormFile("file")
-		if err != nil {
-			c.JSON(400, gin.H{"error": "No file uploaded"})
-			return
-		}
-
-		// Definir el directorio y el nombre del archivo
-		uploadDir := "./uploads"
-		os.MkdirAll(uploadDir, os.ModePerm)
-		filePath := filepath.Join(uploadDir, "uploaded-image.jpg")
-
-		// Crear el archivo en el sistema de archivos
-		outFile, err := os.Create(filePath)
-		if err != nil {
-			c.JSON(500, gin.H{"error": "Failed to create file"})
-			return
-		}
-		defer outFile.Close()
-
-		// Copiar el contenido del archivo
-		_, err = io.Copy(outFile, file)
-		if err != nil {
-			c.JSON(500, gin.H{"error": "Failed to save file"})
-			return
-		}
-
-		c.JSON(200, gin.H{"message": "File uploaded successfully"})
-	})
-	router.POST("/send-notification-email", handlers.SendNotificationEmailHandler)
 	router.POST("/mascotas", bd.InsertarMascota)
 	router.POST("/usuarios", bd.InsertarUsuario)
 	router.POST("/usuariosSuperUser", bd.InsertarUsuarioSuperUser)
+	router.POST("/usuariosVet", AuthRequired(), bd.InsertarVeterinario)
 	router.POST("/getMascota", bd.GetMascota)
 	router.POST("/getUser", bd.GetUser)
 	router.POST("/petView", bd.GetUsuarioYMascota)
 	router.GET("/UserList", bd.GetUsers)
+	router.GET("/VetList", bd.GetUsersVet)
 	router.POST("/MascotaList", bd.BuscarMascotasHandler)
 	router.POST("/Login", bd.Login)
 	router.PUT("/mascotas/extraviado", bd.ActualizarExtraviado)
@@ -142,27 +124,54 @@ func main() {
 	router.GET("TagList", bd.GetAllTags)
 	router.PUT("Tag/Assigned", bd.UpdateAssignedStatus)
 	router.PUT("/Usuarios/Status", bd.UpdateUserStatus)
-	router.GET("/verificar_email", bd.VerificarEmail)
-	router.GET("/verificar_uid", bd.VerificarUID)
+	router.GET("/verificaciones/email", bd.VerificarEmail)
+	router.GET("/verificaciones/emailVet", bd.VerificarEmail)
+	router.GET("/verificaciones/uid", bd.VerificarUID)
 	router.GET("/check-uid", bd.CheckUID)
 	router.POST("/Usuarios/Rango", bd.GetUsersCountByDateRange)
+	router.POST("/citas/obtain", bd.ObtenerCitas)
+	router.POST("/citas/clienteObtain", bd.ObtenerCitasCliente)
+	router.POST("/citas/register", bd.RegistrarCita)
+	router.PUT("/citas/actualizar/:id", bd.ActualizarCita)
+	router.POST("/veterinarias/register", bd.RegistrarVeterinaria)
+	router.POST("/accesos/register", bd.InsertarAcceso)
+	router.PUT("/accesos/update", bd.ModificarAutorizacion)
+	router.POST("/accesos/obtain", bd.ObtenerAccesosPorUIDVets)
+	router.POST("/clientes/obtainName", bd.BuscarUsuarioHandler)
+	router.POST("/clientes/obtainAccess", bd.ObtenerAccesosPorEmail)
+	router.POST("/mascotas/obtainName", bd.BuscarPetNameHandler)
+	router.PUT("mascotas/historialClinico", bd.AgregarArchivosHistorialClinico)
+	router.GET("/mascotas/historial/:uid", bd.ServeHistorialClinico)
+	router.GET("/mascotas/historial/:uid/:imageName", bd.ServeImage)
+	router.POST("/vet/promotions/upload", bd.AgregarPromocionesVeterinaria)
+	router.GET("/vet/promotions/images/:uid", bd.ServePromotionImages)
+	router.GET("/vet/promotions/images/:uid/:imageName", bd.ServePromotionImage)
+	router.POST("/vet/obtainName", bd.BuscarVetNameHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
+	router.POST("/send-email", func(c *gin.Context) {
+		to := c.DefaultPostForm("to", "sktlamontiel@outlook.com")
+		subject := c.DefaultPostForm("subject", "Asunto del correo")
+		body := c.DefaultPostForm("body", "Contenido del correo")
+
+		err := email.SendEmail(to, subject, body)
+		if err != nil {
+			c.JSON(500, gin.H{"error": "No se pudo enviar el correo"})
+			return
 		}
-	}()
 
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
+		c.JSON(200, gin.H{"message": "Correo enviado exitosamente"})
+	})
+	router.POST("send-notification", ha.SendEmailHandler)
+	router.GET("/activate/:token", utils.ActivateAccount)
+	router.GET("/acceso/:token/:uidvets", utils.AccesoEnlace)
+	router.POST("/solicitar-acceso", ha.SolicitarAccesoHistorial)
+	router.GET("/verificar-token/:id", utils.VerificarToken)
+	router.GET("/accesohistorial-aproved/:token/:UID", email.ConfirmarAccesoHistorial)
+	router.GET("/accesohistorial-deneged/:token/:UID", email.DenegarAccesoHistorial)
+	router.POST("/solicitar-codigoreset", ha.SolicitarCodigoPassword)
+	router.PUT("/updatePassword", bd.UpdatePassword)
 
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func performLogout(c *gin.Context) {
@@ -191,6 +200,7 @@ func showLandingHome(c *gin.Context) {
 }
 
 func showLoginPage(c *gin.Context) {
+	// Limpiar la sesión actual
 	session := sessions.Default(c)
 	session.Clear()
 	if err := session.Save(); err != nil {
@@ -199,17 +209,40 @@ func showLoginPage(c *gin.Context) {
 		fmt.Println("Sesión limpiada y guardada exitosamente.")
 	}
 
+	// Prevenir almacenamiento en caché
 	c.Header("Cache-Control", "no-cache, no-store, must-revalidate")
 	c.Header("Pragma", "no-cache")
 	c.Header("Expires", "0")
 
-	// Obtener el mensaje de error de la consulta
-	errorMessage := c.Query("error")
+	// Obtener los mensajes de la consulta: error o activation
+	errorMessage := c.Query("error")                      // Mensaje de error (si existe)
+	activationMessage := c.DefaultQuery("activation", "") // Mensaje de activación (si existe)
+	generalMessage := c.DefaultQuery("message", "")       // Mensaje general (si existe)
 
-	// Renderizar la página de login, pasando el mensaje de error si existe
+	// Renderizar la página de login, pasando los mensajes correspondientes
 	c.HTML(http.StatusOK, "login.html", gin.H{
-		"error": errorMessage,
+		"error":      errorMessage,      // Si existe un error
+		"activation": activationMessage, // Mensaje de activación
+		"message":    generalMessage,    // Mensaje general (por ejemplo, confirmación de acceso)
 	})
+}
+
+func showResetPasswordPage(c *gin.Context) {
+	session := sessions.Default(c)
+	session.Clear()
+	if err := session.Save(); err != nil {
+		fmt.Println("Error al guardar la sesión después de limpiar:", err)
+	} else {
+		fmt.Println("Sesión limpiada y guardada exitosamente.")
+	}
+
+	// Prevenir almacenamiento en caché
+	c.Header("Cache-Control", "no-cache, no-store, must-revalidate")
+	c.Header("Pragma", "no-cache")
+	c.Header("Expires", "0")
+
+	// Renderizar la página de login, pasando los mensajes correspondientes
+	c.HTML(http.StatusOK, "reset-password.html", gin.H{})
 }
 
 func showAddPetPage(c *gin.Context) {
@@ -237,13 +270,88 @@ func showSuperUserRegisterPage(c *gin.Context) {
 	c.HTML(http.StatusOK, "register-superU.html", nil)
 }
 
-func showHomePage(c *gin.Context) {
+func showVetRegisterPage(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	c.HTML(http.StatusOK, "register-Vet.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
+func showVetRegisterDate(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	c.HTML(http.StatusOK, "Registrar-Cita.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
+func showVetDateList(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	c.HTML(http.StatusOK, "citas-List.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
+func showClientDateList(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UserType := session.Get("user_type")
+
+	c.HTML(http.StatusOK, "cliente-citasList.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"user_type":      UserType,
+	})
+}
+
+func showVetClientList(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	c.HTML(http.StatusOK, "clientes-List.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
+func showVetHomePage(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
 
 	// Debugging: imprimir el estado de la sesión
-	fmt.Println("Usuario en sesión:", email)
+	fmt.Println("Usuario en sesión:", email, UIDVets)
 
 	if email == nil {
 		fmt.Println("Usuario no encontrado, redirigiendo a /login") // Mensaje de debugging
@@ -252,13 +360,15 @@ func showHomePage(c *gin.Context) {
 	}
 
 	// Renderiza la página con el nombre de usuario y el tipo de usuario
-	c.HTML(http.StatusOK, "index.html", gin.H{
+	c.HTML(http.StatusOK, "index-Vet.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
 	})
 
 	// Debugging: confirmar que se está mostrando la página correctamente
-	fmt.Println("Página renderizada con éxito para el usuario:", username)
+	fmt.Println("Página renderizada con éxito para el veterinario:", username)
 }
 
 func showSuperUserHome(c *gin.Context) {

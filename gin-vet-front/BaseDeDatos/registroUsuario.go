@@ -53,7 +53,7 @@ func HandleRegister(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("https://www.piimtag.com/usuarios", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("http://127.0.0.1:8080/usuarios", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
 			"error": "Error al registrar el usuario",
@@ -95,10 +95,9 @@ func HandleSuperUserRegister(c *gin.Context) {
 	telefono := c.PostForm("telefono")
 	email := c.PostForm("email")
 	password := c.PostForm("password")
-	tipoUsuario := c.PostForm("userType")
 
 	// Validación simple
-	if nombre == "" || direccion == "" || telefono == "" || email == "" || password == "" || tipoUsuario == "" {
+	if nombre == "" || direccion == "" || telefono == "" || email == "" || password == "" {
 		log.Println("Error: Todos los campos son requeridos")
 		c.HTML(http.StatusBadRequest, "register-superU.html", gin.H{
 			"error": "Todos los campos son requeridos",
@@ -106,15 +105,14 @@ func HandleSuperUserRegister(c *gin.Context) {
 		return
 	}
 
-	log.Printf("Datos a enviar: Nombre: %s, Dirección: %s, Teléfono: %s, Email: %s, TipoUsuario: %s\n", nombre, direccion, telefono, email, tipoUsuario)
+	log.Printf("Datos a enviar: Nombre: %s, Dirección: %s, Teléfono: %s, Email: %s", nombre, direccion, telefono, email)
 
 	userData := map[string]string{
-		"Nombre":      nombre,
-		"Direccion":   direccion,
-		"Telefono":    telefono,
-		"Email":       email,
-		"Password":    password,
-		"TipoUsuario": tipoUsuario,
+		"Nombre":    nombre,
+		"Direccion": direccion,
+		"Telefono":  telefono,
+		"Email":     email,
+		"Password":  password,
 	}
 
 	jsonData, err := json.Marshal(userData)
@@ -126,7 +124,7 @@ func HandleSuperUserRegister(c *gin.Context) {
 		return
 	}
 
-	resp, err := http.Post("https://www.piimtag.com/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("http://127.0.0.1:8080/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		log.Println("Error al registrar el superusuario:", err)
 		c.HTML(http.StatusInternalServerError, "register-superU.html", gin.H{

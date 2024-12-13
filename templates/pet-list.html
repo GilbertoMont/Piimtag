@@ -15,24 +15,27 @@
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/body.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
     <style>
         @media (max-width: 768px) {
             .pet-info {
                 display: flex;
-                flex-direction: column; /* Asegura que los elementos se apilen verticalmente */
+                flex-direction: column;
+                /* Asegura que los elementos se apilen verticalmente */
             }
 
             .pet-info p,
-	    .pet-info div {
-    		display: flex;
-    		flex-direction: column; /* Alinea los elementos verticalmente */
-		line-height: 1;
-	    }
+            .pet-info div {
+                display: flex;
+                flex-direction: column;
+                /* Alinea los elementos verticalmente */
+                line-height: 1;
+            }
 
-	    .pet-info strong {
-		line-height: 1;   
-	    }
+            .pet-info strong {
+                line-height: 1;
+            }
         }
 
         .pet-card {
@@ -96,10 +99,11 @@
         }
 
         .pet-info strong {
-	    color: salmon; /* Cambia el color a salmón */
-	}
+            color: salmon;
+            /* Cambia el color a salmón */
+        }
 
-	.info-container {
+        .info-container {
             display: flex;
             /* Usar flexbox para alinear elementos */
             align-items: center;
@@ -123,52 +127,69 @@
             align-items: center;
             /* Centra verticalmente el contenido */
         }
-	.switch {
-	    margin-right: 10px; /* Espaciado a la derecha del slider */
-	    position: relative;
-	    display: inline-block;
-	    width: 34px; /* Ancho del switch */
-	    height: 20px; /* Altura del switch */
-	}
 
-	.switch input {
-	    opacity: 0; /* Oculta el checkbox */
-	    width: 0;
-	    height: 0;
-	}
+        .switch {
+            margin-right: 10px;
+            /* Espaciado a la derecha del slider */
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            /* Ancho del switch */
+            height: 20px;
+            /* Altura del switch */
+        }
 
-	.slider {
-	    position: absolute;
-	    cursor: pointer;
-	    top: 0;
-	    left: 0;
-	    right: 0;
-	    bottom: 0;
-	    background-color: #ccc; /* Color de fondo cuando está desactivado */
-	    transition: .4s; /* Transición suave */
-	    border-radius: 20px; /* Bordes redondeados */
-	}
+        .switch input {
+            opacity: 0;
+            /* Oculta el checkbox */
+            width: 0;
+            height: 0;
+        }
 
-	.slider:before {
-	    position: absolute;
-	    content: "";
-	    height: 14px; /* Altura del círculo */
-	    width: 14px; /* Ancho del círculo */
-	    left: 3px; /* Espacio a la izquierda */
-	    bottom: 3px; /* Espacio inferior */
-	    background-color: white; /* Color del círculo */
-	    transition: .4s; /* Transición suave */
-	    border-radius: 50%; /* Círculo redondeado */
-	}
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            /* Color de fondo cuando está desactivado */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 20px;
+            /* Bordes redondeados */
+        }
 
-	/* Estilo para el slider activado */
-	input:checked + .slider {
-	    background-color: salmon; /* Cambia el color de fondo cuando está activado */
-	}
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            /* Altura del círculo */
+            width: 14px;
+            /* Ancho del círculo */
+            left: 3px;
+            /* Espacio a la izquierda */
+            bottom: 3px;
+            /* Espacio inferior */
+            background-color: white;
+            /* Color del círculo */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 50%;
+            /* Círculo redondeado */
+        }
 
-	input:checked + .slider:before {
-	    transform: translateX(14px); /* Mueve el círculo hacia la derecha */
-	}
+        /* Estilo para el slider activado */
+        input:checked+.slider {
+            background-color: salmon;
+            /* Cambia el color de fondo cuando está activado */
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+            /* Mueve el círculo hacia la derecha */
+        }
 
         .carousel-inner {
             height: 300px;
@@ -193,8 +214,8 @@
 <body id="page-top">
     <div id="wrapper">
         <!-- Sidebar -->
-	<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-	    <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
                 <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
                     <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
@@ -228,9 +249,9 @@
         <div id="content-wrapper" class="d-flex flex-column">
             <div id="content" style="width: 100%">
                 <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
-                  <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-    			<i class="fa fa-bars"></i>
-		  </button>
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
 
                     <ul class="navbar-nav ml-auto">
                         <li class="nav-item dropdown no-arrow">
@@ -239,7 +260,7 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
                                 <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
-			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="/home">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
@@ -257,6 +278,7 @@
                 </nav>
 
                 <div class="container-fluid">
+                    <div id="alertContainer"></div>
                     <h1 class="h3 mb-4 text-gray-800 title-centered">Lista de Mascotas</h1>
 
                     <div class="row">
@@ -264,7 +286,8 @@
                         <div class="col-md-4 pet-card" data-uid="{{ .UID }}">
                             <div class="card shadow">
                                 <div class="card-header py-3">
-                                    <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem;">{{ .Nombre }}</h6>
+                                    <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem;">{{ .Nombre }}
+                                    </h6>
                                 </div>
                                 <div class="card-body">
                                     <div class="info-container">
@@ -277,18 +300,20 @@
                                             <p><strong>Especie:&nbsp;</strong> {{ .Especie }}</p>
                                             <p><strong>Raza:&nbsp;</strong> {{ .Raza }}</p>
                                             <p class="birth-date">
-                                                <strong>Nacimiento:&nbsp;</strong> <span class="date-value">{{ .FechaNacimiento }}</span>
+                                                <strong>Nacimiento:&nbsp;</strong> <span class="date-value">{{
+                                                    .FechaNacimiento }}</span>
                                             </p>
                                             <div class="d-flex align-items-center">
                                                 <strong>¿Extraviado?&nbsp;</strong>
-						<label class="switch">
-						    <input type="checkbox" data-username="{{ $.email }}"
-						           data-nombre="{{ .Nombre }}" onchange="updateExtraviado(this)"
-						           {{ if .Extraviado }}checked{{ end }}>
-						    <span class="slider round"></span>
-						</label>
+                                                <label class="switch">
+                                                    <input type="checkbox" data-username="{{ $.email }}"
+                                                        data-nombre="{{ .Nombre }}" onchange="updateExtraviado(this)" {{
+                                                        if .Extraviado }}checked{{ end }}>
+                                                    <span class="slider round"></span>
+                                                </label>
                                             </div>
-                                            <a href="/pet-details?token={{ .UID }}" class="btn btn-info btn-sm">Ver detalles</a>
+                                            <a href="/pet-details?token={{ .UID }}" class="btn btn-info btn-sm">Ver
+                                                detalles</a>
                                         </div>
                                     </div>
                                 </div>
@@ -317,63 +342,63 @@
         <script src="js/sb-admin-2.min.js"></script>
 
         <script>
-	     function updateExtraviado(checkbox) {
-		    const username = checkbox.dataset.username; // Obtiene el nombre de usuario
-		    const nombre = checkbox.dataset.nombre; // Obtiene el nombre de la mascota
-		    const extraviado = checkbox.checked; // true si está marcado, false si no
+            function updateExtraviado(checkbox) {
+                const username = checkbox.dataset.username; // Obtiene el nombre de usuario
+                const nombre = checkbox.dataset.nombre; // Obtiene el nombre de la mascota
+                const extraviado = checkbox.checked; // true si está marcado, false si no
 
-		    console.log('Checkbox marcado:', extraviado); // Verifica el estado del checkbox
+                console.log('Checkbox marcado:', extraviado); // Verifica el estado del checkbox
 
-		    // Crea un objeto con los datos a enviar
-		    const data = {
-		        username: username,
-		        nombre_m: nombre,
-		        extraviado: extraviado
-		    };
+                // Crea un objeto con los datos a enviar
+                const data = {
+                    username: username,
+                    nombre_m: nombre,
+                    extraviado: extraviado
+                };
 
-		    console.log('Datos a enviar:', data); // Log para verificar los datos
+                console.log('Datos a enviar:', data); // Log para verificar los datos
 
-		    // Enviar la solicitud a la API
-		    fetch('https://www.piimtag.com/mascotas/extraviado', {
-		        method: 'PUT',
-		        headers: {
-		            'Content-Type': 'application/json',
-		        },
-		        body: JSON.stringify(data),
-		    })
-		    .then(response => {
-		        if (!response.ok) {
-		            return response.text().then(text => {
-		                console.error('Error de respuesta:', text);
-		                throw new Error(text);
-		            });
-		        }
-		        return response.json();
-		    })
-		    .then(data => {
-			    console.log('Éxito:', data);
-			    alert('Estado actualizado correctamente');
+                // Enviar la solicitud a la API
+                fetch('/mascotas/extraviado', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.text().then(text => {
+                                console.error('Error de respuesta:', text);
+                                throw new Error(text);
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Éxito:', data);
+                        alert('Estado actualizado correctamente');
 
-			    // Si hay un estado en la respuesta, usa eso
-			    checkbox.checked = extraviado; // Actualiza el estado
+                        // Si hay un estado en la respuesta, usa eso
+                        checkbox.checked = extraviado; // Actualiza el estado
 
-			    // Actualiza visualmente el slider si es necesario
-			    const slider = checkbox.nextElementSibling; // Obtiene el span del slider
-			    if (extraviado) {
-			        slider.classList.add('active'); // Añade una clase si es necesario
-			    } else {
-			        slider.classList.remove('active'); // Elimina la clase si no
-			    }
-			})
+                        // Actualiza visualmente el slider si es necesario
+                        const slider = checkbox.nextElementSibling; // Obtiene el span del slider
+                        if (extraviado) {
+                            slider.classList.add('active'); // Añade una clase si es necesario
+                        } else {
+                            slider.classList.remove('active'); // Elimina la clase si no
+                        }
+                    })
 
-		    .catch(error => {
-		        console.error('Error:', error);
-		        alert('Error al actualizar el estado: ' + error.message);
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error al actualizar el estado: ' + error.message);
 
-		        // Si hay un error, revertir el checkbox a su estado anterior
-		        checkbox.checked = !extraviado; // Esto revertirá el estado si hubo un error
-		    });
-		}
+                        // Si hay un error, revertir el checkbox a su estado anterior
+                        checkbox.checked = !extraviado; // Esto revertirá el estado si hubo un error
+                    });
+            }
 
             function formatDate(dateString) {
                 console.log("Fecha original:", dateString);
@@ -390,25 +415,59 @@
 
                 return `${day}-${month}-${year}`; // Formato DD-MM-AAAA
             }
-	    
-	    function logout() {
-		    fetch('/logout', {
-		        method: 'GET', // Método para cerrar sesión
-		    })
-		    .then(response => {
-		        if (response.ok) {
-		            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
-		            window.location.href = '/'; // Cambia '/' a la ruta deseada
-		        } else {
-		            // Manejar el error, si es necesario
-		            alert('Error al cerrar sesión. Intenta nuevamente.');
-		        }
-		    })
-		    .catch(error => {
-		        console.error('Error:', error);
-		        alert('Error de red. Intenta nuevamente.');
-		    });
-		}
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
 
             document.addEventListener("DOMContentLoaded", function () {
                 const petInfos = document.querySelectorAll('.pet-info');
@@ -455,7 +514,7 @@
                         });
                 });
             });
-  
+
         </script>
     </div>
 </body>

@@ -208,3 +208,120 @@ func ServeImage(c *gin.Context) {
 
 	c.File(imagePath) // Envía el archivo de imagen al cliente
 }
+
+func AgregarArchivosHistorialClinico(c *gin.Context) {
+	var req models.MascotaHistorialRequest
+
+	// Bindear los datos de la solicitud (archivos y UID)
+	if err := c.ShouldBind(&req); err != nil {
+		handleError(c, err, http.StatusBadRequest)
+		return
+	}
+
+	// Verificar que la mascota exista en la base de datos usando el UID
+	var mascota models.Mascotas
+	if err := setup.DB.Where("uid = ?", req.UID).First(&mascota).Error; err != nil {
+		handleError(c, errors.New("La mascota no existe"), http.StatusBadRequest)
+		return
+	}
+
+	// Crear el directorio para el historial clínico de la mascota
+	mascotaHistorialDir := filepath.Join(uploadBaseDir, req.UID+"-HistorialClinico")
+	if err := os.MkdirAll(mascotaHistorialDir, os.ModePerm); err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Verificar que no se exceda el número máximo de archivos
+	if len(req.Files) > maxFiles {
+		handleError(c, errors.New("Se permite un máximo de 5 archivos"), http.StatusBadRequest)
+		return
+	}
+
+	// Validar y guardar cada archivo
+	var archivosGuardados []string
+	for _, fileHeader := range req.Files {
+		// Validar que el tamaño del archivo no supere el máximo permitido
+		if fileHeader.Size > maxFileSize {
+			handleError(c, errors.New("El archivo "+fileHeader.Filename+" es demasiado grande. El tamaño máximo permitido es de 5 MB."), http.StatusBadRequest)
+			return
+		}
+
+		// Crear un nombre de archivo único
+		extension := filepath.Ext(fileHeader.Filename)
+		nombreArchivo := strings.ToLower(mascota.NombreM + "-" + time.Now().Format("02-01-2006") + extension)
+		filePath := filepath.Join(mascotaHistorialDir, nombreArchivo)
+
+		// Guardar el archivo en el directorio de historial clínico
+		if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
+			handleError(c, err, http.StatusInternalServerError)
+			return
+		}
+		log.Println("Archivo de historial guardado en:", filePath)
+
+		// Agregar el nombre del archivo al arreglo
+		archivosGuardados = append(archivosGuardados, nombreArchivo)
+	}
+
+	// Guardar solo el directorio raíz en la base de datos, no las rutas de los archivos individuales
+	historialClinicoDir := mascotaHistorialDir // Guardamos solo el directorio raíz
+
+	// Actualizar el campo HistorialClinico de la mascota con la ruta del directorio
+	if err := setup.DB.Model(&mascota).Where("uid = ?", req.UID).Update("HistorialClinico", historialClinicoDir).Error; err != nil {
+		log.Println("Error al actualizar el historial clínico de la mascota:", err)
+		// Limpiar los archivos si hubo un error al actualizar la base de datos
+		for _, filePath := range archivosGuardados {
+			os.Remove(filepath.Join(mascotaHistorialDir, filePath))
+		}
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	log.Println("Historial clínico actualizado con éxito para la mascota:", mascota.UID)
+	c.JSON(http.StatusOK, gin.H{"mascota": mascota})
+}
+
+func ServeHistorialClinico(c *gin.Context) {
+	uid := c.Param("uid")
+	log.Printf("Request received for UID: %s", uid)
+
+	// Definir el directorio donde se encuentran los archivos del historial clínico
+	mascotaDir := filepath.Join(uploadBaseDir, uid+"-HistorialClinico")
+
+	// Leer los archivos del directorio
+	files, err := os.ReadDir(mascotaDir)
+	if err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Lista de extensiones válidas para los archivos (ahora incluye documentos y otros tipos)
+	validExtensions := []string{".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".pdf", ".txt", ".docx", ".xlsx", ".csv", ".pptx", ".zip"}
+	var fileUrls []string
+
+	// Iterar sobre los archivos del directorio
+	for _, file := range files {
+		if !file.IsDir() {
+			// Obtener la extensión del archivo
+			extension := filepath.Ext(file.Name())
+			for _, validExt := range validExtensions {
+				// Comparar la extensión en minúsculas
+				if strings.EqualFold(extension, validExt) {
+					// Construir la URL para el archivo
+					fileUrl := fmt.Sprintf("http://%s/mascotas/historial/%s-HistorialClinico/%s", c.Request.Host, uid, file.Name())
+					fileUrls = append(fileUrls, fileUrl)
+					break
+				}
+			}
+		}
+	}
+
+	// Si no se encontraron archivos válidos, responder con un error
+	if len(fileUrls) == 0 {
+		handleError(c, errors.New("No hay archivos válidos para mostrar en el historial clínico"), http.StatusNotFound)
+		return
+	}
+
+	// Enviar la lista de URLs de los archivos válidos
+	c.JSON(http.StatusOK, gin.H{"fileUrls": fileUrls})
+}

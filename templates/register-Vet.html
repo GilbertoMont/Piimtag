@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Sistema de Etiquetas NFC - Registro de Usuario</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <style>
+        /* Estilos personalizados */
+        body {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            /* Ajusta el ancho del formulario */
+            margin: auto;
+            /* Centra el formulario */
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 5px rgba(28, 200, 170, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #1cc88a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #17a673;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .input-centrado {
+            text-align: center;
+            /* Centra el texto dentro de los inputs */
+        }
+
+        .status {
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        .available {
+            color: green;
+            /* Color verde para disponible */
+        }
+
+        .unavailable {
+            color: red;
+            /* Color rojo para no disponible */
+        }
+
+        .input-valid {
+            border: 2px solid green;
+        }
+
+        .input-invalid {
+            border: 2px solid red;
+        }
+
+        .input-focus {
+            border: 2px solid blue;
+            /* Opcional, para indicar que el campo tiene foco */
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+        <!-- Barra lateral -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
+                        <a class="collapse-item" href="/register-Veterinario">Lista Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/clientes-list">Lista de Clientes</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Barra de navegación superior -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Vet-home">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Registro de Veterinario</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-body">
+                                    <!-- Formulario de registro -->
+                                    <form class="user" method="POST" action="/usuariosVet" id="registration-form"
+                                        enctype="multipart/form-data">
+                                        <input type="hidden" id="UIDVets" name="UIDVets" value="{{.UIDVets}}">
+                                        <!-- Campo oculto para UIDVets -->
+
+                                        <div class="form-group">
+                                            <input type="email" class="form-control form-control-user" id="Email"
+                                                name="Email" placeholder="Correo electrónico" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                            <span id="email-status" class="status"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="Nombre"
+                                                name="Nombre" placeholder="Nombre completo" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="Direccion"
+                                                name="Direccion" placeholder="Dirección" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input type="tel" class="form-control form-control-user" id="Telefono"
+                                                name="Telefono" placeholder="Teléfono" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="Password"
+                                                    class="form-control form-control-user input-centrado" id="Password"
+                                                    name="password" placeholder="Contraseña" required
+                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input type="password"
+                                                    class="form-control form-control-user input-centrado"
+                                                    id="repeatPassword" placeholder="Repetir contraseña" required
+                                                    style="font-size: 1.1rem; padding: 0.75rem;">
+                                            </div>
+                                        </div>
+
+                                        <span id="password-error" class="error">Las contraseñas no coinciden.</span>
+
+                                        <!-- Campo para cargar documentos -->
+                                        <div class="form-group">
+                                            <label for="files"
+                                                style="font-size: 1.1rem; padding-left: 0.75rem; margin-bottom: 0.5rem;">Cargar
+                                                documentos</label>
+                                            <input type="file" class="form-control form-control-user" id="files"
+                                                style="height: auto; padding: .75rem;" name="files"
+                                                accept=".pdf,.doc,.docx,.jpg,.png" multiple>
+                                            <small id="fileHelp" class="form-text text-muted"
+                                                style="margin-top: 0.5rem;">Puedes cargar documentos como PDF, Word, JPG
+                                                o PNG.</small>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-primary btn-user btn-block"
+                                            id="register-button" disabled style="font-size: 1.1rem; padding: 0.75rem;">
+                                            Registrar cuenta
+                                        </button>
+                                        <a href="/Vet-home" class="btn btn-danger btn-user btn-block mt-3"
+                                            style="font-size: 1.1rem; padding: 0.75rem;">Regresar</a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Modal de cierre de sesión -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">¿Listo para salir?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Selecciona "Cerrar sesión" a continuación si estás listo para cerrar tu sesión
+                    actual.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-primary" href="/logout">Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        // Función de validación
+        function validateForm() {
+            // Verificar si el correo electrónico está disponible
+            const emailAvailable = !$('#email-status').hasClass('unavailable');
+
+            // Verificar si las contraseñas coinciden
+            const passwordsMatch = $('#Password').val() === $('#repeatPassword').val();
+
+            // Verificar si todos los campos requeridos están completos
+            const allFieldsFilled = $('#registration-form input').toArray().every(input => {
+                // Verificar el campo de archivos
+                if (input.type === 'file') {
+                    const filesSelected = $('#files')[0].files.length > 0;
+                    if (!filesSelected) {
+                        $('#files').addClass('input-invalid');
+                        return false; // El campo de archivo no está validado
+                    } else {
+                        $('#files').removeClass('input-invalid');
+                    }
+                    return true;
+                }
+
+                // Verificar si los campos ocultos tienen valor
+                else if (input.type === 'hidden') {
+                    const hiddenFieldValue = $(input).val().trim();
+                    const hiddenFieldValid = hiddenFieldValue !== '';  // Verifica que no esté vacío
+                    if (!hiddenFieldValid) {
+                        $(input).addClass('input-invalid');  // Añadir clase de error si está vacío
+                        return false;  // Campo oculto no válido
+                    } else {
+                        $(input).removeClass('input-invalid');  // Eliminar clase de error si tiene valor
+                    }
+                    return true;  // El campo oculto está validado
+                }
+
+                // Verificar que los otros campos estén completos
+                return input.value.trim() !== '';
+            });
+
+            // Habilitar o deshabilitar el botón de registro basado en las validaciones
+            $('#register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
+
+        $(document).ready(function () {
+            // Agregar y quitar clase de enfoque en todos los campos de entrada
+            $('#registration-form input').on('focus', function () {
+                $(this).addClass('input-focus');
+            }).on('blur', function () {
+                $(this).removeClass('input-focus');
+                if ($(this).val()) {
+                    $(this).removeClass('input-invalid').addClass('input-valid'); // Borde verde si está lleno
+                } else {
+                    $(this).removeClass('input-valid'); // Eliminar borde verde si está vacío
+                }
+                validateForm(); // Revalidar el formulario
+            });
+
+            // Verificación del correo electrónico
+            $('#Email').on('blur', function () {
+                const email = $(this).val();
+                if (email) {
+                    $.get(`/verificar_email?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#email-status').text('El correo ya está registrado.')
+                                .removeClass('available').addClass('unavailable').show();
+                            $('#Email').removeClass('input-valid').addClass('input-invalid'); // Borde rojo
+                        } else {
+                            $('#email-status').text('El correo está disponible.')
+                                .removeClass('unavailable').addClass('available').show();
+                            $('#Email').removeClass('input-invalid').addClass('input-valid'); // Borde verde
+                        }
+                        validateForm(); // Revalidar el formulario
+                    });
+                } else {
+                    // Si el campo de email está vacío, restablecer el estado
+                    $('#email-status').hide();
+                    $('#Email').removeClass('input-invalid input-valid');
+                    validateForm();
+                }
+            });
+
+            // Validación de contraseñas
+            $('#Password, #repeatPassword').on('input', function () {
+                const password = $('#Password').val();
+                const repeatPassword = $('#repeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#password-error').show();
+                } else {
+                    $('#password-error').hide();
+                }
+                validateForm(); // Revalidar el formulario
+            });
+
+            // Verificación de archivos
+            $('#files').on('change', function () {
+                if ($(this)[0].files.length > 0) {
+                    $(this).removeClass('input-invalid').addClass('input-valid'); // Borde verde si hay archivos
+                } else {
+                    $(this).removeClass('input-valid').addClass('input-invalid'); // Borde rojo si no hay archivos
+                }
+                validateForm(); // Revalidar el formulario
+            });
+
+            // Envío del formulario
+            $('#registration-form').on('submit', function (e) {
+                e.preventDefault(); // Evitar el envío estándar del formulario
+
+                // Validar antes de enviar
+                if ($('#register-button').prop('disabled')) {
+                    console.log('Formulario no válido');
+                    return;
+                }
+
+                const formData = new FormData(this); // Crear un objeto FormData con los datos del formulario
+
+                // Verificar los archivos seleccionados
+                const files = document.getElementById('files').files;
+                console.log('Archivos seleccionados:', files);
+
+                // Verificar si hay archivos
+                if (files.length === 0) {
+                    console.log('No se han seleccionado archivos.');
+                    return;
+                }
+
+                // Enviar los datos del formulario con los archivos al servidor usando fetch
+                fetch('/usuariosVet', {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Respuesta del servidor:', data);
+                        showAlert('¡Cuenta creada con éxito!', 'success');
+                        window.location.href = '/Vet-home'; // Redirigir al usuario
+                    })
+                    .catch(error => {
+                        console.error('Error al enviar los datos:', error);
+                        showAlert('Hubo un error al registrar la cuenta', 'danger');
+                    });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,7 +1,7 @@
 package basededatos
 
 import (
-	"fmt" // Asegúrate de importar el paquete log
+	"fmt"
 	"net/http"
 
 	models "Vet-Unificado/Vet/Models"
@@ -11,10 +11,14 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// Estructura para la solicitud de login
 type LoginRequest struct {
 	Email    string `json:"email" binding:"required"`
-	Password string `json:"password" binding:"required"` // Se espera que la contraseña esté en texto claro
+	Password string `json:"password" binding:"required"`
+}
+
+// Función para validar la contraseña con bcrypt
+func validatePassword(hashedPassword, plainPassword string) error {
+	return bcrypt.CompareHashAndPassword([]byte(hashedPassword), []byte(plainPassword))
 }
 
 func Login(c *gin.Context) {
@@ -30,30 +34,116 @@ func Login(c *gin.Context) {
 	fmt.Println("Datos de login recibidos:", req)
 
 	var usuario models.Usuario
+	var veterinario models.Veterinarios
+	var veterinaria models.Veterinarias
 
-	// Buscar el usuario en la base de datos por email
+	// Primero buscar en la tabla Usuarios
 	if err := setup.DB.Where("email = ?", req.Email).First(&usuario).Error; err != nil {
-		fmt.Println("Usuario no encontrado:", req.Email)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Credenciales inválidas"})
-		return
+		if err.Error() == "record not found" {
+			fmt.Println("Usuario no encontrado en la tabla Usuarios:", req.Email)
+		} else {
+			fmt.Println("Error en la consulta de usuarios:", err)
+		}
+
+		// Si no lo encuentra en la tabla Usuarios, buscar en Veterinarios
+		if err := setup.DB.Where("email = ?", req.Email).First(&veterinario).Error; err != nil {
+			if err.Error() == "record not found" {
+				fmt.Println("Veterinario no encontrado en la tabla Veterinarios:", req.Email)
+			} else {
+				fmt.Println("Error en la consulta de veterinarios:", err)
+			}
+
+			// Si no lo encuentra en Veterinarios, buscar en Veterinarias
+			if err := setup.DB.Where("email = ?", req.Email).First(&veterinaria).Error; err != nil {
+				if err.Error() == "record not found" {
+					fmt.Println("Veterinaria no encontrada en la tabla Veterinarias:", req.Email)
+				} else {
+					fmt.Println("Error en la consulta de veterinarias:", err)
+				}
+
+				// Si no se encuentra en ninguna tabla
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "Credenciales inválidas"})
+				return
+			} else {
+				// Si lo encuentra en Veterinarias
+				// Verificar que la cuenta esté activa (Status = 1)
+				if veterinaria.Status == false {
+					fmt.Println("Cuenta de veterinaria inactiva:", req.Email)
+					c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
+					return
+				}
+
+				// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
+				if err := validatePassword(veterinaria.Password, req.Password); err != nil {
+					fmt.Println("Contraseña inválida para la veterinaria:", req.Email)
+					c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
+					return
+				}
+
+				// Inicio de sesión exitoso para veterinaria
+				fmt.Println("Inicio de sesión exitoso para la veterinaria:", veterinaria.Email)
+
+				// Responder con los datos de Veterinaria
+				c.JSON(http.StatusOK, gin.H{
+					"tipo":    "Veterinaria",      // Tipo de usuario
+					"status":  veterinaria.Status, // Puedes poner un campo de status si es necesario
+					"nombre":  veterinaria.Nombre,
+					"UIDVets": veterinaria.UIDVets, // Agregar UIDVets
+				})
+				return
+			}
+		} else {
+			// Si lo encuentra en Veterinarios
+			// Verificar que la cuenta esté activa (Status = 1)
+			if veterinario.Status == false {
+				fmt.Println("Cuenta de veterinario inactiva:", req.Email)
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
+				return
+			}
+
+			// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
+			if err := validatePassword(veterinario.Password, req.Password); err != nil {
+				fmt.Println("Contraseña inválida para el veterinario:", req.Email)
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
+				return
+			}
+
+			// Inicio de sesión exitoso para veterinario
+			fmt.Println("Inicio de sesión exitoso para el veterinario:", veterinario.Email)
+
+			// Responder con los datos del veterinario
+			c.JSON(http.StatusOK, gin.H{
+				"tipo":    "Veterinario", // Tipo de usuario
+				"status":  veterinario.Status,
+				"nombre":  veterinario.Nombre,
+				"UIDVets": veterinario.UIDVets, // Agregar UIDVets
+			})
+			return
+		}
+	} else {
+		// Si lo encuentra en Usuarios
+		// Verificar que la cuenta esté activa (Status = 1)
+		if usuario.Status == false {
+			fmt.Println("Cuenta de usuario inactiva:", req.Email)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
+			return
+		}
+
+		// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
+		if err := validatePassword(usuario.Password, req.Password); err != nil {
+			fmt.Println("Contraseña inválida para el usuario:", req.Email)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
+			return
+		}
+
+		// Inicio de sesión exitoso para usuario
+		fmt.Println("Inicio de sesión exitoso para el usuario:", usuario.Email)
+
+		// Responder con los datos del usuario
+		c.JSON(http.StatusOK, gin.H{
+			"tipo":   usuario.UserType, // Tipo de usuario (Veterinario o SuperUsuario)
+			"status": usuario.Status,
+			"nombre": usuario.Nombre,
+		})
 	}
-
-	fmt.Println("Usuario encontrado:", usuario)
-
-	// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
-	if err := bcrypt.CompareHashAndPassword([]byte(usuario.Password), []byte(req.Password)); err != nil {
-		fmt.Println("Contraseña inválida para el usuario:", req.Email)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválidas"})
-		return
-	}
-
-	fmt.Println("Inicio de sesión exitoso para el usuario:", usuario.Email)
-
-	// Responder con el tipo de usuario y el nombre, excluyendo información sensible
-	c.JSON(http.StatusOK, gin.H{
-		"tipo":   usuario.UserType,
-		"status": usuario.Status,
-		"nombre": usuario.Nombre, // Asegúrate de que el campo 'Nombre' exista en el modelo Usuario
-	})
 }
-

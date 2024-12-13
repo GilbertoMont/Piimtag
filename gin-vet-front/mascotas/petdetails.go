@@ -41,3 +41,41 @@ func HandlePetDetails(c *gin.Context) {
 		"mascota":        pet,
 	})
 }
+
+func HandleVetPetDetails(c *gin.Context) {
+	token := c.Query("token")
+
+	session := sessions.Default(c)
+	name := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	// Validar el token
+	if token == "" {
+		c.HTML(http.StatusBadRequest, "404.html", gin.H{
+			"error": "Token no proporcionado",
+		})
+		return
+	}
+
+	// Intentar obtener la información de la mascota
+	pet, err := bd.FetchPetInfo(token)
+	if err != nil {
+		// Loguear el error para diagnóstico
+		// Utiliza un paquete de logging aquí si es posible
+		c.HTML(http.StatusInternalServerError, "404.html", gin.H{
+			"error": "No se pudo obtener la información de la mascota: " + err.Error(),
+		})
+		return
+	}
+
+	// Renderizar la página de detalles de la mascota
+	c.HTML(http.StatusOK, "vet-pet-details.html", gin.H{
+		"nombre_usuario": name,
+		"mascota":        pet,
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}

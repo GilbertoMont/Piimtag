@@ -11,7 +11,7 @@ import (
 
 func FetchUsernames(c *gin.Context) {
 	// Hacer la solicitud GET para obtener la lista de usernames
-	resp, err := http.Get("https://www.piimtag.com/Usernames")
+	resp, err := http.Get("http://127.0.0.1:8080/Usernames")
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": "Error al obtener los nombres de usuario",

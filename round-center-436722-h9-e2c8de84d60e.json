@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "round-center-436722-h9",
+  "private_key_id": "e2c8de84d60ebd16cace8bef8607ca070efccc43",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCuAXnHhEHtXkb0\ns9WyvGYDIVSJ0j7JCZnKS73L138np8/wCkyL4j2SBnG9ngfquGAWWDqlSiFqzijJ\nGDY1kKvoL9987fRT1VkjiqCcQM9bqg972jDNQrhuo0oXI5nSzOQQZAJX3JM6jX9w\nz5crUnijN8d2Kxw6sXZey7Utc4JZjle5NV+3kij2boRFdFV206NfajalzcQbSDqB\nV+YEAZUgb3ngjLoIGpibeCi0KFgRqFJ6F473ex5lRoNvOMj4qJ6scVLLGHERkMXG\ncU+pOqd4caoTbRlN6I4D4Nd9lEOAzjMEfjrXehR6QpBDZDrVae2QfplzPrOab7/B\nK8klhFOZAgMBAAECggEACX+Rn6CP07lO0L/kpU16Q7yk8iKspDSMCqT7SYkBdc9H\n1Gp6LAmabaHrQVvtbTSJeYwb5Ba+6mcHXBYgVr4HWuo1aMr5cxO6j6wwdmRlnUiU\nG0vkAumxNR2LPLudWN/aftg4C4aXb9MLrENcql6lsK0ptsDa2TZY3TWr9bzwK4YN\n9q/P/qJBFAkZFtgovocau5RiuLMZXKexrowPovpgZBCsH+d3bgZoP79rhOA1UxtT\nj5R4nrNXbhPprAQz1f7lF24fhCVDyzuC2SETbd63aacba/mvD84WOO/UMe6ccWaB\nYpscrVxj2FBl0o0+2+sUXH7JNO5EY8ZVPWoSFROIfQKBgQDc9L3C353tVi4ObBx1\neUYUyavkkvTYPVhWfgR1E2W6rSJr2VtQilmEnHpifvuoQM8gMU56Pe8LAZJxNI+o\nMJsp4CKk/4bLiBJ+5Tafg6Ns1GW1gSOV8ZLyWjf9wjx1Kq99PO3u4m61yHpEBRfV\nKkd6czI1fivpTOTLg3zdpWiZXQKBgQDJmnWq5aPU/PmZ3Z58hsrDjlWf6Cy1MFcj\nvOGu8Z8i9ndKnC+2ZR6RzizfGGvFPk56LdQzQDCqlvIXBE1KlQmgpB96GooGG4aD\nLtRgfhOCMsD8JRpVo/26+wByzENOmdfhiVepGbhW7vkDs/fR0FOJqA3+WbZmtlOV\nXU74WMuzbQKBgB3l8BeCcrg+xRSmhGNQ+a6ua1gOmpr4EhACFVBSQ52y98loK/cG\nAX70PYs+a4ck3eIZSek4oDP5DnvLBPVZPmW4MnfpK7A2xWnuUinbgi2jv++DffE4\nMw4gLxtjQRMJp51mtTtx4FEww3qYxdTOV8W1+MFMRVzYTs1LCYZkb3bxAoGAMwPr\nErvZoWQCpXT3TfuuA55Y/IX8Cj2ZT2nUkjiCVI6Z0T+Es1sTSUIrCKldXCRQJ4rB\nT9bGeeSIjlqAVIcyUHw3muZsVu9QMpH/HAvLU/8T5rpc158P7ejmTCZ0QcecYW4n\nyJrBkv4V9WHtLCLTgNoN8HczOPqaXAmomh+eLGECgYB4cZMZhW84pqodU+XxfNkU\nf7IECllocMGvtJkFlpdWwMFRzC8h5xTF/2lwnsEmHp07upIOhDTc1S7u1UfcNOC+\n6Aj3oN3ObHmy2yM1T4/M/XtNQoikvMsswvRLeUDI2itXlw6YOG8zKiMLaAjD/AzT\nEi/5w+5T2d5WoHHVprHwFg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "piimtag-support@round-center-436722-h9.iam.gserviceaccount.com",
+  "client_id": "116837122278035067109",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/piimtag-support%40round-center-436722-h9.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
