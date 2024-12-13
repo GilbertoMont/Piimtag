@@ -695,6 +695,9 @@
                 // Asignar la primera imagen como imagen grande
                 $("#large-image").attr("src", data.files[0]);
 
+                // Guardar la URL de la primera imagen en una variable
+                let firstImageUrl = data.files[0];
+
                 // Cargar miniaturas
                 data.files.forEach((imgUrl) => {
                   const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
@@ -720,7 +723,7 @@
             especie_mascota: especieMascota,
             raza_mascota: razaMascota,
             codigo_placa: uid, // Suponemos que el UID es el código de la placa
-            foto_mascota_url: fotoMascotaURL
+            foto_mascota_url: firstImageUrl
           };
 
           // Confirmar si el usuario desea compartir su ubicación
