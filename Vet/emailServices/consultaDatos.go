@@ -97,7 +97,7 @@ func EnviarCorreoActivacion(to, nombre, token string) error {
 		Link   string
 	}{
 		Nombre: nombre,
-		Link:   fmt.Sprintf("http://localhost:8080/activate/%s", token), // Generar el enlace de activación
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
 	}
 
 	// Renderizar la plantilla con los datos proporcionados
@@ -149,7 +149,7 @@ func EnviarAccesoPeticion(to, nombre, token, UIDVets, VetName string) error {
 	}{
 		VetName: VetName,
 		Nombre:  nombre,
-		Link:    fmt.Sprintf("http://localhost:8080/acceso/%s/%s", token, UIDVets),
+		Link:    fmt.Sprintf("https://piimtag.com/acceso/%s/%s", token, UIDVets),
 	}
 
 	// Renderizar la plantilla con los datos proporcionados
@@ -249,8 +249,8 @@ func EnviarPeticionHistorial(to, nombre, UID string) error {
 	}{
 		PetName: mascota.NombreM,
 		Nombre:  nombre,
-		LinkA:   fmt.Sprintf("http://localhost:8080/accesohistorial-aproved/%s/%s", token, UID),
-		LinkD:   fmt.Sprintf("http://localhost:8080/accesohistorial-deneged/%s/%s", token, UID),
+		LinkA:   fmt.Sprintf("https://piimtag.com/accesohistorial-aproved/%s/%s", token, UID),
+		LinkD:   fmt.Sprintf("https://piimtag.com/accesohistorial-deneged/%s/%s", token, UID),
 	}
 
 	// Renderizar la plantilla con los datos proporcionados

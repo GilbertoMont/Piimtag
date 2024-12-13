@@ -80,7 +80,7 @@ func GenerateUniqueLink(c *gin.Context) {
 		}
 
 		// Enviar enlace único al usuario
-		link := fmt.Sprintf("http://localhost:8080/activate/%s", token)
+		link := fmt.Sprintf("https://piimtag.com/activate/%s", token)
 		c.JSON(http.StatusOK, gin.H{"message": "Enlace único creado", "link": link})
 		return
 	}
@@ -106,7 +106,7 @@ func GenerateUniqueLink(c *gin.Context) {
 		}
 
 		// Enviar enlace único al veterinario
-		link := fmt.Sprintf("http://localhost:8080/activate/%s", token)
+		link := fmt.Sprintf("https://piimtag.com/activate/%s", token)
 		c.JSON(http.StatusOK, gin.H{"message": "Enlace único creado", "link": link})
 		return
 	}
@@ -132,7 +132,7 @@ func GenerateUniqueLink(c *gin.Context) {
 		}
 
 		// Enviar enlace único a la veterinaria
-		link := fmt.Sprintf("http://localhost:8080/activate/%s", token)
+		link := fmt.Sprintf("https://piimtag.com/activate/%s", token)
 		c.JSON(http.StatusOK, gin.H{"message": "Enlace único creado", "link": link})
 		return
 	}
@@ -272,7 +272,7 @@ func GenerateAccessLink(c *gin.Context) {
 		}
 
 		// Crear el enlace único incluyendo el UIDVets como parámetro
-		link := fmt.Sprintf("http://localhost:8080/activate/%s?uidVets=%s", token, *input.UIDVets)
+		link := fmt.Sprintf("https://piimtag.com/activate/%s?uidVets=%s", token, *input.UIDVets)
 
 		// Devolver el enlace al cliente
 		c.JSON(http.StatusOK, gin.H{"message": "Enlace único creado", "link": link})
