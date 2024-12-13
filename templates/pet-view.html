@@ -687,6 +687,7 @@
 
         loadImages(uid);
 
+        let firstImageUrl;
         // Función para cargar las imágenes de la mascota
         function loadImages(uid) {
           $.get(`/images/${uid}`)
@@ -696,7 +697,7 @@
                 $("#large-image").attr("src", data.files[0]);
 
                 // Guardar la URL de la primera imagen en una variable
-                let firstImageUrl = data.files[0];
+                firstImageUrl = data.files[0];
 
                 // Cargar miniaturas
                 data.files.forEach((imgUrl) => {
