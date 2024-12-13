@@ -150,7 +150,7 @@ type Veterinarios struct {
 	Direccion string         `json:"direccion" gorm:"type:varchar(128);not null"`
 	Telefono  string         `json:"telefono" gorm:"type:varchar(16);not null"`
 	UIDVets   string         `json:"uidVets" gorm:"type:varchar(6);column:UIDVets;index"` // Este es opcional, por lo que es un puntero
-	Status    bool           `json:"status" gorm:"type:tinyint(1);default:1"`
+	Status    bool           `json:"status" gorm:"type:tinyint(1);default:0"`
 	Archivos  string         `json:"archivos" gorm:"type:varchar(256)"`
 	CreatedAt time.Time      `json:"createdAt" gorm:"type:datetime;default:current_timestamp"`
 	UpdatedAt time.Time      `json:"updatedAt" gorm:"type:datetime;default:current_timestamp on update current_timestamp"`
@@ -217,7 +217,7 @@ type Veterinarias struct {
 	Encargado   string `gorm:"column:Encargado" json:"encargado"`
 	Email       string `gorm:"column:Email" json:"email"`
 	Password    string `gorm:"column:Password" json:"password"`
-	Status      bool   `json:"status" gorm:"type:tinyint(1);default:1"`
+	Status      bool   `json:"status" gorm:"type:tinyint(1);default:0"`
 	Promociones string `gorm:"type:varchar(256);column:Promociones" json:"promociones,omitempty"`
 }
 
