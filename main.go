@@ -64,7 +64,7 @@ func main() {
 	// Rutas
 	router.GET("/", showLandingHome)
 	router.GET("/login", showLoginPage)
-	router.GET("/messages", showLoginPage)
+	router.GET("/messages", showMessagesPage)
 	router.GET("/reset-password", showResetPasswordPage)
 	router.POST("/login", RedirectIfAuthenticated(), bdf.PerformLogin)
 	router.GET("/home", AuthRequired("Cliente"), user.ShowUserAndPetList)
