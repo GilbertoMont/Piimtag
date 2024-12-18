@@ -34,8 +34,8 @@ func Login(c *gin.Context) {
 	fmt.Println("Datos de login recibidos:", req)
 
 	var usuario models.Usuario
-	var veterinario models.Veterinarios
-	var veterinaria models.Veterinarias
+	var Veterinario models.Veterinarios
+	var Veterinaria models.Veterinarias
 
 	// Primero buscar en la tabla Usuarios
 	if err := setup.DB.Where("email = ?", req.Email).First(&usuario).Error; err != nil {
@@ -46,7 +46,7 @@ func Login(c *gin.Context) {
 		}
 
 		// Si no lo encuentra en la tabla Usuarios, buscar en Veterinarios
-		if err := setup.DB.Where("email = ?", req.Email).First(&veterinario).Error; err != nil {
+		if err := setup.DB.Where("email = ?", req.Email).First(&Veterinario).Error; err != nil {
 			if err.Error() == "record not found" {
 				fmt.Println("Veterinario no encontrado en la tabla Veterinarios:", req.Email)
 			} else {
@@ -54,7 +54,7 @@ func Login(c *gin.Context) {
 			}
 
 			// Si no lo encuentra en Veterinarios, buscar en Veterinarias
-			if err := setup.DB.Where("email = ?", req.Email).First(&veterinaria).Error; err != nil {
+			if err := setup.DB.Where("email = ?", req.Email).First(&Veterinaria).Error; err != nil {
 				if err.Error() == "record not found" {
 					fmt.Println("Veterinaria no encontrada en la tabla Veterinarias:", req.Email)
 				} else {
@@ -67,56 +67,56 @@ func Login(c *gin.Context) {
 			} else {
 				// Si lo encuentra en Veterinarias
 				// Verificar que la cuenta esté activa (Status = 1)
-				if veterinaria.Status == false {
+				if Veterinaria.Status == false {
 					fmt.Println("Cuenta de veterinaria inactiva:", req.Email)
 					c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
 					return
 				}
 
 				// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
-				if err := validatePassword(veterinaria.Password, req.Password); err != nil {
+				if err := validatePassword(Veterinaria.Password, req.Password); err != nil {
 					fmt.Println("Contraseña inválida para la veterinaria:", req.Email)
 					c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
 					return
 				}
 
 				// Inicio de sesión exitoso para veterinaria
-				fmt.Println("Inicio de sesión exitoso para la veterinaria:", veterinaria.Email)
+				fmt.Println("Inicio de sesión exitoso para la veterinaria:", Veterinaria.Email)
 
 				// Responder con los datos de Veterinaria
 				c.JSON(http.StatusOK, gin.H{
 					"tipo":    "Veterinaria",      // Tipo de usuario
-					"status":  veterinaria.Status, // Puedes poner un campo de status si es necesario
-					"nombre":  veterinaria.Nombre,
-					"UIDVets": veterinaria.UIDVets, // Agregar UIDVets
+					"status":  Veterinaria.Status, // Puedes poner un campo de status si es necesario
+					"nombre":  Veterinaria.Nombre,
+					"UIDVets": Veterinaria.UIDVets, // Agregar UIDVets
 				})
 				return
 			}
 		} else {
 			// Si lo encuentra en Veterinarios
 			// Verificar que la cuenta esté activa (Status = 1)
-			if veterinario.Status == false {
+			if Veterinario.Status == false {
 				fmt.Println("Cuenta de veterinario inactiva:", req.Email)
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
 				return
 			}
 
 			// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
-			if err := validatePassword(veterinario.Password, req.Password); err != nil {
+			if err := validatePassword(Veterinario.Password, req.Password); err != nil {
 				fmt.Println("Contraseña inválida para el veterinario:", req.Email)
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
 				return
 			}
 
 			// Inicio de sesión exitoso para veterinario
-			fmt.Println("Inicio de sesión exitoso para el veterinario:", veterinario.Email)
+			fmt.Println("Inicio de sesión exitoso para el veterinario:", Veterinario.Email)
 
 			// Responder con los datos del veterinario
 			c.JSON(http.StatusOK, gin.H{
 				"tipo":    "Veterinario", // Tipo de usuario
-				"status":  veterinario.Status,
-				"nombre":  veterinario.Nombre,
-				"UIDVets": veterinario.UIDVets, // Agregar UIDVets
+				"status":  Veterinario.Status,
+				"nombre":  Veterinario.Nombre,
+				"UIDVets": Veterinario.UIDVets, // Agregar UIDVets
 			})
 			return
 		}
