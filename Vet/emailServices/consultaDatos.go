@@ -593,7 +593,7 @@ func EnviarCodigoReset(to string) error {
 	return nil
 }
 
-func enviarCorreoConfirmacionPassword(to string) error {
+func EnviarCorreoConfirmacionPassword(to string) error {
 	var usuario models.Usuario
 	// Buscar la mascota por UID
 	if err := setup.DB.Where("Email = ?", to).First(&usuario).Error; err != nil {

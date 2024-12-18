@@ -3,6 +3,7 @@ package basededatos
 import (
 	mo "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
+	em "Vet-Unificado/Vet/emailServices"
 	"fmt"
 	"log"
 	"net/http"
@@ -209,6 +210,7 @@ func updatePasswordInTable(table interface{}, email string, password string) err
 		// Si ocurre otro error, se retorna el error
 		return err
 	}
+	em.EnviarCorreoConfirmacionPassword(email)
 	// Si la actualización es exitosa, retorna nil (sin error)
 	return nil
 }
