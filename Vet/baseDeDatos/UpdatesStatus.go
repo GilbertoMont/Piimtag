@@ -212,3 +212,80 @@ func updatePasswordInTable(table interface{}, email string, password string) err
 	// Si la actualización es exitosa, retorna nil (sin error)
 	return nil
 }
+
+func UpdatePasswordinProfile(c *gin.Context) {
+	var input struct {
+		Email           string `json:"email" binding:"required"`
+		CurrentPassword string `json:"currentPassword" binding:"required"`
+		NewPassword     string `json:"newPassword" binding:"required"`
+	}
+
+	// Leer el cuerpo de la solicitud
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Verificar la contraseña actual
+	currentHashedPassword, err := getHashedPasswordByEmail(input.Email)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+		return
+	}
+
+	// Comparar la contraseña actual con la almacenada
+	err = bcrypt.CompareHashAndPassword([]byte(currentHashedPassword), []byte(input.CurrentPassword))
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "La contraseña actual es incorrecta"})
+		return
+	}
+
+	// Encriptar la nueva contraseña
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		log.Println("Error al encriptar la nueva contraseña:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error interno del servidor"})
+		return
+	}
+
+	// Convertir el hashedPassword []byte a un string
+	hashedPasswordStr := string(hashedPassword)
+
+	// Comienza la búsqueda y actualización de la contraseña
+	if err := updatePasswordInTable(&mo.Usuario{}, input.Email, hashedPasswordStr); err != nil {
+		// Si no se encuentra en Usuarios, buscar en Veterinarios
+		if err.Error() == "not found" {
+			if err := updatePasswordInTable(&mo.Veterinarios{}, input.Email, hashedPasswordStr); err != nil {
+				// Si no se encuentra en Veterinarios, buscar en Veterinarias
+				if err := updatePasswordInTable(&mo.Veterinarias{}, input.Email, hashedPasswordStr); err != nil {
+					// Si no se encuentra en ninguna tabla
+					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
+				} else {
+					// Éxito al actualizar en Veterinarias
+					c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Veterinarias"})
+				}
+			} else {
+				// Éxito al actualizar en Veterinarios
+				c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Veterinarios"})
+			}
+		} else {
+			// Error en la tabla Usuarios
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar la contraseña en Usuarios"})
+		}
+	} else {
+		// Éxito al actualizar en Usuarios
+		c.JSON(http.StatusOK, gin.H{"message": "Contraseña actualizada correctamente en Usuarios"})
+	}
+}
+
+// Función para obtener la contraseña encriptada de la base de datos por correo electrónico
+func getHashedPasswordByEmail(email string) (string, error) {
+	var usuario mo.Usuario
+	if err := setup.DB.Model(&mo.Usuario{}).Where("email = ?", email).First(&usuario).Error; err != nil {
+		if err.Error() == "record not found" {
+			return "", fmt.Errorf("not found")
+		}
+		return "", err
+	}
+	return usuario.Password, nil
+}

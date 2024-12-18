@@ -144,17 +144,18 @@ type UsuarioAddRequest struct {
 }
 
 type Veterinarios struct {
-	Email     string         `json:"email" gorm:"primaryKey;type:varchar(128);not null"`
-	Password  string         `json:"password" gorm:"type:varchar(256);not null"`
-	Nombre    string         `json:"nombre" gorm:"type:varchar(64);not null"`
-	Direccion string         `json:"direccion" gorm:"type:varchar(128);not null"`
-	Telefono  string         `json:"telefono" gorm:"type:varchar(16);not null"`
-	UIDVets   string         `json:"uidVets" gorm:"type:varchar(6);column:UIDVets;index"` // Este es opcional, por lo que es un puntero
-	Status    bool           `json:"status" gorm:"type:tinyint(1);default:0"`
-	Archivos  string         `json:"archivos" gorm:"type:varchar(256)"`
-	CreatedAt time.Time      `json:"createdAt" gorm:"type:datetime;default:current_timestamp"`
-	UpdatedAt time.Time      `json:"updatedAt" gorm:"type:datetime;default:current_timestamp on update current_timestamp"`
-	DeletedAt gorm.DeletedAt `json:"deletedAt,omitempty" gorm:"type:datetime;column:DeletedAt"`
+	Email      string         `json:"email" gorm:"primaryKey;type:varchar(128);not null"`
+	Password   string         `json:"password" gorm:"type:varchar(256);not null"`
+	Nombre     string         `json:"nombre" gorm:"type:varchar(64);not null"`
+	Direccion  string         `json:"direccion" gorm:"type:varchar(128);not null"`
+	Telefono   string         `json:"telefono" gorm:"type:varchar(16);not null"`
+	UIDVets    string         `json:"uidVets" gorm:"type:varchar(6);column:UIDVets;index"` // Este es opcional, por lo que es un puntero
+	Status     bool           `json:"status" gorm:"type:tinyint(1);default:0"`
+	Archivos   string         `json:"archivos" gorm:"type:varchar(256)"`
+	FotoPerfil string         `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
+	CreatedAt  time.Time      `json:"createdAt" gorm:"type:datetime;default:current_timestamp"`
+	UpdatedAt  time.Time      `json:"updatedAt" gorm:"type:datetime;default:current_timestamp on update current_timestamp"`
+	DeletedAt  gorm.DeletedAt `json:"deletedAt,omitempty" gorm:"type:datetime;column:DeletedAt"`
 }
 
 type VeterinarioAddRequest struct {
@@ -219,6 +220,7 @@ type Veterinarias struct {
 	Password    string `gorm:"column:Password" json:"password"`
 	Status      bool   `json:"status" gorm:"type:tinyint(1);default:0"`
 	Promociones string `gorm:"type:varchar(256);column:Promociones" json:"promociones,omitempty"`
+	FotoPerfil  string `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 }
 
 type Accesos struct {

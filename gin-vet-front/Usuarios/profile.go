@@ -1,6 +1,8 @@
 package usuarios
 
 import (
+	models "Vet-Unificado/Vet/Models"
+	setup "Vet-Unificado/Vet/Setup"
 	"bytes"
 	"encoding/json"
 	"fmt"
@@ -229,4 +231,79 @@ func FetchPetList(email string) ([]Pet, error) {
 
 	// Retornar la lista de mascotas
 	return pets, nil
+}
+
+func ShowVetProfile(c *gin.Context) {
+	fmt.Println("ShowUserAndPetList called")
+
+	// Obtener sesión
+	session := sessions.Default(c)
+
+	// Obtener email y tipo de usuario desde la sesión
+	userEmail := session.Get("email")
+	userType := session.Get("usertype") // Suponiendo que el tipo de usuario está en la sesión con la clave "usertype"
+
+	// Verificar si el usuario está autenticado y si tiene tipo de usuario
+	if userEmail == nil || userType == nil {
+		c.HTML(http.StatusUnauthorized, "vet-Profile.html", gin.H{
+			"error": "Usuario no autenticado o tipo de usuario no encontrado. Por favor inicia sesión.",
+		})
+		return
+	}
+
+	// Convertir el email y el tipo de usuario a strings
+	email, okEmail := userEmail.(string)
+	userTypeStr, okUserType := userType.(string)
+
+	if !okEmail || !okUserType {
+		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
+			"error": "Error al procesar el usuario o el tipo de usuario en la sesión.",
+		})
+		return
+	}
+
+	// Obtener información del usuario, pasando tanto el email como el tipo de usuario
+	userInfo, err := FetchVetInfo(email, userTypeStr)
+	if err != nil {
+		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
+			"error": "Error al obtener la información del usuario.",
+		})
+		return
+	}
+
+	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
+
+	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
+	c.HTML(http.StatusOK, "vet-Profile.html", gin.H{
+		"usuario":  userInfo,
+		"usertype": userTypeStr, // Pasar el tipo de usuario también si es necesario
+	})
+}
+
+func FetchVetInfo(email string, userType string) (interface{}, error) {
+	var usuario interface{}
+
+	// Verificar el tipo de usuario y consultar la tabla correspondiente
+	if userType == "Veterinario" {
+		var veterinario models.Veterinarios
+		// Consultar la base de datos para obtener los detalles del veterinario
+		if err := setup.DB.Where("email = ?", email).First(&veterinario).Error; err != nil {
+			return nil, fmt.Errorf("error al obtener veterinario: %v", err)
+		}
+		// Asignar el veterinario encontrado como usuario
+		usuario = veterinario
+	} else if userType == "Veterinaria" {
+		var veterinaria models.Veterinarias
+		// Consultar la base de datos para obtener los detalles de la veterinaria
+		if err := setup.DB.Where("email = ?", email).First(&veterinaria).Error; err != nil {
+			return nil, fmt.Errorf("error al obtener veterinaria: %v", err)
+		}
+		// Asignar la veterinaria encontrada como usuario
+		usuario = veterinaria
+	} else {
+		return nil, fmt.Errorf("tipo de usuario desconocido: %v", userType)
+	}
+
+	// Devolver el usuario con los datos obtenidos
+	return usuario, nil
 }

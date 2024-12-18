@@ -290,62 +290,65 @@
 
         function cargarPromociones() {
             const UIDVets = "{{ .UIDVets }}";
-        // Realizamos la solicitud para obtener las imágenes de las promociones
-        fetch(`/vet/promotions/images/${UIDVets}`)
-            .then(response => response.json())
-            .then(promoData => {
 
-                // Seleccionamos el contenedor común de promociones
-                const promoContainer = document.querySelector('#promotionsThumbnails');
+            // Realizamos la solicitud para obtener las imágenes de las promociones
+            fetch(`/vet/promotions/images/${UIDVets}`)
+                .then(response => response.json())
+                .then(promoData => {
 
-                // Verificar si el contenedor existe
-                if (!promoContainer) {
-                    console.error('Contenedor de promociones no encontrado.');
-                    return;  // Detener la ejecución si no se encuentra el contenedor
-                }
+                    // Seleccionamos el contenedor común de promociones
+                    const promoContainer = document.querySelector('#promotionsThumbnails');
 
-                // Verificar si hay promociones
-                if (promoData.files && promoData.files.length > 0) {
-                    promoData.files.forEach(file => {
-                        const promoItem = document.createElement('div');
-                        promoItem.classList.add('mr-3', 'text-center');
+                    // Verificar si el contenedor existe
+                    if (!promoContainer) {
+                        console.error('Contenedor de promociones no encontrado.');
+                        return;  // Detener la ejecución si no se encuentra el contenedor
+                    }
 
-                        const imgElement = document.createElement('img');
-                        imgElement.src = file;  // La URL de la imagen de la promoción
-                        imgElement.alt = 'Promoción';
-                        imgElement.classList.add('pet-thumbnail', 'w-32', 'h-32', 'object-cover');
+                    // Limpiar el contenedor antes de agregar nuevas promociones
+                    promoContainer.innerHTML = '';  // Esto borra todo el contenido del contenedor
 
-                        // Crear un elemento para mostrar el nombre de la imagen sin la extensión
-                        const nameElement = document.createElement('p');
-                        // Extraemos el nombre del archivo desde la URL y eliminamos la extensión
-                        const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
-                        const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
-                        nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
-                        nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
+                    // Verificar si hay promociones
+                    if (promoData.files && promoData.files.length > 0) {
+                        promoData.files.forEach(file => {
+                            const promoItem = document.createElement('div');
+                            promoItem.classList.add('mr-3', 'text-center');
 
-                        // Añadir el evento click para abrir el popup con la imagen en grande
-                        imgElement.addEventListener('click', function () {
-                            openPopup(file);  // Llamamos a la función que abre el popup con la imagen
+                            const imgElement = document.createElement('img');
+                            imgElement.src = file;  // La URL de la imagen de la promoción
+                            imgElement.alt = 'Promoción';
+                            imgElement.classList.add('pet-thumbnail', 'w-32', 'h-32', 'object-cover');
+
+                            // Crear un elemento para mostrar el nombre de la imagen sin la extensión
+                            const nameElement = document.createElement('p');
+                            // Extraemos el nombre del archivo desde la URL y eliminamos la extensión
+                            const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
+                            const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
+                            nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
+                            nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
+
+                            // Añadir el evento click para abrir el popup con la imagen en grande
+                            imgElement.addEventListener('click', function () {
+                                openPopup(file);  // Llamamos a la función que abre el popup con la imagen
+                            });
+
+                            const linkElement = document.createElement('a');
+                            // linkElement.href = file;  // Enlace a la imagen de la promoción
+                            linkElement.appendChild(imgElement);
+
+                            // Añadir la imagen y el nombre al contenedor del item
+                            promoItem.appendChild(linkElement);
+                            promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
+                            promoContainer.appendChild(promoItem);
                         });
-
-                        const linkElement = document.createElement('a');
-                        // linkElement.href = file;  // Enlace a la imagen de la promoción
-                        linkElement.appendChild(imgElement);
-
-                        // Añadir la imagen y el nombre al contenedor del item
-                        promoItem.appendChild(linkElement);
-                        promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
-                        promoContainer.appendChild(promoItem);
-                    });
-                } else {
-                    const noPromoText = document.createElement('p');
-                    noPromoText.textContent = 'No hay promociones disponibles.';
-                    promoContainer.appendChild(noPromoText);
-                }
-            })
-            .catch(error => console.error('Error fetching promociones:', error));
+                    } else {
+                        const noPromoText = document.createElement('p');
+                        noPromoText.textContent = 'No hay promociones disponibles.';
+                        promoContainer.appendChild(noPromoText);
+                    }
+                })
+                .catch(error => console.error('Error fetching promociones:', error));
         }
-
 
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {

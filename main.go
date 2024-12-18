@@ -64,6 +64,7 @@ func main() {
 	// Rutas
 	router.GET("/", showLandingHome)
 	router.GET("/login", showLoginPage)
+	router.GET("/messages", showLoginPage)
 	router.GET("/reset-password", showResetPasswordPage)
 	router.POST("/login", RedirectIfAuthenticated(), bdf.PerformLogin)
 	router.GET("/home", AuthRequired("Cliente"), user.ShowUserAndPetList)
@@ -147,6 +148,9 @@ func main() {
 	router.POST("/vet/promotions/upload", bd.AgregarPromocionesVeterinaria)
 	router.GET("/vet/promotions/images/:uid", bd.ServePromotionImages)
 	router.GET("/vet/promotions/images/:uid/:imageName", bd.ServePromotionImage)
+	router.POST("/vet/profile/upload", bd.AgregarFotoPerfil)
+	router.GET("/vet/profile/images/:uid", bd.ServeProfileImages)
+	router.GET("/vet/profile/images/:uid/:imageName", bd.ServeProfileImage)
 	router.POST("/vet/obtainName", bd.BuscarVetNameHandler)
 
 	router.POST("/send-email", func(c *gin.Context) {
@@ -237,6 +241,34 @@ func showLoginPage(c *gin.Context) {
 
 	// Renderizar la página de login, pasando los mensajes correspondientes
 	c.HTML(http.StatusOK, "login.html", gin.H{
+		"error":      errorMessage,      // Si existe un error
+		"activation": activationMessage, // Mensaje de activación
+		"message":    generalMessage,    // Mensaje general (por ejemplo, confirmación de acceso)
+	})
+}
+
+func showMessagesPage(c *gin.Context) {
+	// Limpiar la sesión actual
+	session := sessions.Default(c)
+	session.Clear()
+	if err := session.Save(); err != nil {
+		fmt.Println("Error al guardar la sesión después de limpiar:", err)
+	} else {
+		fmt.Println("Sesión limpiada y guardada exitosamente.")
+	}
+
+	// Prevenir almacenamiento en caché
+	c.Header("Cache-Control", "no-cache, no-store, must-revalidate")
+	c.Header("Pragma", "no-cache")
+	c.Header("Expires", "0")
+
+	// Obtener los mensajes de la consulta: error o activation
+	errorMessage := c.Query("error")                      // Mensaje de error (si existe)
+	activationMessage := c.DefaultQuery("activation", "") // Mensaje de activación (si existe)
+	generalMessage := c.DefaultQuery("message", "")       // Mensaje general (si existe)
+
+	// Renderizar la página de login, pasando los mensajes correspondientes
+	c.HTML(http.StatusOK, "messages.html", gin.H{
 		"error":      errorMessage,      // Si existe un error
 		"activation": activationMessage, // Mensaje de activación
 		"message":    generalMessage,    // Mensaje general (por ejemplo, confirmación de acceso)

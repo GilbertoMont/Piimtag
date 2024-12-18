@@ -605,6 +605,11 @@
                                                     const promoItem = document.createElement('div');
                                                     promoItem.classList.add('mr-3', 'text-center');
 
+                                                    // Crear un contenedor para el nombre de la veterinaria
+                                                    const vetNameElement = document.createElement('p');
+                                                    vetNameElement.textContent = `Veterinaria: ${access.name}`;  // Usamos access.name para el nombre de la veterinaria
+                                                    vetNameElement.classList.add('text-center', 'font-bold', 'mt-2');  // Centrar y darle un estilo
+
                                                     const imgElement = document.createElement('img');
                                                     imgElement.src = file;  // La URL de la imagen de la promoción
                                                     imgElement.alt = 'Promoción';
@@ -627,8 +632,9 @@
                                                     // linkElement.href = file;  // Enlace a la imagen de la promoción
                                                     linkElement.appendChild(imgElement);
 
-                                                    // Añadir la imagen y el nombre al contenedor del item
-                                                    promoItem.appendChild(linkElement);
+                                                    // Añadir el nombre de la veterinaria, la imagen y el nombre del archivo al contenedor del item
+                                                    promoItem.appendChild(vetNameElement);  // Añadir nombre de la veterinaria
+                                                    promoItem.appendChild(linkElement);  // Añadir la imagen
                                                     promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
                                                     promoContainer.appendChild(promoItem);
                                                 });

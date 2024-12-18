@@ -293,12 +293,12 @@ func ConfirmarAccesoHistorial(c *gin.Context) {
 	// Procesar acceso
 	if err := procesarAcceso(token, uid, true); err != nil {
 		// Si hay error, redirigir con un mensaje de error
-		c.Redirect(http.StatusFound, "/login?message="+url.QueryEscape("Error al confirmar el acceso: "+err.Error()))
+		c.Redirect(http.StatusFound, "/messages?message="+url.QueryEscape("Error al confirmar el acceso: "+err.Error()))
 		return
 	}
 
 	// Si se procesó correctamente, redirigir con mensaje de éxito
-	c.Redirect(http.StatusFound, "/login?message="+url.QueryEscape("Acceso al historial aprobado exitosamente."))
+	c.Redirect(http.StatusFound, "/messages?message="+url.QueryEscape("Acceso al historial aprobado exitosamente."))
 }
 
 func DenegarAccesoHistorial(c *gin.Context) {
@@ -308,12 +308,12 @@ func DenegarAccesoHistorial(c *gin.Context) {
 	// Procesar denegación de acceso
 	if err := procesarAcceso(token, uid, false); err != nil {
 		// Si hay error, redirigir con un mensaje de error
-		c.Redirect(http.StatusFound, "/login?message="+url.QueryEscape("Error al denegar el acceso: "+err.Error()))
+		c.Redirect(http.StatusFound, "/messages?message="+url.QueryEscape("Error al denegar el acceso: "+err.Error()))
 		return
 	}
 
 	// Si se procesó correctamente, redirigir con mensaje de éxito
-	c.Redirect(http.StatusFound, "/login?message="+url.QueryEscape("Acceso al historial denegado exitosamente."))
+	c.Redirect(http.StatusFound, "/messages?message="+url.QueryEscape("Acceso al historial denegado exitosamente."))
 }
 
 // Función común para procesar el acceso o la denegación del historial
@@ -489,9 +489,16 @@ func enviarCorreoDenegacionAcceso(to string, mascotaEmail string) error {
 		return err
 	}
 
-	// Renderizar la plantilla para la mascota (igual que para el dueño)
+	// Enviar correo a la mascota (plantilla 2)
+	tmplMascota, err := template.ParseFiles("templates/acceso-denegadodueño.html") // Plantilla para la mascota
+	if err != nil {
+		log.Printf("Error al cargar la plantilla para la mascota: %v", err)
+		return err
+	}
+
+	// Renderizar la plantilla para la mascota (sin datos dinámicos, solo texto fijo)
 	var bodyMascota bytes.Buffer
-	if err := tmpl.Execute(&bodyMascota, nil); err != nil { // No pasa datos a la plantilla
+	if err := tmplMascota.Execute(&bodyMascota, nil); err != nil {
 		log.Printf("Error al renderizar la plantilla para la mascota: %v", err)
 		return err
 	}
