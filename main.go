@@ -70,6 +70,7 @@ func main() {
 	router.GET("/home", AuthRequired("Cliente"), user.ShowUserAndPetList)
 	router.GET("/Vet-home", AuthRequired("Veterinario", "Veterinaria"), showVetHomePage)
 	router.GET("/superusuario-home", AuthRequired("SuperUsuario"), showSuperUserHome)
+	router.GET("/Vet-Profile", AuthRequired("Veterinario", "Veterinaria"), user.ShowVetProfile)
 	router.GET("/register", showRegisterPage)
 	router.POST("/register", bdf.HandleRegister)
 	router.GET("/register-SuperUsuario", AuthRequired(), showSuperUserRegisterPage)
@@ -86,7 +87,18 @@ func main() {
 		c.HTML(http.StatusOK, "users-list.html", nil)
 	})
 	router.GET("/Vets-list", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "vet-List.html", nil)
+		session := sessions.Default(c)
+		username := session.Get("nombre")
+		email := session.Get("email")
+		UIDVets := session.Get("UIDVets")
+		UserType := session.Get("user_type")
+
+		c.HTML(http.StatusOK, "vet-List.html", gin.H{
+			"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+			"email":          email,
+			"UIDVets":        UIDVets,
+			"user_type":      UserType,
+		})
 	})
 
 	router.GET("/tag-list", showTagList)

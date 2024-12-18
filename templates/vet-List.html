@@ -103,7 +103,7 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
                         <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
-                        <a class="collapse-item" href="/register-Veterinario">Lista Veterinarios</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
                     </div>
                 </div>
             </li>
@@ -161,7 +161,7 @@
                             </a>
 			    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/Vet-home">
+                                <a class="dropdown-item" href="/Vet-Profile">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
@@ -188,11 +188,6 @@
                             <div class="form-group">
                                 <label for="userTypeSelect">Filtrar por tipo de usuario:</label>
                                 <div class="d-flex align-items-center">
-                                    <select id="userTypeSelect" class="form-control mr-2" onchange="filterUsers()">
-                                        <option value="all">Todos</option>
-                                        <option value="Veterinario">Veterinario</option>
-                                        <option value="SuperUsuario">SuperUsuario</option>
-                                    </select>
                                     <a href="/register-Veterinario" class="btn btn-success btn-create">Crear Nuevo
                                         Usuario</a>
                                 </div>
