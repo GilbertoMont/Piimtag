@@ -495,7 +495,7 @@
                                     const veterinariaItem = document.createElement('div');
                                     veterinariaItem.classList.add('veterinaria-item', 'mb-3', 'p-4', 'bg-white', 'rounded-lg', 'shadow-md', 'flex', 'items-center', 'justify-between');
 
-                                    const name = vetData.nombre;
+                                    let name = vetData.nombre;
                                     const autorizacion = access.Autorizacion;  // Guardamos el estado de autorización (true/false)
 
                                     // Crear el slider (toggle) de autorización
@@ -607,7 +607,7 @@
 
                                                     // Crear un contenedor para el nombre de la veterinaria
                                                     const vetNameElement = document.createElement('p');
-                                                    vetNameElement.textContent = `Veterinaria: ${access.name}`;  // Usamos access.name para el nombre de la veterinaria
+                                                    vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
                                                     vetNameElement.classList.add('text-center', 'font-bold', 'mt-2');  // Centrar y darle un estilo
 
                                                     const imgElement = document.createElement('img');
@@ -633,8 +633,8 @@
                                                     linkElement.appendChild(imgElement);
 
                                                     // Añadir el nombre de la veterinaria, la imagen y el nombre del archivo al contenedor del item
-                                                    promoItem.appendChild(vetNameElement);  // Añadir nombre de la veterinaria
                                                     promoItem.appendChild(linkElement);  // Añadir la imagen
+                                                    promoItem.appendChild(vetNameElement);  // Añadir nombre de la veterinaria
                                                     promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
                                                     promoContainer.appendChild(promoItem);
                                                 });
