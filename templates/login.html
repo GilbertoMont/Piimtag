@@ -60,24 +60,6 @@
         .alert {
             margin-bottom: 20px;
         }
-        .message {
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        .error {
-            background-color: #f8d7da;
-            color: #721c24;
-        }
-        .activation {
-            background-color: #d4edda;
-            color: #155724;
-        }
-        .general {
-            background-color: #cce5ff;
-            color: #004085;
-        }
     </style>
 </head>
 
@@ -98,17 +80,15 @@
                                         <h1 class="h4 text-gray-900 mb-4" style="font-size: 2rem;">Bienvenido!</h1>
                                     </div>
                                     <!-- Mostrar mensajes de activación -->
-                                    {{ if .error }}
-                                    <div class="message error">{{ .error }}</div>
-                                    {{ end }}
-
-                                    {{ if .activation }}
-                                    <div class="message activation">{{ .activation }}</div>
-                                    {{ end }}
-
-                                    {{ if .message }}
-                                    <div class="message general">{{ .message }}</div>
-                                    {{ end }}
+                                    {{if .activation}} <!-- Comprobamos si existe el valor "activation" -->
+                                    <div class="alert alert-success mt-3">
+                                        Tu cuenta ha sido activada correctamente. Puedes iniciar sesión ahora.
+                                    </div>
+                                    {{else if .error}} <!-- Si no existe "activation", comprobamos "message" -->
+                                    <div class="alert alert-danger mt-3">
+                                        {{.error}}
+                                    </div>
+                                    {{end}}
                                     <form class="user" action="/login" method="post" id="loginForm">
                                         <div class="form-group">
                                             <input type="text" class="form-control form-control-user" id="email"
