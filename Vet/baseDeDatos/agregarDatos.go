@@ -686,8 +686,10 @@ func AgregarFotoPerfil(c *gin.Context) {
 		}
 	}
 
-	// Responder con el usuario actualizado
-	c.JSON(http.StatusOK, gin.H{"message": "Foto de perfil actualizada con éxito", "usuario": usuario})
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Foto subida exitosamente",
+		"usuario": usuario,
+	})
 }
 
 func ServeProfileImages(c *gin.Context) {

@@ -452,11 +452,12 @@
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            <form id="profilePhotoForm" style="display: block;" enctype="multipart/form-data">
+                                            <form id="profilePhotoForm" style="display: block;"
+                                                enctype="multipart/form-data">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo" style="height: auto;"
-                                                        accept="image/*">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo"
+                                                        style="height: auto;" accept="image/*">
                                                 </div>
                                                 <button type="button" class="btn btn-success"
                                                     onclick="uploadPhoto()">Subir Foto</button>
@@ -573,7 +574,7 @@
                 if (photoInput.files.length > 0) {
                     formData.append("files", photoInput.files[0]);
                 } else {
-                    alert("Por favor selecciona una foto.");
+                    showAlert("Por favor selecciona una foto.", 'warning');
                     return;
                 }
 
@@ -582,20 +583,25 @@
                     method: "POST",
                     body: formData // Enviar el FormData
                 })
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json(); // Parsear el cuerpo de la respuesta a JSON
+                    })
                     .then(data => {
                         if (data.message === "Foto subida exitosamente") {
-                            alert("Foto subida exitosamente!");
+                            showAlert("Foto subida exitosamente!", 'success');
                             $('#fileUploadModal').modal('hide');  // Cerrar el modal
                             // Actualizar la imagen en la vista
                             document.getElementById("fotoPerfil").src = URL.createObjectURL(photoInput.files[0]);
                         } else {
-                            alert("Hubo un error al subir la foto.");
+                            showAlert("Hubo un error al subir la foto.", 'danger');
                         }
                     })
                     .catch(error => {
                         console.error('Error al subir la foto:', error);
-                        alert("Hubo un error al subir la foto.");
+                        showAlert("Hubo un error al subir la foto.", 'danger');
                     });
             }
         </script>
