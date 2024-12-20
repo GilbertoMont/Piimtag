@@ -433,24 +433,18 @@
                                     <p><strong>Foto de perfil actual:</strong> </p>
                                     {{ else }}
                                     <p><strong>Aún no tienes foto de perfil.</strong></p>
-                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
-                                            data-target="#fileUploadModal">
-                                            Subir una foto
-                                        </a>
+                                    <p><a href="#" class="btn btn-primary" data-toggle="modal" data-target="#fileUploadModal">Subir una foto</a>
                                     </p>
                                     {{ end }}
                                 </div>
                             </div>
 
-                            <!-- Modal para cargar foto de perfil -->
-                            <div class="modal fade" id="fileUploadModal" tabindex="-1"
-                                aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+                            <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel" aria-hidden="true">
                                 <div class="modal-dialog modal-lg">
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="fileUploadModalLabel">Subir Foto de Perfil</h5>
-                                            <button type="button" class="close" data-dismiss="modal"
-                                                aria-label="Cerrar">
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                                                 <span aria-hidden="true">&times;</span>
                                             </button>
                                         </div>
@@ -458,11 +452,9 @@
                                             <form id="profilePhotoForm" enctype="multipart/form-data">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo"
-                                                        accept="image/*">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*">
                                                 </div>
-                                                <button type="button" class="btn btn-success"
-                                                    onclick="uploadPhoto()">Subir Foto</button>
+                                                <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
                                         </div>
                                     </div>
@@ -487,10 +479,17 @@
             <i class="fas fa-angle-up"></i>
         </a>
 
+        <!-- jQuery -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+        <!-- Popper.js (Requerido por Bootstrap) -->
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+
+        <!-- Bootstrap JS (Incluye modales y otros componentes de Bootstrap) -->
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Otros scripts adicionales -->
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
 
         <script>
@@ -548,13 +547,8 @@
             }
 
             document.getElementById("uploadNewPhotoBtn").addEventListener("click", function () {
-                // Mostrar modal para cargar la nueva foto de perfil
+                // Mostrar el modal para cargar la nueva foto de perfil
                 $('#fileUploadModal').modal('show');
-            });
-
-            // Asegurarse de que el modal se inicialice cuando se cargue el DOM
-            $(document).ready(function () {
-                $('#fileUploadModal').modal({ show: false });  // Inicializar el modal en estado oculto
             });
 
             function uploadPhoto() {
