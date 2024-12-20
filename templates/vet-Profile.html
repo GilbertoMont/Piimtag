@@ -452,7 +452,7 @@
                                             <form id="profilePhotoForm" enctype="multipart/form-data" style="display:block;">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*" style="padding: .5rem;">
                                                 </div>
                                                 <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
@@ -554,9 +554,9 @@
             function uploadPhoto() {
                 // Obtenemos los datos del formulario (email, tipoUsuario) y el archivo de foto
                 var formData = new FormData();
-                var email = document.getElementById("emailInput").value;  // Suponiendo que tienes un campo de entrada para el email
-                var tipoUsuario = document.querySelector('input[name="tipoUsuario"]:checked').value;  // Suponiendo que tienes radio buttons para el tipo de usuario
 
+                const email = "{{ .usuario.Email }}";
+                const tipoUsuario = "{{ .usertype }}";
                 // Agregar email y tipoUsuario a formData
                 formData.append("email", email);
                 formData.append("tipoUsuario", tipoUsuario);
