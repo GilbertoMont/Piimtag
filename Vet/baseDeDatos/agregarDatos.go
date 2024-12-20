@@ -742,7 +742,7 @@ func ServeProfileImages(c *gin.Context) {
 func ServeProfileImage(c *gin.Context) {
 	email := c.Param("email")
 	imageName := c.Param("imageName")
-	imagePath := filepath.Join(uploadBaseDir, email+"-fotoPerfil", imageName)
+	imagePath := filepath.Join(uploadBaseDir, email, imageName)
 
 	// Log para verificar la ruta completa de la imagen
 	log.Printf("Ruta completa de la imagen: %s", imagePath)
