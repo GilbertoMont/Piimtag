@@ -246,6 +246,11 @@
             right: 10px;
             z-index: 10;
         }
+
+        .modal {
+            z-index: 1050 !important;
+            /* Asegurarte de que el modal esté por encima de otros elementos */
+        }
     </style>
 </head>
 
@@ -449,13 +454,11 @@
                                             <form id="profilePhotoForm" enctype="multipart/form-data">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo"
-                                                        accept="image/*">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*">
                                                 </div>
-                                                <button type="button" class="btn btn-success"
-                                                    onclick="uploadPhoto()">Subir Foto</button>
+                                                <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
-                                        </div>
+                                        </div>                                        
                                     </div>
                                 </div>
                             </div>
