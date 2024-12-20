@@ -109,5 +109,5 @@ func SolicitarCodigoPassword(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"message": "Petición de acceso al historial enviada exitosamente."})
+	c.JSON(http.StatusOK, gin.H{"message": "Codigo para cambio de contraseña enviado exitosamente."})
 }
