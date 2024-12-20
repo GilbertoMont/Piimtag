@@ -241,7 +241,7 @@ func ShowVetProfile(c *gin.Context) {
 
 	// Obtener email y tipo de usuario desde la sesión
 	userEmail := session.Get("email")
-	userType := session.Get("usertype")
+	userType := session.Get("user_type")
 
 	// Depurar valores de sesión
 	fmt.Printf("Sesion obtenida - Email: %v, UserType: %v\n", userEmail, userType)
