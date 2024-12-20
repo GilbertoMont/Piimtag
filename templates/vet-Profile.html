@@ -433,7 +433,11 @@
                                     <p><strong>Foto de perfil actual:</strong> </p>
                                     {{ else }}
                                     <p><strong>Aún no tienes foto de perfil.</strong></p>
-                                    <p><a href="#" id="uploadNewPhotoBtn">Subir una foto</a></p>
+                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
+                                            data-target="#fileUploadModal">
+                                            Subir una foto
+                                        </a>
+                                    </p>
                                     {{ end }}
                                 </div>
                             </div>
@@ -454,11 +458,13 @@
                                             <form id="profilePhotoForm" enctype="multipart/form-data">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo"
+                                                        accept="image/*">
                                                 </div>
-                                                <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
+                                                <button type="button" class="btn btn-success"
+                                                    onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
-                                        </div>                                        
+                                        </div>
                                     </div>
                                 </div>
                             </div>
