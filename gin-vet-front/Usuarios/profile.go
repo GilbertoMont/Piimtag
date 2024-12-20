@@ -234,17 +234,21 @@ func FetchPetList(email string) ([]Pet, error) {
 }
 
 func ShowVetProfile(c *gin.Context) {
-	fmt.Println("ShowUserAndPetList called")
+	fmt.Println("ShowVetProfile called")
 
 	// Obtener sesión
 	session := sessions.Default(c)
 
 	// Obtener email y tipo de usuario desde la sesión
 	userEmail := session.Get("email")
-	userType := session.Get("usertype") // Suponiendo que el tipo de usuario está en la sesión con la clave "usertype"
+	userType := session.Get("usertype")
+
+	// Depurar valores de sesión
+	fmt.Printf("Sesion obtenida - Email: %v, UserType: %v\n", userEmail, userType)
 
 	// Verificar si el usuario está autenticado y si tiene tipo de usuario
 	if userEmail == nil || userType == nil {
+		fmt.Println("Error: Usuario no autenticado o tipo de usuario no encontrado.")
 		c.HTML(http.StatusUnauthorized, "vet-Profile.html", gin.H{
 			"error": "Usuario no autenticado o tipo de usuario no encontrado. Por favor inicia sesión.",
 		})
@@ -255,7 +259,11 @@ func ShowVetProfile(c *gin.Context) {
 	email, okEmail := userEmail.(string)
 	userTypeStr, okUserType := userType.(string)
 
+	// Depurar si las conversiones fueron exitosas
+	fmt.Printf("Conversion de tipos - Email: %v, UserType: %v\n", okEmail, okUserType)
+
 	if !okEmail || !okUserType {
+		fmt.Println("Error: Fallo en la conversión de tipos de usuario o email.")
 		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
 			"error": "Error al procesar el usuario o el tipo de usuario en la sesión.",
 		})
@@ -263,17 +271,21 @@ func ShowVetProfile(c *gin.Context) {
 	}
 
 	// Obtener información del usuario, pasando tanto el email como el tipo de usuario
+	fmt.Println("Llamando a FetchVetInfo con Email:", email, "y UserType:", userTypeStr)
 	userInfo, err := FetchVetInfo(email, userTypeStr)
 	if err != nil {
+		fmt.Println("Error al obtener la información del usuario:", err)
 		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
 			"error": "Error al obtener la información del usuario.",
 		})
 		return
 	}
 
-	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
+	// Depurar la información del usuario obtenida
+	fmt.Printf("Información del usuario obtenida: %+v\n", userInfo)
 
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
+	fmt.Println("Renderizando la plantilla HTML con los datos del usuario.")
 	c.HTML(http.StatusOK, "vet-Profile.html", gin.H{
 		"usuario":  userInfo,
 		"usertype": userTypeStr, // Pasar el tipo de usuario también si es necesario
