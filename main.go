@@ -428,7 +428,7 @@ func showVetHomePage(c *gin.Context) {
 	})
 
 	// Debugging: confirmar que se está mostrando la página correctamente
-	fmt.Println("Página renderizada con éxito para el veterinario:", username)
+	fmt.Println("Página renderizada con éxito para el veterinario:", username, UserType)
 }
 
 func showSuperUserHome(c *gin.Context) {
