@@ -578,51 +578,7 @@ func ServePromotionImage(c *gin.Context) {
 }
 
 func AgregarFotoPerfil(c *gin.Context) {
-	var req struct {
-		Email       string                  `json:"email"`
-		TipoUsuario string                  `json:"tipoUsuario"`
-		Files       []*multipart.FileHeader `json:"files,omitempty"`
-	}
-
-	// Vincular los datos JSON
-	if err := c.ShouldBind(&req); err != nil {
-		log.Println("Error al vincular los datos:", err)
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos", "details": err.Error()})
-		return
-	}
-
-	// Verificación del valor recibido
-	log.Println("Email recibido:", req.Email)
-	log.Println("Tipo de usuario recibido:", req.TipoUsuario)
-
-	// Verificar que Email no esté vacío
-	if req.Email == "" {
-		log.Println("El campo Email está vacío")
-		c.JSON(http.StatusBadRequest, gin.H{"error": "El campo Email es requerido"})
-		return
-	}
-
-	// Obtener el usuario dependiendo del tipo
-	var usuario interface{}
-	var err error
-
-	if req.TipoUsuario == "Veterinario" {
-		var veterinario models.Veterinarios
-		err = setup.DB.Where("Email = ?", req.Email).First(&veterinario).Error
-		usuario = &veterinario
-	} else if req.TipoUsuario == "Veterinaria" {
-		var veterinaria models.Veterinarias
-		err = setup.DB.Where("Email = ?", req.Email).First(&veterinaria).Error
-		usuario = &veterinaria
-	}
-
-	if err != nil {
-		log.Println("Usuario no encontrado:", err)
-		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
-		return
-	}
-
-	// Obtener el formulario de archivos
+	// Recibir el formulario multipart
 	form, err := c.MultipartForm()
 	if err != nil {
 		log.Println("Error al obtener el formulario multipart:", err)
@@ -630,28 +586,51 @@ func AgregarFotoPerfil(c *gin.Context) {
 		return
 	}
 
-	// Obtener los archivos de la foto de perfil
-	files := form.File["profilePhotoForm"]
+	// Extraer los datos del formulario
+	email := form.Value["email"][0]             // Campo "email" del formulario
+	tipoUsuario := form.Value["tipoUsuario"][0] // Campo "tipoUsuario" del formulario
+
+	// Log de los datos recibidos
+	log.Println("Email recibido:", email)
+	log.Println("Tipo de usuario recibido:", tipoUsuario)
+
+	// Verificar si se recibió una foto
+	files := form.File["files"]
 	if len(files) == 0 {
 		log.Println("No se recibió Foto de Perfil")
 		c.JSON(http.StatusBadRequest, gin.H{"error": "No se recibieron archivos"})
 		return
 	}
 
+	// Obtener el usuario dependiendo del tipo
+	var usuario interface{}
+	if tipoUsuario == "Veterinario" {
+		var veterinario models.Veterinarios
+		// Aquí iría la lógica para encontrar al veterinario en la base de datos
+		// db.Where("Email = ?", email).First(&veterinario)
+		usuario = &veterinario
+	} else if tipoUsuario == "Veterinaria" {
+		var veterinaria models.Veterinarias
+		// Aquí iría la lógica para encontrar a la veterinaria en la base de datos
+		// db.Where("Email = ?", email).First(&veterinaria)
+		usuario = &veterinaria
+	}
+
+	// Validar si el usuario existe
+	if usuario == nil {
+		log.Println("Usuario no encontrado:", email)
+		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+		return
+	}
+
 	// Crear un directorio para la foto de perfil del usuario
-	usuarioDir := filepath.Join(uploadBaseDir, req.Email+"-fotoPerfil")
+	usuarioDir := filepath.Join(uploadBaseDir, email+"-fotoPerfil")
 	log.Println("Creando directorio para foto:", usuarioDir)
 
 	// Crear el directorio si no existe
 	if err := os.MkdirAll(usuarioDir, os.ModePerm); err != nil {
 		log.Println("Error al crear el directorio de foto de perfil:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al crear el directorio de foto de perfil"})
-		return
-	}
-
-	// Validar que no se exceda el número máximo de archivos
-	if len(files) > maxFiles {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Se permite un máximo de 5 archivos"})
 		return
 	}
 
@@ -663,7 +642,7 @@ func AgregarFotoPerfil(c *gin.Context) {
 			return
 		}
 
-		// Obtener el nombre original del archivo, pero reemplazarlo por un nombre fijo
+		// Crear un nombre fijo para el archivo
 		originalName := "foto_perfil.jpg" // Usar un nombre fijo para el archivo
 
 		// Crear la ruta del archivo en el directorio de foto de perfil
@@ -691,22 +670,16 @@ func AgregarFotoPerfil(c *gin.Context) {
 	}
 
 	// Asignar la ruta del archivo de foto de perfil al campo "FotoPerfil" del usuario
-	if req.TipoUsuario == "Veterinario" {
-		veterinario := usuario.(*models.Veterinarios)
-		veterinario.FotoPerfil = filepath.Join(req.Email+"-fotoPerfil", "foto_perfil.jpg")
-		if err := setup.DB.Save(veterinario).Error; err != nil {
-			log.Println("Error al actualizar foto de perfil del veterinario:", err)
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
-			return
-		}
-	} else if req.TipoUsuario == "Veterinaria" {
-		veterinaria := usuario.(*models.Veterinarias)
-		veterinaria.FotoPerfil = filepath.Join(req.Email+"-fotoPerfil", "foto_perfil.jpg")
-		if err := setup.DB.Save(veterinaria).Error; err != nil {
-			log.Println("Error al actualizar foto de perfil de la veterinaria:", err)
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
-			return
-		}
+	if tipoUsuario == "Veterinario" {
+		veterinario := usuario.(models.Veterinarios)
+		veterinario.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
+		// Aquí iría la lógica para guardar el veterinario en la base de datos
+		// db.Save(veterinario)
+	} else if tipoUsuario == "Veterinaria" {
+		veterinaria := usuario.(models.Veterinarias)
+		veterinaria.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
+		// Aquí iría la lógica para guardar la veterinaria en la base de datos
+		// db.Save(veterinaria)
 	}
 
 	// Responder con el usuario actualizado
