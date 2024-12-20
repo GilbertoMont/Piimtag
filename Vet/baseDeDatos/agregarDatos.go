@@ -606,13 +606,11 @@ func AgregarFotoPerfil(c *gin.Context) {
 	var usuario interface{}
 	if tipoUsuario == "Veterinario" {
 		var veterinario models.Veterinarios
-		// Aquí iría la lógica para encontrar al veterinario en la base de datos
-		// db.Where("Email = ?", email).First(&veterinario)
+		err = setup.DB.Where("Email = ?", email).First(&veterinario).Error
 		usuario = &veterinario
 	} else if tipoUsuario == "Veterinaria" {
 		var veterinaria models.Veterinarias
-		// Aquí iría la lógica para encontrar a la veterinaria en la base de datos
-		// db.Where("Email = ?", email).First(&veterinaria)
+		err = setup.DB.Where("Email = ?", email).First(&veterinaria).Error
 		usuario = &veterinaria
 	}
 
@@ -671,15 +669,21 @@ func AgregarFotoPerfil(c *gin.Context) {
 
 	// Asignar la ruta del archivo de foto de perfil al campo "FotoPerfil" del usuario
 	if tipoUsuario == "Veterinario" {
-		veterinario := usuario.(models.Veterinarios)
+		veterinario := usuario.(*models.Veterinarios)
 		veterinario.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
-		// Aquí iría la lógica para guardar el veterinario en la base de datos
-		// db.Save(veterinario)
+		if err := setup.DB.Save(veterinario).Error; err != nil {
+			log.Println("Error al actualizar foto de perfil del veterinario:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
+			return
+		}
 	} else if tipoUsuario == "Veterinaria" {
-		veterinaria := usuario.(models.Veterinarias)
+		veterinaria := usuario.(*models.Veterinarias)
 		veterinaria.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
-		// Aquí iría la lógica para guardar la veterinaria en la base de datos
-		// db.Save(veterinaria)
+		if err := setup.DB.Save(veterinaria).Error; err != nil {
+			log.Println("Error al actualizar foto de perfil de la veterinaria:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
+			return
+		}
 	}
 
 	// Responder con el usuario actualizado
