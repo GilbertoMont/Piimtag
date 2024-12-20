@@ -579,8 +579,8 @@ func ServePromotionImage(c *gin.Context) {
 
 func AgregarFotoPerfil(c *gin.Context) {
 	var req struct {
-		Email       string                  `json:"email" binding:"required"`                                     // Email para identificar al veterinario o veterinaria
-		TipoUsuario string                  `json:"tipoUsuario" binding:"required,oneof=Veterinario Veterinaria"` // Tipo de usuario, Veterinario o Veterinaria
+		Email       string                  `json:"email"`
+		TipoUsuario string                  `json:"tipoUsuario"`
 		Files       []*multipart.FileHeader `json:"files,omitempty"`
 	}
 
