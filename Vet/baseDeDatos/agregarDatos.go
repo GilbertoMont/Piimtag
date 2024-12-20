@@ -670,7 +670,7 @@ func AgregarFotoPerfil(c *gin.Context) {
 	// Asignar la ruta del archivo de foto de perfil al campo "FotoPerfil" del usuario
 	if tipoUsuario == "Veterinario" {
 		veterinario := usuario.(*models.Veterinarios)
-		veterinario.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
+		veterinario.FotoPerfil = usuarioDir
 		if err := setup.DB.Save(veterinario).Error; err != nil {
 			log.Println("Error al actualizar foto de perfil del veterinario:", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
@@ -678,7 +678,7 @@ func AgregarFotoPerfil(c *gin.Context) {
 		}
 	} else if tipoUsuario == "Veterinaria" {
 		veterinaria := usuario.(*models.Veterinarias)
-		veterinaria.FotoPerfil = filepath.Join(email+"-fotoPerfil", "foto_perfil.jpg")
+		veterinaria.FotoPerfil = usuarioDir
 		if err := setup.DB.Save(veterinaria).Error; err != nil {
 			log.Println("Error al actualizar foto de perfil de la veterinaria:", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
@@ -693,7 +693,7 @@ func AgregarFotoPerfil(c *gin.Context) {
 }
 
 func ServeProfileImages(c *gin.Context) {
-	email := c.Param("email")
+	email := c.Param("uid")
 	log.Printf("Request received for Email: %s", email)
 
 	// Ruta donde se almacenan las fotos de perfil

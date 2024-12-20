@@ -430,7 +430,9 @@
                                             id="fotoPerfil"
                                             style="max-width: 200px; height: auto; border-radius: 50%; object-fit: cover;">
                                     </div>
-                                    <p><strong>Foto de perfil actual:</strong> </p>
+                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
+                                            data-target="#fileUploadModal">Subir una foto</a>
+                                    </p>
                                     {{ else }}
                                     <p><strong>Aún no tienes foto de perfil.</strong></p>
                                     <p><a href="#" class="btn btn-primary" data-toggle="modal"
@@ -604,6 +606,38 @@
                         showAlert("Hubo un error al subir la foto.", 'danger');
                     });
             }
+
+            // Función para cargar la imagen del perfil usando el email
+            function cargarFotoPerfil() {
+                // Obtener el email del usuario desde el template
+                const email = "{{ .usuario.Email }}";
+
+                // Hacer un fetch a la API del backend para obtener la imagen
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json(); // Parsear la respuesta JSON
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            // Si hay imágenes disponibles, actualizar la foto de perfil
+                            const imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            document.getElementById("fotoPerfil").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        alert("Hubo un error al cargar la foto de perfil.");
+                    });
+            }
+
+            $(document).ready(function () {
+                cargarFotoPerfil();  // Llamar a la función para cargar la foto de perfil
+            });
         </script>
 </body>
 
