@@ -433,28 +433,34 @@
                                     <p><strong>Foto de perfil actual:</strong> </p>
                                     {{ else }}
                                     <p><strong>Aún no tienes foto de perfil.</strong></p>
-                                    <p><a href="#" class="btn btn-primary" data-toggle="modal" data-target="#fileUploadModal">Subir una foto</a>
+                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
+                                            data-target="#fileUploadModal">Subir una foto</a>
                                     </p>
                                     {{ end }}
                                 </div>
                             </div>
 
-                            <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+                            <div class="modal fade" id="fileUploadModal" tabindex="-1"
+                                aria-labelledby="fileUploadModalLabel" aria-hidden="true">
                                 <div class="modal-dialog modal-lg">
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="fileUploadModalLabel">Subir Foto de Perfil</h5>
-                                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                aria-label="Cerrar">
                                                 <span aria-hidden="true">&times;</span>
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            <form id="profilePhotoForm" enctype="multipart/form-data" style="display:block;">
+                                            <form id="profilePhotoForm" enctype="multipart/form-data"
+                                                style="display:block;">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*" style="height: auto">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo"
+                                                        accept="image/*" style="height: auto">
                                                 </div>
-                                                <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
+                                                <button type="button" class="btn btn-success"
+                                                    onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
                                         </div>
                                     </div>
@@ -552,31 +558,55 @@
             });
 
             function uploadPhoto() {
-                // Obtenemos los datos del formulario (email, tipoUsuario) y el archivo de foto
+                // Debug: Al iniciar la función
+                console.log("Iniciando la subida de foto...");
+
+                // Crear FormData
                 var formData = new FormData();
 
+                // Obtener email y tipoUsuario (esto debería ser proporcionado por tu plantilla o servidor)
                 const email = "{{ .usuario.Email }}";
                 const tipoUsuario = "{{ .usertype }}";
+
+                // Debug: Verificar valores de email y tipoUsuario
+                console.log("Email: ", email);
+                console.log("Tipo de Usuario: ", tipoUsuario);
+
                 // Agregar email y tipoUsuario a formData
                 formData.append("email", email);
                 formData.append("tipoUsuario", tipoUsuario);
 
-                // Agregar el archivo de foto al FormData
+                // Obtener el archivo de foto
                 var photoInput = document.getElementById("photoInput");
+
+                // Verificar si el usuario ha seleccionado una foto
                 if (photoInput.files.length > 0) {
+                    // Debug: Mostrar el archivo seleccionado
+                    console.log("Archivo seleccionado: ", photoInput.files[0]);
                     formData.append("files", photoInput.files[0]);
                 } else {
+                    // Si no se seleccionó una foto
                     alert("Por favor selecciona una foto.");
-                    return;
+                    console.log("No se ha seleccionado ningún archivo.");
+                    return; // Termina la función si no se seleccionó una foto
                 }
 
-                // Aquí hacemos la petición POST al servidor
+                // Debug: Verificar el contenido de FormData
+                console.log("FormData preparado: ", formData);
+
+                // Hacer la petición POST al servidor
                 fetch("/vet/profile/upload", {
                     method: "POST",
                     body: formData
                 })
-                    .then(response => response.json())
+                    .then(response => {
+                        // Debug: Verificar el estado de la respuesta
+                        console.log("Respuesta del servidor: ", response);
+                        return response.json();
+                    })
                     .then(data => {
+                        // Debug: Verificar la respuesta JSON
+                        console.log("Datos del servidor: ", data);
                         if (data.message === "Foto subida exitosamente") {
                             alert("Foto subida exitosamente!");
                             // Cerrar el modal
@@ -588,10 +618,11 @@
                         }
                     })
                     .catch(error => {
+                        // En caso de error en la solicitud
                         console.error('Error al subir la foto:', error);
                         alert("Hubo un error al subir la foto.");
                     });
-            };
+            }
         </script>
 </body>
 
