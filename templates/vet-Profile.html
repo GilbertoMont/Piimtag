@@ -533,16 +533,16 @@
 
                 // Contenido de la alerta con el logo y el nombre de la app centrados
                 alertDiv.innerHTML = `
-                    <div class="alert-content">
-                        <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
-                        <div class="alert-text">
-                            <strong>${message}</strong>
-                        </div>
-                    </div>
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                `;
+        <div class="alert-content">
+            <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+            <div class="alert-text">
+                <strong>${message}</strong>
+            </div>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    `;
 
                 // Agregar la alerta al contenedor
                 alertContainer.appendChild(alertDiv);
@@ -554,11 +554,7 @@
                 }, 5000);
             }
 
-            document.getElementById("uploadNewPhotoBtn").addEventListener("click", function () {
-                // Mostrar el modal para cargar la nueva foto de perfil
-                $('#fileUploadModal').modal('show');
-            });
-
+            // Función para subir foto de perfil
             function uploadPhoto() {
                 // Crear un objeto FormData para enviar los datos
                 var formData = new FormData();
@@ -631,13 +627,21 @@
                     })
                     .catch(error => {
                         console.error('Error al cargar la foto de perfil:', error);
-                        alert("Hubo un error al cargar la foto de perfil.");
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                     });
             }
 
+            // Espera a que el documento esté completamente cargado
             $(document).ready(function () {
-                cargarFotoPerfil();  // Llamar a la función para cargar la foto de perfil
+                // Cargar la foto de perfil
+                cargarFotoPerfil();
+
+                // Mostrar el modal para cargar una nueva foto cuando se hace click
+                document.getElementById("uploadNewPhotoBtn").addEventListener("click", function () {
+                    $('#fileUploadModal').modal('show'); // Mostrar modal
+                });
             });
+
         </script>
 </body>
 
