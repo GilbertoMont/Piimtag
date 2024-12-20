@@ -452,7 +452,7 @@
                                             <form id="profilePhotoForm" enctype="multipart/form-data" style="display:block;">
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
-                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*" style="padding: .5rem;">
+                                                    <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*" style="height: auto">
                                                 </div>
                                                 <button type="button" class="btn btn-success" onclick="uploadPhoto()">Subir Foto</button>
                                             </form>
@@ -571,7 +571,7 @@
                 }
 
                 // Aquí hacemos la petición POST al servidor
-                fetch("/vet/promotions/upload", {
+                fetch("/vet/profile/upload", {
                     method: "POST",
                     body: formData
                 })
