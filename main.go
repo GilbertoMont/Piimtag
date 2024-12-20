@@ -161,8 +161,8 @@ func main() {
 	router.GET("/vet/promotions/images/:uid", bd.ServePromotionImages)
 	router.GET("/vet/promotions/images/:uid/:imageName", bd.ServePromotionImage)
 	router.POST("/vet/profile/upload", bd.AgregarFotoPerfil)
-	router.GET("/vet/profile/images/:uid", bd.ServeProfileImages)
-	router.GET("/vet/profile/images/:uid/:imageName", bd.ServeProfileImage)
+	router.GET("/vet/profile/images/:email", bd.ServeProfileImages)
+	router.GET("/vet/profile/images/:email/:imageName", bd.ServeProfileImage)
 	router.POST("/vet/obtainName", bd.BuscarVetNameHandler)
 
 	router.POST("/send-email", func(c *gin.Context) {

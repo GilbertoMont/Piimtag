@@ -693,7 +693,7 @@ func AgregarFotoPerfil(c *gin.Context) {
 }
 
 func ServeProfileImages(c *gin.Context) {
-	email := c.Param("uid")
+	email := c.Param("email")
 	log.Printf("Request received for Email: %s", email)
 
 	// Ruta donde se almacenan las fotos de perfil
