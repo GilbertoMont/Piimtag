@@ -653,13 +653,13 @@
                                     // Función para crear una imagen dentro del carrusel
                                     function createPromoImage(file, row, colIndex) {
                                         const colElement = document.createElement('div');
-                                        colElement.classList.add('col-md-6', 'justify-content-center');  // Dos imágenes por fila
+                                        colElement.classList.add('col-md-6', 'd-flex', 'justify-content-center', 'align-items-center');  // Dos imágenes por fila, centrar con flexbox
 
                                         // Crear el contenedor para la imagen
                                         const imgElement = document.createElement('img');
                                         imgElement.src = file;  // La URL de la imagen de la promoción
                                         imgElement.alt = 'Promoción';
-                                        imgElement.classList.add('d-flex', 'pet-thumbnail', 'object-cover', 'justify-content-center');  // Asegura que la imagen ocupe el ancho completo del contenedor
+                                        imgElement.classList.add('img-fluid', 'object-cover');  // Asegura que la imagen ocupe el ancho completo del contenedor
 
                                         // Crear un contenedor para el nombre de la veterinaria
                                         const vetNameElement = document.createElement('p');
@@ -680,7 +680,7 @@
 
                                         // Envolver la imagen con un enlace (esto puede no ser necesario dependiendo del caso)
                                         const linkElement = document.createElement('a');
-                                        linkElement.classList.add('justify-content-center')
+                                        linkElement.classList.add('justify-content-center');
                                         linkElement.appendChild(imgElement);
 
                                         // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
@@ -691,6 +691,7 @@
                                         // Finalmente, agregar el contenedor de la columna al contenedor de la fila
                                         row.appendChild(colElement);  // Añadir el contenedor de la imagen al contenedor de la fila
                                     }
+
                                 })
                                 .catch(error => console.error('Error fetching veterinaria name:', error));
                         });
