@@ -139,8 +139,10 @@ func UpdateAccountStatus(c *gin.Context) {
 
 // Función para actualizar el estado en la tabla correspondiente
 func updateStatusInTable(table interface{}, email string, status bool) error {
+	// Imprimir para depuración la estructura que estamos usando
+	fmt.Printf("Actualizando estado en la tabla: %T para el email: %s\n", table, email)
+
 	// Intenta actualizar el estado en la tabla
-	fmt.Println("Actualizando estado en la tabla:", table, "para el email:", email)
 	if err := setup.DB.Model(table).
 		Where("email = ?", email).
 		Update("Status", status).Error; err != nil {
