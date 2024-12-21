@@ -296,8 +296,7 @@
                     .then(data => {
                         if (data.files && data.files.length > 0) {
                             // Si hay imágenes disponibles, actualizar la foto de perfil
-                            const imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
-                            document.getElementById("fotoPerfil").src = imageUrl;
+                            const imageUrl = data.files[0];
                             document.getElementById("fototopbar").src = imageUrl;
                         } else {
                             console.log("No se encontraron imágenes para este usuario.");
