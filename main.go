@@ -138,6 +138,7 @@ func main() {
 	router.GET("TagList", bd.GetAllTags)
 	router.PUT("Tag/Assigned", bd.UpdateAssignedStatus)
 	router.PUT("/Usuarios/Status", bd.UpdateUserStatus)
+	router.PUT("/Account/Status", bd.UpdateAccountStatus)
 	router.GET("/verificaciones/email", bd.VerificarEmail)
 	router.GET("/verificaciones/emailVet", bd.VerificarEmail)
 	router.GET("/verificaciones/uid", bd.VerificarUID)

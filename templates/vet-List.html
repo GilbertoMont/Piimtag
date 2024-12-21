@@ -327,12 +327,11 @@
                 // Preparar el objeto de datos a enviar
                 const data = {
                     email: email,
-                    status_field: "Status",
                     status: activo
                 };
 
                 // Enviar la solicitud a la API
-                fetch('/Usuarios/Status', {
+                fetch('/Account/Status', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
