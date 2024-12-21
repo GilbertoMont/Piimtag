@@ -22,15 +22,36 @@ func GetUsers(c *gin.Context) {
 }
 
 func GetUsersVet(c *gin.Context) {
-	var usuarios []models.Usuario // Cambiado a Usuario
+	var requestBody struct {
+		UIDVets string `json:"UIDVets"` // Definimos un campo para UIDVets
+	}
 
-	// Consultar todos los usuarios de tipo Veterinario y SuperUsuario
-	if err := setup.DB.Where("usertype IN ?", []string{"Veterinario"}).Find(&usuarios).Error; err != nil {
+	// Leer el cuerpo JSON de la solicitud
+	if err := c.ShouldBindJSON(&requestBody); err != nil {
+		// Si hay un error al parsear el JSON, responder con error
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Solicitud incorrecta, UIDVets es requerido"})
+		return
+	}
+
+	UIDVets := requestBody.UIDVets // Obtener el valor de UIDVets del cuerpo JSON
+
+	if UIDVets == "" {
+		// Si UIDVets está vacío, devolver un error
+		c.JSON(http.StatusBadRequest, gin.H{"error": "UIDVets es requerido"})
+		return
+	}
+
+	var usuarios []models.Veterinarios // Cambiado a Usuario
+
+	// Consultar los usuarios de tipo Veterinario con el UIDVets proporcionado
+	if err := setup.DB.Where("usertype IN ? AND uidvets = ?", []string{"Veterinario"}, UIDVets).Find(&usuarios).Error; err != nil {
+		// Si ocurre un error en la consulta a la base de datos, devolverlo
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+	// Responder con la lista de usuarios encontrados
+	c.JSON(http.StatusOK, usuarios)
 }
 
 func BuscarUsuarioHandler(c *gin.Context) {

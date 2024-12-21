@@ -125,7 +125,7 @@ func main() {
 	router.POST("/getUser", bd.GetUser)
 	router.POST("/petView", bd.GetUsuarioYMascota)
 	router.GET("/UserList", bd.GetUsers)
-	router.GET("/VetList", bd.GetUsersVet)
+	router.POST("/VetList", bd.GetUsersVet)
 	router.POST("/MascotaList", bd.BuscarMascotasHandler)
 	router.POST("/Login", bd.Login)
 	router.PUT("/mascotas/extraviado", bd.ActualizarExtraviado)
