@@ -592,7 +592,7 @@
                             showAlert("Foto subida exitosamente!", 'success');
                             $('#fileUploadModal').modal('hide');  // Cerrar el modal
                             // Actualizar la imagen en la vista
-                            cargarFotoPerfil();
+                            document.getElementById("fotoPerfil").src = URL.createObjectURL(photoInput.files[0]);
                         } else {
                             showAlert("Hubo un error al subir la foto.", 'danger');
                         }

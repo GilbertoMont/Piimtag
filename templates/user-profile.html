@@ -332,9 +332,20 @@
                         <div class="col-md-6">
                             <div class="vet-promociones mt-4" id="promociones">
                                 <h5>Promociones</h5>
-                                <div class="d-flex flex-wrap justify-content-center" id="promo-container">
-                                    <!-- Aquí se agregarán dinámicamente todas las imágenes de las promociones -->
-                                    <!-- Si no hay promociones, aparecerá el mensaje "No hay promociones disponibles" -->
+                                <div id="promo-carousel" class="carousel slide" data-ride="carousel">
+                                    <div class="carousel-inner" id="promo-container">
+                                        <!-- Aquí se agregarán dinámicamente todas las imágenes de las promociones -->
+                                        <!-- Si no hay promociones, aparecerá el mensaje "No hay promociones disponibles" -->
+                                    </div>
+                                    <!-- Controles del carrusel -->
+                                    <a class="carousel-control-prev" href="#promo-carousel" role="button" data-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Previous</span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#promo-carousel" role="button" data-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Next</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -589,53 +600,49 @@
                                     fetch(`/vet/promotions/images/${access.UIDVets}`)
                                         .then(response => response.json())
                                         .then(promoData => {
-
-                                            // Seleccionamos el contenedor común de promociones
                                             const promoContainer = document.querySelector('#promo-container');
 
                                             // Verificar si el contenedor existe
                                             if (!promoContainer) {
                                                 console.error('Contenedor de promociones no encontrado.');
-                                                return;  // Detener la ejecución si no se encuentra el contenedor
+                                                return;
                                             }
 
                                             // Verificar si hay promociones
                                             if (promoData.files && promoData.files.length > 0) {
-                                                promoData.files.forEach(file => {
+                                                promoData.files.forEach((file, index) => {
                                                     const promoItem = document.createElement('div');
-                                                    promoItem.classList.add('mr-3', 'text-center');
+                                                    promoItem.classList.add('carousel-item');
+                                                    if (index === 0) {
+                                                        promoItem.classList.add('active');  // Marcar el primer elemento como activo
+                                                    }
+
+                                                    const imgElement = document.createElement('img');
+                                                    imgElement.src = file;  // La URL de la imagen de la promoción
+                                                    imgElement.alt = 'Promoción';
+                                                    imgElement.classList.add('d-block', 'w-100', 'pet-thumbnail', 'object-cover');  // Hacer que la imagen ocupe todo el ancho del carrusel
 
                                                     // Crear un contenedor para el nombre de la veterinaria
                                                     const vetNameElement = document.createElement('p');
                                                     vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
                                                     vetNameElement.classList.add('text-center', 'font-bold', 'mt-2');  // Centrar y darle un estilo
 
-                                                    const imgElement = document.createElement('img');
-                                                    imgElement.src = file;  // La URL de la imagen de la promoción
-                                                    imgElement.alt = 'Promoción';
-                                                    imgElement.classList.add('pet-thumbnail', 'w-32', 'h-32', 'object-cover');
-
-                                                    // Crear un elemento para mostrar el nombre de la imagen sin la extensión
                                                     const nameElement = document.createElement('p');
-                                                    // Extraemos el nombre del archivo desde la URL y eliminamos la extensión
                                                     const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
                                                     const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
                                                     nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
                                                     nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
 
-                                                    // Añadir el evento click para abrir el popup con la imagen en grande
-                                                    imgElement.addEventListener('click', function () {
-                                                        openPopup(file);  // Llamamos a la función que abre el popup con la imagen
-                                                    });
-
+                                                    // Crear el link de la promoción
                                                     const linkElement = document.createElement('a');
-                                                    // linkElement.href = file;  // Enlace a la imagen de la promoción
                                                     linkElement.appendChild(imgElement);
 
-                                                    // Añadir el nombre de la veterinaria, la imagen y el nombre del archivo al contenedor del item
+                                                    // Añadir la imagen, nombre de la veterinaria y nombre del archivo al contenedor del item
                                                     promoItem.appendChild(linkElement);  // Añadir la imagen
                                                     promoItem.appendChild(vetNameElement);  // Añadir nombre de la veterinaria
                                                     promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
+
+                                                    // Agregar el item al contenedor del carrusel
                                                     promoContainer.appendChild(promoItem);
                                                 });
                                             } else {
