@@ -653,7 +653,11 @@
                                     // Función para crear una imagen dentro del carrusel
                                     function createPromoImage(file, row, colIndex) {
                                         const colElement = document.createElement('div');
-                                        colElement.classList.add('col-md-6', 'd-flex', 'justify-content-center', 'align-items-center');  // Dos imágenes por fila, centrar con flexbox
+                                        colElement.classList.add('col-md-6');  // Dos imágenes por fila, sin flex en el colElement
+
+                                        // Crear un contenedor adicional que tendrá un comportamiento flexbox en columna
+                                        const flexContainer = document.createElement('div');
+                                        flexContainer.classList.add('d-flex', 'flex-column', 'justify-content-center', 'align-items-center');  // Asegura que los elementos se alineen verticalmente
 
                                         // Crear el contenedor para la imagen
                                         const imgElement = document.createElement('img');
@@ -684,14 +688,14 @@
                                         linkElement.appendChild(imgElement);
 
                                         // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
-                                        colElement.appendChild(linkElement);  // Añadir la imagen
-                                        colElement.appendChild(vetNameElement); // Añadir nombre de la veterinaria
-                                        colElement.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
+                                        flexContainer.appendChild(linkElement);  // Añadir la imagen
+                                        flexContainer.appendChild(vetNameElement); // Añadir nombre de la veterinaria
+                                        flexContainer.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
 
                                         // Finalmente, agregar el contenedor de la columna al contenedor de la fila
-                                        row.appendChild(colElement);  // Añadir el contenedor de la imagen al contenedor de la fila
+                                        colElement.appendChild(flexContainer);  // Añadir el contenedor con flex a la columna
+                                        row.appendChild(colElement);  // Añadir el contenedor de la columna al contenedor de la fila
                                     }
-
                                 })
                                 .catch(error => console.error('Error fetching veterinaria name:', error));
                         });
