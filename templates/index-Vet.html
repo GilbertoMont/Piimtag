@@ -237,8 +237,16 @@
         </div>
     </div>
 
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Popper.js (Requerido por Bootstrap) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+
+    <!-- Bootstrap JS (Incluye modales y otros componentes de Bootstrap) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Otros scripts adicionales -->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
         // Función para cerrar sesión
@@ -357,31 +365,31 @@
         }
 
         function cargarFotoPerfil() {
-                // Obtener el email del usuario desde el template
-                const email = "{{ .email }}";
+            // Obtener el email del usuario desde el template
+            const email = "{{ .email }}";
 
-                // Hacer un fetch a la API del backend para obtener la imagen
-                fetch(`/vet/profile/images/${email}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`Error HTTP: ${response.status}`);
-                        }
-                        return response.json(); // Parsear la respuesta JSON
-                    })
-                    .then(data => {
-                        if (data.files && data.files.length > 0) {
-                            // Si hay imágenes disponibles, actualizar la foto de perfil
-                            const imageUrl = data.files[0];
-                            document.getElementById("fototopbar").src = imageUrl;
-                        } else {
-                            console.log("No se encontraron imágenes para este usuario.");
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al cargar la foto de perfil:', error);
-                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
-                    });
-            }
+            // Hacer un fetch a la API del backend para obtener la imagen
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json(); // Parsear la respuesta JSON
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Si hay imágenes disponibles, actualizar la foto de perfil
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                });
+        }
 
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
