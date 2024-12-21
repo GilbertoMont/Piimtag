@@ -50,7 +50,7 @@ func GetUsersVet(c *gin.Context) {
 	// Realizar la consulta en la base de datos con UIDVets
 	fmt.Println("Consultando usuarios de tipo 'Veterinario' con UIDVets:", UIDVets)
 
-	if err := setup.DB.Where("usertype IN ? AND uidvets = ?", []string{"Veterinario"}, UIDVets).Find(&usuarios).Error; err != nil {
+	if err := setup.DB.Where("UIDVets = ?", UIDVets).Find(&usuarios).Error; err != nil {
 		// Si ocurre un error en la consulta a la base de datos, devolverlo
 		fmt.Println("Error al realizar la consulta:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
