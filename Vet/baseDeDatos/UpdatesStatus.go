@@ -99,8 +99,9 @@ func UpdateAccountStatus(c *gin.Context) {
 		return
 	}
 
-	// Imprimir el email para depuración
-	fmt.Println("Email a buscar:", input.Email)
+	// Imprimir el email y el estado para depuración
+	fmt.Println("Email a actualizar:", input.Email)
+	fmt.Println("Estado a actualizar:", input.Status)
 
 	// Comienza la búsqueda y actualización de estado anidada
 	if err := updateStatusInTable(&mo.Usuario{}, input.Email, input.Status); err != nil {
@@ -114,18 +115,22 @@ func UpdateAccountStatus(c *gin.Context) {
 					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
 				} else {
 					// Éxito al actualizar en Veterinarias
+					fmt.Println("Estado actualizado correctamente en Veterinarias para el email:", input.Email)
 					c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarias"})
 				}
 			} else {
 				// Éxito al actualizar en Veterinarios
+				fmt.Println("Estado actualizado correctamente en Veterinarios para el email:", input.Email)
 				c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarios"})
 			}
 		} else {
 			// Error en la tabla Usuarios
+			fmt.Println("Error al actualizar el estado en Usuarios para el email:", input.Email)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado en Usuarios"})
 		}
 	} else {
 		// Éxito al actualizar en Usuarios
+		fmt.Println("Estado actualizado correctamente en Usuarios para el email:", input.Email)
 		c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Usuarios"})
 	}
 }
