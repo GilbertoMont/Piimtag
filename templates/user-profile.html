@@ -658,11 +658,11 @@
                                         const imgElement = document.createElement('img');
                                         imgElement.src = file;  // La URL de la imagen de la promoción
                                         imgElement.alt = 'Promoción';
-                                        imgElement.classList.add('d-block', 'w-100', 'pet-thumbnail', 'object-cover');  // Asegura que la imagen ocupe el ancho completo del contenedor
+                                        imgElement.classList.add('d-block', 'pet-thumbnail', 'object-cover', 'justify-content-center');  // Asegura que la imagen ocupe el ancho completo del contenedor
 
-                                        // Crear un contenedor para la imagen, centrándola dentro del contenedor
+                                        // Crear un contenedor para la imagen, centrando la imagen dentro del contenedor
                                         const imgContainer = document.createElement('div');
-                                        imgContainer.classList.add('d-flex', 'justify-content-center', 'align-items-center');  // Centra la imagen horizontal y verticalmente
+                                        imgContainer.classList.add('d-flex', 'justify-content-center', 'align-items-center', 'position-relative');  // Centra la imagen horizontal y verticalmente
                                         imgContainer.style.height = '200px';  // Altura fija para el contenedor de la imagen
                                         imgContainer.style.width = '100%';  // Asegurar que ocupe el ancho completo de la columna
                                         imgContainer.style.overflow = 'hidden';  // Para evitar que la imagen se salga del contenedor
