@@ -108,8 +108,10 @@ func UpdateAccountStatus(c *gin.Context) {
 		// Si hay un error en la tabla Usuarios
 		if err.Error() == "not found" {
 			// Si no se encuentra en Usuarios, buscar en Veterinarios
+			fmt.Println("Usuario no encontrado en Usuarios. Buscando en Veterinarios...")
 			if err := updateStatusInTable(&mo.Veterinarios{}, input.Email, input.Status); err != nil {
 				// Si no se encuentra en Veterinarios, buscar en Veterinarias
+				fmt.Println("Usuario no encontrado en Veterinarios. Buscando en Veterinarias...")
 				if err := updateStatusInTable(&mo.Veterinarias{}, input.Email, input.Status); err != nil {
 					// Si no se encuentra en ninguna tabla
 					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
@@ -138,6 +140,7 @@ func UpdateAccountStatus(c *gin.Context) {
 // Función para actualizar el estado en la tabla correspondiente
 func updateStatusInTable(table interface{}, email string, status bool) error {
 	// Intenta actualizar el estado en la tabla
+	fmt.Println("Actualizando estado en la tabla:", table, "para el email:", email)
 	if err := setup.DB.Model(table).
 		Where("email = ?", email).
 		Update("Status", status).Error; err != nil {
