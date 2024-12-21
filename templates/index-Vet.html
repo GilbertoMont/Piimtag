@@ -42,8 +42,9 @@
     <div id="wrapper">
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
             <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-height: 90%; align-items:center;">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
                     <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
@@ -51,14 +52,14 @@
             <hr class="sidebar-divider my-0">
 
             <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
-            {{ if eq .user_type "Veterinaria" }}
+            {{ if (eq .user_type "Veterinaria") }}
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
                     aria-expanded="false" aria-controls="collapseVets">
                     <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
                     <span>Usuarios</span>
                 </a>
-                <div id="collapseVets" class="collapse" aria-labelledby="headingVets" data-parent="#accordionSidebar">
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
                         <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
@@ -231,11 +232,7 @@
         </div>
     </div>
 
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
         // Función para cerrar sesión
@@ -354,31 +351,31 @@
         }
 
         function cargarFotoPerfil() {
-            // Obtener el email del usuario desde el template
-            const email = "{{ .email }}";
+                // Obtener el email del usuario desde el template
+                const email = "{{ .email }}";
 
-            // Hacer un fetch a la API del backend para obtener la imagen
-            fetch(`/vet/profile/images/${email}`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Error HTTP: ${response.status}`);
-                    }
-                    return response.json(); // Parsear la respuesta JSON
-                })
-                .then(data => {
-                    if (data.files && data.files.length > 0) {
-                        // Si hay imágenes disponibles, actualizar la foto de perfil
-                        const imageUrl = data.files[0];
-                        document.getElementById("fototopbar").src = imageUrl;
-                    } else {
-                        console.log("No se encontraron imágenes para este usuario.");
-                    }
-                })
-                .catch(error => {
-                    console.error('Error al cargar la foto de perfil:', error);
-                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
-                });
-        }
+                // Hacer un fetch a la API del backend para obtener la imagen
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json(); // Parsear la respuesta JSON
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            // Si hay imágenes disponibles, actualizar la foto de perfil
+                            const imageUrl = data.files[0];
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
 
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
@@ -701,44 +698,6 @@
                 });
             });
             cargarPromociones();
-
-            console.log("Document is ready!");
-
-            // Asegurarse de que cuando se haga clic en un enlace del acordeón, el colapso se maneje correctamente
-            $('#accordionSidebar .nav-link').on('click', function(e) {
-            var $this = $(this);
-            console.log("Clicked on:", $this.text());
-
-            // Prevenir el comportamiento predeterminado
-            e.preventDefault();
-
-            // Verificar si el item está colapsado
-            var target = $this.data('target');
-            console.log("Target:", target);
-
-            var isCollapsed = $this.hasClass('collapsed');
-            console.log("Is collapsed:", isCollapsed);
-
-            // Si está colapsado, agregamos la clase 'show'
-            if (isCollapsed) {
-                $(target).collapse('show');  // Usamos el método de Bootstrap para mostrar el colapso
-                $this.removeClass('collapsed');
-                $this.attr('aria-expanded', 'true');
-                console.log(target + " is now shown.");
-            } else {
-                $(target).collapse('hide');  // Usamos el método de Bootstrap para ocultar el colapso
-                $this.addClass('collapsed');
-                $this.attr('aria-expanded', 'false');
-                console.log(target + " is now hidden.");
-            }
-        });
-
-        // Depurar si Bootstrap está cargado correctamente
-        if (typeof $.fn.collapse !== 'undefined') {
-            console.log("Bootstrap collapse is loaded and available.");
-        } else {
-            console.error("Bootstrap collapse is not loaded.");
-        }
         });
     </script>
 
