@@ -42,9 +42,8 @@
     <div id="wrapper">
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-
             <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-height: 90%; align-items:center;">
                     <img src="assets-pets/images/logo 2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
@@ -52,14 +51,14 @@
             <hr class="sidebar-divider my-0">
 
             <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
-            {{ if (eq .user_type "Veterinaria") }}
+            {{ if eq .user_type "Veterinaria" }}
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
                     aria-expanded="false" aria-controls="collapseVets">
                     <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
                     <span>Usuarios</span>
                 </a>
-                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                <div id="collapseVets" class="collapse" aria-labelledby="headingVets" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
                         <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
@@ -232,7 +231,11 @@
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
         // Función para cerrar sesión
@@ -351,31 +354,31 @@
         }
 
         function cargarFotoPerfil() {
-                // Obtener el email del usuario desde el template
-                const email = "{{ .email }}";
+            // Obtener el email del usuario desde el template
+            const email = "{{ .email }}";
 
-                // Hacer un fetch a la API del backend para obtener la imagen
-                fetch(`/vet/profile/images/${email}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`Error HTTP: ${response.status}`);
-                        }
-                        return response.json(); // Parsear la respuesta JSON
-                    })
-                    .then(data => {
-                        if (data.files && data.files.length > 0) {
-                            // Si hay imágenes disponibles, actualizar la foto de perfil
-                            const imageUrl = data.files[0];
-                            document.getElementById("fototopbar").src = imageUrl;
-                        } else {
-                            console.log("No se encontraron imágenes para este usuario.");
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al cargar la foto de perfil:', error);
-                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
-                    });
-            }
+            // Hacer un fetch a la API del backend para obtener la imagen
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json(); // Parsear la respuesta JSON
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Si hay imágenes disponibles, actualizar la foto de perfil
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                });
+        }
 
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
