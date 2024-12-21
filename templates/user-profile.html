@@ -654,14 +654,17 @@
                                         const colElement = document.createElement('div');
                                         colElement.classList.add('col-md-6');  // Dos imágenes por fila
 
+                                        // Crear el contenedor para la imagen
                                         const imgElement = document.createElement('img');
                                         imgElement.src = file;  // La URL de la imagen de la promoción
                                         imgElement.alt = 'Promoción';
                                         imgElement.classList.add('d-block', 'w-100', 'pet-thumbnail', 'object-cover');  // Hacer que la imagen ocupe todo el ancho del contenedor
 
+                                        // Crear un contenedor para la imagen, centrando la imagen dentro del contenedor
                                         const imgContainer = document.createElement('div');
                                         imgContainer.classList.add('d-flex', 'justify-content-center', 'align-items-center');  // Centra la imagen horizontal y verticalmente
                                         imgContainer.style.height = '200px';  // Establecer altura para asegurar que la imagen se centre verticalmente
+                                        imgContainer.style.width = '100%'; // Asegurar que ocupe el ancho total de la columna
 
                                         // Añadimos la imagen al contenedor de la imagen
                                         imgContainer.appendChild(imgElement);
@@ -669,7 +672,7 @@
                                         // Crear un contenedor para el nombre de la veterinaria
                                         const vetNameElement = document.createElement('p');
                                         vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
-                                        vetNameElement.classList.add('text-center', 'font-bold', 'mt-2');  // Centrar y darle un estilo
+                                        vetNameElement.classList.add('text-center', 'font-weight-bold', 'mt-2');  // Centrar y darle un estilo
 
                                         // Crear el nombre del archivo (sin extensión)
                                         const nameElement = document.createElement('p');
@@ -683,14 +686,16 @@
                                             openPopup(file);  // Llamamos a la función que abre el popup con la imagen
                                         });
 
+                                        // Envolver la imagen con un enlace (esto puede no ser necesario dependiendo del caso)
                                         const linkElement = document.createElement('a');
-                                        // linkElement.href = file;  // Enlace a la imagen de la promoción
                                         linkElement.appendChild(imgElement);
-                                        // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor
-                                        colElement.appendChild(linkElement); // Añadir la imagen
+
+                                        // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
+                                        colElement.appendChild(linkElement);  // Añadir la imagen
                                         colElement.appendChild(vetNameElement); // Añadir nombre de la veterinaria
                                         colElement.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
 
+                                        // Finalmente, agregar el contenedor de la columna al contenedor de la fila
                                         row.appendChild(colElement);  // Añadir el contenedor de la imagen al contenedor de la fila
                                     }
                                 })
