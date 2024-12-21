@@ -283,7 +283,7 @@
 
         function cargarFotoPerfil() {
                 // Obtener el email del usuario desde el template
-                const email = "{{ .usuario.Email }}";
+                const email = "{{ .email }}";
 
                 // Hacer un fetch a la API del backend para obtener la imagen
                 fetch(`/vet/profile/images/${email}`)
@@ -312,7 +312,7 @@
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
             cargarFotoPerfil();
-            
+
             $('#cita-form').on('submit', function (e) {
                 e.preventDefault();  // Evitar el envío tradicional del formulario
 

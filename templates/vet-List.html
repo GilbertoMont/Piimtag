@@ -396,7 +396,7 @@
 
         function cargarFotoPerfil() {
                 // Obtener el email del usuario desde el template
-                const email = "{{ .usuario.Email }}";
+                const email = "{{ .email }}";
 
                 // Hacer un fetch a la API del backend para obtener la imagen
                 fetch(`/vet/profile/images/${email}`)
