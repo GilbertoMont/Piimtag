@@ -103,58 +103,49 @@ func UpdateAccountStatus(c *gin.Context) {
 	fmt.Println("Email a actualizar:", input.Email)
 	fmt.Println("Estado a actualizar:", input.Status)
 
-	// Comienza la búsqueda y actualización de estado anidada
-	if err := updateStatusInTable(&mo.Usuario{}, input.Email, input.Status); err != nil {
-		// Si hay un error en la tabla Usuarios
-		if err.Error() == "not found" {
-			// Si no se encuentra en Usuarios, buscar en Veterinarios
-			fmt.Println("Usuario no encontrado en Usuarios. Buscando en Veterinarios...")
-			if err := updateStatusInTable(&mo.Veterinarios{}, input.Email, input.Status); err != nil {
-				// Si no se encuentra en Veterinarios, buscar en Veterinarias
-				fmt.Println("Usuario no encontrado en Veterinarios. Buscando en Veterinarias...")
-				if err := updateStatusInTable(&mo.Veterinarias{}, input.Email, input.Status); err != nil {
-					// Si no se encuentra en ninguna tabla
-					c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
-				} else {
-					// Éxito al actualizar en Veterinarias
-					fmt.Println("Estado actualizado correctamente en Veterinarias para el email:", input.Email)
-					c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarias"})
-				}
-			} else {
-				// Éxito al actualizar en Veterinarios
-				fmt.Println("Estado actualizado correctamente en Veterinarios para el email:", input.Email)
-				c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Veterinarios"})
+	// Lista de las tablas a buscar y actualizar
+	tables := []interface{}{
+		&mo.Usuario{},      // Tabla Usuarios
+		&mo.Veterinarios{}, // Tabla Veterinarios
+		&mo.Veterinarias{}, // Tabla Veterinarias
+	}
+
+	// Bandera para saber si se encontró el usuario en alguna tabla
+	var found bool
+
+	// Intentamos actualizar el estado en cada tabla
+	for _, table := range tables {
+		fmt.Printf("Intentando actualizar en la tabla: %T para el email: %s\n", table, input.Email)
+
+		// Intentar actualizar el estado en la tabla
+		if err := setup.DB.Model(table).
+			Where("email = ?", input.Email).
+			Update("Status", input.Status).Error; err != nil {
+			// Si no se encuentra el registro, seguir con la siguiente tabla
+			if err.Error() == "record not found" {
+				continue
 			}
-		} else {
-			// Error en la tabla Usuarios
-			fmt.Println("Error al actualizar el estado en Usuarios para el email:", input.Email)
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado en Usuarios"})
+			// Si ocurre otro error, retornamos el error
+			fmt.Println("Error al actualizar el estado en tabla:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado"})
+			return
 		}
-	} else {
-		// Éxito al actualizar en Usuarios
-		fmt.Println("Estado actualizado correctamente en Usuarios para el email:", input.Email)
-		c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Usuarios"})
-	}
-}
 
-// Función para actualizar el estado en la tabla correspondiente
-func updateStatusInTable(table interface{}, email string, status bool) error {
-	// Imprimir para depuración la estructura que estamos usando
-	fmt.Printf("Actualizando estado en la tabla: %T para el email: %s\n", table, email)
-
-	// Intenta actualizar el estado en la tabla
-	if err := setup.DB.Model(table).
-		Where("email = ?", email).
-		Update("Status", status).Error; err != nil {
-		// Si no se encuentra el registro, retorna "not found"
-		if err.Error() == "record not found" {
-			return fmt.Errorf("not found")
-		}
-		// Si ocurre otro error, se retorna el error
-		return err
+		// Si se actualizó correctamente, marcamos como encontrado
+		found = true
+		// Salir del ciclo ya que no necesitamos seguir buscando
+		break
 	}
-	// Si la actualización es exitosa, retorna nil (sin error)
-	return nil
+
+	// Si no se encontró en ninguna tabla
+	if !found {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
+		return
+	}
+
+	// Si la actualización fue exitosa
+	fmt.Println("Estado actualizado correctamente para el email:", input.Email)
+	c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente"})
 }
 
 func UpdatePassword(c *gin.Context) {
