@@ -178,18 +178,17 @@
 
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
-                    <h1 class="h3 mb-4 text-gray-800">Lista de Usuarios</h1>
+                    <h1 class="h3 mb-4 text-gray-800">Lista de Veterinarios</h1>
 
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Datos de Usuarios</h6>
+                            <h6 class="m-0 font-weight-bold text-primary">Datos de Veterinarios</h6>
                         </div>
                         <div class="card-body">
                             <div class="form-group">
-                                <label for="userTypeSelect">Filtrar por tipo de usuario:</label>
                                 <div class="d-flex align-items-center">
                                     <a href="/register-Veterinario" class="btn btn-success btn-create">Crear Nuevo
-                                        Usuario</a>
+                                        Veterinario</a>
                                 </div>
                             </div>
                             <div class="table-responsive">
@@ -199,7 +198,7 @@
                                             <th>Nombre</th>
                                             <th>Dirección</th>
                                             <th>Teléfono</th>
-                                            <th>Tipo de Usuario</th>
+                                            <th>Email</th>
                                             <th>Activo</th>
                                         </tr>
                                     </thead>
@@ -274,7 +273,7 @@
                         <td>${user.nombre}</td>
                         <td>${user.direccion || 'N/A'}</td>
                         <td>${user.telefono || 'N/A'}</td>
-                        <td>${user.usertype}</td>
+                        <td>${user.email}</td>
                         <td>
                             <label class="switch">
                                 <input type="checkbox" onchange="updateStatus(this, '${user.email}')" ${user.status ? 'checked' : ''}>
