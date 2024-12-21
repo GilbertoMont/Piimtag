@@ -49,6 +49,7 @@
             object-fit: cover !important;
             border-radius: 0.625rem !important;
             /* 10px */
+            justify-content: center;
         }
 
         .user-info,
@@ -660,16 +661,6 @@
                                         imgElement.alt = 'Promoción';
                                         imgElement.classList.add('d-flex', 'pet-thumbnail', 'object-cover', 'justify-content-center');  // Asegura que la imagen ocupe el ancho completo del contenedor
 
-                                        // Crear un contenedor para la imagen, centrando la imagen dentro del contenedor
-                                        const imgContainer = document.createElement('div');
-                                        imgContainer.classList.add('d-flex', 'justify-content-center', 'align-items-center', 'position-relative');  // Centra la imagen horizontal y verticalmente
-                                        imgContainer.style.height = '200px';  // Altura fija para el contenedor de la imagen
-                                        imgContainer.style.width = '100%';  // Asegurar que ocupe el ancho completo de la columna
-                                        imgContainer.style.overflow = 'hidden';  // Para evitar que la imagen se salga del contenedor
-
-                                        // Añadimos la imagen al contenedor de la imagen
-                                        imgContainer.appendChild(imgElement);
-
                                         // Crear un contenedor para el nombre de la veterinaria
                                         const vetNameElement = document.createElement('p');
                                         vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
@@ -689,6 +680,7 @@
 
                                         // Envolver la imagen con un enlace (esto puede no ser necesario dependiendo del caso)
                                         const linkElement = document.createElement('a');
+                                        linkElement.classList.add('justify-content-center')
                                         linkElement.appendChild(imgElement);
 
                                         // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
