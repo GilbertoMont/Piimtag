@@ -333,7 +333,7 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
@@ -422,17 +422,19 @@
                                         <span class="view value" id="estado">{{ .Cita.Status }}</span>
                                     </div>
                                     <div class="mt-4" id="Buttons">
-                                        <button id="reprogramar-btn" class="btn btn-md mb-2" data-cita-id="{{ .Cita.ID }}"
-                                            data-fecha="{{ .Fecha }}" data-hora="{{ .Hora }}" data-cliente="{{ .Cita.Cliente }}"
+                                        <button id="reprogramar-btn" class="btn btn-md mb-2"
+                                            data-cita-id="{{ .Cita.ID }}" data-fecha="{{ .Fecha }}"
+                                            data-hora="{{ .Hora }}" data-cliente="{{ .Cita.Cliente }}"
                                             data-email="{{ .Cita.EmailCliente }}" data-mascota="{{ .Cita.Mascota }}"
                                             data-veterinario="{{ .Cita.Veterinario }}"
                                             data-descripcion="{{ .Cita.Descripcion }}"
                                             style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
                                             <i class="fas fa-sync-alt"></i> Reprogramar
                                         </button>
-        
+
                                         <!-- Botón Historial Clínico con tamaño moderado -->
-                                        <button id="uploadButton" class="btn btn-md mb-2" onclick="openFileUploadModal()"
+                                        <button id="uploadButton" class="btn btn-md mb-2"
+                                            onclick="openFileUploadModal()"
                                             style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
                                             <i class="fas fa-upload"></i> Historial Clínico
                                         </button>
@@ -573,6 +575,34 @@
     <script src="js/sb-admin-2.min.js"></script>
 
     <script>
+        function cargarFotoPerfil() {
+            // Obtener el email del usuario desde el template
+            const email = "{{ .usuario.Email }}";
+
+            // Hacer un fetch a la API del backend para obtener la imagen
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json(); // Parsear la respuesta JSON
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Si hay imágenes disponibles, actualizar la foto de perfil
+                        const imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                        document.getElementById("fotoPerfil").src = imageUrl;
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                });
+        }
+
         // Función para cargar las imágenes del carrusel
         function loadImages() {
             const uid = '{{ .Mascota.UID }}'; // Asegúrate de que esto sea correcto
@@ -760,179 +790,180 @@
         }
 
         function loadUploadedFiles(uid) {
-                console.log("Cargando archivos para la mascota con UID:", uid); // Depuración: Verificar UID
+            console.log("Cargando archivos para la mascota con UID:", uid); // Depuración: Verificar UID
 
-                fetch(`/mascotas/historial/${uid}`)
-                    .then(response => {
-                        console.log("Respuesta recibida:", response); // Depuración: Verificar la respuesta de la API
-                        return response.json(); // Convertir la respuesta a JSON
-                    })
-                    .then(data => {
-                        console.log("Datos recibidos:", data); // Depuración: Verificar los datos recibidos
+            fetch(`/mascotas/historial/${uid}`)
+                .then(response => {
+                    console.log("Respuesta recibida:", response); // Depuración: Verificar la respuesta de la API
+                    return response.json(); // Convertir la respuesta a JSON
+                })
+                .then(data => {
+                    console.log("Datos recibidos:", data); // Depuración: Verificar los datos recibidos
 
-                        var uploadedFilesList = document.getElementById('uploadedFilesList');
-                        uploadedFilesList.innerHTML = '';  // Limpiar la lista actual
+                    var uploadedFilesList = document.getElementById('uploadedFilesList');
+                    uploadedFilesList.innerHTML = '';  // Limpiar la lista actual
 
-                        // Verificar si 'fileUrls' existe y tiene elementos
-                        if (data.fileUrls && data.fileUrls.length > 0) {
-                            console.log("Archivos encontrados:", data.fileUrls); // Depuración: Verificar los archivos disponibles
+                    // Verificar si 'fileUrls' existe y tiene elementos
+                    if (data.fileUrls && data.fileUrls.length > 0) {
+                        console.log("Archivos encontrados:", data.fileUrls); // Depuración: Verificar los archivos disponibles
 
-                            data.fileUrls.forEach(fileUrl => {
-                                console.log("Procesando archivo:", fileUrl); // Depuración: Verificar cada archivo
+                        data.fileUrls.forEach(fileUrl => {
+                            console.log("Procesando archivo:", fileUrl); // Depuración: Verificar cada archivo
 
-                                // Extraer el nombre del archivo a partir del URL
-                                var fileName = fileUrl.split('/').pop();  // Obtiene el nombre del archivo desde el URL
+                            // Extraer el nombre del archivo a partir del URL
+                            var fileName = fileUrl.split('/').pop();  // Obtiene el nombre del archivo desde el URL
 
-                                var listItem = document.createElement('li');
-                                listItem.classList.add('list-group-item');
-                                listItem.style.display = 'flex';  // Usar flex para alinear el nombre y el botón
-                                listItem.style.justifyContent = 'space-between';
-                                listItem.style.alignItems = 'center';
+                            var listItem = document.createElement('li');
+                            listItem.classList.add('list-group-item');
+                            listItem.style.display = 'flex';  // Usar flex para alinear el nombre y el botón
+                            listItem.style.justifyContent = 'space-between';
+                            listItem.style.alignItems = 'center';
 
-                                // Crear el nombre del archivo
-                                var fileNameElement = document.createElement('span');
-                                fileNameElement.textContent = fileName;  // Asumiendo que el archivo tiene nombre extraído del URL
-                                fileNameElement.style.flex = 1;  // Permite que el nombre ocupe el espacio disponible
+                            // Crear el nombre del archivo
+                            var fileNameElement = document.createElement('span');
+                            fileNameElement.textContent = fileName;  // Asumiendo que el archivo tiene nombre extraído del URL
+                            fileNameElement.style.flex = 1;  // Permite que el nombre ocupe el espacio disponible
 
-                                var previewButton = document.createElement('button');
-                                previewButton.classList.add('btn', 'btn-primary');
-                                previewButton.textContent = 'Ver archivo';
-                                previewButton.style.marginLeft = '10px';  // Espaciado entre el nombre del archivo y el botón
-                                previewButton.style.height = '35px';  // Ajustar la altura del botón
-                                previewButton.style.fontSize = '14px';  // Tamaño de la fuente del botón
-                                previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
-                                previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
-                                previewButton.style.alignItems = 'center';  // Centrar verticalmente
-                                previewButton.onclick = function () {
-                                    previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
-                                };
+                            var previewButton = document.createElement('button');
+                            previewButton.classList.add('btn', 'btn-primary');
+                            previewButton.textContent = 'Ver archivo';
+                            previewButton.style.marginLeft = '10px';  // Espaciado entre el nombre del archivo y el botón
+                            previewButton.style.height = '35px';  // Ajustar la altura del botón
+                            previewButton.style.fontSize = '14px';  // Tamaño de la fuente del botón
+                            previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
+                            previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
+                            previewButton.style.alignItems = 'center';  // Centrar verticalmente
+                            previewButton.onclick = function () {
+                                previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
+                            };
 
 
-                                // Añadir el nombre y el botón al listItem
-                                listItem.appendChild(fileNameElement);
-                                listItem.appendChild(previewButton);
+                            // Añadir el nombre y el botón al listItem
+                            listItem.appendChild(fileNameElement);
+                            listItem.appendChild(previewButton);
 
-                                // Agregar el item a la lista
-                                uploadedFilesList.appendChild(listItem);
-                            });
-                        } else {
-                            console.log("No hay archivos disponibles."); // Depuración: Si no hay archivos
-                            uploadedFilesList.innerHTML = '<li class="list-group-item">No hay archivos disponibles.</li>';
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al cargar archivos:', error); // Depuración: Mostrar error si ocurre un fallo
-                    });
-            }
+                            // Agregar el item a la lista
+                            uploadedFilesList.appendChild(listItem);
+                        });
+                    } else {
+                        console.log("No hay archivos disponibles."); // Depuración: Si no hay archivos
+                        uploadedFilesList.innerHTML = '<li class="list-group-item">No hay archivos disponibles.</li>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar archivos:', error); // Depuración: Mostrar error si ocurre un fallo
+                });
+        }
 
         // Cargar los archivos cuando la página se carga
         window.onload = function () {
             var uid = "{{ .Mascota.UID }}";  // UID de la mascota
             loadUploadedFiles(uid);
+            cargarFotoPerfil();
         };
 
         document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('#reprogramar-btn').forEach(button => {
-        button.addEventListener('click', function () {
-            // Obtenemos los datos del botón
-            const citaId = button.getAttribute('data-cita-id');
-            const fecha = button.getAttribute('data-fecha');  // fecha en formato DD-MM-YYYY
-            const hora = button.getAttribute('data-hora');
-            const cliente = button.getAttribute('data-cliente');
-            const emailCliente = button.getAttribute('data-email');
-            const mascota = button.getAttribute('data-mascota');
-            const veterinario = button.getAttribute('data-veterinario');
-            const descripcion = button.getAttribute('data-descripcion');
+            document.querySelectorAll('#reprogramar-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    // Obtenemos los datos del botón
+                    const citaId = button.getAttribute('data-cita-id');
+                    const fecha = button.getAttribute('data-fecha');  // fecha en formato DD-MM-YYYY
+                    const hora = button.getAttribute('data-hora');
+                    const cliente = button.getAttribute('data-cliente');
+                    const emailCliente = button.getAttribute('data-email');
+                    const mascota = button.getAttribute('data-mascota');
+                    const veterinario = button.getAttribute('data-veterinario');
+                    const descripcion = button.getAttribute('data-descripcion');
 
-            // Verificamos que los datos se estén capturando correctamente
-            console.log('Datos capturados del botón:');
-            console.log('citaId:', citaId);
-            console.log('fecha:', fecha);
-            console.log('hora:', hora);
-            console.log('cliente:', cliente);
-            console.log('emailCliente:', emailCliente);
-            console.log('mascota:', mascota);
-            console.log('veterinario:', veterinario);
-            console.log('descripcion:', descripcion);
+                    // Verificamos que los datos se estén capturando correctamente
+                    console.log('Datos capturados del botón:');
+                    console.log('citaId:', citaId);
+                    console.log('fecha:', fecha);
+                    console.log('hora:', hora);
+                    console.log('cliente:', cliente);
+                    console.log('emailCliente:', emailCliente);
+                    console.log('mascota:', mascota);
+                    console.log('veterinario:', veterinario);
+                    console.log('descripcion:', descripcion);
 
-            // Convertimos la fecha de formato DD-MM-YYYY a YYYY-MM-DD para el campo input[type="date"]
-            const fechaParts = fecha.split('-');
-            const fechaFormatted = `${fechaParts[2]}-${fechaParts[1]}-${fechaParts[0]}`; // YYYY-MM-DD
+                    // Convertimos la fecha de formato DD-MM-YYYY a YYYY-MM-DD para el campo input[type="date"]
+                    const fechaParts = fecha.split('-');
+                    const fechaFormatted = `${fechaParts[2]}-${fechaParts[1]}-${fechaParts[0]}`; // YYYY-MM-DD
 
-            // Llenamos los campos del modal con los valores
-            document.getElementById('Cliente').value = cliente;
-            document.getElementById('EmailCliente').value = emailCliente;
-            document.getElementById('Mascota').value = mascota;
-            document.getElementById('Veterinario').value = veterinario;
-            document.getElementById('Descripcion').value = descripcion;
-            document.getElementById('fechaCita').value = fechaFormatted;  // Asignamos la fecha formateada
-            document.getElementById('horaCita').value = hora;
+                    // Llenamos los campos del modal con los valores
+                    document.getElementById('Cliente').value = cliente;
+                    document.getElementById('EmailCliente').value = emailCliente;
+                    document.getElementById('Mascota').value = mascota;
+                    document.getElementById('Veterinario').value = veterinario;
+                    document.getElementById('Descripcion').value = descripcion;
+                    document.getElementById('fechaCita').value = fechaFormatted;  // Asignamos la fecha formateada
+                    document.getElementById('horaCita').value = hora;
 
-            // Verificamos que los valores se asignaron correctamente a los campos del modal
-            console.log('Valores asignados a los campos del modal:');
-            console.log('cliente:', document.getElementById('Cliente').value);
-            console.log('emailCliente:', document.getElementById('EmailCliente').value);
-            console.log('mascota:', document.getElementById('Mascota').value);
-            console.log('veterinario:', document.getElementById('Veterinario').value);
-            console.log('descripcion:', document.getElementById('Descripcion').value);
-            console.log('fechaCita:', document.getElementById('fechaCita').value);
-            console.log('horaCita:', document.getElementById('horaCita').value);
+                    // Verificamos que los valores se asignaron correctamente a los campos del modal
+                    console.log('Valores asignados a los campos del modal:');
+                    console.log('cliente:', document.getElementById('Cliente').value);
+                    console.log('emailCliente:', document.getElementById('EmailCliente').value);
+                    console.log('mascota:', document.getElementById('Mascota').value);
+                    console.log('veterinario:', document.getElementById('Veterinario').value);
+                    console.log('descripcion:', document.getElementById('Descripcion').value);
+                    console.log('fechaCita:', document.getElementById('fechaCita').value);
+                    console.log('horaCita:', document.getElementById('horaCita').value);
 
-            // Asignamos el ID de la cita al formulario para enviarlo luego
-            document.getElementById('reprogramarCitaForm').setAttribute('data-cita-id', citaId);
+                    // Asignamos el ID de la cita al formulario para enviarlo luego
+                    document.getElementById('reprogramarCitaForm').setAttribute('data-cita-id', citaId);
 
-            // Aseguramos que el formulario esté visible
-            const form = document.getElementById('reprogramarCitaForm');
-            form.style.display = 'block';  // Aseguramos que el formulario esté visible
+                    // Aseguramos que el formulario esté visible
+                    const form = document.getElementById('reprogramarCitaForm');
+                    form.style.display = 'block';  // Aseguramos que el formulario esté visible
 
-            // Mostramos el modal usando Bootstrap 5
-            const modal = new bootstrap.Modal(document.getElementById('reprogramarCitaModal'));
-            modal.show();
+                    // Mostramos el modal usando Bootstrap 5
+                    const modal = new bootstrap.Modal(document.getElementById('reprogramarCitaModal'));
+                    modal.show();
+                });
+            });
+
+            // 2. Enviar los datos del formulario con fetch
+            document.getElementById('reprogramarCitaForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Obtenemos el ID de la cita y los nuevos valores
+                const citaId = this.getAttribute('data-cita-id');
+                const nuevaFecha = document.getElementById('fechaCita').value;
+                const nuevaHora = document.getElementById('horaCita').value;
+
+                // Verificamos que los valores que estamos enviando sean correctos
+                console.log('Datos enviados para reprogramar la cita:');
+                console.log('citaId:', citaId);
+                console.log('nuevaFecha:', nuevaFecha);
+                console.log('nuevaHora:', nuevaHora);
+
+                // Realizamos la solicitud fetch para actualizar la cita
+                fetch(`/citas/actualizar/${citaId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        Fecha: nuevaFecha,
+                        Hora: nuevaHora
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Respuesta del servidor:', data);
+                        showAlert('Cita reprogramada correctamente', 'success');
+                        // Ocultamos el modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('reprogramarCitaModal'));
+                        modal.hide();
+                        // Recargamos la página para reflejar los cambios
+                        location.reload();
+                    })
+                    .catch(error => {
+                        console.error('Error al reprogramar la cita:', error);
+                        showAlert('Error al reprogramar la cita: ' + error, 'danger');
+                    });
+            });
         });
-    });
-
-    // 2. Enviar los datos del formulario con fetch
-    document.getElementById('reprogramarCitaForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        // Obtenemos el ID de la cita y los nuevos valores
-        const citaId = this.getAttribute('data-cita-id');
-        const nuevaFecha = document.getElementById('fechaCita').value;
-        const nuevaHora = document.getElementById('horaCita').value;
-
-        // Verificamos que los valores que estamos enviando sean correctos
-        console.log('Datos enviados para reprogramar la cita:');
-        console.log('citaId:', citaId);
-        console.log('nuevaFecha:', nuevaFecha);
-        console.log('nuevaHora:', nuevaHora);
-
-        // Realizamos la solicitud fetch para actualizar la cita
-        fetch(`/citas/actualizar/${citaId}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                Fecha: nuevaFecha,
-                Hora: nuevaHora
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('Respuesta del servidor:', data);
-            showAlert('Cita reprogramada correctamente', 'success');
-            // Ocultamos el modal
-            const modal = bootstrap.Modal.getInstance(document.getElementById('reprogramarCitaModal'));
-            modal.hide();
-            // Recargamos la página para reflejar los cambios
-            location.reload();
-        })
-        .catch(error => {
-            console.error('Error al reprogramar la cita:', error);
-            showAlert('Error al reprogramar la cita: ' + error, 'danger');
-        });
-    });
-});
 
     </script>
 </body>

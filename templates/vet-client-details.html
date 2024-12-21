@@ -212,7 +212,7 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
@@ -391,6 +391,37 @@
                 }, 5000);
             }
 
+            function cargarFotoPerfil() {
+                // Obtener el email del usuario desde el template
+                const email = "{{ .usuario.Email }}";
+
+                // Hacer un fetch a la API del backend para obtener la imagen
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json(); // Parsear la respuesta JSON
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            // Si hay imágenes disponibles, actualizar la foto de perfil
+                            const imageUrl = data.files[0];
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
+
+            $(document).ready(function () {
+                // Cargar la foto de perfil
+                cargarFotoPerfil();
+            });
         </script>
 </body>
 

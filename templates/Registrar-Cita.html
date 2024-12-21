@@ -125,7 +125,7 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
@@ -281,8 +281,38 @@
             }, 5000);
         }
 
+        function cargarFotoPerfil() {
+                // Obtener el email del usuario desde el template
+                const email = "{{ .usuario.Email }}";
+
+                // Hacer un fetch a la API del backend para obtener la imagen
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json(); // Parsear la respuesta JSON
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            // Si hay imágenes disponibles, actualizar la foto de perfil
+                            const imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            document.getElementById("fotoPerfil").src = imageUrl;
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
+
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
+            cargarFotoPerfil();
+            
             $('#cita-form').on('submit', function (e) {
                 e.preventDefault();  // Evitar el envío tradicional del formulario
 
@@ -315,7 +345,6 @@
                 });
             });
         });
-
     </script>
 
 </body>
