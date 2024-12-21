@@ -365,9 +365,9 @@
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem; color: #4e73df;">
-                                {{ if eq .usertype "Veterinario" }}
+                                {{ if eq .user_type "Veterinario" }}
                                 Veterinario: {{ .usuario.Nombre }}
-                                {{ else if eq .usertype "Veterinaria" }}
+                                {{ else if eq .user_type "Veterinaria" }}
                                 Veterinaria: {{ .usuario.Nombre }}
                                 {{ end }}
                             </h6>
@@ -376,7 +376,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <!-- Mostrar detalles según el tipo de usuario -->
-                                    {{ if eq .usertype "Veterinario" }}
+                                    {{ if eq .user_type "Veterinario" }}
                                     <div class="mt-4">
                                         <h4>Detalles del Veterinario</h4>
                                         <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Email:</strong>
@@ -395,7 +395,7 @@
                                             <span class="view value" id="uidVeterinario">{{ .usuario.UIDVets }}</span>
                                         </div>
                                     </div>
-                                    {{ else if eq .usertype "Veterinaria" }}
+                                    {{ else if eq .user_type "Veterinaria" }}
                                     <div class="mt-4">
                                         <h4>Detalles de la Veterinaria</h4>
                                         <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Email:</strong>
