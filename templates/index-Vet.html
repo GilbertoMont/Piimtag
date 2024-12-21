@@ -702,16 +702,40 @@
             });
             cargarPromociones();
 
+            console.log("Document is ready!");
+
+            // Asegurarse de que cuando se haga clic en un enlace del acordeón, el colapso se maneje correctamente
             $('#accordionSidebar .nav-link').on('click', function () {
                 var $this = $(this);
+                console.log("Clicked on:", $this.text());
 
-                // Si el enlace tiene la clase "collapsed", cambia el estado "aria-expanded" correctamente
-                if ($this.attr('aria-expanded') === 'false') {
+                // Verificar si el item está colapsado
+                var target = $this.data('target');
+                console.log("Target:", target);
+
+                var isCollapsed = $this.hasClass('collapsed');
+                console.log("Is collapsed:", isCollapsed);
+
+                // Si está colapsado, agregamos la clase 'show'
+                if (isCollapsed) {
+                    $(target).addClass('show');
+                    $this.removeClass('collapsed');
                     $this.attr('aria-expanded', 'true');
+                    console.log(target + " is now shown.");
                 } else {
+                    $(target).removeClass('show');
+                    $this.addClass('collapsed');
                     $this.attr('aria-expanded', 'false');
+                    console.log(target + " is now hidden.");
                 }
             });
+
+            // Depurar si Bootstrap está cargado correctamente
+            if (typeof $.fn.collapse !== 'undefined') {
+                console.log("Bootstrap collapse is loaded and available.");
+            } else {
+                console.error("Bootstrap collapse is not loaded.");
+            }
         });
     </script>
 
