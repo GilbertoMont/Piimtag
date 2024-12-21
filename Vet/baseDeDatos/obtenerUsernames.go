@@ -3,6 +3,7 @@ package basededatos
 import (
 	models "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
+	"fmt"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -35,6 +36,9 @@ func GetUsersVet(c *gin.Context) {
 
 	UIDVets := requestBody.UIDVets // Obtener el valor de UIDVets del cuerpo JSON
 
+	// Imprimir el valor de UIDVets para depuración
+	fmt.Println("UIDVets recibido:", UIDVets)
+
 	if UIDVets == "" {
 		// Si UIDVets está vacío, devolver un error
 		c.JSON(http.StatusBadRequest, gin.H{"error": "UIDVets es requerido"})
@@ -43,12 +47,18 @@ func GetUsersVet(c *gin.Context) {
 
 	var usuarios []models.Veterinarios // Cambiado a Usuario
 
-	// Consultar los usuarios de tipo Veterinario con el UIDVets proporcionado
+	// Realizar la consulta en la base de datos con UIDVets
+	fmt.Println("Consultando usuarios de tipo 'Veterinario' con UIDVets:", UIDVets)
+
 	if err := setup.DB.Where("usertype IN ? AND uidvets = ?", []string{"Veterinario"}, UIDVets).Find(&usuarios).Error; err != nil {
 		// Si ocurre un error en la consulta a la base de datos, devolverlo
+		fmt.Println("Error al realizar la consulta:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
+
+	// Imprimir cuántos usuarios se encontraron para depuración
+	fmt.Printf("Usuarios encontrados: %d\n", len(usuarios))
 
 	// Responder con la lista de usuarios encontrados
 	c.JSON(http.StatusOK, usuarios)
