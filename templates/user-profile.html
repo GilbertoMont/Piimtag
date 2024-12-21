@@ -659,6 +659,13 @@
                                         imgElement.alt = 'Promoción';
                                         imgElement.classList.add('d-block', 'w-100', 'pet-thumbnail', 'object-cover');  // Hacer que la imagen ocupe todo el ancho del contenedor
 
+                                        const imgContainer = document.createElement('div');
+                                        imgContainer.classList.add('d-flex', 'justify-content-center', 'align-items-center');  // Centra la imagen horizontal y verticalmente
+                                        imgContainer.style.height = '200px';  // Establecer altura para asegurar que la imagen se centre verticalmente
+
+                                        // Añadimos la imagen al contenedor de la imagen
+                                        imgContainer.appendChild(imgElement);
+
                                         // Crear un contenedor para el nombre de la veterinaria
                                         const vetNameElement = document.createElement('p');
                                         vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
@@ -671,8 +678,16 @@
                                         nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
                                         nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
 
+                                        // Añadir el evento click para abrir el popup con la imagen en grande
+                                        imgElement.addEventListener('click', function () {
+                                            openPopup(file);  // Llamamos a la función que abre el popup con la imagen
+                                        });
+
+                                        const linkElement = document.createElement('a');
+                                        // linkElement.href = file;  // Enlace a la imagen de la promoción
+                                        linkElement.appendChild(imgElement);
                                         // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor
-                                        colElement.appendChild(imgElement); // Añadir la imagen
+                                        colElement.appendChild(linkElement); // Añadir la imagen
                                         colElement.appendChild(vetNameElement); // Añadir nombre de la veterinaria
                                         colElement.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
 
