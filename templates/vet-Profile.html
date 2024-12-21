@@ -561,7 +561,7 @@
 
                 // Obtener el email y tipoUsuario del template
                 const email = "{{ .usuario.Email }}";  // Asegúrate de pasar correctamente las variables desde el template
-                const tipoUsuario = "{{ .usertype }}";
+                const tipoUsuario = "{{ .user_type }}";
 
                 // Agregar datos al FormData
                 formData.append("email", email);

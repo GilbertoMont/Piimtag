@@ -55,12 +55,13 @@
             {{ if (eq .user_type "Veterinaria") }}
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
-                    aria-expanded="false" aria-controls="collapseVets">
-                    <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope fa-4x"></i> <!-- Estetoscopio -->
                     <span>Usuarios</span>
                 </a>
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
                         <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
                         <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
                     </div>
@@ -71,14 +72,15 @@
             <!-- Gestionar Clientes (Visible para todos los usuarios) -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
-                    aria-expanded="false" aria-controls="collapseClientes">
+                    aria-expanded="true" aria-controls="collapseClientes">
                     <i class="fas fa-fw fa-users"></i>
                     <span>Clientes</span>
                 </a>
                 <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/Client-List">Lista de Clientes</a>
+                        <a class="collapse-item" href="/clientes-list">Lista de Clientes</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
                     </div>
                 </div>
             </li>
@@ -86,19 +88,22 @@
             <!-- Gestionar Citas (Visible para todos los usuarios) -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
-                    aria-expanded="false" aria-controls="collapseCitas">
+                    aria-expanded="true" aria-controls="collapseCitas">
                     <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
                     <span>Citas</span>
                 </a>
-                <div id="collapseCitas" class="collapse" aria-labelledby="headingCitas" data-parent="#accordionSidebar">
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
                         <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
                     </div>
                 </div>
             </li>
 
             <hr class="sidebar-divider">
+
         </ul>
 
         <div id="content-wrapper" class="d-flex flex-column">

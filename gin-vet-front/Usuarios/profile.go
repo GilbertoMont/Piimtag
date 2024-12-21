@@ -287,8 +287,8 @@ func ShowVetProfile(c *gin.Context) {
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
 	fmt.Println("Renderizando la plantilla HTML con los datos del usuario.")
 	c.HTML(http.StatusOK, "vet-Profile.html", gin.H{
-		"usuario":  userInfo,
-		"usertype": userTypeStr, // Pasar el tipo de usuario también si es necesario
+		"usuario":   userInfo,
+		"user_type": userTypeStr, // Pasar el tipo de usuario también si es necesario
 	})
 }
 
