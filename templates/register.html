@@ -293,34 +293,36 @@
     <script src="js/sb-admin-2.min.js"></script>
 
     <script>
+        // Función para validar el formulario
         function validateForm() {
             const emailAvailable = !$('#email-status').hasClass('unavailable');
             const uidMatch = $('#uidTag').val() === $('#confirmUidTag').val();
             const uidAvailable = $('#uid-status').hasClass('available');
             const passwordsMatch = $('#password').val() === $('#repeatPassword').val();
-
+    
             // Verifica que todos los campos requeridos no estén vacíos
             const allFieldsFilled = $('#registration-form input').toArray().every(input => {
                 return input.value.trim() !== ''; // Verifica que el campo no esté vacío
             });
-
+    
             const termsAccepted = $('#termsCheckbox').is(':checked');
             const privacyAccepted = $('#privacyCheckbox').is(':checked');
-
+    
             const isFormValid = emailAvailable && uidMatch && uidAvailable && passwordsMatch && allFieldsFilled && termsAccepted && privacyAccepted;
-
+    
+            // Habilitar o deshabilitar el botón de registro según la validez del formulario
             $('#register-button').prop('disabled', !isFormValid);
         }
-
+    
         // Función para mostrar alertas estilizadas con logo y nombre de la app
         function showAlert(message, type) {
             const alertContainer = document.getElementById('alertContainer');
-
+    
             // Crear un div de alerta con las clases de Bootstrap
             const alertDiv = document.createElement('div');
             alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
             alertDiv.setAttribute('role', 'alert');
-
+    
             // Contenido de la alerta con el logo y el nombre de la app centrados
             alertDiv.innerHTML = `
                 <div class="alert-content">
@@ -333,17 +335,17 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             `;
-
+    
             // Agregar la alerta al contenedor
             alertContainer.appendChild(alertDiv);
-
+    
             // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
             setTimeout(() => {
                 alertDiv.classList.remove('show');
                 alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
             }, 5000);
         }
-
+    
         $(document).ready(function () {
             // Verificación del correo electrónico
             $('#email').on('blur', function () {
@@ -369,12 +371,12 @@
                     validateForm();
                 }
             });
-
+    
             // Validación y verificación del UID TAG
             $('#uidTag, #confirmUidTag').on('blur', function () {
                 const uidTag = $('#uidTag').val();
                 const confirmUidTag = $('#confirmUidTag').val();
-
+    
                 if (uidTag && confirmUidTag) {
                     if (uidTag !== confirmUidTag) {
                         $('#uid-error').text('Los UID TAG no coinciden.').show();
@@ -384,7 +386,7 @@
                     } else {
                         $('#uid-error').hide();
                         $('#uidTag').removeClass('border-red');
-
+    
                         // Verificar si el UID TAG existe en la base de datos
                         $.get(`/verificaciones/uid?uid=${uidTag}`, function (data) {
                             $('#uid-status').text('').hide(); // Limpiar el mensaje anterior
@@ -412,12 +414,12 @@
                 }
                 validateForm();
             });
-
+    
             // Validación de contraseñas
             $('#password, #repeatPassword').on('input', function () {
                 const password = $('#password').val();
                 const repeatPassword = $('#repeatPassword').val();
-
+    
                 if (password && repeatPassword) {
                     if (password !== repeatPassword) {
                         $('#password-error').show();
@@ -432,6 +434,8 @@
                 }
                 validateForm();
             });
+    
+            // Validación de campos obligatorios
             $('#nombre, #direccion, #telefono').on('blur', function () {
                 const input = $(this);
                 if (input.val()) {
@@ -442,10 +446,11 @@
                 validateForm();
             });
         });
-
+    
+        // Enviar formulario
         $('#registration-form').on('submit', function (e) {
             e.preventDefault(); // Evita el envío estándar del formulario
-
+    
             $.post($(this).attr('action'), $(this).serialize())
                 .done(function (response) {
                     showAlert('¡Cuenta creada con éxito!', 'success'); // Mensaje de éxito
@@ -453,7 +458,7 @@
                     window.location.href = '/login';
                 })
                 .fail(function (xhr) {
-                    // Puedes personalizar el mensaje de error basado en la respuesta
+                    // Personalizar el mensaje de error basado en la respuesta
                     let errorMessage = 'Ocurrió un error al crear la cuenta.';
                     if (xhr.responseJSON && xhr.responseJSON.error) {
                         errorMessage = xhr.responseJSON.error; // Mensaje de error del servidor
@@ -461,32 +466,16 @@
                     showAlert(errorMessage, 'danger'); // Mensaje de error
                 });
         });
-
-        $('#termsCheckbox, #privacyCheckbox').on('change', function () {
-            validateForm(); // Llama a la función de validación
-        });
-
-        $('#nombre, #direccion, #telefono, #email, #uidTag, #confirmUidTag, #password, #repeatPassword').on('blur', function () {
-            const input = $(this);
-            if (input.val().trim()) {
-                input.addClass('border-green').removeClass('border-red');
-            } else {
-                input.addClass('border-red').removeClass('border-green');
-            }
-            validateForm();
-        });
-
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
-
+    
         // Función para abrir el modal de Términos y Condiciones
         function showTermsModal() {
             const pdfUrl = '/pdfs/Terminosycondiciones.pdf';  // Cambia esta URL por la del archivo PDF de términos
-
+    
             // Usar PDF.js para cargar el PDF y extraer su texto
             pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
                 let textContent = '';
                 let totalPages = pdf.numPages;
-
+    
                 // Extraer texto de cada página del PDF
                 for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
                     pdf.getPage(pageNum).then(function (page) {
@@ -494,7 +483,7 @@
                             text.items.forEach(function (item) {
                                 textContent += item.str + ' ';  // Concatenar el texto de cada item
                             });
-
+    
                             // Mostrar el texto extraído en el modal
                             if (pageNum === totalPages) {
                                 document.getElementById('termsText').textContent = textContent;
@@ -507,16 +496,16 @@
                 console.error('Error al cargar el PDF: ', error);
             });
         }
-
+    
         // Función para abrir el modal del Aviso de Privacidad
         function showPrivacyModal() {
             const pdfUrl = '/pdfs/AvisodePrivacidad.pdf';  // Cambia esta URL por la del archivo PDF de privacidad
-
+    
             // Usar PDF.js para cargar el PDF y extraer su texto
             pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
                 let textContent = '';
                 let totalPages = pdf.numPages;
-
+    
                 // Extraer texto de cada página del PDF
                 for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
                     pdf.getPage(pageNum).then(function (page) {
@@ -524,7 +513,7 @@
                             text.items.forEach(function (item) {
                                 textContent += item.str + ' ';  // Concatenar el texto de cada item
                             });
-
+    
                             // Mostrar el texto extraído en el modal
                             if (pageNum === totalPages) {
                                 document.getElementById('privacyText').textContent = textContent;
@@ -537,7 +526,7 @@
                 console.error('Error al cargar el PDF: ', error);
             });
         }
-    </script>
+    </script>    
 
 </body>
 
