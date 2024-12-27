@@ -54,6 +54,7 @@ func main() {
 	router.Static("/js", "./js")
 	router.Static("/vendor", "./vendor")
 	router.Static("/fonts", "./fonts")
+	router.Static("/pdfs", "./pdfs")
 
 	router.Static("/assets-pets", "./assets-pets")
 	router.LoadHTMLGlob("templates/*")
