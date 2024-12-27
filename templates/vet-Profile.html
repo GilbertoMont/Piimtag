@@ -453,7 +453,14 @@
                                                 <div class="form-group">
                                                     <label for="photoInput">Selecciona una foto</label>
                                                     <input type="file" class="form-control" id="photoInput" name="photo"
-                                                        style="height: auto;" accept="image/*">
+                                                        style="height: auto;" accept="image/*"
+                                                        onchange="previewImage(event)">
+                                                </div>
+                                                <!-- Contenedor para la vista previa de la imagen -->
+                                                <div id="previewContainer" style="display: none;">
+                                                    <h6>Vista previa:</h6>
+                                                    <img id="photoPreview" src="" alt="Vista previa"
+                                                        style="max-width: 100%; height: auto; border-radius: 8px;">
                                                 </div>
                                                 <button type="button" class="btn btn-success"
                                                     onclick="uploadPhoto()">Subir Foto</button>
@@ -527,16 +534,16 @@
 
                 // Contenido de la alerta con el logo y el nombre de la app centrados
                 alertDiv.innerHTML = `
-        <div class="alert-content">
-            <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
-            <div class="alert-text">
-                <strong>${message}</strong>
-            </div>
-        </div>
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-    `;
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo 2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
 
                 // Agregar la alerta al contenedor
                 alertContainer.appendChild(alertDiv);
@@ -546,6 +553,29 @@
                     alertDiv.classList.remove('show');
                     alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
                 }, 5000);
+            }
+
+            function previewImage(event) {
+                const file = event.target.files[0]; // Obtener el archivo seleccionado
+                const reader = new FileReader();
+
+                // Si se selecciona un archivo y es una imagen
+                if (file && file.type.startsWith('image/')) {
+                    reader.onload = function (e) {
+                        // Mostrar el contenedor de vista previa
+                        const previewContainer = document.getElementById('previewContainer');
+                        previewContainer.style.display = 'block';
+
+                        // Establecer la imagen en el contenedor de vista previa
+                        const photoPreview = document.getElementById('photoPreview');
+                        photoPreview.src = e.target.result; // El resultado del FileReader es la imagen
+                    };
+
+                    reader.readAsDataURL(file); // Lee el archivo como URL de datos
+                } else {
+                    // Si no es una imagen, ocultar la vista previa
+                    document.getElementById('previewContainer').style.display = 'none';
+                }
             }
 
             // Función para subir foto de perfil
