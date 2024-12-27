@@ -476,6 +476,8 @@
             validateForm();
         });
 
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
+        
         // Función para abrir el modal de Términos y Condiciones
         function showTermsModal() {
             const pdfUrl = '/pdfs/Terminos y condiciones piimtag.com.pdf';  // Cambia esta URL por la del archivo PDF de términos
