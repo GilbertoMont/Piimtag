@@ -944,7 +944,8 @@
                     },
                     body: JSON.stringify({
                         Fecha: nuevaFecha,
-                        Hora: nuevaHora
+                        Hora: nuevaHora,
+                        Status: "Reprogramada"
                     })
                 })
                     .then(response => response.json())

@@ -48,8 +48,9 @@ type MascotaHistorialRequest struct {
 }
 
 type UpdateCitaRequest struct {
-	Fecha string `json:"fecha"` // Fecha en formato "YYYY-MM-DD"
-	Hora  string `json:"hora"`  // Hora en formato "HH:mm"
+	Fecha  string `json:"fecha"` // Fecha en formato "YYYY-MM-DD"
+	Hora   string `json:"hora"`  // Hora en formato "HH:mm"
+	Status string `json:"status"`
 	// Otros campos si es necesario, como Cliente, EmailCliente, etc.
 }
 

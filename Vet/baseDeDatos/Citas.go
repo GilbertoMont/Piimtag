@@ -323,8 +323,9 @@ func ActualizarCita(c *gin.Context) {
 	if err := setup.DB.Model(&models.Citas{}).
 		Where("ID = ?", citaID).
 		UpdateColumns(map[string]interface{}{
-			"Fecha": fechaHora,
-			"Hora":  fechaHora,
+			"Fecha":  fechaHora,
+			"Hora":   fechaHora,
+			"Status": request.Status,
 		}).Error; err != nil {
 		fmt.Println("Error al actualizar la cita en la base de datos:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar la cita", "details": err.Error()})

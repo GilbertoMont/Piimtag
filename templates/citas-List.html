@@ -728,6 +728,7 @@
                     data: JSON.stringify({
                         Fecha: nuevaFecha,  // Nueva fecha en formato "YYYY-MM-DD"
                         Hora: nuevaHora,    // Nueva hora en formato "HH:mm"
+                        Status: "Reprogramada"
                     }),
                     success: function (response) {
                         console.log('Cita reprogramada con éxito:', response);
