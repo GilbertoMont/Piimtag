@@ -67,6 +67,10 @@
             border-radius: 4px;
             font-weight: bold;
             font-size: 1.5rem;
+            width: 100%;
+            /* Asegura que el mensaje ocupe todo el ancho disponible */
+            box-sizing: border-box;
+            /* Asegura que el padding no sobrepase el 100% de ancho */
         }
 
         .error {
@@ -100,7 +104,8 @@
                             <div class="col-lg-6" style="align-content: center;">
                                 <div class="p-5">
                                     <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4" style="font-size: 2rem;">¡Mensaje recibido!</h1>
+                                        <h1 class="h4 text-gray-900 mb-4" style="font-size: 2rem;">¡Mensaje recibido!
+                                        </h1>
                                     </div>
                                     <!-- Mostrar mensajes de activación, error o éxito -->
                                     {{ if .error }}
@@ -116,7 +121,8 @@
                                     {{ end }}
                                     <hr>
                                     <div class="text-center">
-                                        <p>Hemos recibido tu solicitud. Por favor, revisa tu correo para más detalles.</p>
+                                        <p>Hemos recibido tu solicitud. Por favor, revisa tu correo para más detalles.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
