@@ -477,10 +477,10 @@
         });
 
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
-        
+
         // Función para abrir el modal de Términos y Condiciones
         function showTermsModal() {
-            const pdfUrl = '/pdfs/Terminos y condiciones piimtag.com.pdf';  // Cambia esta URL por la del archivo PDF de términos
+            const pdfUrl = '/pdfs/Terminosycondiciones.pdf';  // Cambia esta URL por la del archivo PDF de términos
 
             // Usar PDF.js para cargar el PDF y extraer su texto
             pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
@@ -510,7 +510,7 @@
 
         // Función para abrir el modal del Aviso de Privacidad
         function showPrivacyModal() {
-            const pdfUrl = '/pdfs/Aviso de Privacidad piimtag.com.pdf';  // Cambia esta URL por la del archivo PDF de privacidad
+            const pdfUrl = '/pdfs/AvisodePrivacidad.pdf';  // Cambia esta URL por la del archivo PDF de privacidad
 
             // Usar PDF.js para cargar el PDF y extraer su texto
             pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
