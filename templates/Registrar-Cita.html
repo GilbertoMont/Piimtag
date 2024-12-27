@@ -63,7 +63,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
                     aria-expanded="true" aria-controls="collapseVets">
-                    <i class="fas fa-fw fa-stethoscope fa-3x"></i> <!-- Estetoscopio -->
+                    <i class="fas fa-fw fa-stethoscope"></i> <!-- Estetoscopio -->
                     <span>Usuarios</span>
                 </a>
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
@@ -334,8 +334,9 @@
                     contentType: 'application/json',  // Especificamos que vamos a enviar JSON
                     data: JSON.stringify(formData),  // Convertimos los datos a JSON
                     success: function (response) {
-                        showAlert('Cita registrada con éxito', 'succes');
+                        showAlert('Cita registrada con éxito', 'success');
                         console.log(response);  // Mostrar la respuesta del servidor en consola
+                        window.location.href = '/Date-List';
                     },
                     error: function (xhr, status, error) {
                         showAlert('Ocurrió un error al registrar la cita', 'danger');
