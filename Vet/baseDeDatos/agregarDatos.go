@@ -68,6 +68,22 @@ func InsertarUsuario(c *gin.Context) {
 
 	var id = utils.GenerarContraseña(6)
 
+	var existingToken models.Token
+	for {
+		// Buscar en la base de datos si el token ya existe
+		if err := setup.DB.Where("Token = ?", token).First(&existingToken).Error; err == nil {
+			// Si el token existe, generar uno nuevo y volver a verificar
+			token, expiration, err = utils.GenerarToken128()
+			if err != nil {
+				log.Println("Error al generar un nuevo token:", err)
+				return
+			}
+		} else {
+			// Si no existe, salir del ciclo
+			break
+		}
+	}
+
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
@@ -146,6 +162,22 @@ func InsertarUsuarioSuperUser(c *gin.Context) {
 	}
 
 	var id = utils.GenerarContraseña(6)
+
+	var existingToken models.Token
+	for {
+		// Buscar en la base de datos si el token ya existe
+		if err := setup.DB.Where("Token = ?", token).First(&existingToken).Error; err == nil {
+			// Si el token existe, generar uno nuevo y volver a verificar
+			token, expiration, err = utils.GenerarToken128()
+			if err != nil {
+				log.Println("Error al generar un nuevo token:", err)
+				return
+			}
+		} else {
+			// Si no existe, salir del ciclo
+			break
+		}
+	}
 
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
@@ -290,6 +322,22 @@ func InsertarVeterinario(c *gin.Context) {
 
 	var id = utils.GenerarContraseña(6)
 
+	var existingToken models.Token
+	for {
+		// Buscar en la base de datos si el token ya existe
+		if err := setup.DB.Where("Token = ?", token).First(&existingToken).Error; err == nil {
+			// Si el token existe, generar uno nuevo y volver a verificar
+			token, expiration, err = utils.GenerarToken128()
+			if err != nil {
+				log.Println("Error al generar un nuevo token:", err)
+				return
+			}
+		} else {
+			// Si no existe, salir del ciclo
+			break
+		}
+	}
+
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
@@ -374,6 +422,23 @@ func RegistrarVeterinaria(c *gin.Context) {
 	}
 
 	var id = utils.GenerarContraseña(6)
+
+	// Verificar si el token ya existe en la base de datos
+	var existingToken models.Token
+	for {
+		// Buscar en la base de datos si el token ya existe
+		if err := setup.DB.Where("Token = ?", token).First(&existingToken).Error; err == nil {
+			// Si el token existe, generar uno nuevo y volver a verificar
+			token, expiration, err = utils.GenerarToken128()
+			if err != nil {
+				log.Println("Error al generar un nuevo token:", err)
+				return
+			}
+		} else {
+			// Si no existe, salir del ciclo
+			break
+		}
+	}
 
 	// Almacenar el token en la base de datos
 	newToken := models.Token{

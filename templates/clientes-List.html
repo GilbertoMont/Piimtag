@@ -36,10 +36,6 @@
             background-color: #d1fae5 !important;
         }
 
-        .text-green-important {
-            color: #4caf50 !important;
-        }
-
         .border-green-important {
             border-color: #4caf50 !important;
         }
@@ -49,12 +45,12 @@
             background-color: #fee2e2 !important;
         }
 
-        .text-red-important {
-            color: #ef4444 !important;
-        }
-
         .border-red-important {
             border-color: #ef4444 !important;
+        }
+
+        .text-gray-important {
+            color: #6b7280 !important;
         }
     </style>
 </head>
@@ -101,7 +97,7 @@
                 <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/clientes-list">Lista de Clientes</a>
+                        <a class="collapse-item" href="/Client-List">Lista de Clientes</a>
                         <!-- Puedes agregar más opciones aquí para Gestión de Clientes -->
                     </div>
                 </div>
@@ -426,12 +422,12 @@
                             if (acceso.Autorizacion) {
                                 // Si está autorizado, usamos verde
                                 trClass = 'bg-green-important text-green-important';
-                                badgeClass = 'bg-green-important text-green-important border-green-important';
+                                badgeClass = 'bg-green-important text-gray-important border-green-important';
                                 badgeText = 'Autorizado';
                             } else {
                                 // Si no está autorizado, usamos rojo
                                 trClass = 'bg-red-important text-red-important';
-                                badgeClass = 'bg-red-important text-red-important border-red-important';
+                                badgeClass = 'bg-red-important text-gray-important border-red-important';
                                 badgeText = 'Pendiente';
                             }
 

@@ -195,7 +195,7 @@ type Citas struct {
 	Veterinario  string    `gorm:"column:Veterinario;not null"`
 	Descripcion  string    `gorm:"column:Descripcion"`
 	UIDVets      string    `gorm:"column:UIDVets;not null"` // Identificador del veterinario
-	Status       string    `gorm:"column:Status"`
+	Status       string    `gorm:"column:Status:default:'Programada'"`
 	Asistencia   bool      `gorm:"column:Asistencia;default:false"`
 }
 
