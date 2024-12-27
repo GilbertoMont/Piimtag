@@ -162,19 +162,21 @@ func ActivateAccount(c *gin.Context) {
 	// Buscar el token en la base de datos
 	var storedToken Models.Token
 	if err := setup.DB.Where("token = ?", token).First(&storedToken).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Token no encontrado"})
+		c.Redirect(http.StatusNotFound, "/messages?error=Token%20no%20encontrado")
 		return
 	}
 
 	// Verificar si el token ya ha sido utilizado o si ha expirado
 	if storedToken.Used {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Este token ya ha sido usado"})
+		// Redirigir a /messages con el mensaje de error
+		c.Redirect(http.StatusFound, "/messages?error=Este%20token%20ya%20ha%20sido%20usado")
 		return
 	}
 
 	// Verificar si el token ha expirado
 	if time.Now().After(storedToken.ExpiresAt) {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "El token ha expirado"})
+		// Redirigir a /messages con el mensaje de error
+		c.Redirect(http.StatusFound, "/messages?error=El%20token%20ha%20expirado")
 		return
 	}
 
