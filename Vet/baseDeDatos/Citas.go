@@ -12,6 +12,7 @@ import (
 	setup "Vet-Unificado/Vet/Setup"
 	utils "Vet-Unificado/Vet/Utils"
 
+	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 )
 
@@ -409,10 +410,16 @@ func CitaDetalles(c *gin.Context) {
 	log.Printf("Detalles de la Cita: %+v", cita) // Esto imprime los detalles de la cita
 	log.Printf("Detalles de la Mascota: %+v", mascota)
 
+	session := sessions.Default(c)
+
+	// Obtener email y tipo de usuario desde la sesión
+	userEmail := session.Get("email")
+
 	// Devolvemos los detalles de la cita en la vista
 	c.HTML(http.StatusOK, "cita-details.html", gin.H{
 		"Cita":    cita,
 		"Mascota": mascota,
+		"email":   userEmail,
 		"Fecha":   fechaFormateada, // Fecha en formato dd-mm-aaaa
 		"Hora":    horaFormateada,  // Hora en formato hh:mm
 	})

@@ -59,7 +59,7 @@
             width: 100%;
             /* Asegúrate de que los inputs ocupen el 100% de su columna */
         }
-        
+
 
         .input-centrado {
             text-align: center;
@@ -138,7 +138,8 @@
             <div class="card-body p-0">
                 <div class="row">
                     <div class="col-lg-6 d-none d-lg-flex logo-container">
-                        <img src="assets-pets/images/file_2024-10-30_19.44.36.png" alt="Descripción de la imagen" class="bg-register-image">
+                        <img src="assets-pets/images/file_2024-10-30_19.44.36.png" alt="Descripción de la imagen"
+                            class="bg-register-image">
                     </div>
                     <div class="col-lg-6">
                         <div class="p-5">
@@ -201,7 +202,8 @@
                                     <div class="custom-control custom-checkbox d-inline-block">
                                         <input type="checkbox" class="custom-control-input" id="termsCheckbox" required>
                                         <label class="custom-control-label" for="termsCheckbox">
-                                            Acepto los <a href="/terminos" target="_blank">términos y condiciones</a>.
+                                            Acepto los <a href="#" onclick="showTermsModal()">términos y
+                                                condiciones</a>.
                                         </label>
                                     </div>
                                 </div>
@@ -211,10 +213,12 @@
                                         <input type="checkbox" class="custom-control-input" id="privacyCheckbox"
                                             required>
                                         <label class="custom-control-label" for="privacyCheckbox">
-                                            He leído el <a href="/privacidad" target="_blank">aviso de privacidad</a>.
+                                            He leído el <a href="#" onclick="showPrivacyModal()">aviso de
+                                                privacidad</a>.
                                         </label>
                                     </div>
                                 </div>
+
                                 <button type="submit" class="btn btn-primary btn-user btn-block" id="register-button"
                                     disabled style="font-size: 1.1rem; padding: 0.75rem;">
                                     Registrar cuenta
@@ -224,18 +228,66 @@
                             </form>
                         </div>
                     </div>
+                    <!-- Modal de Términos y Condiciones -->
+                    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="termsModalLabel">Términos y Condiciones</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- El texto extraído del PDF se mostrará aquí -->
+                                    <div id="termsText" style="white-space: pre-wrap;"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal de Aviso de Privacidad -->
+                    <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="privacyModalLabel">Aviso de Privacidad</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- El texto extraído del PDF se mostrará aquí -->
+                                    <div id="privacyText" style="white-space: pre-wrap;"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Incluir jQuery (requerido por Bootstrap) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <!-- Incluir Popper.js (requerido por Bootstrap) -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+    <!-- Incluir Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Incluir PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
 
     <!-- Custom scripts for all pages-->
     <script src="js/sb-admin-2.min.js"></script>
@@ -423,6 +475,66 @@
             }
             validateForm();
         });
+
+        // Función para abrir el modal de Términos y Condiciones
+        function showTermsModal() {
+            const pdfUrl = '/pdfs/Terminos y condiciones piimtag.com.pdf';  // Cambia esta URL por la del archivo PDF de términos
+
+            // Usar PDF.js para cargar el PDF y extraer su texto
+            pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
+                let textContent = '';
+                let totalPages = pdf.numPages;
+
+                // Extraer texto de cada página del PDF
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    pdf.getPage(pageNum).then(function (page) {
+                        page.getTextContent().then(function (text) {
+                            text.items.forEach(function (item) {
+                                textContent += item.str + ' ';  // Concatenar el texto de cada item
+                            });
+
+                            // Mostrar el texto extraído en el modal
+                            if (pageNum === totalPages) {
+                                document.getElementById('termsText').textContent = textContent;
+                                $('#termsModal').modal('show');
+                            }
+                        });
+                    });
+                }
+            }).catch(function (error) {
+                console.error('Error al cargar el PDF: ', error);
+            });
+        }
+
+        // Función para abrir el modal del Aviso de Privacidad
+        function showPrivacyModal() {
+            const pdfUrl = '/pdfs/Aviso de Privacidad piimtag.com.pdf';  // Cambia esta URL por la del archivo PDF de privacidad
+
+            // Usar PDF.js para cargar el PDF y extraer su texto
+            pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
+                let textContent = '';
+                let totalPages = pdf.numPages;
+
+                // Extraer texto de cada página del PDF
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    pdf.getPage(pageNum).then(function (page) {
+                        page.getTextContent().then(function (text) {
+                            text.items.forEach(function (item) {
+                                textContent += item.str + ' ';  // Concatenar el texto de cada item
+                            });
+
+                            // Mostrar el texto extraído en el modal
+                            if (pageNum === totalPages) {
+                                document.getElementById('privacyText').textContent = textContent;
+                                $('#privacyModal').modal('show');
+                            }
+                        });
+                    });
+                }
+            }).catch(function (error) {
+                console.error('Error al cargar el PDF: ', error);
+            });
+        }
     </script>
 
 </body>
