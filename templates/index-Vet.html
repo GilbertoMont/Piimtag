@@ -332,12 +332,8 @@
                                 openPopup(file);  // Llamamos a la función que abre el popup con la imagen
                             });
 
-                            const linkElement = document.createElement('a');
-                            // linkElement.href = file;  // Enlace a la imagen de la promoción
-                            linkElement.appendChild(imgElement);
-
                             // Añadir la imagen y el nombre al contenedor del item
-                            promoItem.appendChild(linkElement);
+                            promoItem.appendChild(imgElement);
                             promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
                             promoContainer.appendChild(promoItem);
                         });
