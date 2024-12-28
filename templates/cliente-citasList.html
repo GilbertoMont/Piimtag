@@ -48,12 +48,14 @@
             border-color: #ca8a04 !important;
         }
 
-        .bg-orange-important {
-            background-color: #ffedd5 !important;
+        .bg-blue-important {
+            background-color: #bfdbfe !important;
+            /* bg-blue-200 */
         }
 
-        .border-orange-important {
-            border-color: #ea580c !important;
+        .border-blue-important {
+            border-color: #60a5fa !important;
+            /* border-blue-400 */
         }
 
         .bg-red-important {
@@ -85,10 +87,11 @@
         }
 
         .dataTables_length select {
-            padding: 7px!important;
+            padding: 7px !important;
         }
 
-        .dataTables_length, .dataTables_filter {
+        .dataTables_length,
+        .dataTables_filter {
             flex: 1;
         }
 
@@ -197,8 +200,9 @@
                         <div class="col-xl-12 col-lg-12">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                                    <h6 class="m-0 font-weight-bold text-primary mb-0" style="font-size: 1.75rem;">Citas</h6>
-                                </div>                                
+                                    <h6 class="m-0 font-weight-bold text-primary mb-0" style="font-size: 1.75rem;">Citas
+                                    </h6>
+                                </div>
                                 <div class="card-body">
 
                                     <!-- Tabla de citas -->
@@ -268,16 +272,16 @@
                 }
             },
             columns: [
-                {data: 'FechaFormateada'},
-                {data: 'HoraFormateada'},
-                {data: 'Mascota'},
-                {data: 'Veterinario'},
-                {data: 'Veterinaria'},
-                {data: 'Descripcion'},
-                {data: 'Status'},
-                {data: 'Actions'},
+                { data: 'FechaFormateada' },
+                { data: 'HoraFormateada' },
+                { data: 'Mascota' },
+                { data: 'Veterinario' },
+                { data: 'Veterinaria' },
+                { data: 'Descripcion' },
+                { data: 'Status' },
+                { data: 'Actions' },
             ],
-            createdRow: function(row, cita) {
+            createdRow: function (row, cita) {
                 switch (cita.Status) {
                     case 'Completada':
                         statusBadgeClass = {
@@ -289,17 +293,17 @@
                         break;
                     case 'Programada':
                         statusBadgeClass = {
-                            background: 'bg-yellow-important',
+                            background: 'bg-blue-important',
                             text: 'text-gray-important',
-                            border: 'border-yellow-important',
+                            border: 'border-blue-important',
                             statusText: 'Programada'
                         };
                         break;
                     case 'Reprogramada':
                         statusBadgeClass = {
-                            background: 'bg-orange-important',
+                            background: 'bg-yellow-important',
                             text: 'text-gray-important',
-                            border: 'border-orange-important',
+                            border: 'border-yellow-important',
                             statusText: 'Reprogramada'
                         };
                         break;
@@ -329,15 +333,15 @@
                     <div class="dates-filters-container">
                         <div class="date-container" id="filterContainer">
                             <label for="filterFechaInicio" class="form-label">Fecha de inicio</label>
-                            <input type="date" id="filterFechaInicio" class="form-control" ${strStartDate ? `value="${strStartDate}"`:''}>
+                            <input type="date" id="filterFechaInicio" class="form-control" ${strStartDate ? `value="${strStartDate}"` : ''}>
                         </div>
                         <div class="date-container" id="filterContainer">
                             <label for="filterFechaFin" class="form-label">Fecha de fin</label>
-                            <input type="date" id="filterFechaFin" class="form-control" ${strEndDate ? `value="${strEndDate}"`:''}>
+                            <input type="date" id="filterFechaFin" class="form-control" ${strEndDate ? `value="${strEndDate}"` : ''}>
                         </div>                        
                     </div>`);
-                
-                    $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
+
+                $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
             }
         };
 
@@ -471,7 +475,7 @@
                         const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');
                         cita["FechaFormateada"] = `${day}-${month}-${year}`;
                         cita["HoraFormateada"] = `${hours}:${minutes}`;
-                        cita['Actions'] = `<button class="btn btn-primary btn-sm reprogramar-btn" data-cita-id="${cita.ID}" ${cita.Status === "Completada" || cita.Status ===  'Cancelada' ? 'disabled' : ''}>Reprogramar</button>`;
+                        cita['Actions'] = `<button class="btn btn-primary btn-sm reprogramar-btn" data-cita-id="${cita.ID}" ${cita.Status === "Completada" || cita.Status === 'Cancelada' ? 'disabled' : ''}>Reprogramar</button>`;
                     });
 
                     citasBkp = [...response];
