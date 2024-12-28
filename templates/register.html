@@ -197,7 +197,6 @@
                                         <span id="password-error" class="error">Las contraseñas no coinciden.</span>
                                     </div>
                                 </div>
-                                <!-- Checkbox para términos y condiciones -->
                                 <div class="form-group text-center" style="margin-bottom: 5px;">
                                     <div class="custom-control custom-checkbox d-inline-block">
                                         <input type="checkbox" class="custom-control-input" id="termsCheckbox" required>
@@ -240,8 +239,8 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <!-- El texto extraído del PDF se mostrará aquí -->
-                                    <div id="termsText" style="white-space: pre-wrap;"></div>
+                                    <!-- Incluir el PDF con un iframe -->
+                                    <iframe id="termsPDF" src="" width="100%" height="600px"></iframe>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
@@ -262,8 +261,8 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <!-- El texto extraído del PDF se mostrará aquí -->
-                                    <div id="privacyText" style="white-space: pre-wrap;"></div>
+                                    <!-- Incluir el PDF con un iframe -->
+                                    <iframe id="privacyPDF" src="" width="100%" height="600px"></iframe>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
@@ -477,64 +476,19 @@
                 });
         });
 
-        // Función para abrir el modal de Términos y Condiciones
         function showTermsModal() {
-            const pdfUrl = '/pdfs/Terminosycondiciones.pdf';  // Cambia esta URL por la del archivo PDF de términos
-
-            // Usar PDF.js para cargar el PDF y extraer su texto
-            pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
-                let textContent = '';
-                let totalPages = pdf.numPages;
-
-                // Extraer texto de cada página del PDF
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                    pdf.getPage(pageNum).then(function (page) {
-                        page.getTextContent().then(function (text) {
-                            text.items.forEach(function (item) {
-                                textContent += item.str + ' ';  // Concatenar el texto de cada item
-                            });
-
-                            // Mostrar el texto extraído en el modal
-                            if (pageNum === totalPages) {
-                                document.getElementById('termsText').textContent = textContent;
-                                $('#termsModal').modal('show');
-                            }
-                        });
-                    });
-                }
-            }).catch(function (error) {
-                console.error('Error al cargar el PDF: ', error);
-            });
+            // Cargar el archivo PDF de Términos y Condiciones en el iframe
+            document.getElementById('termsPDF').src = '/pdfs/Terminosycondiciones.pdf';  // Cambia esta URL por la del archivo PDF
+            // Mostrar el modal
+            $('#termsModal').modal('show');
         }
 
-        // Función para abrir el modal del Aviso de Privacidad
+        // Función para abrir el modal de aviso de privacidad
         function showPrivacyModal() {
-            const pdfUrl = '/pdfs/AvisodePrivacidad.pdf';  // Cambia esta URL por la del archivo PDF de privacidad
-
-            // Usar PDF.js para cargar el PDF y extraer su texto
-            pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
-                let textContent = '';
-                let totalPages = pdf.numPages;
-
-                // Extraer texto de cada página del PDF
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                    pdf.getPage(pageNum).then(function (page) {
-                        page.getTextContent().then(function (text) {
-                            text.items.forEach(function (item) {
-                                textContent += item.str + ' ';  // Concatenar el texto de cada item
-                            });
-
-                            // Mostrar el texto extraído en el modal
-                            if (pageNum === totalPages) {
-                                document.getElementById('privacyText').textContent = textContent;
-                                $('#privacyModal').modal('show');
-                            }
-                        });
-                    });
-                }
-            }).catch(function (error) {
-                console.error('Error al cargar el PDF: ', error);
-            });
+            // Cargar el archivo PDF de Aviso de Privacidad en el iframe
+            document.getElementById('privacyPDF').src = '/pdfs/AvisodePrivacidad.pdf';  // Cambia esta URL por la del archivo PDF
+            // Mostrar el modal
+            $('#privacyModal').modal('show');
         }
     </script>
 
