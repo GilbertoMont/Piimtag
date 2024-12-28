@@ -337,7 +337,7 @@ func AccesoEnlace(c *gin.Context) {
 
 	// Redirigir al usuario con un mensaje de éxito
 	c.HTML(http.StatusOK, "messages.html", gin.H{
-		"mensaje": "¡Acceso autorizado con éxito! Puedes iniciar sesión ahora.",
+		"messaje": "¡Acceso autorizado con éxito! Puedes iniciar sesión ahora.",
 	})
 }
 
