@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-	<title>Piimtag - Tecnología NFC</title>
+	<title>piimtag - Tecnología NFC</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -23,6 +23,7 @@
 
 	<link rel="stylesheet" href="css/flaticon.css">
 	<link rel="stylesheet" href="css/style.css">
+	<!-- Importación de Font Awesome (versión 6) -->
 
 	<style>
 		.gradient {
@@ -39,6 +40,49 @@
 		.color-salmon
 		{
 			color: #FA8072;
+		}
+		
+		
+		
+
+		/* CSS */
+		.button-24 {
+		  background: #FF4742;
+		  border: 1px solid #FF4742;
+		  border-radius: 6px;
+		  box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+		  box-sizing: border-box;
+		  color: #FFFFFF;
+		  cursor: pointer;
+		  display: inline-flex; /* Cambio a inline-flex para alinear icono y texto */
+		  align-items: center;  /* Centrar verticalmente */
+		  gap: 8px;            /* Espacio entre icono y texto */
+		  font-family: nunito,roboto,proxima-nova,"proxima nova",sans-serif;
+		  font-size: 16px;
+		  font-weight: 800;
+		  line-height: 16px;
+		  min-height: 40px;
+		  outline: 0;
+		  padding: 12px 14px;
+		  text-align: center;
+		  text-rendering: geometricprecision;
+		  text-transform: none;
+		  user-select: none;
+		  -webkit-user-select: none;
+		  touch-action: manipulation;
+		  vertical-align: middle;
+		  margin-top: 25px;
+		}
+
+		.button-24:hover,
+		.button-24:active {
+		  background-color: initial;
+		  background-position: 0 0;
+		  color: #FF4742;
+		}
+
+		.button-24:active {
+		  opacity: .5;
 		}
 	</style>
 </head>
@@ -73,7 +117,7 @@
 	</div>
 	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
 		<div class="container">
-			<a class="navbar-brand" href="index.html"><img src="img/logo_piimtag.png" width="200px"></a>
+			<a class="navbar-brand" href="index.html"><img src="images/logo_piimtag.png" width="200px"></a>
 			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
 				aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="fa fa-bars"></span> Menu
@@ -82,18 +126,22 @@
 				<ul class="navbar-nav ml-auto">
 					<li class="nav-item active"><a href="index.html" class="nav-link">Inicio</a></li>
 					<li class="nav-item"><a href="#about-us" class="nav-link">Acerca&nbsp;de</a></li>
-					<li class="nav-item"><a href="#beneficios" class="nav-link">Beneficios</a></li>
 					<li class="nav-item"><a href="#faq" class="nav-link">Preguntas&nbsp;frecuentes</a></li>
 					<li class="nav-item"><a href="#testimonios" class="nav-link">Testimonios</a></li>
 					<li class="nav-item"><a href="#precios" class="nav-link">Precios</a></li>
 					<li class="nav-item"><a href="#producto" class="nav-link">Producto</a></li>
-					<li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+					<li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>					
+					<li class="nav-item">
+						<button class="button-24" role="button" onclick="window.location.href='https://piimtag.com/login';">
+							<i class="fa fa-user-circle"></i> Login
+						</button>
+					</li>
 				</ul>
 			</div>
 		</div>
 	</nav>
 	<!-- END nav -->
-	<div class="hero-wrap js-fullheight" style="background-image: url('img/bg_1.jpg');"
+	<div class="hero-wrap js-fullheight" style="background-image: url('images/bg_1.jpg');"
 		data-stellar-background-ratio="0.9">
 		<div class="overlay"></div>
 		<div class="container">
@@ -101,7 +149,7 @@
 				data-scrollax-parent="true">
 				<div class="col-md-11 ftco-animate text-center">
 					<h1 class="mb-4">Tecnología NFC para tu mascota</h1>
-					<p><a href="#" class="btn btn-primary mr-md-4 py-3 px-4">Más información <span
+					<p><a href="#beneficios" class="btn btn-primary mr-md-4 py-3 px-4">Más información <span
 								class="ion-ios-arrow-forward"></span></a></p>
 				</div>
 			</div>
@@ -159,7 +207,7 @@
 			<div class="row d-flex no-gutters">
 				<div class="col-md-5 d-flex">
 					<div class="img img-video d-flex align-self-stretch align-items-center justify-content-center justify-content-md-center mb-4 mb-sm-0"
-						style="background-image:url(img/about-1.jpg);">
+						style="background-image:url(images/about-1.jpg);">
 					</div>
 				</div>
 				<div class="col-md-7 pl-md-5 py-md-5">
@@ -257,15 +305,15 @@
 			<div class="row">
 				<div class="col-lg-6 order-md-last">
 					<div class="img img-video d-flex align-self-stretch align-items-center justify-content-center justify-content-md-center mb-4 mb-sm-0"
-						style="background-image:url(img/about.jpg);">
+						style="background-image:url(images/about.jpg);">
 						<a href="https://www.youtube.com/watch?v=enNYIOIAk2A"
 							class="icon-video popup-youtube d-flex justify-content-center align-items-center">
 							<span class="fa fa-play"></span>
 						</a>
 					</div>
 					<div class="d-flex mt-3">
-						<div class="img img-2 mr-md-2" style="background-image:url(img/about-2.jpg);"></div>
-						<div class="img img-2 ml-md-2" style="background-image:url(img/about-3.jpg);"></div>
+						<div class="img img-2 mr-md-2" style="background-image:url(images/about-2.jpg);"></div>
+						<div class="img img-2 ml-md-2" style="background-image:url(images/about-3.jpg);"></div>
 					</div>
 				</div>
 
@@ -377,7 +425,7 @@
 		</div>
 	</section>
 
-	<section class="ftco-section testimony-section" style="background-image: url('img/bg_2.jpg');" id="testimonios">
+	<section class="ftco-section testimony-section" style="background-image: url('images/bg_2.jpg');" id="testimonios">
 		<div class="overlay"></div>
 		<div class="container">
 			<div class="row justify-content-center pb-5 mb-3">
@@ -395,7 +443,7 @@
 								<div class="text">
 									<p class="mb-4">Son una excelente opción, tengo acceso en todo momento a la información de mi mascota.</p>
 									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(img/staff-5.jpg)"></div>
+										<div class="user-img" style="background-image: url(images/staff-5.jpg)"></div>
 										<div class="pl-3">
 											<p class="name">Roberto Franco</p>
 											<span class="position">Cliente</span>
@@ -411,7 +459,7 @@
 								<div class="text">
 									<p class="mb-4">Mantengo un enlace directa con la veterinaria en cuanto a cuidados de mi mascota.</p>
 									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(img/person_1.jpg)"></div>
+										<div class="user-img" style="background-image: url(images/person_1.jpg)"></div>
 										<div class="pl-3">
 											<p class="name">Ruben Torres</p>
 											<span class="position">Cliente</span>
@@ -427,7 +475,7 @@
 								<div class="text">
 									<p class="mb-4">Puedo establecer un vinculo con mis clientes y sus mascotas, además de enviar promociones y descuentos.</p>
 									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(img/staff-6.jpg)"></div>
+										<div class="user-img" style="background-image: url(images/staff-6.jpg)"></div>
 										<div class="pl-3">
 											<p class="name">Andrea Hernández</p>
 											<span class="position">Dueña de Veterinaria</span>
@@ -452,10 +500,10 @@
 			<div class="row">
 				<div class="col-md-4 ftco-animate">
 					<div class="block-7">
-						<div class="img" style="background-image: url(img/logo_price.png);"></div>
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
 						<div class="text-center p-4">
 							<span class="excerpt d-block">piimtag</span>
-							<span class="price"><sup>$</sup> <span class="number">999</span> <sub>/MXN</sub></span>
+							<span class="price"><sup>$</sup> <span class="number">699</span> <sub>/MXN</sub></span>
 
 							<ul class="pricing-text mb-5">
 								<li><span class="fa fa-check mr-2"></span>1 piimtag y collar para una Mascota</li>
@@ -469,7 +517,7 @@
 				</div>
 				<div class="col-md-4 ftco-animate">
 					<div class="block-7">
-						<div class="img" style="background-image: url(img/logo_price.png);"></div>
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
 						<div class="text-center p-4">
 							<span class="excerpt d-block">Plan anual de cambios</span>
 							<span class="price"><sup>$</sup> <span class="number">199</span> <sub>/MXN</sub></span>
@@ -487,7 +535,7 @@
 				</div>
 				<div class="col-md-4 ftco-animate">
 					<div class="block-7">
-						<div class="img" style="background-image: url(img/logo_price.png);"></div>
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
 						<div class="text-center p-4">
 							<span class="excerpt d-block">Reposición de piimtag</span>
 							<span class="price"><sup>$</sup> <span class="number">249</span> <sub>/MXN</sub></span>
@@ -515,8 +563,8 @@
 			<div class="row">
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s1.jpg);">
-						<a href="img/piimtag/s1.jpg"
+						style="background-image: url(images/piimtag/s1.jpg);">
+						<a href="images/piimtag/s1.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -530,8 +578,8 @@
 				</div>
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s2.jpg);">
-						<a href="img/piimtag/s2.jpg"
+						style="background-image: url(images/piimtag/s2.jpg);">
+						<a href="images/piimtag/s2.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -545,8 +593,8 @@
 				</div>
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s3.jpg);">
-						<a href="img/piimtag/s3.jpg"
+						style="background-image: url(images/piimtag/s3.jpg);">
+						<a href="images/piimtag/s3.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -561,8 +609,8 @@
 
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s4.jpg);">
-						<a href="img/piimtag/s4.jpg"
+						style="background-image: url(images/piimtag/s4.jpg);">
+						<a href="images/piimtag/s4.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -576,8 +624,8 @@
 				</div>
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s5.jpg);">
-						<a href="img/piimtag/s5.jpg"
+						style="background-image: url(images/piimtag/s5.jpg);">
+						<a href="images/piimtag/s5.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -591,8 +639,8 @@
 				</div>
 				<div class="col-md-2 ftco-animate">
 					<div class="work mb-4 img d-flex align-items-end"
-						style="background-image: url(img/piimtag/s6.jpg);">
-						<a href="img/piimtag/s6.jpg"
+						style="background-image: url(images/piimtag/s6.jpg);">
+						<a href="images/piimtag/s6.jpg"
 							class="icon image-popup d-flex justify-content-center align-items-center">
 							<span class="fa fa-expand"></span>
 						</a>
@@ -619,7 +667,7 @@
 				<div class="col-md-4 d-flex ftco-animate">
 					<div class="blog-entry align-self-stretch">
 						<a href="blog-single.html" class="block-20 rounded"
-							style="background-image: url('img/image_1.jpg');">
+							style="background-image: url('images/image_1.jpg');">
 						</a>
 						<div class="text p-4">
 							<div class="meta mb-2">
@@ -635,7 +683,7 @@
 				<div class="col-md-4 d-flex ftco-animate">
 					<div class="blog-entry align-self-stretch">
 						<a href="blog-single.html" class="block-20 rounded"
-							style="background-image: url('img/image_2.jpg');">
+							style="background-image: url('images/image_2.jpg');">
 						</a>
 						<div class="text p-4">
 							<div class="meta mb-2">
@@ -651,7 +699,7 @@
 				<div class="col-md-4 d-flex ftco-animate">
 					<div class="blog-entry align-self-stretch">
 						<a href="blog-single.html" class="block-20 rounded"
-							style="background-image: url('img/image_3.jpg');">
+							style="background-image: url('images/image_3.jpg');">
 						</a>
 						<div class="text p-4">
 							<div class="meta mb-2">
@@ -669,7 +717,7 @@
 	</section>
 	-->
 	<section class="ftco-appointment ftco-section ftco-no-pt ftco-no-pb img"
-		style="background-image: url(img/bg_3.jpg);" id="contacto">
+		style="background-image: url(images/bg_3.jpg);" id="contacto">
 		<div class="overlay"></div>
 		<div class="container">
 			<div class="row d-md-flex justify-content-end">
@@ -697,7 +745,7 @@
 									<div class="form-field">
 										<div class="select-wrap">
 											<div class="icon"><span class="fa fa-chevron-down"></span></div>
-											<select name="" id="" class="form-control">
+											<select name="estado" id="estado" class="form-control">
 												<option value="">Estado</option>
 											</select>
 										</div>
@@ -709,7 +757,7 @@
 									<div class="form-field">
 										<div class="select-wrap">
 											<div class="icon"><span class="fa fa-chevron-down"></span></div>
-											<select name="" id="" class="form-control">
+											<select name="municipio" id="municipio" class="form-control">
 												<option value="">Municipio</option>
 											</select>
 										</div>
@@ -739,7 +787,7 @@
 		<div class="container">
 			<div class="row">
 				<div class="col-md-6 col-lg-3 mb-4 mb-md-0">
-					<h2 class="footer-heading">Piimtag</h2>
+					<h2 class="footer-heading">piimtag</h2>
 					<p>Placas de Identificación Inteligente para Mascotas (PIIM), incorporando tecnología NFC.</p>
 					<ul class="ftco-footer-social p-0">
 						<li class="ftco-animate"><a href="#" data-toggle="tooltip" data-placement="top"
@@ -753,7 +801,7 @@
 				<div class="col-md-6 col-lg-3 mb-4 mb-md-0">
 					<h2 class="footer-heading">Últimas noticias</h2>
 					<div class="block-21 mb-4 d-flex">
-						<a class="img mr-4 rounded" style="background-image: url(img/image_2.jpg);"></a>
+						<a class="img mr-4 rounded" style="background-image: url(images/image_2.jpg);"></a>
 						<div class="text">
 							<h3 class="heading"><a href="#">Por que es importante cuidar la vacunación de tu mascota</a></h3>
 							<div class="meta">
@@ -762,7 +810,7 @@
 						</div>
 					</div>
 					<div class="block-21 mb-4 d-flex">
-						<a class="img mr-4 rounded" style="background-image: url(img/image_1.jpg);"></a>
+						<a class="img mr-4 rounded" style="background-image: url(images/image_1.jpg);"></a>
 						<div class="text">
 							<h3 class="heading"><a href="#">5 consejos para sacar a pasear a tu mascota</a></h3>
 							<div class="meta">
@@ -837,6 +885,73 @@
 		src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
 	<script src="js/google-map.js"></script>
 	<script src="js/main.js"></script>
+	
+	<script>
+    // Objeto que contiene los estados y municipios de México
+    const estadosYMunicipios = {
+        "Aguascalientes": ["Aguascalientes", "Asientos", "Calvillo", "Cosío", "Jesús María", "Pabellón de Arteaga", "Rincón de Romos", "San José de Gracia", "Tepezalá", "El Llano"],
+        "Baja California": ["Ensenada", "Mexicali", "Tecate", "Tijuana", "Playas de Rosarito"],
+        "Baja California Sur": ["Comondú", "La Paz", "Loreto", "Los Cabos", "Mulegé"],
+        "Campeche": ["Calkiní", "Campeche", "Candelaria", "Carmen", "Champotón", "Hecelchakán", "Hopelchén", "Palizada", "Tenabo", "Escárcega", "Calakmul", "Candelaria"],
+        "Chiapas": ["Tuxtla Gutiérrez", "San Cristóbal de las Casas", "Tapachula", "Comitán", "Palenque"],
+        "Chihuahua": ["Chihuahua", "Ciudad Juárez", "Delicias", "Parral", "Cuauhtémoc"],
+        "Ciudad de México": ["Álvaro Obregón", "Azcapotzalco", "Benito Juárez", "Coyoacán", "Cuajimalpa", "Cuauhtémoc", "Gustavo A. Madero", "Iztacalco", "Iztapalapa", "Magdalena Contreras", "Miguel Hidalgo", "Milpa Alta", "Tláhuac", "Tlalpan", "Venustiano Carranza", "Xochimilco"],
+        "Coahuila": ["Saltillo", "Torreón", "Monclova", "Piedras Negras", "Ramos Arizpe"],
+        "Colima": ["Colima", "Manzanillo", "Tecomán", "Villa de Álvarez"],
+        "Durango": ["Durango", "Gómez Palacio", "Lerdo", "Ciudad Lerdo", "Canatlán"],
+        "Guanajuato": ["León", "Irapuato", "Celaya", "Guanajuato", "San Miguel de Allende"],
+        "Guerrero": ["Acapulco", "Chilpancingo", "Iguala", "Taxco", "Zihuatanejo"],
+        "Hidalgo": ["Pachuca", "Tulancingo", "Tula", "Huejutla", "Ixmiquilpan"],
+        "Jalisco": ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá", "Puerto Vallarta"],
+        "Estado de México": ["Toluca", "Naucalpan", "Ecatepec", "Nezahualcóyotl", "Tlalnepantla"],
+        "Michoacán": ["Morelia", "Uruapan", "Zamora", "Lázaro Cárdenas", "Apatzingán"],
+        "Morelos": ["Cuernavaca", "Jiutepec", "Cuautla", "Yautepec", "Temixco"],
+        "Nayarit": ["Tepic", "Bahía de Banderas", "Xalisco", "Compostela", "San Blas"],
+        "Nuevo León": ["Monterrey", "San Nicolás", "Apodaca", "Guadalupe", "Santa Catarina"],
+        "Oaxaca": ["Oaxaca de Juárez", "Salina Cruz", "Tuxtepec", "Juchitán", "Huajuapan"],
+        "Puebla": ["Puebla", "Tehuacán", "San Andrés Cholula", "Atlixco", "Huauchinango"],
+        "Querétaro": ["Querétaro", "San Juan del Río", "El Marqués", "Corregidora", "Tequisquiapan"],
+        "Quintana Roo": ["Cancún", "Chetumal", "Playa del Carmen", "Tulum", "Cozumel"],
+        "San Luis Potosí": ["San Luis Potosí", "Soledad", "Ciudad Valles", "Matehuala", "Rioverde"],
+        "Sinaloa": ["Culiacán", "Mazatlán", "Los Mochis", "Guasave", "Navolato"],
+        "Sonora": ["Hermosillo", "Nogales", "Cajeme", "Guaymas", "Navojoa"],
+        "Tabasco": ["Villahermosa", "Cárdenas", "Comalcalco", "Macuspana", "Paraiso"],
+        "Tamaulipas": ["Tampico", "Ciudad Victoria", "Reynosa", "Matamoros", "Nuevo Laredo"],
+        "Tlaxcala": ["Tlaxcala", "Apizaco", "Chiautempan", "Huamantla", "Zacatelco"],
+        "Veracruz": ["Xalapa", "Veracruz", "Córdoba", "Coatzacoalcos", "Orizaba"],
+        "Yucatán": ["Mérida", "Valladolid", "Progreso", "Tizimín", "Tekax"],
+        "Zacatecas": ["Zacatecas", "Guadalupe", "Fresnillo", "Jerez", "Río Grande"]
+    };
+
+    // Referencias a los elementos del DOM
+    const estadoSelect = document.getElementById("estado");
+    const municipioSelect = document.getElementById("municipio");
+
+    // Cargar los estados en el campo de selección
+    window.addEventListener("DOMContentLoaded", () => {
+        for (let estado in estadosYMunicipios) {
+            const option = document.createElement("option");
+            option.value = estado;
+            option.textContent = estado;
+            estadoSelect.appendChild(option);
+        }
+    });
+
+    // Evento para cargar los municipios según el estado seleccionado
+    estadoSelect.addEventListener("change", () => {
+        const estadoSeleccionado = estadoSelect.value;
+        municipioSelect.innerHTML = '<option value="">Selecciona un Municipio</option>'; // Limpiar los municipios anteriores
+
+        if (estadoSeleccionado) {
+            estadosYMunicipios[estadoSeleccionado].forEach(municipio => {
+                const option = document.createElement("option");
+                option.value = municipio;
+                option.textContent = municipio;
+                municipioSelect.appendChild(option);
+            });
+        }
+    });
+</script>
 
 
 
