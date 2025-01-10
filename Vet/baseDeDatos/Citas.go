@@ -11,6 +11,7 @@ import (
 	models "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
 	utils "Vet-Unificado/Vet/Utils"
+	email "Vet-Unificado/Vet/emailServices"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
@@ -183,6 +184,8 @@ func RegistrarCita(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al registrar la cita", "details": err.Error()})
 		return
 	}
+
+	email.EnviarCorreoProgramacion(nuevaCita)
 
 	// Responder con un mensaje de éxito
 	fmt.Println("Cita registrada con éxito:", nuevaCita)
@@ -424,4 +427,109 @@ func CitaDetalles(c *gin.Context) {
 		"Fecha":   fechaFormateada, // Fecha en formato dd-mm-aaaa
 		"Hora":    horaFormateada,  // Hora en formato hh:mm
 	})
+}
+
+type TokenRequest struct {
+	Token string `json:"token" binding:"required"` // Token obligatorio en el JSON
+}
+
+func ObtenerCitasFecha(c *gin.Context) {
+	// Parsear el JSON recibido con el token
+	var req TokenRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Printf("Error al vincular el JSON: %s", err.Error())
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Token requerido"})
+		return
+	}
+
+	// Validar el token
+	if !validarToken(req.Token) {
+		log.Printf("Token inválido: %s", req.Token)
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Token inválido"})
+		return
+	}
+
+	// Ahora que el token es válido, continuamos con la lógica de obtener citas
+
+	// Obtiene la fecha y hora actual
+	now := time.Now()
+
+	// Obtiene el siguiente día
+	nextDay := now.Add(24 * time.Hour)
+
+	// Log para verificar las fechas
+	log.Printf("Fecha actual: %s, Fecha siguiente: %s", now.Format("2006-01-02"), nextDay.Format("2006-01-02"))
+
+	var citas []models.Citas
+	var rows *sql.Rows
+	var err error
+
+	// Consultamos las citas entre el día de hoy y el siguiente
+	rows, err = setup.DB.Table("citas").
+		Select("citas.ID, citas.Cliente, citas.EmailCliente, citas.Mascota, citas.Fecha, citas.Hora, citas.Veterinaria, citas.Veterinario, citas.Descripcion, citas.Status, citas.UIDVets").
+		Where("CONCAT(citas.Fecha, ' ', citas.Hora) BETWEEN ? AND ?", now.Format("2006-01-02 15:04:05"), nextDay.Format("2006-01-02 15:04:05")).
+		Order("CONCAT(citas.Fecha, ' ', citas.Hora) ASC").
+		Rows()
+
+	if err != nil {
+		log.Printf("Error al obtener las citas: %s", err.Error()) // Debugging para error en la consulta
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener las citas", "details": err.Error()})
+		return
+	}
+	defer rows.Close()
+
+	// Iteramos sobre las filas obtenidas
+	for rows.Next() {
+		var cita models.Citas
+		var fechaRaw, horaRaw []byte // Para almacenar los valores raw de Fecha y Hora
+
+		// Escaneamos las filas y obtenemos las fechas como bytes
+		if err := rows.Scan(&cita.ID, &cita.Cliente, &cita.EmailCliente, &cita.Mascota, &fechaRaw, &horaRaw, &cita.Veterinaria, &cita.Veterinario, &cita.Descripcion, &cita.Status, &cita.UIDVets); err != nil {
+			log.Printf("Error al escanear la cita: %s", err.Error()) // Debugging para error al escanear
+			continue
+		}
+
+		// Convertir fecha y hora de raw bytes a time.Time
+		fechaHoraStr := string(fechaRaw) + " " + string(horaRaw)
+
+		// Reemplazar 'T' con espacio y eliminar la zona horaria si existe
+		fechaHoraStr = strings.Replace(fechaHoraStr, "T", " ", 1) // Reemplazar 'T' por un espacio
+
+		// Buscar la posición de la zona horaria (si existe) y eliminarla
+		if strings.Contains(fechaHoraStr, "-") || strings.Contains(fechaHoraStr, "+") {
+			// Separamos la cadena por la presencia de la zona horaria (después del primer espacio)
+			parts := strings.Split(fechaHoraStr, " ")
+			// La fecha y la hora con la zona horaria
+			datePart := parts[0]
+			timePart := parts[2]
+
+			// Reconstruimos la cadena de fecha y hora
+			fechaHoraStr = datePart + " " + timePart
+		}
+
+		fechaHora, err := time.Parse("2006-01-02 15:04:05", fechaHoraStr)
+		if err != nil {
+			log.Printf("Error al convertir la fecha y hora para la cita ID %s: %s", cita.ID, err.Error()) // Debugging para error de parseo
+			continue
+		}
+
+		cita.Fecha = fechaHora
+		cita.Hora = fechaHora // Asignamos la fecha y hora combinadas
+
+		// Almacenar la cita en el slice de citas
+		citas = append(citas, cita)
+
+		// Llamar a la función EnviarCorreoRecordatorio para cada cita
+		go email.EnviarCorreoRecordatorio(cita) // Usamos goroutine para no bloquear la respuesta
+	}
+
+	// Devolver las citas obtenidas
+	log.Printf("Citas obtenidas: %v", citas)   // Debugging para mostrar las citas obtenidas
+	c.JSON(http.StatusOK, gin.H{"citas": nil}) // Retornar las citas al cliente en formato JSON
+}
+
+// Función para validar el token
+func validarToken(token string) bool {
+	// Compara el token recibido con el token esperado
+	return token == "P11mT4g"
 }

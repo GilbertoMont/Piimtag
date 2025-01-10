@@ -77,13 +77,15 @@ type Usuario struct {
 	Password        string         `gorm:"type:varchar(128);not null;column:Password" json:"password"`
 	Nombre          string         `gorm:"type:varchar(64);not null;column:Nombre" json:"nombre"`
 	Direccion       *string        `gorm:"type:varchar(128);column:Direccion" json:"direccion,omitempty"`
+	Municipio       *string        `gorm:"type:varchar(64);column:Municipio" json:"municipio,omitempty"`
+	Estado          *string        `gorm:"type:varchar(64);column:Estado" json:"estado,omitempty"`
 	Telefono        *string        `gorm:"type:varchar(16);column:Telefono" json:"telefono,omitempty"`
 	UserType        string         `gorm:"type:varchar(16);not null;default:'Cliente';column:Usertype" json:"usertype"`
-	Status          bool           `gorm:"default:0;column:Status" json:"status"`
+	Status          int            `gorm:"default:0;column:Status" json:"status"`
 	StatusEmail     bool           `gorm:"default:0;column:StatusEmail" json:"status_email"`
 	StatusDireccion bool           `gorm:"default:0;column:StatusDireccion" json:"status_direccion"`
 	StatusTelefono  bool           `gorm:"default:0;column:StatusTelefono" json:"status_telefono"`
-	Archivos        string         `gorm:"type:varchar(256);column:Archivos" json:"archivos,omirempty"`
+	FotoPerfil      string         `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 	DeletedAt       gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"`
 }
 
@@ -97,6 +99,7 @@ type Mascotas struct {
 	Raza              string         `gorm:"type:varchar(32);column:Raza" json:"raza,omitempty"`
 	Sexo              string         `gorm:"type:varchar(16);column:Sexo" json:"sexo,omitempty"`
 	Talla             string         `gorm:"type:varchar(32);column:Talla" json:"talla,omitempty"`
+	Pedigree          string         `gorm:"type:varchar(32);column:Pedigree" json:"pedigree,omitempty"`
 	RasgosEspecificos string         `gorm:"type:varchar(128);column:RasgosEspecificos" json:"rasgosespecificos,omitempty"`
 	FechaNacimiento   string         `gorm:"type:date;column:FechaNacimiento" json:"fechanacimiento"` // Formato YYYY-MM-DD
 	Vacunacion        int            `gorm:"type:year;column:Vacunacion" json:"vacunacion"`           // Asumido como un año
@@ -123,6 +126,7 @@ type MascotaRequest struct {
 	Raza              string                  `json:"raza,omitempty"`
 	Sexo              string                  `json:"sexo,omitempty"`
 	Talla             string                  `json:"talla,omitempty"`
+	Pedigree          string                  `json:"pedigree,omitempty"`
 	RasgosEspecificos string                  `json:"rasgosespecificos,omitempty"`
 	FechaNacimiento   string                  `json:"fechanacimiento" binding:"required"`
 	Vacunacion        string                  `json:"vacunacion,omitempty"`
@@ -139,6 +143,8 @@ type UsuarioAddRequest struct {
 	Password    string                  `json:"password" binding:"required"`
 	Nombre      string                  `json:"nombre" binding:"required"`
 	Direccion   *string                 `json:"direccion,omitempty"`
+	Municipio   *string                 `json:"municipio,omitempty"`
+	Estado      *string                 `json:"estado,omitempty"`
 	Telefono    *string                 `json:"telefono,omitempty"`
 	TipoUsuario string                  `json:"tipoUsuario,omitempty"`
 	Files       []*multipart.FileHeader `form:"files,omitempty"`
@@ -149,13 +155,13 @@ type Veterinarios struct {
 	Password   string         `json:"password" gorm:"type:varchar(256);not null"`
 	Nombre     string         `json:"nombre" gorm:"type:varchar(64);not null"`
 	Direccion  string         `json:"direccion" gorm:"type:varchar(128);not null"`
+	Municipio  string         `gorm:"type:varchar(64);column:Municipio" json:"municipio"`
+	Estado     string         `gorm:"type:varchar(64);column:Estado" json:"estado"`
 	Telefono   string         `json:"telefono" gorm:"type:varchar(16);not null"`
 	UIDVets    string         `json:"uidVets" gorm:"type:varchar(6);column:UIDVets;index"` // Este es opcional, por lo que es un puntero
-	Status     bool           `json:"status" gorm:"type:tinyint(1);default:0"`
+	Status     int            `json:"status" gorm:"type:tinyint(1);default:0"`
 	Archivos   string         `json:"archivos" gorm:"type:varchar(256)"`
 	FotoPerfil string         `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
-	CreatedAt  time.Time      `json:"createdAt" gorm:"type:datetime;default:current_timestamp"`
-	UpdatedAt  time.Time      `json:"updatedAt" gorm:"type:datetime;default:current_timestamp on update current_timestamp"`
 	DeletedAt  gorm.DeletedAt `json:"deletedAt,omitempty" gorm:"type:datetime;column:DeletedAt"`
 }
 
@@ -164,6 +170,8 @@ type VeterinarioAddRequest struct {
 	Password  string                  `json:"password"`
 	Nombre    string                  `json:"nombre"`
 	Direccion string                  `json:"direccion"`
+	Municipio string                  `json:"municipio"`
+	Estado    string                  `json:"estado"`
 	Telefono  string                  `json:"telefono"`
 	UIDVets   string                  `json:"UIDVets,omitempty"` // Este campo puede ser opcional
 	Files     []*multipart.FileHeader `json:"files,omitempty"`   // Archivos subidos
@@ -215,11 +223,13 @@ type Veterinarias struct {
 	UIDVets     string `json:"uidvets" gorm:"column:UIDVets;primaryKey"`
 	Nombre      string `gorm:"column:Nombre" json:"nombre"`
 	Direccion   string `gorm:"column:Direccion" json:"direccion"`
+	Municipio   string `gorm:"type:varchar(64);column:Municipio" json:"municipio"`
+	Estado      string `gorm:"type:varchar(64);column:Estado" json:"estado"`
 	Telefono    string `gorm:"column:Telefono" json:"telefono"`
 	Encargado   string `gorm:"column:Encargado" json:"encargado"`
 	Email       string `gorm:"column:Email" json:"email"`
 	Password    string `gorm:"column:Password" json:"password"`
-	Status      bool   `json:"status" gorm:"type:tinyint(1);default:0"`
+	Status      int    `json:"status" gorm:"type:tinyint(1);default:0"`
 	Promociones string `gorm:"type:varchar(256);column:Promociones" json:"promociones,omitempty"`
 	FotoPerfil  string `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 }

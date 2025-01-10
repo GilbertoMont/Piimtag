@@ -31,7 +31,7 @@ func PerformLogin(c *gin.Context) {
 	}
 
 	// Enviar la solicitud al backend
-	resp, err := http.Post("https://piimtag.com/Login", "application/json", bytes.NewBuffer(requestBody))
+	resp, err := http.Post("http://127.0.0.1:8080/Login", "application/json", bytes.NewBuffer(requestBody))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al realizar la solicitud"})
 		return
@@ -45,11 +45,13 @@ func PerformLogin(c *gin.Context) {
 		return
 	}
 
+	fmt.Println("Respuesta del servidor:", responseBody)
+
 	// Verificar la respuesta del backend
 	if resp.StatusCode == http.StatusOK {
-		// Si el status es false, significa que la cuenta está deshabilitada o inactiva
-		if status, ok := responseBody["status"].(bool); ok {
-			if !status {
+		// Verificar si el "status" es igual a 1 (activo)
+		if status, ok := responseBody["status"].(float64); ok {
+			if status != 1 {
 				// Limpiar la sesión si el usuario está deshabilitado
 				session.Clear()
 				if err := session.Save(); err != nil {
@@ -98,15 +100,18 @@ func PerformLogin(c *gin.Context) {
 	} else {
 		// Si la respuesta no es 200 OK, tratar el caso de error
 		if message, ok := responseBody["error"].(string); ok {
-			// Si la respuesta contiene el mensaje de "Cuenta inactiva"
-			if message == "La cuenta está inactiva" {
+			// Usar un switch para manejar los mensajes de error
+			switch message {
+			case "La cuenta está inactiva":
 				c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "La cuenta está inactiva"})
-			} else {
-				// De lo contrario, mostrar "Credenciales inválidas"
+			case "La cuenta está Inhabilitada":
+				c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "La cuenta está inhabilitada"})
+			default:
+				// Si no es ninguno de los mensajes específicos, mostrar "Credenciales inválidas"
 				c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "Credenciales inválidas"})
 			}
 		} else {
-			// Si no se encuentra un mensaje en la respuesta
+			// Si no se encuentra un mensaje en la respuesta, también mostrar "Credenciales inválidas"
 			c.HTML(http.StatusUnauthorized, "login.html", gin.H{"error": "Credenciales inválidas"})
 		}
 	}

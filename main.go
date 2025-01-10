@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 
 	ha "Vet-Unificado/Vet/Handlers"
@@ -72,6 +71,7 @@ func main() {
 	router.GET("/Vet-home", AuthRequired("Veterinario", "Veterinaria"), showVetHomePage)
 	router.GET("/superusuario-home", AuthRequired("SuperUsuario"), showSuperUserHome)
 	router.GET("/Vet-Profile", AuthRequired("Veterinario", "Veterinaria"), user.ShowVetProfile)
+	router.GET("/User-Profile", AuthRequired("Cliente"), user.ShowUserProfile)
 	router.GET("/register", showRegisterPage)
 	router.POST("/register", bdf.HandleRegister)
 	router.GET("/register-SuperUsuario", AuthRequired(), showSuperUserRegisterPage)
@@ -153,6 +153,7 @@ func main() {
 	router.POST("/accesos/register", bd.InsertarAcceso)
 	router.PUT("/accesos/update", bd.ModificarAutorizacion)
 	router.POST("/accesos/obtain", bd.ObtenerAccesosPorUIDVets)
+	router.POST("/citas/recordatorios", bd.ObtenerCitasFecha)
 	router.POST("/clientes/obtainName", bd.BuscarUsuarioHandler)
 	router.POST("/clientes/obtainAccess", bd.ObtenerAccesosPorEmail)
 	router.POST("/mascotas/obtainName", bd.BuscarPetNameHandler)
@@ -160,6 +161,7 @@ func main() {
 	router.GET("/mascotas/historial/:uid", bd.ServeHistorialClinico)
 	router.GET("/mascotas/historial/:uid/:imageName", bd.ServeImage)
 	router.POST("/vet/promotions/upload", bd.AgregarPromocionesVeterinaria)
+	router.POST("/vet/promotions/delete", bd.EliminarPromocionVeterinaria)
 	router.GET("/vet/promotions/images/:uid", bd.ServePromotionImages)
 	router.GET("/vet/promotions/images/:uid/:imageName", bd.ServePromotionImage)
 	router.POST("/vet/profile/upload", bd.AgregarFotoPerfil)
@@ -189,23 +191,13 @@ func main() {
 	router.GET("/accesohistorial-deneged/:token/:UID", email.DenegarAccesoHistorial)
 	router.POST("/solicitar-codigoreset", ha.SolicitarCodigoPassword)
 	router.PUT("/updatePassword", bd.UpdatePassword)
+	router.PUT("/updatePasswordbyProfile", bd.UpdatePasswordinProfile)
+	router.POST("/eliminar-cuenta", utils.DesactivateAccount)
+	router.POST("/reactivar-cuenta", bd.ReactivarCuenta)
+	router.POST("/solicitud-reprogramcion", email.EnviarCorreoReprogramacion)
+	router.GET("/getVets", bd.BuscarVetsHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func performLogout(c *gin.Context) {

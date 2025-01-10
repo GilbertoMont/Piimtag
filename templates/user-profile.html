@@ -7,206 +7,261 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>NFC Tag System</title>
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <title>Piimtag - Perfil</title>
+
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/body.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
     <style>
+        @media (max-width: 768px) {
+            .btn {
+                display: inline-block;
+                width: 100%;
+                /* Botones ocupan el 100% del ancho en pantallas pequeñas */
+                margin-bottom: 5px;
+            }
+        }
+
         body {
-            font-family: 'Nunito', sans-serif !important;
-            font-size: 1.25rem !important;
-            /* 20px */
-            line-height: 1.5 !important;
+            background-color: #f8f9fc;
+            /* Fondo suave */
         }
 
-        h5 {
-            font-size: 1.5625rem !important;
-            /* 25px */
-            margin-bottom: 0.625rem !important;
-            /* 10px */
-            font-weight: bold !important;
-            color: #2196F3 !important;
+        .card {
+            border-radius: 10px;
+            /* Bordes redondeados */
         }
 
-        .form-check {
-            margin-bottom: 0.9375rem !important;
-            /* 15px */
+        .card-header {
+            border-bottom: 2px solid #4e73df;
+            /* Borde inferior */
+            background-color: #f8f9fc;
+            /* Color claro para el fondo */
         }
 
-        .pet-thumbnail {
-            width: 200px !important;
-            /* 130px */
-            height: 200px !important;
-            /* 130px */
-            object-fit: cover !important;
-            border-radius: 0.625rem !important;
-            /* 10px */
-            justify-content: center;
+        .card-body strong {
+            color: salmon;
+            /* Cambia este valor al color que prefieras */
         }
 
-        .user-info,
-        .pet-info,
-        .consent-info,
-        .citas-info,
-        .vet-info,
-        .vet-promociones {
-            background-color: #f8f9fc !important;
-            padding: 1.25rem !important;
-            /* 20px */
-            border-radius: 0.625rem !important;
-            /* 10px */
-            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1) !important;
-            /* 0 4px 10px */
-            margin-bottom: 1.25rem !important;
-            /* 20px */
+        h1,
+        h6 {
+            color: #4e73df;
+            /* Color de texto para títulos */
         }
 
-        .user-info strong {
-            color: salmon !important;
+        p {
+            margin-bottom: 15px;
+            /* Espaciado inferior en párrafos */
+            display: flex;
+            /* Usar flexbox en el párrafo */
+            align-items: center;
+            /* Centrar verticalmente */
         }
 
-        .pet-info p {
-            color: salmon !important;
+        .btn-warning {
+            background-color: #419627;
+            /* Color de botón de advertencia */
+            border-color: #419627;
+            /* Bordes del botón */
         }
 
-        .switch {
-            margin-right: 0.625rem !important;
-            /* 10px */
-            position: relative !important;
-            display: inline-block !important;
-            width: 2.125rem !important;
-            /* 34px */
-            height: 1.25rem !important;
-            /* 20px */
+        .btn-primary {
+            background-color: #007bff;
+            /* Color principal */
+            border-color: #007bff;
         }
 
-        .switch input {
-            opacity: 0 !important;
-            width: 0 !important;
-            height: 0 !important;
+        .carousel-item {
+            height: 500px;
+            /* Altura fija del carrusel */
+            width: 100%;
+            /* Asegura que ocupe todo el ancho del contenedor */
+            position: relative;
+            /* Necesario para el posicionamiento absoluto */
+            border-radius: 20px;
         }
 
-        .slider {
-            position: absolute !important;
-            cursor: pointer !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            bottom: 0 !important;
-            background-color: #ccc !important;
-            transition: 0.4s !important;
-            border-radius: 1.25rem !important;
-            /* 20px */
+        .carousel-item img {
+            max-height: 100%;
+            /* Limita la altura al 100% del contenedor */
+            width: 100%;
+            /* Asegura que la imagen ocupe todo el ancho disponible */
+            object-fit: contain;
+            /* Mantiene la proporción */
+            position: absolute;
+            /* Permite centrar la imagen */
+            top: 50%;
+            /* Centra verticalmente */
+            left: 50%;
+            /* Centra horizontalmente */
+            transform: translate(-50%, -50%);
+            /* Ajusta la posición */
         }
 
-        .slider:before {
-            position: absolute !important;
-            content: "" !important;
-            height: 0.875rem !important;
-            /* 14px */
-            width: 0.875rem !important;
-            /* 14px */
-            left: 0.1875rem !important;
-            /* 3px */
-            bottom: 0.1875rem !important;
-            /* 3px */
-            background-color: white !important;
-            transition: 0.4s !important;
-            border-radius: 50% !important;
+        .footer {
+            background-color: #ffffff;
+            /* Fondo del pie de página */
+            border-top: 1px solid #e3e6f0;
+            /* Línea superior */
         }
 
-        /* Cambia el color del slider cuando está activado */
-        .switch input:checked+.slider {
-            background-color: salmon !important;
-            /* Color del slider cuando está activado */
+        .styled-select {
+            padding: 10px;
+            /* Espaciado interno */
+            border: 1px solid #ced4da;
+            /* Borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            font-size: 1.2rem;
+            /* Tamaño de fuente */
+            background-color: #f8f9fc;
+            /* Color de fondo */
+            width: 40%;
+            /* Opcional: ancho completo */
         }
 
-        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
-        .slider.active::before {
-            transform: translateX(100%) !important;
-            /* Mueve el círculo a la derecha */
+
+        .styled-select:hover {
+            border-color: #007bff;
+            /* Color del borde al pasar el mouse */
         }
 
-        /* Inicialización del círculo en la posición desactivada */
-        .slider::before {
-            transition: 0.4s;
-            transform: translateX(0) !important;
+        .styled-select:focus {
+            outline: none;
+            /* Quitar contorno predeterminado */
+            border-color: #007bff;
+            /* Color del borde al enfocar */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            /* Sombra al enfocar */
         }
 
-        .switch input:checked+.slider:before {
-            transform: translateX(0.875rem) !important;
-            /* Mueve el círculo a la derecha */
+        .styled-date {
+            width: 25%;
+            /* Ancho más pequeño */
+            height: 40px;
+            /* Altura más pequeña */
+            padding: 5px;
+            /* Espaciado interno reducido */
+            border: 1px solid #ced4da;
+            /* Borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            font-size: 1.2rem;
+            /* Tamaño de fuente ajustado */
+            background-color: #f8f9fc;
+            /* Color de fondo */
+            text-align: center;
+            /* Centrar texto */
+            appearance: none;
+            /* Eliminar el estilo predeterminado */
+            -webkit-appearance: none;
+            /* Eliminar estilo en WebKit */
+            outline: none;
+            /* Sin contorno */
         }
 
-        /* Estilo del contenedor del modal (inicialmente oculto) */
-        .popup-container {
+        .styled-date::-webkit-calendar-picker-indicator {
+            background: #4e73df;
+            /* Color del ícono del calendario */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            padding: 5px;
+            /* Espaciado */
+        }
+
+        /* Opcional: Cambiar el color del borde al tener foco */
+        .styled-date:focus {
+            border-color: #007bff;
+            /* Color del borde al enfocar */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            /* Sombra */
+        }
+
+        .value {
+            margin-left: 10px;
+            /* Adjust the value as needed */
+            white-space: pre-wrap;
+            /* Mantiene los saltos de línea */
+            overflow-wrap: break-word;
+        }
+
+        .file-input-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            flex-grow: 1;
+            /* El input de archivo ocupa el espacio disponible */
+        }
+
+        .file-input-wrapper button {
+            margin-left: 10px;
+            /* Espacio entre el input y el botón */
+        }
+
+        /* Ocultar contenido cuando la vista previa está activa */
+        .modal-body>*:not(#filePreviewContainer) {
+            display: none;
+        }
+
+        /* Asegurarnos de que el contenedor de vista previa ocupe todo el modal */
+        #filePreviewContainer {
             display: none;
             /* Inicialmente oculto */
-            position: fixed;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            /* Fondo oscuro */
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            /* Transición suave */
+            overflow: hidden;
+            overflow-y: auto;
         }
 
-        /* Mostrar el modal cuando tenga la clase "show" */
-        .popup-container.show {
-            display: flex;
-            /* Muestra el contenedor */
-            opacity: 1;
+        /* Estilo para la imagen y otros elementos dentro del preview */
+        #filePreview img {
+            max-width: 100%;
+            max-height: 400px;
+            margin: 10px 0;
         }
 
-        /* Estilo de la imagen dentro del modal */
-        .popup-image {
-            max-width: 50% !important;
-            max-height: 50% !important;
-            border-radius: 8px;
-            margin: 20px auto;
+        #filePreviewContainer img,
+        #filePreviewContainer iframe {
+            width: 100%;
+            height: 80vh;
+            /* Usamos 80% de la altura de la ventana para la vista previa */
+            object-fit: contain;
+            /* Esto asegura que la imagen o el PDF no se recorten */
         }
 
-        /* Estilo del botón de cerrar */
-        .popup-close {
+        #filePreviewContainer button {
             position: absolute;
             top: 10px;
             right: 10px;
-            font-size: 30px;
-            color: #fff;
-            background: transparent;
-            border: none;
-            cursor: pointer;
+            z-index: 10;
         }
 
-        .popup-content {
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
+        .modal {
+            z-index: 1050 !important;
+            /* Asegurarte de que el modal esté por encima de otros elementos */
+        }
+
+        .modal-dialog.custom-width {
+            max-width: 25%;
+            /* Esto ajusta el ancho a aproximadamente 33% de la pantalla */
         }
     </style>
 </head>
 
 <body id="page-top">
     <div id="wrapper">
+        <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
             <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
                 <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
@@ -244,11 +299,11 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/home">
+                                <a class="dropdown-item" href="/User-Profile">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
@@ -262,138 +317,148 @@
                         </li>
                     </ul>
                 </nav>
+                <!-- End of Topbar -->
 
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Bienvenido, {{ .usuario.Nombre }}</h1>
-                    </div>
 
-                    <!-- User Information Section -->
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="user-info">
-                                <h5>Información del Usuario</h5>
-                                <p><strong>Nombre:</strong> {{ .usuario.Nombre }}</p>
-                                <p><strong>Email:</strong> {{ .usuario.Email }}</p>
-                                <p><strong>Teléfono:</strong> {{ .usuario.Telefono }}</p>
-                                <p><strong>Dirección:</strong> {{ .usuario.Direccion }}</p>
-                            </div>
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem; color: #4e73df;">
+                                {{ .usuario.Nombre }}
+                            </h6>
                         </div>
-                        <div class="col-md-6">
-                            <div class="consent-info">
-                                <h5>Panel de Permisos de Informacion</h5>
-                                <div class="form-check">
-                                    <label class="switch">
-                                        <input type="checkbox"
-                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusEmail')" {{ if
-                                            .usuario.StatusEmail }} checked {{ end }}>
-                                        <span class="slider round"></span>
-                                    </label>
-                                    <span>Mostrar mi Email.</span>
-                                </div>
-                                <div class="form-check">
-                                    <label class="switch">
-                                        <input type="checkbox"
-                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusTelefono')" {{
-                                            if .usuario.StatusTelefono }} checked {{ end }}>
-                                        <span class="slider round"></span>
-                                    </label>
-                                    <span>Mostrar mi Teléfono.</span>
-                                </div>
-                                <div class="form-check">
-                                    <label class="switch">
-                                        <input type="checkbox"
-                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusDireccion')" {{
-                                            if .usuario.StatusDireccion }} checked {{ end }}>
-                                        <span class="slider round"></span>
-                                    </label>
-                                    <span>Mostrar mi Dirección.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <!-- Pet Thumbnails Section -->
-                        <div class="col-md-6">
-                            <div class="pet-info">
-                                <h5>Mascotas ({{ len .pets }})</h5>
-                                <div class="d-flex flex-wrap justify-content-center">
-                                    {{ range .pets }}
-                                    <div class="mr-3 text-center" id="pet-{{ .UID }}">
-                                        <a href="/pet-details?token={{ .UID }}">
-                                            <img src="" alt="{{ .Nombre }}" class="pet-thumbnail">
-                                        </a>
-                                        <p>{{ .Nombre }}</p>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <!-- Mostrar detalles según el tipo de usuario -->
+                                    <h4>Detalles del Usuario</h4>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Email:</strong>
+                                        <span class="view value" id="emailVeterinaria">{{ .usuario.Email }}</span>
                                     </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Teléfono:</strong>
+                                        <span class="view value" id="telefonoVeterinaria">{{ .usuario.Telefono }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Dirección:</strong>
+                                        <span class="view value" id="direccionVeterinaria">{{ .usuario.Direccion
+                                            }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Municipio:</strong>
+                                        <span class="view value" id="municipioVeterinaria">{{ .usuario.Municipio
+                                            }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Estado:</strong>
+                                        <span class="view value" id="estadoVeterinaria">{{ .usuario.Estado
+                                            }}</span>
+                                    </div>
+
+                                    <!-- Botones para cambiar la contraseña y eliminar cuenta -->
+                                    <div class="form-group mt-3">
+                                        <button type="button" class="btn btn-warning btn-sm" data-toggle="modal"
+                                            data-target="#changePasswordModal" style="color: #ffffff;">
+                                            Cambiar Contraseña
+                                        </button>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="deleteUser('{{ .usuario.Email }}')">
+                                            Eliminar Cuenta
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Columna para la foto de perfil -->
+                                <div class="col-md-6">
+                                    <h4>Foto de Perfil</h4>
+                                    <!-- Verificación de si el usuario tiene foto de perfil -->
+                                    {{ if .usuario.FotoPerfil }}
+                                    <div style="margin-bottom: 20px;">
+                                        <img src="{{ .usuario.FotoPerfil }}" alt="Foto de perfil" class="img-fluid"
+                                            id="fotoPerfil"
+                                            style="max-width: 200px; height: auto; border-radius: 50%; object-fit: cover;">
+                                    </div>
+                                    {{ else }}
+                                    <p><strong>Aún no tienes foto de perfil.</strong></p>
                                     {{ end }}
+
+                                    <!-- El botón siempre se muestra, fuera de la condicional -->
+                                    <p><a id="uploadNewPhotoBtn" href="#" class="btn btn-primary" data-toggle="modal"
+                                            data-target="#fileUploadModal">Subir una foto</a></p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="vet-promociones mt-4" id="promociones">
-                                <h5>Promociones</h5>
-                                <!-- Carrusel -->
-                                <div id="promoCarousel" class="carousel slide" data-ride="carousel">
-                                    <div class="carousel-inner" id="promo-container">
-                                        <!-- Las imágenes se agregarán dinámicamente aquí -->
+
+                            <div class="modal fade" id="changePasswordModal" tabindex="-1" role="dialog"
+                                aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+                                <div class="modal-dialog custom-width" role="document">
+                                    <!-- Usamos la clase personalizada -->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changePasswordModalLabel">Cambiar Contraseña
+                                            </h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="changePasswordForm" style="display: block;">
+                                                <div class="form-group">
+                                                    <label for="currentPassword">Contraseña Actual</label>
+                                                    <input type="password" class="form-control" id="currentPassword"
+                                                        placeholder="Ingrese su contraseña actual" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="newPassword">Nueva Contraseña</label>
+                                                    <input type="password" class="form-control" id="newPassword"
+                                                        placeholder="Ingrese su nueva contraseña" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="confirmPassword">Confirmar Nueva Contraseña</label>
+                                                    <input type="password" class="form-control" id="confirmPassword"
+                                                        placeholder="Repita la nueva contraseña" required>
+                                                </div>
+                                                <div class="form-group text-center">
+                                                    <button type="submit" class="btn btn-success">Cambiar
+                                                        Contraseña</button>
+                                                </div>
+                                            </form>
+                                        </div>
                                     </div>
-                                    <a class="carousel-control-prev" href="#promoCarousel" role="button"
-                                        data-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="sr-only">Previous</span>
-                                    </a>
-                                    <a class="carousel-control-next" href="#promoCarousel" role="button"
-                                        data-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="sr-only">Next</span>
-                                    </a>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    <!-- Contenedor del Popup (inicialmente oculto) -->
-                    <div id="popup-container" class="popup-container">
-                        <div class="popup-content">
-                            <img id="popup-image" src="" alt="Imagen en grande">
-                            <span id="popup-close" class="popup-close">&times;</span>
-                        </div>
-                    </div>
 
-                    <div class="row">
-                        <!-- Veterinarias Enlazadas Section -->
-                        <div class="col-md-6">
-                            <div class="vet-info">
-                                <h5>Veterinarias Enlazadas</h5>
-                                <div class="veterinarias-list">
-                                    <!-- Las veterinarias se llenarán dinámicamente aquí -->
+                            <div class="modal fade" id="fileUploadModal" tabindex="-1"
+                                aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="fileUploadModalLabel">Subir Foto de Perfil</h5>
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                aria-label="Cerrar">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="profilePhotoForm" style="display: block;"
+                                                enctype="multipart/form-data">
+                                                <div class="form-group">
+                                                    <label for="photoInput">Selecciona una foto</label>
+                                                    <input type="file" class="form-control" id="photoInput" name="photo"
+                                                        style="height: auto;" accept="image/*"
+                                                        onchange="previewImage(event)">
+                                                </div>
+                                                <!-- Contenedor para la vista previa de la imagen -->
+                                                <div id="previewContainer" style="display: none;">
+                                                    <h6>Vista previa:</h6>
+                                                    <img id="photoPreview" src="" alt="Vista previa"
+                                                        style="max-width: 100%; height: auto; border-radius: 8px;">
+                                                </div>
+                                                <button type="button" class="btn btn-success"
+                                                    onclick="uploadPhoto()">Subir Foto</button>
+                                            </form>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Citas del Cliente Section -->
-                        <div class="col-md-6">
-                            <div class="citas-info">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <!-- Título de la sección -->
-                                    <h5>Proximas Citas</h5>
-
-                                    <!-- Enlace para ver todas -->
-                                    <a href="/Cliente-Date-List" class="btn btn-link p-0 m-0 text-primary">Ver todas</a>
-                                </div>
-                                <div class="citas-list">
-                                    <!-- Las citas se llenarán dinámicamente aquí -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="popup-container" class="popup-container">
-                        <div class="popup-content">
-                            <span id="popup-close" class="popup-close">&times;</span>
-                            <img id="popup-image" src="" alt="Imagen promocional" class="popup-image">
                         </div>
                     </div>
 
@@ -412,506 +477,264 @@
             <i class="fas fa-angle-up"></i>
         </a>
 
-        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">¿Listo para salir?</h5>
-                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">Selecciona "Logout" si estás listo para cerrar tu sesión actual.</div>
-                    <div class="modal-footer">
-                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
-                        <a class="btn btn-primary" href="login.html">Logout</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- jQuery -->
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
+        <!-- Popper.js (Requerido por Bootstrap) -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+
+        <!-- Bootstrap JS (Incluye modales y otros componentes de Bootstrap) -->
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
 
-
         <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const checkbox = document.querySelector('input[type="checkbox"]');
-                console.log('Estado inicial del checkbox:', checkbox.checked);
-
-                // Obtener todas las mascotas
-                const petDivs = document.querySelectorAll('.mr-3.text-center');
-
-                petDivs.forEach(div => {
-                    const uid = div.id.split('-')[1]; // Extraer el UID del id del div
-
-                    fetch(`/images/${uid}`)
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error('Error al obtener la imagen');
-                            }
-                            return response.json();
-                        })
-                        .then(data => {
-                            if (data.files.length > 0) {
-                                div.querySelector('img').src = data.files[0]; // Asignar la primera imagen
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                        });
-                });
-            });
-
-            function toggleInfoBox(uid) {
-                const infoBox = document.getElementById(`info-box-${uid}`);
-                infoBox.classList.toggle('show');
-            }
-
-            function closeInfoBox(uid) {
-                const infoBox = document.getElementById(`info-box-${uid}`);
-                infoBox.classList.remove('show');
-            }
-
-            document.addEventListener('DOMContentLoaded', function () {
-                const email = "{{ .usuario.Email }}";
-                const limit = 5;
-
-                // Obtener veterinarias
-                fetch('/clientes/obtainAccess', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ email, limit })
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        const accesos = data.accesos;
-                        const veterinariasList = document.querySelector('.veterinarias-list');  // Donde agregaremos las veterinarias
-                        const promoContainer = document.querySelector('.promociones');
-
-                        accesos.forEach(access => {
-                            // Obtener el nombre de la veterinaria
-                            fetch('/vet/obtainName', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ UIDVets: access.UIDVets })
-                            })
-                                .then(response => response.json())
-                                .then(vetData => {
-                                    const veterinariaItem = document.createElement('div');
-                                    veterinariaItem.classList.add('veterinaria-item', 'mb-3', 'p-4', 'bg-white', 'rounded-lg', 'shadow-md', 'flex', 'items-center', 'justify-between');
-
-                                    let name = vetData.nombre;
-                                    const autorizacion = access.Autorizacion;  // Guardamos el estado de autorización (true/false)
-
-                                    // Crear el slider (toggle) de autorización
-                                    const sliderId = `slider-${access.UIDVets}`;
-
-                                    veterinariaItem.innerHTML = `
-                                        <div class="flex justify-between items-center w-full">
-                                            <strong class="text-xl">${name}</strong>
-                                            <div class="flex items-center space-x-2">
-                                                <!-- Slider -->
-                                                <label for="${sliderId}" class="switch">
-                                                    <input type="checkbox" id="${sliderId}" class="hidden" ${autorizacion ? 'checked' : ''}/>
-                                                    <span class="slider"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    `;
-
-                                    // Agregar el evento de cambio en el slider
-                                    const slider = veterinariaItem.querySelector(`#${sliderId}`);
-                                    const sliderLabel = veterinariaItem.querySelector('.slider');
-
-                                    // Actualizamos los estilos según el estado inicial
-                                    if (autorizacion) {
-                                        sliderLabel.style.backgroundColor = '#2196F3'; // Color azul cuando está activado
-                                    } else {
-                                        sliderLabel.style.backgroundColor = '#ccc'; // Color gris cuando está desactivado
-                                    }
-
-                                    slider.addEventListener('change', function () {
-                                        const nuevoEstado = slider.checked; // True si está "Autorizada", false si "No autorizada"
-
-                                        // Actualizar el color de fondo del slider
-                                        sliderLabel.style.backgroundColor = nuevoEstado ? '#2196F3' : '#ccc';
-
-                                        // Cambiar la clase para mover el círculo (pseudo-elemento)
-                                        if (nuevoEstado) {
-                                            sliderLabel.classList.add('active');
-                                        } else {
-                                            sliderLabel.classList.remove('active');
-                                        }
-
-                                        // Hacer la llamada al endpoint para actualizar el estado en el servidor
-                                        fetch('/accesos/update', {
-                                            method: 'PUT', // El método para actualizar es PUT
-                                            headers: {
-                                                'Content-Type': 'application/json',
-                                            },
-                                            body: JSON.stringify({
-                                                ID: access.ID, // Enviar el ID de la veterinaria
-                                                autorizacion: nuevoEstado // Enviar el nuevo estado de autorización
-                                            })
-                                        })
-                                            .then(response => response.json())  // Convertir la respuesta en JSON
-                                            .then(data => {
-                                                // Verifica si la respuesta contiene el mensaje esperado
-                                                if (data.mensaje && data.mensaje === 'Estado de autorización actualizado con éxito') {
-                                                    console.log('Estado de autorización actualizado correctamente');
-
-                                                    // Mostrar una alerta de éxito
-                                                    showAlert('Estado de autorización actualizado con éxito', 'success');
-                                                } else {
-                                                    console.error('Error al actualizar el estado de autorización: ', data);
-
-                                                    // Mostrar una alerta de error
-                                                    showAlert('Error al actualizar el estado de autorización', 'danger');
-
-                                                    // Restauramos el estado anterior si hay un error
-                                                    slider.checked = !nuevoEstado;
-                                                    sliderLabel.style.backgroundColor = !nuevoEstado ? '#2196F3' : '#ccc';
-                                                    sliderLabel.classList.toggle('active', !nuevoEstado);
-                                                }
-                                            })
-                                            .catch(error => {
-                                                console.error('Error en la solicitud:', error);
-
-                                                // Mostrar una alerta de error
-                                                showAlert('Error en la solicitud de actualización', 'danger');
-
-                                                // Restauramos el estado anterior si ocurre un error en la solicitud
-                                                slider.checked = !nuevoEstado;
-                                                sliderLabel.style.backgroundColor = !nuevoEstado ? '#2196F3' : '#ccc';
-                                                sliderLabel.classList.toggle('active', !nuevoEstado);
-                                            });
-                                    });
-
-                                    // Añadir la veterinaria a la lista
-                                    veterinariasList.appendChild(veterinariaItem);
-
-                                    // Realizamos la solicitud para obtener las imágenes de las promociones
-                                    fetch(`/vet/promotions/images/${access.UIDVets}`)
-                                        .then(response => response.json())
-                                        .then(promoData => {
-                                            const promoContainer = document.querySelector('#promo-container');
-
-                                            // Verificar si el contenedor existe
-                                            if (!promoContainer) {
-                                                console.error('Contenedor de promociones no encontrado.');
-                                                return;
-                                            }
-
-                                            // Verificar si hay promociones
-                                            if (promoData.files && promoData.files.length > 0) {
-                                                let promoItem = null;
-                                                let counter = 0;
-
-                                                // Dividir las imágenes en grupos de 2 y agregarlas al carrusel
-                                                promoData.files.forEach((file, index) => {
-                                                    if (index % 2 === 0) {
-                                                        // Crear un nuevo item del carrusel cada vez que sea un grupo de 2 imágenes
-                                                        promoItem = document.createElement('div');
-                                                        promoItem.classList.add('carousel-item');  // Asegúrate de que sea un item del carrusel
-
-                                                        // Si es el primer item, lo marcamos como activo
-                                                        if (counter === 0) {
-                                                            promoItem.classList.add('active');
-                                                        }
-
-                                                        const row = document.createElement('div');
-                                                        row.classList.add('row');  // Fila para colocar las 2 imágenes
-                                                        promoItem.appendChild(row);
-
-                                                        // Crear las 2 imágenes en el carrusel
-                                                        createPromoImage(file, row, 0); // Primera imagen
-                                                        if (promoData.files[index + 1]) {
-                                                            createPromoImage(promoData.files[index + 1], row, 1); // Segunda imagen
-                                                        }
-
-                                                        // Añadir el item al contenedor
-                                                        promoContainer.appendChild(promoItem);
-                                                        counter++;
-                                                    }
-                                                });
-                                            } else {
-                                                const noPromoText = document.createElement('p');
-                                                noPromoText.textContent = 'No hay promociones disponibles.';
-                                                promoContainer.appendChild(noPromoText);
-                                            }
-                                        })
-                                        .catch(error => console.error('Error fetching promociones:', error));
-
-                                    // Función para crear una imagen dentro del carrusel
-                                    function createPromoImage(file, row, colIndex) {
-                                        const colElement = document.createElement('div');
-                                        colElement.classList.add('col-md-6');  // Dos imágenes por fila, sin flex en el colElement
-
-                                        // Crear un contenedor adicional que tendrá un comportamiento flexbox en columna
-                                        const flexContainer = document.createElement('div');
-                                        flexContainer.classList.add('d-flex', 'flex-column', 'justify-content-center', 'align-items-center');  // Asegura que los elementos se alineen verticalmente
-
-                                        // Crear el contenedor para la imagen
-                                        const imgElement = document.createElement('img');
-                                        imgElement.src = file;  // La URL de la imagen de la promoción
-                                        imgElement.alt = 'Promoción';
-                                        imgElement.classList.add('object-cover', 'pet-thumbnail');  // Asegura que la imagen ocupe el ancho completo del contenedor
-                                        imgElement.style.justifyItems = 'center';
-
-                                        // Crear un contenedor para el nombre de la veterinaria
-                                        const vetNameElement = document.createElement('p');
-                                        vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
-                                        vetNameElement.classList.add('text-center', 'font-weight-bold', 'mt-2');  // Centrar y darle un estilo
-
-                                        // Crear el nombre del archivo (sin extensión)
-                                        const nameElement = document.createElement('p');
-                                        const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
-                                        const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
-                                        nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
-                                        nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
-
-                                        // Añadir el evento click para abrir el popup con la imagen en grande
-                                        imgElement.addEventListener('click', function () {
-                                            openPopup(file);  // Llamamos a la función que abre el popup con la imagen
-                                        });
-
-                                        // Envolver la imagen con un enlace (esto puede no ser necesario dependiendo del caso)
-                                        const linkElement = document.createElement('a');
-                                        linkElement.classList.add('justify-content-center');
-                                        linkElement.appendChild(imgElement);
-
-                                        // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
-                                        flexContainer.appendChild(linkElement);  // Añadir la imagen
-                                        flexContainer.appendChild(vetNameElement); // Añadir nombre de la veterinaria
-                                        flexContainer.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
-
-                                        // Finalmente, agregar el contenedor de la columna al contenedor de la fila
-                                        colElement.appendChild(flexContainer);  // Añadir el contenedor con flex a la columna
-                                        row.appendChild(colElement);  // Añadir el contenedor de la columna al contenedor de la fila
-                                    }
-                                })
-                                .catch(error => console.error('Error fetching veterinaria name:', error));
-                        });
-                    })
-                    .catch(error => console.error('Error fetching veterinarias:', error));
-
-                // Obtener las citas para esta veterinaria
-                fetch('/citas/clienteObtain', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        email: email,  // Enviar el UIDVets junto con el email y limit
-                        limit: limit
-                    })
-                })
-                    .then(response => response.json())
-                    .then(citas => {
-                        const citasList = document.querySelector('.citas-list');  // Donde agregaremos las citas
-
-                        citas.forEach(cita => {
-                            // Crear la tarjeta de cita sin card anidado
-                            const citaItem = document.createElement('div');
-                            citaItem.classList.add('cita-item', 'mb-0', 'p-1', 'rounded-lg');
-
-                            // Formatear la fecha
-                            const citaFecha = new Date(cita.Fecha);  // Fecha recibida en formato ISO 8601
-
-                            // Si la fecha recibida contiene una zona horaria 'Z' (UTC), quitarla
-                            const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
-
-                            // Extraer la fecha en formato dd-mm-aaaa
-                            const day = String(citaFechaLocal.getDate()).padStart(2, '0');  // Día con dos dígitos
-                            const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');  // Mes con dos dígitos (getMonth empieza en 0)
-                            const year = citaFechaLocal.getFullYear();  // Año completo (aaaa)
-
-                            // Extraer la hora en formato HH:mm
-                            const hours = String(citaFechaLocal.getHours()).padStart(2, '0');  // Hora con dos dígitos
-                            const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');  // Minutos con dos dígitos
-
-                            // Combinar fecha y hora en el formato dd-mm-aaaa HH:mm
-                            const formattedDate = `${day}-${month}-${year} ${hours}:${minutes}`;
-
-                            // Determinar el estado de la cita y las clases del badge
-                            const citaStatus = cita.Status || 'Pendiente';  // Usar 'Pendiente' si no tiene un estado
-                            let badgeClass = 'bg-gray-200 text-gray-800 border-gray-400'; // Default (Pendiente)
-                            let badgeText = 'Pendiente';
-
-                            // Ajustamos el badge según el estado de la cita
-                            if (citaStatus === 'Completada') {
-                                badgeClass = 'bg-green-200 text-gray-800 border-green-400';
-                                badgeText = 'Completada';
-                            } else if (citaStatus === 'Cancelada') {
-                                badgeClass = 'bg-red-200 text-gray-800 border-red-400';
-                                badgeText = 'Cancelada';
-                            } else if (citaStatus === 'Reprogramada') {
-                                badgeClass = 'bg-yellow-200 text-gray-800 border-yellow-400';
-                                badgeText = 'Reprogramada';
-                            } else if (citaStatus === 'Programada') {
-                                badgeClass = 'bg-blue-200 text-gray-800 border-blue-400';
-                                badgeText = 'Programada';
-                            }
-
-                            // Crear el contenido de la cita con el badge
-                            citaItem.innerHTML = `
-                    <div class="flex flex-col justify-between h-full bg-${badgeClass.split('-')[1]}-100 rounded-lg p-2">
-                            <div class="flex justify-between items-center">  <!-- Cambio a items-center para centrar verticalmente -->
-                                <div>
-                                    <p><strong>Mascota:</strong> ${cita.Mascota}</p>
-                                    <p><strong>Fecha y Hora:</strong> ${formattedDate}</p>
-                                    <p><strong>Veterinaria:</strong> ${cita.Veterinaria}</p>
-                                    <p><strong>Descripción:</strong> ${cita.Descripcion}</p>
-                                </div>
-                                <span class="inline-block text-lg font-semibold py-2 px-4 rounded-full border ${badgeClass} mr-3">  <!-- Cambio en tamaño y margen -->
-                                    ${badgeText}
-                                </span>
-                            </div>
-                    </div>
-                `;
-
-                            // Añadir la cita a la lista de citas
-                            citasList.appendChild(citaItem);
-                        });
-                    })
-                    .catch(error => console.error('Error fetching citas:', error));
-            });
-
-            function openPopup(imageUrl) {
-                const popupContainer = document.querySelector('#popup-container');
-                const popupImage = document.querySelector('#popup-image');  // Asegúrate de tener esta imagen en tu HTML
-
-                // Verificar si los elementos existen
-                if (!popupContainer || !popupImage) {
-                    console.error('Elementos para el popup no encontrados.');
-                    return;
-                }
-
-                // Establecer la URL de la imagen
-                popupImage.src = imageUrl;
-
-                // Mostrar el modal con animación
-                popupContainer.classList.add('show');
-
-                // Cerrar el modal si se hace clic en el botón de cerrar
-                const closeButton = document.querySelector('#popup-close');
-                closeButton.addEventListener('click', function () {
-                    popupContainer.classList.remove('show');
-                });
-
-                // Cerrar el modal si se hace clic fuera de la imagen
-                popupContainer.addEventListener('click', function (event) {
-                    if (event.target === popupContainer) {
-                        popupContainer.classList.remove('show');
-                    }
-                });
-            }
-
-            const closeButton = document.querySelector('#popup-close');
-            closeButton.addEventListener('click', function () {
-                popupContainer.classList.remove('show');
-            });
-
-            // Cerrar si se hace clic fuera de la imagen
-            popupContainer.addEventListener('click', function (event) {
-                if (event.target === popupContainer) {
-                    popupContainer.classList.remove('show');
-                }
-            });
-
-            function updateStatus(checkbox, email, statusField) {
-                const activo = checkbox.checked;
-
-                const data = {
-                    email: email,
-                    status_field: statusField,
-                    status: activo
-                };
-
-                fetch('/Usuarios/Status', {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(data),
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Error al actualizar el estado');
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log('Éxito:', data);
-                        showAlert('Estado actualizado correctamente', 'success');
-                        checkbox.checked = activo;
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        showAlert('No se pudo actualizar el estado.', 'danger');
-                    });
-            }
-
-            // Función para cerrar sesión
+            // --- Funciones de cierre de sesión ---
             function logout() {
-                fetch('/logout', {
-                    method: 'GET', // Método para cerrar sesión
-                })
+                fetch('/logout', { method: 'GET' })
                     .then(response => {
                         if (response.ok) {
-                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
-                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                            window.location.href = '/login';  // Redirigir a la página de login
                         } else {
-                            // Si hubo un error, mostrar una alerta estilizada
                             showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        // Si hay un error de red, mostrar una alerta estilizada
                         showAlert('Error de red. Intenta nuevamente.', 'danger');
                     });
             }
 
-            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            // --- Función para mostrar alertas estilizadas ---
             function showAlert(message, type) {
                 const alertContainer = document.getElementById('alertContainer');
-
-                // Crear un div de alerta con las clases de Bootstrap
                 const alertDiv = document.createElement('div');
+
                 alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
                 alertDiv.setAttribute('role', 'alert');
-
-                // Contenido de la alerta con el logo y el nombre de la app centrados
                 alertDiv.innerHTML = `
-                <div class="alert-content">
-                    <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
-                    <div class="alert-text">
-                        <strong>${message}</strong>
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
                     </div>
-                </div>
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            `;
-
-                // Agregar la alerta al contenedor
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
                 alertContainer.appendChild(alertDiv);
 
-                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                // Desaparecer la alerta después de 5 segundos
                 setTimeout(() => {
                     alertDiv.classList.remove('show');
-                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                    alertDiv.remove();
                 }, 5000);
             }
 
+            // --- Funciones de carga de foto de perfil ---
+            function previewImage(event) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+
+                if (file && file.type.startsWith('image/')) {
+                    reader.onload = function (e) {
+                        const previewContainer = document.getElementById('previewContainer');
+                        previewContainer.style.display = 'block';
+                        const photoPreview = document.getElementById('photoPreview');
+                        photoPreview.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    document.getElementById('previewContainer').style.display = 'none';
+                }
+            }
+
+            function uploadPhoto() {
+                const formData = new FormData();
+                const email = "{{ .usuario.Email }}";  // Asegúrate de que esta variable esté correctamente pasada al frontend
+                const tipoUsuario = "{{ .usuario.UserType }}";
+
+                formData.append("email", email);
+                formData.append("tipoUsuario", tipoUsuario);
+
+                const photoInput = document.getElementById("photoInput");
+                if (photoInput.files.length > 0) {
+                    formData.append("files", photoInput.files[0]);
+                } else {
+                    showAlert("Por favor selecciona una foto.", 'warning');
+                    return;
+                }
+
+                fetch("/vet/profile/upload", {
+                    method: "POST",
+                    body: formData
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.message === "Foto subida exitosamente") {
+                            showAlert("Foto subida exitosamente!", 'success');
+                            $('#fileUploadModal').modal('hide');
+                            document.getElementById("fotoPerfil").src = URL.createObjectURL(photoInput.files[0]);
+                            document.getElementById("fototopbar").src = URL.createObjectURL(photoInput.files[0]);
+                        } else {
+                            showAlert("Hubo un error al subir la foto.", 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al subir la foto:', error);
+                        showAlert("Hubo un error al subir la foto.", 'danger');
+                    });
+            }
+
+            // Cargar imagen del perfil al inicio
+            function cargarFotoPerfil() {
+                const email = "{{ .usuario.Email }}";
+                console.log("Cargando foto de perfil para el email:", email);
+
+                // Usar window.location.origin para obtener el dominio base
+                const baseUrl = window.location.origin;
+
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        console.log("Respuesta recibida del servidor:", response);
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("Datos recibidos del servidor:", data);
+
+                        if (data.files && data.files.length > 0) {
+                            let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            console.log("Imagen encontrada:", imageUrl);
+
+                            // Verifica si la URL parece incorrecta y corrígela si es necesario
+                            if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+                                // Si la URL es relativa, agrega la base URL completa
+                                imageUrl = `${baseUrl}${imageUrl}`;
+                                console.log("URL corregida:", imageUrl);
+                            }
+
+                            // Forzar la recarga de la imagen con un parámetro único (timestamp)
+                            const timestamp = new Date().getTime();  // Generar un timestamp único
+                            imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
+
+                            // Actualizar las imágenes en el frontend
+                            document.getElementById("fotoPerfil").src = imageUrl;
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
+
+            // --- Cambio de contraseña ---
+            function changePassword() {
+                const form = document.getElementById('changePasswordForm');
+                if (!form) {
+                    console.error('Formulario de cambio de contraseña no encontrado');
+                    return;
+                }
+
+                // Evitar recarga de página
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const currentPassword = document.getElementById('currentPassword').value;
+                    const newPassword = document.getElementById('newPassword').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    // Validación de contraseñas
+                    if (newPassword !== confirmPassword) {
+                        showAlert('Las contraseñas no coinciden', 'danger');
+                        return;
+                    }
+
+                    const email = "{{ .usuario.Email }}";
+
+                    // Realizar la solicitud fetch
+                    fetch('/updatePasswordbyProfile', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            currentPassword: currentPassword,
+                            newPassword: newPassword
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            // Verificar si la respuesta contiene el mensaje esperado
+                            if (data.message) {
+                                // Mostrar el mensaje de éxito si la contraseña se actualizó correctamente
+                                showAlert('Contraseña cambiada con éxito', 'success');
+
+                                $('#changePasswordModal').modal('hide');
+                            } else {
+                                // Si no se encuentra el mensaje, es posible que haya un error, mostrar el mensaje de error
+                                showAlert('Error al cambiar la contraseña: ' + (data.message || 'Desconocido'), 'danger');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al cambiar la contraseña:', error);
+                            showAlert('Hubo un error al cambiar la contraseña. Por favor, intenta más tarde.', 'danger');
+                        });
+                });
+            }
+
+            // --- Eliminar cuenta ---
+            function deleteUser(email) {
+                if (confirm(`¿Estás seguro de que deseas eliminar al usuario con email ${email}?`)) {
+                    fetch("/eliminar-cuenta", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ email: email }),
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log("Respuesta del servidor:", data);  // Ver la estructura completa de la respuesta
+                            if (data.message === "Se ha eliminado tu cuenta exitosamente.") {
+                                showAlert('Cuenta eliminada con éxito', 'success');
+                                window.location.href = "/";  // Redirigir a la página principal
+                            } else {
+                                showAlert('Hubo un error al eliminar la cuenta', 'danger');
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error al eliminar la cuenta:", error);
+                            showAlert("Hubo un error al intentar eliminar la cuenta. Por favor, intenta más tarde.", 'danger');
+                        });
+                }
+            }
+
+            // --- Inicialización y configuraciones de eventos ---
+            $(document).ready(function () {
+                // Cargar la foto de perfil
+                cargarFotoPerfil();
+
+                // Mostrar el modal para cargar una nueva foto cuando se hace click
+                document.getElementById("uploadNewPhotoBtn").addEventListener("click", function () {
+                    console.log('Botón clickeado');  // Verifica si esta línea se ejecuta.
+                    $('#fileUploadModal').modal('show');
+                });
+
+                // Función para cambiar contraseña
+                changePassword();
+            });
         </script>
 </body>
 

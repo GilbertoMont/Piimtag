@@ -15,7 +15,7 @@
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
-    <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.23/css/dataTables.bootstrap4.min.css">
 
     <style>
         .btn-create {
@@ -200,6 +200,7 @@
                                             <th>Teléfono</th>
                                             <th>Email</th>
                                             <th>Activo</th>
+                                            <th>Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody id="usersTableBody">
@@ -225,11 +226,11 @@
             <i class="fas fa-angle-up"></i>
         </a>
 
-        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
         <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
-        <script src="vendor/datatables/jquery.dataTables.min.js"></script>
-        <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.23/js/dataTables.bootstrap4.min.js"></script>
 
 
         <script>
@@ -270,17 +271,20 @@
                             if (usertype === '' || user.usertype === usertype) {
                                 const row = document.createElement('tr');
                                 row.innerHTML = `
-                        <td>${user.nombre}</td>
-                        <td>${user.direccion || 'N/A'}</td>
-                        <td>${user.telefono || 'N/A'}</td>
-                        <td>${user.email}</td>
-                        <td>
-                            <label class="switch">
-                                <input type="checkbox" onchange="updateStatus(this, '${user.email}')" ${user.status ? 'checked' : ''}>
-                                <span class="slider round"></span>
-                            </label>
-                        </td>
-                    `;
+                                    <td>${user.nombre}</td>
+                                    <td>${user.direccion || 'N/A'}</td>
+                                    <td>${user.telefono || 'N/A'}</td>
+                                    <td>${user.email}</td>
+                                    <td>
+                                        <label class="switch">
+                                            <input type="checkbox" onchange="updateStatus(this, '${user.email}')" ${user.status ? 'checked' : ''}>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm" onclick="deleteUser('${user.email}')">Eliminar</button>
+                                    </td>
+                                `;
                                 usersTableBody.appendChild(row);
                             }
                         });
@@ -432,6 +436,33 @@
                         console.error('Error al cargar la foto de perfil:', error);
                         showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                     });
+            }
+
+            function deleteUser(email) {
+                if (confirm(`¿Estás seguro de que deseas eliminar al usuario con email ${email}?`)) {
+                    // Realizamos el fetch a la ruta para eliminar el usuario
+                    fetch("/eliminar-cuenta", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ email: email }), // Enviamos el email en el cuerpo de la solicitud
+                    })
+                        .then(response => response.json()) // Suponiendo que el servidor responde con JSON
+                        .then(data => {
+                            if (data.success) {
+                                showAlert('Cuenta eliminada con éxito', 'success');
+                                // Aquí puedes agregar lógica para actualizar la tabla o recargar la lista de usuarios
+                                // Por ejemplo, puedes volver a cargar los usuarios con otro fetch o eliminar la fila de la tabla
+                            } else {
+                                showAlert('Hubo un error al eliminar la cuenta', 'danger');
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error al eliminar la cuenta:", error);
+                            showAlert("Hubo un error al intentar eliminar la cuenta. Por favor, intenta más tarde.", 'danger');
+                        });
+                }
             }
         </script>
 </body>

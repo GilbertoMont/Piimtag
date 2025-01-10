@@ -13,6 +13,7 @@
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
     <style>
         body {
             background-color: #4e73df;
@@ -74,6 +75,7 @@
                                 <img src="/assets-pets/images/file_2024-10-30_19.44.36.png" alt="Logo" class="img-fluid"
                                     style="max-width: 100%; height: auto; margin: 20px;">
                             </div>
+                            <div id="alertContainer"></div>
                             <div class="col-lg-6">
                                 <div class="p-5">
                                     <div class="text-center">
@@ -81,13 +83,27 @@
                                     </div>
                                     <!-- Mostrar mensajes de activación -->
                                     {{if .activation}} <!-- Comprobamos si existe el valor "activation" -->
-                                    <div class="alert alert-success mt-3">
+                                    <div class="alert alert-success mt-3" id="activationMessage">
                                         Tu cuenta ha sido activada correctamente. Puedes iniciar sesión ahora.
                                     </div>
-                                    {{else if .error}} <!-- Si no existe "activation", comprobamos "message" -->
-                                    <div class="alert alert-danger mt-3">
+                                    {{else if .error}} <!-- Si no existe "activation", comprobamos "error" -->
+                                    {{if eq .error "La cuenta está inhabilitada"}}
+                                    <!-- Comprobamos si el error es "La cuenta está Inhabilitada" -->
+                                    <div class="alert alert-danger mt-3" id="errorMessage"
+                                        style="padding: 15px; border-radius: 5px; justify-content: center; align-items: center;">
+                                        <span style="display: block; margin-bottom: 10px;">Tu cuenta está inhabilitada.
+                                            <strong>¿Deseas habilitar tu cuenta?</strong> <a href="#"
+                                                data-toggle="modal" data-target="#reactivateModal" class="alert-link"
+                                                style="text-decoration: underline; color: #74cc6f; cursor: pointer;">
+                                                Reactivar cuenta
+                                            </a> </span>
+                                    </div>
+                                    {{else}}
+                                    <!-- Mensaje de error genérico -->
+                                    <div class="alert alert-danger mt-3" id="genericErrorMessage">
                                         {{.error}}
                                     </div>
+                                    {{end}}
                                     {{end}}
                                     <form class="user" action="/login" method="post" id="loginForm">
                                         <div class="form-group">
@@ -114,6 +130,30 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- Modal para reactivar la cuenta -->
+                            <div class="modal fade" id="reactivateModal" tabindex="-1" role="dialog"
+                                aria-labelledby="reactivateModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="reactivateModalLabel">Reactivar Cuenta</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="reactivateForm">
+                                                <div class="form-group">
+                                                    <label for="reactivateEmail">Correo electrónico</label>
+                                                    <input type="email" class="form-control" id="reactivateEmail"
+                                                        placeholder="Ingresa tu correo" required>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Reactivar cuenta</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -125,16 +165,116 @@
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
+        // Función que se ejecuta cuando la página se ha cargado
         window.onload = function () {
-            // Eliminar el parámetro "activation" de la URL para evitar que aparezca después de un refresh
+            handleActivationParameter();
+            resetLoginForm();
+        };
+
+        // Eliminar el parámetro "activation" de la URL para evitar que aparezca después de un refresh
+        function handleActivationParameter() {
             if (window.location.search.indexOf('activation=success') > -1) {
                 const url = new URL(window.location.href);
                 url.searchParams.delete('activation');
-                window.history.replaceState({}, '', url);
+                window.history.replaceState({}, '', url); // Elimina el parámetro de la URL
+            }
+        }
+
+        // Reiniciar el formulario de login
+        function resetLoginForm() {
+            document.getElementById("loginForm").reset();
+        }
+
+        // Agregar evento al formulario de reactivación cuando es enviado
+        document.getElementById('reactivateForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevenir la acción por defecto del formulario
+
+            const email = document.getElementById('reactivateEmail').value;
+
+            // Verificar que el correo no esté vacío
+            if (!email) {
+                showAlert('Por favor ingresa un correo electrónico.', 'danger');
+                return;
             }
 
-            document.getElementById("loginForm").reset();
-        };
+            // Realizar la solicitud al servidor para reactivar la cuenta
+            reactivateAccount(email);
+        });
+
+        // Función para enviar la solicitud de reactivación de cuenta
+        function reactivateAccount(email) {
+            fetch('/reactivar-cuenta', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: email })
+            })
+                .then(response => response.json())
+                .then(data => handleReactivationResponse(data))
+                .catch(error => handleReactivationError(error));
+        }
+
+        // Manejar la respuesta del servidor cuando la cuenta es reactivada
+        function handleReactivationResponse(data) {
+            if (data.message) {
+                hideErrorMessages();
+                showAlert(data.message, 'success'); // Mostrar el mensaje de éxito del servidor
+                $('#reactivateModal').modal('hide');  // Cerrar el modal de reactivación
+            } else {
+                showAlert(data.error || 'Hubo un error al intentar reactivar la cuenta.', 'danger');
+            }
+        }
+
+        // Manejar el error en caso de que haya fallado la solicitud
+        function handleReactivationError(error) {
+            console.error('Error al reactivar la cuenta:', error);
+            showAlert('Hubo un error al intentar reactivar la cuenta. Por favor, intenta más tarde.', 'danger');
+        }
+
+        // Función para ocultar mensajes de error
+        function hideErrorMessages() {
+            const errorMessage = document.getElementById('errorMessage');
+            const genericErrorMessage = document.getElementById('genericErrorMessage');
+            const activationMessage = document.getElementById('activationMessage');
+
+            // Ocultar los mensajes de error si existen
+            if (errorMessage) {
+                errorMessage.style.display = 'none';
+            }
+            if (genericErrorMessage) {
+                genericErrorMessage.style.display = 'none';
+            }
+            if (activationMessage) {
+                activationMessage.style.display = 'none';
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertDiv = document.createElement('div');
+
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+            alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+            alertContainer.appendChild(alertDiv);
+
+            // Desaparecer la alerta después de 5 segundos
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove();
+            }, 5000);
+        }
     </script>
 </body>
 

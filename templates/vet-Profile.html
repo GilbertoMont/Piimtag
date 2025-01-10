@@ -251,6 +251,11 @@
             z-index: 1050 !important;
             /* Asegurarte de que el modal esté por encima de otros elementos */
         }
+
+        .modal-dialog.custom-width {
+            max-width: 25%;
+            /* Esto ajusta el ancho a aproximadamente 33% de la pantalla */
+        }
     </style>
 </head>
 
@@ -380,11 +385,18 @@
                                         <span class="view value" id="emailVeterinario">{{ .usuario.Email }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Teléfono:</strong>
-                                        <span class="view value" id="telefonoVeterinario">{{ .usuario.Telefono
-                                            }}</span>
+                                        <span class="view value" id="telefonoVeterinario">{{ .usuario.Telefono }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Dirección:</strong>
                                         <span class="view value" id="direccionVeterinario">{{ .usuario.Direccion
+                                            }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Municipio:</strong>
+                                        <span class="view value" id="municipioVeterinario">{{ .usuario.Municipio
+                                            }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Estado:</strong>
+                                        <span class="view value" id="estadoVeterinario">{{ .usuario.Estado
                                             }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>UID
@@ -393,25 +405,44 @@
                                     </div>
                                     {{ else if eq .user_type "Veterinaria" }}
                                     <h4>Detalles de la Veterinaria</h4>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Encargado:</strong>
+                                        <span class="view value" id="encargado">{{ .usuario.Encargado }}</span>
+                                    </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Email:</strong>
                                         <span class="view value" id="emailVeterinaria">{{ .usuario.Email }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Teléfono:</strong>
-                                        <span class="view value" id="telefonoVeterinaria">{{ .usuario.Telefono
-                                            }}</span>
+                                        <span class="view value" id="telefonoVeterinaria">{{ .usuario.Telefono }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Dirección:</strong>
                                         <span class="view value" id="direccionVeterinaria">{{ .usuario.Direccion
                                             }}</span>
                                     </div>
-                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Encargado:</strong>
-                                        <span class="view value" id="encargado">{{ .usuario.Encargado }}</span>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Municipio:</strong>
+                                        <span class="view value" id="municipioVeterinaria">{{ .usuario.Municipio
+                                            }}</span>
+                                    </div>
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Estado:</strong>
+                                        <span class="view value" id="estadoVeterinaria">{{ .usuario.Estado
+                                            }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>UID
                                             Veterinaria:</strong>
                                         <span class="view value" id="uidVeterinaria">{{ .usuario.UIDVets }}</span>
                                     </div>
                                     {{ end }}
+
+                                    <!-- Botones para cambiar la contraseña y eliminar cuenta -->
+                                    <div class="form-group mt-3">
+                                        <button type="button" class="btn btn-warning btn-sm" data-toggle="modal"
+                                            data-target="#changePasswordModal" style="color: #ffffff;">
+                                            Cambiar Contraseña
+                                        </button>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="deleteUser('{{ .usuario.Email }}')">
+                                            Eliminar Cuenta
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <!-- Columna para la foto de perfil -->
@@ -424,17 +455,55 @@
                                             id="fotoPerfil"
                                             style="max-width: 200px; height: auto; border-radius: 50%; object-fit: cover;">
                                     </div>
-                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
-                                            data-target="#fileUploadModal">Subir una foto</a>
-                                    </p>
                                     {{ else }}
                                     <p><strong>Aún no tienes foto de perfil.</strong></p>
-                                    <p><a href="#" class="btn btn-primary" data-toggle="modal"
-                                            data-target="#fileUploadModal">Subir una foto</a>
-                                    </p>
                                     {{ end }}
+
+                                    <!-- El botón siempre se muestra, fuera de la condicional -->
+                                    <p><a id="uploadNewPhotoBtn" href="#" class="btn btn-primary" data-toggle="modal"
+                                            data-target="#fileUploadModal">Subir una foto</a></p>
                                 </div>
                             </div>
+
+                            <div class="modal fade" id="changePasswordModal" tabindex="-1" role="dialog"
+                                aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+                                <div class="modal-dialog custom-width" role="document">
+                                    <!-- Usamos la clase personalizada -->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changePasswordModalLabel">Cambiar Contraseña
+                                            </h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="changePasswordForm" style="display: block;">
+                                                <div class="form-group">
+                                                    <label for="currentPassword">Contraseña Actual</label>
+                                                    <input type="password" class="form-control" id="currentPassword"
+                                                        placeholder="Ingrese su contraseña actual" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="newPassword">Nueva Contraseña</label>
+                                                    <input type="password" class="form-control" id="newPassword"
+                                                        placeholder="Ingrese su nueva contraseña" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="confirmPassword">Confirmar Nueva Contraseña</label>
+                                                    <input type="password" class="form-control" id="confirmPassword"
+                                                        placeholder="Repita la nueva contraseña" required>
+                                                </div>
+                                                <div class="form-group text-center">
+                                                    <button type="submit" class="btn btn-success">Cambiar
+                                                        Contraseña</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
 
                             <div class="modal fade" id="fileUploadModal" tabindex="-1"
                                 aria-labelledby="fileUploadModalLabel" aria-hidden="true">
@@ -496,43 +565,16 @@
 
         <!-- Bootstrap JS (Incluye modales y otros componentes de Bootstrap) -->
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-
-        <!-- Otros scripts adicionales -->
-        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
 
         <script>
-            // Función para cerrar sesión
-            function logout() {
-                fetch('/logout', {
-                    method: 'GET', // Método para cerrar sesión
-                })
-                    .then(response => {
-                        if (response.ok) {
-                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
-                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
-                        } else {
-                            // Si hubo un error, mostrar una alerta estilizada
-                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        // Si hay un error de red, mostrar una alerta estilizada
-                        showAlert('Error de red. Intenta nuevamente.', 'danger');
-                    });
-            }
-
-            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            // --- Funciones para manejar alertas estilizadas ---
             function showAlert(message, type) {
                 const alertContainer = document.getElementById('alertContainer');
-
-                // Crear un div de alerta con las clases de Bootstrap
                 const alertDiv = document.createElement('div');
+
                 alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
                 alertDiv.setAttribute('role', 'alert');
-
-                // Contenido de la alerta con el logo y el nombre de la app centrados
                 alertDiv.innerHTML = `
                     <div class="alert-content">
                         <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
@@ -544,55 +586,58 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 `;
-
-                // Agregar la alerta al contenedor
                 alertContainer.appendChild(alertDiv);
 
-                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                // Desaparecer la alerta después de 5 segundos
                 setTimeout(() => {
                     alertDiv.classList.remove('show');
-                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                    alertDiv.remove();
                 }, 5000);
             }
 
+            // --- Funciones de cierre de sesión ---
+            function logout() {
+                fetch('/logout', { method: 'GET' })
+                    .then(response => {
+                        if (response.ok) {
+                            window.location.href = '/login';  // Redirigir a la página de login
+                        } else {
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // --- Funciones de carga de foto de perfil ---
             function previewImage(event) {
-                const file = event.target.files[0]; // Obtener el archivo seleccionado
+                const file = event.target.files[0];
                 const reader = new FileReader();
 
-                // Si se selecciona un archivo y es una imagen
                 if (file && file.type.startsWith('image/')) {
                     reader.onload = function (e) {
-                        // Mostrar el contenedor de vista previa
                         const previewContainer = document.getElementById('previewContainer');
                         previewContainer.style.display = 'block';
-
-                        // Establecer la imagen en el contenedor de vista previa
                         const photoPreview = document.getElementById('photoPreview');
-                        photoPreview.src = e.target.result; // El resultado del FileReader es la imagen
+                        photoPreview.src = e.target.result;
                     };
-
-                    reader.readAsDataURL(file); // Lee el archivo como URL de datos
+                    reader.readAsDataURL(file);
                 } else {
-                    // Si no es una imagen, ocultar la vista previa
                     document.getElementById('previewContainer').style.display = 'none';
                 }
             }
 
-            // Función para subir foto de perfil
             function uploadPhoto() {
-                // Crear un objeto FormData para enviar los datos
-                var formData = new FormData();
-
-                // Obtener el email y tipoUsuario del template
-                const email = "{{ .usuario.Email }}";  // Asegúrate de pasar correctamente las variables desde el template
+                const formData = new FormData();
+                const email = "{{ .usuario.Email }}";  // Asegúrate de que esta variable esté correctamente pasada al frontend
                 const tipoUsuario = "{{ .user_type }}";
 
-                // Agregar datos al FormData
                 formData.append("email", email);
                 formData.append("tipoUsuario", tipoUsuario);
 
-                // Obtener el archivo de la foto
-                var photoInput = document.getElementById("photoInput");
+                const photoInput = document.getElementById("photoInput");
                 if (photoInput.files.length > 0) {
                     formData.append("files", photoInput.files[0]);
                 } else {
@@ -600,23 +645,22 @@
                     return;
                 }
 
-                // Realizar la petición POST al servidor
                 fetch("/vet/profile/upload", {
                     method: "POST",
-                    body: formData // Enviar el FormData
+                    body: formData
                 })
                     .then(response => {
                         if (!response.ok) {
                             throw new Error(`Error HTTP: ${response.status}`);
                         }
-                        return response.json(); // Parsear el cuerpo de la respuesta a JSON
+                        return response.json();
                     })
                     .then(data => {
                         if (data.message === "Foto subida exitosamente") {
                             showAlert("Foto subida exitosamente!", 'success');
-                            $('#fileUploadModal').modal('hide');  // Cerrar el modal
-                            // Actualizar la imagen en la vista
+                            $('#fileUploadModal').modal('hide');
                             document.getElementById("fotoPerfil").src = URL.createObjectURL(photoInput.files[0]);
+                            document.getElementById("fototopbar").src = URL.createObjectURL(photoInput.files[0]);
                         } else {
                             showAlert("Hubo un error al subir la foto.", 'danger');
                         }
@@ -627,23 +671,41 @@
                     });
             }
 
-            // Función para cargar la imagen del perfil usando el email
+            // Cargar imagen del perfil al inicio
             function cargarFotoPerfil() {
-                // Obtener el email del usuario desde el template
                 const email = "{{ .usuario.Email }}";
+                console.log("Cargando foto de perfil para el email:", email);
 
-                // Hacer un fetch a la API del backend para obtener la imagen
+                // Usar window.location.origin para obtener el dominio base
+                const baseUrl = window.location.origin;
+
                 fetch(`/vet/profile/images/${email}`)
                     .then(response => {
+                        console.log("Respuesta recibida del servidor:", response);
                         if (!response.ok) {
                             throw new Error(`Error HTTP: ${response.status}`);
                         }
-                        return response.json(); // Parsear la respuesta JSON
+                        return response.json();
                     })
                     .then(data => {
+                        console.log("Datos recibidos del servidor:", data);
+
                         if (data.files && data.files.length > 0) {
-                            // Si hay imágenes disponibles, actualizar la foto de perfil
-                            const imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            console.log("Imagen encontrada:", imageUrl);
+
+                            // Verifica si la URL parece incorrecta y corrígela si es necesario
+                            if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+                                // Si la URL es relativa, agrega la base URL completa
+                                imageUrl = `${baseUrl}${imageUrl}`;
+                                console.log("URL corregida:", imageUrl);
+                            }
+
+                            // Forzar la recarga de la imagen con un parámetro único (timestamp)
+                            const timestamp = new Date().getTime();  // Generar un timestamp único
+                            imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
+
+                            // Actualizar las imágenes en el frontend
                             document.getElementById("fotoPerfil").src = imageUrl;
                             document.getElementById("fototopbar").src = imageUrl;
                         } else {
@@ -656,17 +718,101 @@
                     });
             }
 
-            // Espera a que el documento esté completamente cargado
+            // --- Función para cambiar la contraseña ---
+            function changePassword() {
+                const form = document.getElementById('changePasswordForm');
+                if (!form) {
+                    console.error('Formulario de cambio de contraseña no encontrado');
+                    return;
+                }
+
+                // Evitar recarga de página
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const currentPassword = document.getElementById('currentPassword').value;
+                    const newPassword = document.getElementById('newPassword').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    // Validación de contraseñas
+                    if (newPassword !== confirmPassword) {
+                        showAlert('Las contraseñas no coinciden', 'danger');
+                        return;
+                    }
+
+                    const email = "{{ .usuario.Email }}";
+
+                    // Realizar la solicitud fetch
+                    fetch('/updatePasswordbyProfile', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            currentPassword: currentPassword,
+                            newPassword: newPassword
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            // Verificar si la respuesta contiene el mensaje esperado
+                            if (data.message) {
+                                // Mostrar el mensaje de éxito si la contraseña se actualizó correctamente
+                                showAlert('Contraseña cambiada con éxito', 'success');
+
+                                $('#changePasswordModal').modal('hide');
+                            } else {
+                                // Si no se encuentra el mensaje, es posible que haya un error, mostrar el mensaje de error
+                                showAlert('Error al cambiar la contraseña: ' + (data.message || 'Desconocido'), 'danger');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al cambiar la contraseña:', error);
+                            showAlert('Hubo un error al cambiar la contraseña. Por favor, intenta más tarde.', 'danger');
+                        });
+                });
+            }
+
+            // --- Función para eliminar cuenta ---
+            function deleteUser(email) {
+                if (confirm(`¿Estás seguro de que deseas eliminar al usuario con email ${email}?`)) {
+                    fetch("/eliminar-cuenta", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ email: email }),
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log("Respuesta del servidor:", data);  // Ver la estructura completa de la respuesta
+                            if (data.message === "Se ha eliminado tu cuenta exitosamente.") {
+                                showAlert('Cuenta eliminada con éxito', 'success');
+                                window.location.href = "/";  // Redirigir a la página principal
+                            } else {
+                                showAlert('Hubo un error al eliminar la cuenta', 'danger');
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error al eliminar la cuenta:", error);
+                            showAlert("Hubo un error al intentar eliminar la cuenta. Por favor, intenta más tarde.", 'danger');
+                        });
+                }
+            }
+
+            // --- Inicialización del documento ---
             $(document).ready(function () {
-                // Cargar la foto de perfil
+                // Cargar la foto de perfil al inicio
                 cargarFotoPerfil();
 
                 // Mostrar el modal para cargar una nueva foto cuando se hace click
                 document.getElementById("uploadNewPhotoBtn").addEventListener("click", function () {
-                    $('#fileUploadModal').modal('show'); // Mostrar modal
+                    $('#fileUploadModal').modal('show');  // Mostrar modal
                 });
-            });
 
+                changePassword();
+            });
         </script>
 </body>
 

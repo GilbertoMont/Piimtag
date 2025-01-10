@@ -20,6 +20,7 @@ type AddPet struct {
 	Raza              string
 	Sexo              string
 	Talla             string
+	Pedigree          string
 	RasgosEspecificos string
 	FechaNacimiento   string
 	Vacunacion        string
@@ -40,6 +41,7 @@ func HandleAddPet(c *gin.Context) {
 		Raza:              c.PostForm("Raza"),
 		Sexo:              c.PostForm("Sexo"),
 		Talla:             c.PostForm("Talla"),
+		Pedigree:          c.PostForm("Pedigree"),
 		RasgosEspecificos: c.PostForm("RasgosEspecificos"),
 		FechaNacimiento:   c.PostForm("FechaNacimiento"),
 		Vacunacion:        c.PostForm("Vacunacion"),
@@ -84,7 +86,7 @@ func HandleAddPet(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("https://piimtag.com/mascotas", writer.FormDataContentType(), &buf)
+	resp, err := http.Post("http://127.0.0.1:8080/mascotas", writer.FormDataContentType(), &buf)
 	if err != nil {
 		log.Printf("Error al hacer la solicitud POST: %v", err)
 		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
@@ -125,6 +127,7 @@ func validatePetFields(pet AddPet) error {
 		"Raza":              pet.Raza,
 		"Sexo":              pet.Sexo,
 		"Talla":             pet.Talla,
+		"Pedigree":          pet.Pedigree,
 		"RasgosEspecificos": pet.RasgosEspecificos,
 		"FechaNacimiento":   pet.FechaNacimiento,
 		"Vacunacion":        pet.Vacunacion,
@@ -151,6 +154,7 @@ func addFieldsToWriter(writer *multipart.Writer, pet AddPet) error {
 		"Raza":              pet.Raza,
 		"Sexo":              pet.Sexo,
 		"Talla":             pet.Talla,
+		"Pedigree":          pet.Pedigree,
 		"RasgosEspecificos": pet.RasgosEspecificos,
 		"FechaNacimiento":   pet.FechaNacimiento,
 		"Vacunacion":        pet.Vacunacion,

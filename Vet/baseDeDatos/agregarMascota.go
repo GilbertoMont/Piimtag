@@ -136,6 +136,7 @@ func InsertarMascota(c *gin.Context) {
 		Raza:              req.Raza,
 		Sexo:              req.Sexo,
 		Talla:             req.Talla,
+		Pedigree:          req.Pedigree,
 		RasgosEspecificos: req.RasgosEspecificos,
 		FechaNacimiento:   req.FechaNacimiento,
 		Vacunacion:        vacunacionInt,

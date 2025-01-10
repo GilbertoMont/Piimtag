@@ -67,9 +67,15 @@ func Login(c *gin.Context) {
 			} else {
 				// Si lo encuentra en Veterinarias
 				// Verificar que la cuenta esté activa (Status = 1)
-				if Veterinaria.Status == false {
+				if Veterinaria.Status == 0 {
 					fmt.Println("Cuenta de veterinaria inactiva:", req.Email)
 					c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
+					return
+				}
+
+				if Veterinaria.Status == 2 {
+					fmt.Println("Cuenta de veterinaria Ibhabilitada:", req.Email)
+					c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está Inhabilitada"})
 					return
 				}
 
@@ -95,14 +101,25 @@ func Login(c *gin.Context) {
 		} else {
 			// Si lo encuentra en Veterinarios
 			// Verificar que la cuenta esté activa (Status = 1)
-			if Veterinario.Status == false {
+			if Veterinario.Status == 0 {
 				fmt.Println("Cuenta de veterinario inactiva:", req.Email)
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
 				return
 			}
 
+			if Veterinario.Status == 2 {
+				fmt.Println("Cuenta de veterinario Inhabilitada:", req.Email)
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está Inhabilitada"})
+				return
+			}
+
 			// Comparar la contraseña en texto claro recibida con la almacenada (encriptada)
 			if err := validatePassword(Veterinario.Password, req.Password); err != nil {
+				// Imprimir las contraseñas solo con fines de depuración
+				fmt.Println("Contraseña almacenada del veterinario:", Veterinario.Password)
+				fmt.Println("Contraseña ingresada en la solicitud:", req.Password)
+
+				// Respondemos con error por la contraseña incorrecta
 				fmt.Println("Contraseña inválida para el veterinario:", req.Email)
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña inválida"})
 				return
@@ -123,9 +140,15 @@ func Login(c *gin.Context) {
 	} else {
 		// Si lo encuentra en Usuarios
 		// Verificar que la cuenta esté activa (Status = 1)
-		if usuario.Status == false {
+		if usuario.Status == 0 {
 			fmt.Println("Cuenta de usuario inactiva:", req.Email)
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está inactiva"})
+			return
+		}
+
+		if usuario.Status == 2 {
+			fmt.Println("Cuenta de usuario Inhabilitada:", req.Email)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "La cuenta está Inhabilitada"})
 			return
 		}
 

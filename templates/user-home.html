@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>NFC Tag System</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif !important;
+            font-size: 1.25rem !important;
+            /* 20px */
+            line-height: 1.5 !important;
+        }
+
+        h5 {
+            font-size: 1.5625rem !important;
+            /* 25px */
+            margin-bottom: 0.625rem !important;
+            /* 10px */
+            font-weight: bold !important;
+            color: #2196F3 !important;
+        }
+
+        .form-check {
+            margin-bottom: 0.9375rem !important;
+            /* 15px */
+        }
+
+        .pet-thumbnail {
+            width: 250px !important;
+            /* 130px */
+            height: 250px !important;
+            /* 130px */
+            object-fit: cover !important;
+            border-radius: 0.625rem !important;
+            /* 10px */
+            justify-content: center !important;
+        }
+
+        .user-info,
+        .pet-info,
+        .consent-info,
+        .citas-info,
+        .vet-info,
+        .vet-promociones,
+        .veterinarias {
+            background-color: #f8f9fc !important;
+            padding: 1.25rem !important;
+            /* 20px */
+            border-radius: 0.625rem !important;
+            /* 10px */
+            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1) !important;
+            /* 0 4px 10px */
+            margin-bottom: 1.25rem !important;
+            /* 20px */
+        }
+
+        .user-info strong {
+            color: salmon !important;
+        }
+
+        .pet-info p {
+            color: salmon !important;
+            text-align: center !important;
+        }
+
+        .switch {
+            margin-right: 0.625rem !important;
+            /* 10px */
+            position: relative !important;
+            display: inline-block !important;
+            width: 2.125rem !important;
+            /* 34px */
+            height: 1.25rem !important;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .slider {
+            position: absolute !important;
+            cursor: pointer !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            background-color: #ccc !important;
+            transition: 0.4s !important;
+            border-radius: 1.25rem !important;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute !important;
+            content: "" !important;
+            height: 0.875rem !important;
+            /* 14px */
+            width: 0.875rem !important;
+            /* 14px */
+            left: 0.1875rem !important;
+            /* 3px */
+            bottom: 0.1875rem !important;
+            /* 3px */
+            background-color: white !important;
+            transition: 0.4s !important;
+            border-radius: 50% !important;
+        }
+
+        /* Cambia el color del slider cuando está activado */
+        .switch input:checked+.slider {
+            background-color: salmon !important;
+            /* Color del slider cuando está activado */
+        }
+
+        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
+        .slider.active::before {
+            transform: translateX(100%) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Inicialización del círculo en la posición desactivada */
+        .slider::before {
+            transition: 0.4s;
+            transform: translateX(0) !important;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Estilo del contenedor del modal (inicialmente oculto) */
+        .popup-container {
+            display: none;
+            /* Inicialmente oculto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            /* Fondo oscuro */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            /* Transición suave */
+        }
+
+        /* Mostrar el modal cuando tenga la clase "show" */
+        .popup-container.show {
+            display: flex;
+            /* Muestra el contenedor */
+            opacity: 1;
+        }
+
+        /* Estilo de la imagen dentro del modal */
+        .popup-image {
+            max-width: 50% !important;
+            max-height: 50% !important;
+            border-radius: 8px;
+            margin: 20px auto;
+        }
+
+        /* Estilo del botón de cerrar */
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #fff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Ajustar la imagen dentro del modal */
+        .modal-img {
+            max-width: 400px;
+            /* Ajusta el tamaño de la imagen */
+            max-height: 400px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            /* Centrado */
+            display: block;
+        }
+
+        /* Nombre de la veterinaria en negrita */
+        .vet-name {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        #vetInfo p {
+            font-size: 20px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+            <hr class="sidebar-divider">
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMascotas"
+                    aria-expanded="true" aria-controls="collapseMascotas">
+                    <i class="fas fa-fw fa-dog"></i>
+                    <span>Mascotas</span>
+                </a>
+                <div id="collapseMascotas" class="collapse" aria-labelledby="headingMascotas"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/add-form-pet">Agregar mascota</a>
+                        <a class="collapse-item" href="/pet-list">Lista de mascotas</a>
+                        <!-- Aquí puedes agregar más elementos condicionalmente -->
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/User-Profile">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Bienvenido, {{ .usuario.Nombre }}</h1>
+                    </div>
+
+                    <!-- User Information Section -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="user-info">
+                                <h5>Información del Usuario</h5>
+                                <p><strong>Nombre:</strong> {{ .usuario.Nombre }}</p>
+                                <p><strong>Email:</strong> {{ .usuario.Email }}</p>
+                                <p><strong>Teléfono:</strong> {{ .usuario.Telefono }}</p>
+                                <p><strong>Dirección:</strong> {{ .usuario.Direccion }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="consent-info">
+                                <h5>Panel de Permisos de Informacion</h5>
+                                <div class="form-check">
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusEmail')" {{ if
+                                            .usuario.StatusEmail }} checked {{ end }}>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span>Mostrar mi Email.</span>
+                                </div>
+                                <div class="form-check">
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusTelefono')" {{
+                                            if .usuario.StatusTelefono }} checked {{ end }}>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span>Mostrar mi Teléfono.</span>
+                                </div>
+                                <div class="form-check">
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                            onchange="updateStatus(this, '{{ .usuario.Email }}', 'StatusDireccion')" {{
+                                            if .usuario.StatusDireccion }} checked {{ end }}>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span>Mostrar mi Dirección.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Pet Thumbnails Section -->
+                        <div class="col-md-4">
+                            <div class="pet-info">
+                                <h5>Mascotas ({{ len .pets }})</h5>
+                                <div class="d-flex flex-wrap justify-content-center">
+                                    <!-- Carousel Wrapper -->
+                                    <div id="pet-carousel" class="carousel slide" data-ride="carousel">
+                                        <div class="carousel-inner">
+                                            {{ $first := true }} <!-- Definir variable para marcar el primer ítem -->
+                                            {{ range .pets }}
+                                            <div class="carousel-item{{ if $first }} active{{ $first = false }}{{ end }}"
+                                                id="pet-{{ .UID }}">
+                                                <a href="/pet-details?token={{ .UID }}">
+                                                    <img src="" alt="{{ .Nombre }}" class="pet-thumbnail d-block w-100">
+                                                </a>
+                                                <p class="mt-2"><strong>{{ .Nombre }}</strong></p>
+                                            </div>
+                                            {{ end }}
+                                        </div>
+                                        <!-- Controles del carrusel -->
+                                        <a class="carousel-control-prev" href="#pet-carousel" role="button"
+                                            data-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="sr-only">Anterior</span>
+                                        </a>
+                                        <a class="carousel-control-next" href="#pet-carousel" role="button"
+                                            data-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="sr-only">Siguiente</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="veterinarias" id="promociones">
+                                <h5>Veterinarias en Piimtag</h5>
+                                <!-- Carrusel -->
+                                <div id="vetCarousel" class="carousel slide" data-ride="carousel">
+                                    <div class="carousel-inner" id="vet-container">
+                                        <!-- Las imágenes se agregarán dinámicamente aquí -->
+                                    </div>
+                                    <a class="carousel-control-prev" href="#vetCarousel" role="button"
+                                        data-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Previous</span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#vetCarousel" role="button"
+                                        data-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Next</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="vet-promociones" id="promociones">
+                                <h5>Promociones</h5>
+                                <!-- Carrusel -->
+                                <div id="promoCarousel" class="carousel slide" data-ride="carousel">
+                                    <div class="carousel-inner" id="promo-container">
+                                        <!-- Las imágenes se agregarán dinámicamente aquí -->
+                                    </div>
+                                    <a class="carousel-control-prev" href="#promoCarousel" role="button"
+                                        data-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Previous</span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#promoCarousel" role="button"
+                                        data-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Next</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor del Popup (inicialmente oculto) -->
+                    <div id="popup-container" class="popup-container">
+                        <div class="popup-content">
+                            <img id="popup-image" src="" alt="Imagen en grande">
+                            <span id="popup-close" class="popup-close">&times;</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Veterinarias Enlazadas Section -->
+                        <div class="col-md-6">
+                            <div class="vet-info">
+                                <h5>Veterinarias Enlazadas</h5>
+                                <div class="veterinarias-list">
+                                    <!-- Las veterinarias se llenarán dinámicamente aquí -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Citas del Cliente Section -->
+                        <div class="col-md-6">
+                            <div class="citas-info">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <!-- Título de la sección -->
+                                    <h5>Proximas Citas</h5>
+
+                                    <!-- Enlace para ver todas -->
+                                    <a href="/Cliente-Date-List" class="btn btn-link p-0 m-0 text-primary">Ver todas</a>
+                                </div>
+                                <div class="citas-list">
+                                    <!-- Las citas se llenarán dinámicamente aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="vetModal" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <span id="closeModal" class="close">&times;</span>
+                            <!-- Imagen más pequeña -->
+                            <img id="modalImg" class="modal-img" src="" alt="Imagen de veterinaria">
+                            <div id="vetInfo">
+                                <!-- Nombre de la veterinaria en negrita -->
+                                <h3 id="vetName" class="vet-name"></h3>
+                                <p><strong>Encargado:</strong> <span id="vetEncargado"></span></p>
+                                <p><strong>Email:</strong> <span id="vetEmail"></span></p>
+                                <p><strong>Teléfono:</strong> <span id="vetTelefono"></span></p>
+                                <p><strong>Dirección:</strong> <span id="vetDireccion"></span></p>
+                                <p><strong>Municipio:</strong> <span id="vetMunicipio"></span></p>
+                                <p><strong>Estado:</strong> <span id="vetEstado"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="sticky-footer bg-white">
+                        <div class="container my-auto">
+                            <div class="copyright text-center my-auto">
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">¿Listo para salir?</h5>
+                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">Selecciona "Logout" si estás listo para cerrar tu sesión actual.</div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                        <a class="btn btn-primary" href="login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const email = "{{ .usuario.Email }}";
+                cargarFotoPerfil(email);
+                cargarVets();
+                const checkbox = document.querySelector('input[type="checkbox"]');
+                console.log('Estado inicial del checkbox:', checkbox.checked);
+
+                // Obtener todas las mascotas
+                const petDivs = document.querySelectorAll('.carousel-item');
+
+                petDivs.forEach(div => {
+                    const uid = div.id.split('-')[1]; // Extraer el UID del id del div
+
+                    fetch(`/images/${uid}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Error al obtener la imagen');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.files.length > 0) {
+                                div.querySelector('img').src = data.files[0]; // Asignar la primera imagen
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+            });
+
+            function toggleInfoBox(uid) {
+                const infoBox = document.getElementById(`info-box-${uid}`);
+                infoBox.classList.toggle('show');
+            }
+
+            function closeInfoBox(uid) {
+                const infoBox = document.getElementById(`info-box-${uid}`);
+                infoBox.classList.remove('show');
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const email = "{{ .usuario.Email }}";
+                const limit = 5;
+
+                // Obtener veterinarias
+                fetch('/clientes/obtainAccess', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, limit })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        const accesos = data.accesos;
+                        const veterinariasList = document.querySelector('.veterinarias-list');  // Donde agregaremos las veterinarias
+                        const promoContainer = document.querySelector('.promociones');
+
+                        accesos.forEach(access => {
+                            // Obtener el nombre de la veterinaria
+                            fetch('/vet/obtainName', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({ UIDVets: access.UIDVets })
+                            })
+                                .then(response => response.json())
+                                .then(vetData => {
+                                    const veterinariaItem = document.createElement('div');
+                                    veterinariaItem.classList.add('veterinaria-item', 'mb-3', 'p-4', 'bg-white', 'rounded-lg', 'shadow-md', 'flex', 'items-center', 'justify-between');
+
+                                    let name = vetData.nombre;
+                                    const autorizacion = access.Autorizacion;  // Guardamos el estado de autorización (true/false)
+
+                                    // Crear el slider (toggle) de autorización
+                                    const sliderId = `slider-${access.UIDVets}`;
+
+                                    veterinariaItem.innerHTML = `
+                                        <div class="flex justify-between items-center w-full">
+                                            <strong class="text-xl">${name}</strong>
+                                            <div class="flex items-center space-x-2">
+                                                <!-- Slider -->
+                                                <label for="${sliderId}" class="switch">
+                                                    <input type="checkbox" id="${sliderId}" class="hidden" ${autorizacion ? 'checked' : ''}/>
+                                                    <span class="slider"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    `;
+
+                                    // Agregar el evento de cambio en el slider
+                                    const slider = veterinariaItem.querySelector(`#${sliderId}`);
+                                    const sliderLabel = veterinariaItem.querySelector('.slider');
+
+                                    // Actualizamos los estilos según el estado inicial
+                                    if (autorizacion) {
+                                        sliderLabel.style.backgroundColor = '#2196F3'; // Color azul cuando está activado
+                                    } else {
+                                        sliderLabel.style.backgroundColor = '#ccc'; // Color gris cuando está desactivado
+                                    }
+
+                                    slider.addEventListener('change', function () {
+                                        const nuevoEstado = slider.checked; // True si está "Autorizada", false si "No autorizada"
+
+                                        // Actualizar el color de fondo del slider
+                                        sliderLabel.style.backgroundColor = nuevoEstado ? '#2196F3' : '#ccc';
+
+                                        // Cambiar la clase para mover el círculo (pseudo-elemento)
+                                        if (nuevoEstado) {
+                                            sliderLabel.classList.add('active');
+                                        } else {
+                                            sliderLabel.classList.remove('active');
+                                        }
+
+                                        // Hacer la llamada al endpoint para actualizar el estado en el servidor
+                                        fetch('/accesos/update', {
+                                            method: 'PUT', // El método para actualizar es PUT
+                                            headers: {
+                                                'Content-Type': 'application/json',
+                                            },
+                                            body: JSON.stringify({
+                                                ID: access.ID, // Enviar el ID de la veterinaria
+                                                autorizacion: nuevoEstado // Enviar el nuevo estado de autorización
+                                            })
+                                        })
+                                            .then(response => response.json())  // Convertir la respuesta en JSON
+                                            .then(data => {
+                                                // Verifica si la respuesta contiene el mensaje esperado
+                                                if (data.mensaje && data.mensaje === 'Estado de autorización actualizado con éxito') {
+                                                    console.log('Estado de autorización actualizado correctamente');
+
+                                                    // Mostrar una alerta de éxito
+                                                    showAlert('Estado de autorización actualizado con éxito', 'success');
+                                                } else {
+                                                    console.error('Error al actualizar el estado de autorización: ', data);
+
+                                                    // Mostrar una alerta de error
+                                                    showAlert('Error al actualizar el estado de autorización', 'danger');
+
+                                                    // Restauramos el estado anterior si hay un error
+                                                    slider.checked = !nuevoEstado;
+                                                    sliderLabel.style.backgroundColor = !nuevoEstado ? '#2196F3' : '#ccc';
+                                                    sliderLabel.classList.toggle('active', !nuevoEstado);
+                                                }
+                                            })
+                                            .catch(error => {
+                                                console.error('Error en la solicitud:', error);
+
+                                                // Mostrar una alerta de error
+                                                showAlert('Error en la solicitud de actualización', 'danger');
+
+                                                // Restauramos el estado anterior si ocurre un error en la solicitud
+                                                slider.checked = !nuevoEstado;
+                                                sliderLabel.style.backgroundColor = !nuevoEstado ? '#2196F3' : '#ccc';
+                                                sliderLabel.classList.toggle('active', !nuevoEstado);
+                                            });
+                                    });
+
+                                    // Añadir la veterinaria a la lista
+                                    veterinariasList.appendChild(veterinariaItem);
+
+                                    // Realizamos la solicitud para obtener las imágenes de las promociones
+                                    fetch(`/vet/promotions/images/${access.UIDVets}`)
+                                        .then(response => response.json())
+                                        .then(promoData => {
+                                            const promoContainer = document.querySelector('#promo-container');
+
+                                            // Verificar si el contenedor existe
+                                            if (!promoContainer) {
+                                                console.error('Contenedor de promociones no encontrado.');
+                                                return;
+                                            }
+
+                                            // Eliminar la leyenda "No hay promociones disponibles." si existe
+                                            const noPromoText = promoContainer.querySelector('p');
+                                            if (noPromoText) {
+                                                promoContainer.removeChild(noPromoText);  // Eliminar el mensaje si existe
+                                            }
+
+                                            // Verificar si hay promociones
+                                            if (promoData.files && promoData.files.length > 0) {
+                                                let promoItem = null;
+                                                let counter = 0;
+
+                                                // Iterar sobre todas las imágenes de promociones
+                                                promoData.files.forEach((file, index) => {
+                                                    // Crear un nuevo item del carrusel para cada imagen
+                                                    promoItem = document.createElement('div');
+                                                    promoItem.classList.add('carousel-item');  // Asegúrate de que sea un item del carrusel
+
+                                                    // Si es el primer item, lo marcamos como activo
+                                                    if (counter === 0) {
+                                                        promoItem.classList.add('active');
+                                                    }
+
+                                                    // Crear el contenedor para la imagen
+                                                    createPromoImage(file, promoItem);  // Añadir imagen al carrusel
+
+                                                    // Añadir el item al contenedor del carrusel
+                                                    promoContainer.appendChild(promoItem);
+                                                    counter++;
+                                                });
+                                            } else {
+                                                // Si no hay promociones, añadir el mensaje
+                                                if (promoContainer.children.length === 0) {
+                                                    const noPromoText = document.createElement('p');
+                                                    noPromoText.textContent = 'No hay promociones disponibles.';
+                                                    promoContainer.appendChild(noPromoText);
+                                                }
+                                            }
+                                        })
+                                        .catch(error => console.error('Error fetching promociones:', error));
+
+                                    // Función para crear una imagen dentro del carrusel
+                                    function createPromoImage(file, promoItem) {
+                                        // Crear el contenedor adicional que tendrá la imagen
+                                        const flexContainer = document.createElement('div');
+                                        flexContainer.classList.add('d-flex', 'flex-column', 'justify-content-center', 'align-items-center');  // Asegura que los elementos se alineen verticalmente
+
+                                        // Crear el contenedor para la imagen
+                                        const imgElement = document.createElement('img');
+                                        imgElement.src = file;  // La URL de la imagen de la promoción
+                                        imgElement.alt = 'Promoción';
+                                        imgElement.classList.add('object-cover', 'pet-thumbnail');  // Asegura que la imagen ocupe el ancho completo del contenedor
+                                        imgElement.style.justifyItems = 'center';
+
+                                        // Crear un contenedor para el nombre de la veterinaria
+                                        const vetNameElement = document.createElement('p');
+                                        vetNameElement.textContent = `${name}`;  // Usamos access.name para el nombre de la veterinaria
+                                        vetNameElement.classList.add('text-center', 'font-weight-bold', 'mt-2');  // Centrar y darle un estilo
+
+                                        // Crear el nombre del archivo (sin extensión)
+                                        const nameElement = document.createElement('p');
+                                        const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
+                                        const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
+                                        nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
+                                        nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
+
+                                        // Añadir el evento click para abrir el popup con la imagen en grande
+                                        imgElement.addEventListener('click', function () {
+                                            openPopup(file);  // Llamamos a la función que abre el popup con la imagen
+                                        });
+
+                                        // Envolver la imagen con un enlace (esto puede no ser necesario dependiendo del caso)
+                                        const linkElement = document.createElement('a');
+                                        linkElement.classList.add('justify-content-center');
+                                        linkElement.appendChild(imgElement);
+
+                                        // Agregar la imagen, nombre de la veterinaria y nombre del archivo al contenedor de la columna
+                                        flexContainer.appendChild(linkElement);  // Añadir la imagen
+                                        flexContainer.appendChild(vetNameElement); // Añadir nombre de la veterinaria
+                                        flexContainer.appendChild(nameElement); // Agregar nombre del archivo debajo de la imagen
+
+                                        // Finalmente, agregar el contenedor con la imagen al contenedor del carrusel
+                                        promoItem.appendChild(flexContainer);
+                                    }
+                                })
+                                .catch(error => console.error('Error fetching veterinaria name:', error));
+                        });
+                    })
+                    .catch(error => console.error('Error fetching veterinarias:', error));
+
+                // Obtener las citas para esta veterinaria
+                fetch('/citas/clienteObtain', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,  // Enviar el UIDVets junto con el email y limit
+                        limit: limit
+                    })
+                })
+                    .then(response => response.json())
+                    .then(citas => {
+                        const citasList = document.querySelector('.citas-list');  // Donde agregaremos las citas
+
+                        citas.forEach(cita => {
+                            // Crear la tarjeta de cita sin card anidado
+                            const citaItem = document.createElement('div');
+                            citaItem.classList.add('cita-item', 'mb-0', 'p-1', 'rounded-lg');
+
+                            // Formatear la fecha
+                            const citaFecha = new Date(cita.Fecha);  // Fecha recibida en formato ISO 8601
+
+                            // Si la fecha recibida contiene una zona horaria 'Z' (UTC), quitarla
+                            const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
+
+                            // Extraer la fecha en formato dd-mm-aaaa
+                            const day = String(citaFechaLocal.getDate()).padStart(2, '0');  // Día con dos dígitos
+                            const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');  // Mes con dos dígitos (getMonth empieza en 0)
+                            const year = citaFechaLocal.getFullYear();  // Año completo (aaaa)
+
+                            // Extraer la hora en formato HH:mm
+                            const hours = String(citaFechaLocal.getHours()).padStart(2, '0');  // Hora con dos dígitos
+                            const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');  // Minutos con dos dígitos
+
+                            // Combinar fecha y hora en el formato dd-mm-aaaa HH:mm
+                            const formattedDate = `${day}-${month}-${year} ${hours}:${minutes}`;
+
+                            // Determinar el estado de la cita y las clases del badge
+                            const citaStatus = cita.Status || 'Pendiente';  // Usar 'Pendiente' si no tiene un estado
+                            let badgeClass = 'bg-gray-200 text-gray-800 border-gray-400'; // Default (Pendiente)
+                            let badgeText = 'Pendiente';
+
+                            // Ajustamos el badge según el estado de la cita
+                            if (citaStatus === 'Completada') {
+                                badgeClass = 'bg-green-200 text-gray-800 border-green-400';
+                                badgeText = 'Completada';
+                            } else if (citaStatus === 'Cancelada') {
+                                badgeClass = 'bg-red-200 text-gray-800 border-red-400';
+                                badgeText = 'Cancelada';
+                            } else if (citaStatus === 'Reprogramada') {
+                                badgeClass = 'bg-yellow-200 text-gray-800 border-yellow-400';
+                                badgeText = 'Reprogramada';
+                            } else if (citaStatus === 'Programada') {
+                                badgeClass = 'bg-blue-200 text-gray-800 border-blue-400';
+                                badgeText = 'Programada';
+                            }
+
+                            // Crear el contenido de la cita con el badge
+                            citaItem.innerHTML = `
+                    <div class="flex flex-col justify-between h-full bg-${badgeClass.split('-')[1]}-100 rounded-lg p-2">
+                            <div class="flex justify-between items-center">  <!-- Cambio a items-center para centrar verticalmente -->
+                                <div>
+                                    <p><strong>Mascota:</strong> ${cita.Mascota}</p>
+                                    <p><strong>Fecha y Hora:</strong> ${formattedDate}</p>
+                                    <p><strong>Veterinaria:</strong> ${cita.Veterinaria}</p>
+                                    <p><strong>Descripción:</strong> ${cita.Descripcion}</p>
+                                </div>
+                                <span class="inline-block text-lg font-semibold py-2 px-4 rounded-full border ${badgeClass} mr-3">  <!-- Cambio en tamaño y margen -->
+                                    ${badgeText}
+                                </span>
+                            </div>
+                    </div>
+                `;
+
+                            // Añadir la cita a la lista de citas
+                            citasList.appendChild(citaItem);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching citas:', error));
+            });
+
+            function openPopup(imageUrl) {
+                const popupContainer = document.querySelector('#popup-container');
+                const popupImage = document.querySelector('#popup-image');  // Asegúrate de tener esta imagen en tu HTML
+
+                // Verificar si los elementos existen
+                if (!popupContainer || !popupImage) {
+                    console.error('Elementos para el popup no encontrados.');
+                    return;
+                }
+
+                // Establecer la URL de la imagen
+                popupImage.src = imageUrl;
+
+                // Mostrar el modal con animación
+                popupContainer.classList.add('show');
+
+                // Cerrar el modal si se hace clic en el botón de cerrar
+                const closeButton = document.querySelector('#popup-close');
+                closeButton.addEventListener('click', function () {
+                    popupContainer.classList.remove('show');
+                });
+
+                // Cerrar el modal si se hace clic fuera de la imagen
+                popupContainer.addEventListener('click', function (event) {
+                    if (event.target === popupContainer) {
+                        popupContainer.classList.remove('show');
+                    }
+                });
+            }
+
+            const closeButton = document.querySelector('#popup-close');
+            closeButton.addEventListener('click', function () {
+                popupContainer.classList.remove('show');
+            });
+
+            // Cerrar si se hace clic fuera de la imagen
+            popupContainer.addEventListener('click', function (event) {
+                if (event.target === popupContainer) {
+                    popupContainer.classList.remove('show');
+                }
+            });
+
+            function updateStatus(checkbox, email, statusField) {
+                const activo = checkbox.checked;
+
+                const data = {
+                    email: email,
+                    status_field: statusField,
+                    status: activo
+                };
+
+                fetch('/Usuarios/Status', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error al actualizar el estado');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Éxito:', data);
+                        showAlert('Estado actualizado correctamente', 'success');
+                        checkbox.checked = activo;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showAlert('No se pudo actualizar el estado.', 'danger');
+                    });
+            }
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            function cargarFotoPerfil(email) {
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            const imageUrl = data.files[0];
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
+
+            function cargarVets() {
+
+                fetch('/getVets')
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error(`Error al obtener veterinarias: ${response.status}`);
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        const vetContainer = document.getElementById('vet-container');
+
+                        if (!vetContainer) {
+                            console.error('No se encontró el contenedor del carrusel.');
+                            return;
+                        }
+
+                        // Itera sobre las veterinarias
+                        data.forEach((vet, index) => {
+                            // Si index es 0, asignamos 'active' al primer elemento, el resto no
+                            const isActive = index === 0 ? 'active' : '';
+
+                            const uid = vet.uidvets;
+                            const email = vet.email;
+                            const name = vet.nombre;
+                            const encargado = vet.encargado;
+                            const direccion = vet.direccion;
+                            const municipio = vet.municipio;
+                            const estado = vet.estado;
+                            const telefono = vet.telefono;
+
+                            if (!uid || !email || !name) {
+                                console.error(`Datos incompletos para la veterinaria: ${name}, UID: ${uid}, Email: ${email}`);
+                                return;
+                            }
+
+                            // Crear el item del carrusel
+                            const carouselItem = document.createElement('div');
+                            carouselItem.classList.add('carousel-item');  // Agregar 'carousel-item'
+                            if (isActive) {
+                                carouselItem.classList.add(isActive);  // Solo agregar 'active' si es el primer ítem
+                            }
+
+                            // Crear contenedor con la imagen y el nombre de la veterinaria
+                            const flexContainer = document.createElement('div');
+                            flexContainer.classList.add('d-flex', 'flex-column', 'justify-content-center', 'align-items-center');
+
+                            // Crear la imagen
+                            const imgElement = document.createElement('img');
+                            imgElement.src = '';  // Imagen por defecto, luego se actualizará
+                            imgElement.alt = `Veterinaria ${name}`;
+                            imgElement.classList.add('object-cover', 'pet-thumbnail', 'd-block');
+                            imgElement.style.justifyItems = 'center';
+
+                            // Añadir evento de clic para abrir el modal con la información de la veterinaria
+                            imgElement.addEventListener('click', () => {
+                                openVetModal(imgElement.src, name, encargado, direccion, municipio, estado, telefono, email);
+                            });
+
+                            // Crear nombre de la veterinaria
+                            const vetNameElement = document.createElement('p');
+                            vetNameElement.textContent = name;
+                            vetNameElement.classList.add('text-center', 'font-weight-bold', 'mt-2');
+
+                            // Añadir los elementos dentro del item
+                            flexContainer.appendChild(imgElement);
+                            flexContainer.appendChild(vetNameElement);
+                            carouselItem.appendChild(flexContainer);
+
+                            // Añadir el item al contenedor del carrusel
+                            vetContainer.appendChild(carouselItem);
+
+                            // Cargar la foto de la veterinaria
+                            cargarFotoPerfilCarrusel(email, imgElement);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar las veterinarias:', error);
+                    });
+            }
+
+            // Función para cargar la foto de la veterinaria en el carrusel
+            function cargarFotoPerfilCarrusel(email, imgElement) {
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error(`Error al obtener la foto de perfil para ${email}: ${response.status}`);
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            const imageUrl = data.files[0];
+                            imgElement.src = imageUrl;  // Asignar la URL de la imagen al `src` del imgElement
+                        } else {
+                            console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
+                            imgElement.src = '';  // Si no hay foto, se deja en blanco o se asigna una imagen predeterminada
+                        }
+                    })
+                    .catch(error => {
+                        console.error(`Error al cargar la foto de perfil para ${email}:`, error);
+                        imgElement.src = '';  // Si ocurre un error, se deja en blanco o se asigna una imagen predeterminada
+                    });
+            }
+
+            // Función para abrir el modal con la imagen y la información de la veterinaria
+            function openVetModal(imageUrl, name, encargado, direccion, municipio, estado, telefono, email) {
+                // Mostrar el modal
+                const modal = document.getElementById('vetModal');
+                const modalImg = document.getElementById('modalImg');
+                const vetName = document.getElementById('vetName');
+                const vetEncargado = document.getElementById('vetEncargado');
+                const vetDireccion = document.getElementById('vetDireccion');
+                const vetMunicipio = document.getElementById('vetMunicipio');
+                const vetEstado = document.getElementById('vetEstado');
+                const vetTelefono = document.getElementById('vetTelefono');
+                const vetEmail = document.getElementById('vetEmail');
+
+                // Asignar los valores a los elementos del modal
+                modalImg.src = imageUrl;
+                vetName.textContent = name;
+                vetEncargado.textContent = encargado;
+                vetDireccion.textContent = direccion;
+                vetMunicipio.textContent = municipio;
+                vetEstado.textContent = estado;
+                vetTelefono.textContent = telefono;
+                vetEmail.textContent = email;
+
+                // Mostrar el modal
+                modal.style.display = 'block';
+
+                // Cerrar el modal cuando se haga clic en el botón de cerrar
+                const closeModal = document.getElementById('closeModal');
+                closeModal.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+
+                // Cerrar el modal si se hace clic fuera del contenido del modal
+                window.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+
+        </script>
+</body>
+
+</html>

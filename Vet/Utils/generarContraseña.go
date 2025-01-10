@@ -188,7 +188,7 @@ func ActivateAccount(c *gin.Context) {
 	// Buscar en la tabla `Usuarios`
 	if err := setup.DB.Where("email = ?", storedToken.Email).First(&usuario).Error; err == nil {
 		// Si lo encuentra en la tabla Usuarios
-		if err := setup.DB.Model(&usuario).Update("Status", true).Error; err != nil {
+		if err := setup.DB.Model(&usuario).Update("Status", 1).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado del usuario"})
 			return
 		}
@@ -205,7 +205,7 @@ func ActivateAccount(c *gin.Context) {
 	// Si no lo encuentra en la tabla `Usuarios`, buscar en `Veterinarios`
 	if err := setup.DB.Where("email = ?", storedToken.Email).First(&veterinario).Error; err == nil {
 		// Si lo encuentra en la tabla Veterinarios
-		if err := setup.DB.Model(&veterinario).Update("Status", true).Error; err != nil {
+		if err := setup.DB.Model(&veterinario).Update("Status", 1).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado del veterinario"})
 			return
 		}
@@ -222,7 +222,7 @@ func ActivateAccount(c *gin.Context) {
 	// Si no lo encuentra en la tabla `Veterinarios`, buscar en `Veterinarias`
 	if err := setup.DB.Where("email = ?", storedToken.Email).First(&veterinaria).Error; err == nil {
 		// Si lo encuentra en la tabla Veterinarias
-		if err := setup.DB.Model(&veterinaria).Update("Status", true).Error; err != nil {
+		if err := setup.DB.Model(&veterinaria).Update("Status", 1).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado de la veterinaria"})
 			return
 		}
@@ -239,6 +239,75 @@ func ActivateAccount(c *gin.Context) {
 	// Si no se encuentra en ninguna de las tres tablas
 	c.JSON(http.StatusNotFound, gin.H{"error": "No se encontró una cuenta asociada con este correo electrónico."})
 }
+
+func DesactivateAccount(c *gin.Context) {
+	var request Models.BuscarMascotasRequest
+
+	// Intentar hacer el binding de los datos JSON
+	if err := c.ShouldBindJSON(&request); err != nil {
+		log.Printf("Error al recibir datos: %v", err) // Debugging: Datos inválidos recibidos
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Log de la solicitud recibida
+	log.Printf("Solicitud para desactivar cuenta recibida con correo: %s", request.Email)
+
+	// Variables para buscar en las tablas de la base de datos
+	var usuario Models.Usuario
+	var veterinario Models.Veterinarios
+	var veterinaria Models.Veterinarias
+
+	// Buscar en la tabla `Usuarios`
+	if err := setup.DB.Where("email = ?", request.Email).First(&usuario).Error; err == nil {
+		log.Printf("Usuario encontrado en la tabla Usuarios con correo: %s", request.Email)
+		// Si lo encuentra en la tabla Usuarios, actualiza el estado
+		if err := setup.DB.Model(&usuario).Update("Status", 2).Error; err != nil {
+			log.Printf("Error al actualizar el estado del usuario: %v", err) // Debugging: Error al actualizar estado
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado del usuario"})
+			return
+		}
+		// Responder con mensaje de éxito
+		log.Println("Cuenta de usuario desactivada exitosamente.")
+		c.JSON(http.StatusOK, gin.H{"message": "Se ha eliminado tu cuenta exitosamente."})
+		return
+	}
+
+	// Si no lo encuentra en la tabla `Usuarios`, buscar en `Veterinarios`
+	if err := setup.DB.Where("email = ?", request.Email).First(&veterinario).Error; err == nil {
+		log.Printf("Veterinario encontrado en la tabla Veterinarios con correo: %s", request.Email)
+		// Si lo encuentra en la tabla Veterinarios, actualiza el estado
+		if err := setup.DB.Model(&veterinario).Update("Status", 2).Error; err != nil {
+			log.Printf("Error al actualizar el estado del veterinario: %v", err) // Debugging: Error al actualizar estado
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado del veterinario"})
+			return
+		}
+		// Responder con mensaje de éxito
+		log.Println("Cuenta de veterinario desactivada exitosamente.")
+		c.JSON(http.StatusOK, gin.H{"message": "Se ha eliminado tu cuenta exitosamente."})
+		return
+	}
+
+	// Si no lo encuentra en la tabla `Veterinarios`, buscar en `Veterinarias`
+	if err := setup.DB.Where("email = ?", request.Email).First(&veterinaria).Error; err == nil {
+		log.Printf("Veterinaria encontrada en la tabla Veterinarias con correo: %s", request.Email)
+		// Si lo encuentra en la tabla Veterinarias, actualiza el estado
+		if err := setup.DB.Model(&veterinaria).Update("Status", 2).Error; err != nil {
+			log.Printf("Error al actualizar el estado de la veterinaria: %v", err) // Debugging: Error al actualizar estado
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado de la veterinaria"})
+			return
+		}
+		// Responder con mensaje de éxito
+		log.Println("Cuenta de veterinaria desactivada exitosamente.")
+		c.JSON(http.StatusOK, gin.H{"message": "Se ha eliminado tu cuenta exitosamente."})
+		return
+	}
+
+	// Si no se encuentra en ninguna de las tres tablas, registrar y responder error
+	log.Printf("No se encontró una cuenta asociada al correo: %s", request.Email)
+	c.JSON(http.StatusNotFound, gin.H{"error": "No se encontró una cuenta asociada con este correo electrónico."})
+}
+
 func GenerateAccessLink(c *gin.Context) {
 	var input struct {
 		Email   *string `json:"email" binding:"required"`

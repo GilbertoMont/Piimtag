@@ -17,11 +17,14 @@ type Usuario struct {
 	Email           string `json:"email"`
 	Nombre          string `json:"nombre"`
 	Direccion       string `json:"direccion"`
+	Municipio       string `json:"municipio"`
+	Estado          string `json:"estado"`
 	Telefono        string `json:"telefono"`
 	UserType        string `json:"usertype"`
 	StatusEmail     bool   `json:"status_email"`
 	StatusTelefono  bool   `json:"status_telefono"`
 	StatusDireccion bool   `json:"status_direccion"`
+	FotoPerfil      string `json:"fotoperfil"`
 }
 
 type Pet struct {
@@ -41,6 +44,57 @@ type ViewData struct {
 
 // ShowUserAndPetList muestra la información del usuario y su lista de mascotas
 func ShowUserAndPetList(c *gin.Context) {
+	fmt.Println("ShowUserAndPetList called")
+
+	// Obtener sesión
+	session := sessions.Default(c)
+	userEmail := session.Get("email")
+
+	// Verificar si el usuario está autenticado
+	if userEmail == nil {
+		c.HTML(http.StatusUnauthorized, "user-home.html", gin.H{
+			"error": "Usuario no autenticado, por favor inicia sesión.",
+		})
+		return
+	}
+
+	// Convertir a string
+	username, ok := userEmail.(string)
+	if !ok {
+		c.HTML(http.StatusInternalServerError, "user-home.html", gin.H{
+			"error": "Error al procesar el usuario en la sesión.",
+		})
+		return
+	}
+
+	// Obtener información del usuario
+	userInfo, err := FetchUserInfo(username)
+	if err != nil {
+		c.HTML(http.StatusInternalServerError, "user-home.html", gin.H{
+			"error": "Error al obtener la información del usuario.",
+		})
+		return
+	}
+
+	// Obtener la lista de mascotas
+	pets, err := FetchPetList(username)
+	if err != nil {
+		c.HTML(http.StatusInternalServerError, "user-home.html", gin.H{
+			"error": "Error al obtener la lista de mascotas.",
+		})
+		return
+	}
+
+	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
+
+	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
+	c.HTML(http.StatusOK, "user-home.html", gin.H{
+		"usuario": userInfo,
+		"pets":    pets,
+	})
+}
+
+func ShowUserProfile(c *gin.Context) {
 	fmt.Println("ShowUserAndPetList called")
 
 	// Obtener sesión
@@ -73,21 +127,11 @@ func ShowUserAndPetList(c *gin.Context) {
 		return
 	}
 
-	// Obtener la lista de mascotas
-	pets, err := FetchPetList(username)
-	if err != nil {
-		c.HTML(http.StatusInternalServerError, "user-profile.html", gin.H{
-			"error": "Error al obtener la lista de mascotas.",
-		})
-		return
-	}
-
 	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
 
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
 	c.HTML(http.StatusOK, "user-profile.html", gin.H{
 		"usuario": userInfo,
-		"pets":    pets,
 	})
 }
 
@@ -161,7 +205,7 @@ func ShowClientDetails(c *gin.Context) {
 
 // FetchUserInfo obtiene la información del usuario a partir de su email
 func FetchUserInfo(email string) (Usuario, error) {
-	url := "https://piimtag.com/getUser"
+	url := "http://127.0.0.1:8080/getUser"
 
 	requestBody, err := json.Marshal(map[string]string{"email": email})
 	if err != nil {
@@ -197,7 +241,7 @@ func FetchUserInfo(email string) (Usuario, error) {
 
 // FetchPetsByEmail obtiene la lista de mascotas asociadas a un email
 func FetchPetList(email string) ([]Pet, error) {
-	url := "https://piimtag.com/MascotaList"
+	url := "http://127.0.0.1:8080/MascotaList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	requestBody, err := json.Marshal(map[string]string{"email": email})

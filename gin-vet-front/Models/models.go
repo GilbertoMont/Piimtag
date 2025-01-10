@@ -14,6 +14,7 @@ type Pet struct {
 	Raza              string  `json:"raza"`
 	Sexo              string  `json:"sexo"`
 	Talla             string  `json:"talla"`
+	Pedigree          string  `json:"pedigree"`
 	RasgosEspecificos string  `json:"rasgosespecificos"`
 	FechaNacimiento   string  `json:"fechanacimiento"`
 	Vacunacion        int     `json:"vacunacion"`

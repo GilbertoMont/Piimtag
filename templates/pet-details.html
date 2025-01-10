@@ -21,13 +21,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
-	@media (max-width: 768px) {
-	        .btn {
-		    display: inline-block;
-	            width: 100%; /* Botones ocupan el 100% del ancho en pantallas pequeñas */
-	       	    margin-bottom: 5px;
-		 }
-	    }
+        @media (max-width: 768px) {
+            .btn {
+                display: inline-block;
+                width: 100%;
+                /* Botones ocupan el 100% del ancho en pantallas pequeñas */
+                margin-bottom: 5px;
+            }
+        }
 
         body {
             background-color: #f8f9fc;
@@ -45,8 +46,8 @@
             background-color: #f8f9fc;
             /* Color claro para el fondo */
         }
-	
-	.card-body strong {
+
+        .card-body strong {
             color: salmon;
             /* Cambia este valor al color que prefieras */
         }
@@ -243,19 +244,19 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/home">
+                                <a class="dropdown-item" href="/User-Profile">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#" onclick="logout()">
-				    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-				    Cerrar Sesión
-				</a>
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
 
                             </div>
                         </li>
@@ -299,6 +300,15 @@
                                         <input type="text" class="edit" id="tallaInput" value="{{ .mascota.Talla }}"
                                             style="display:none;">
                                     </div>
+                                    {{ if .mascota.Pedigree }}
+                                    <!-- Solo mostrar si Pedigree tiene valor -->
+                                    <div style="font-size: 1.2rem; margin-bottom: 10px;">
+                                        <strong>Pedigrí:</strong>
+                                        <span class="view value" id="pedigree">{{ .mascota.Pedigree }}</span>
+                                        <input type="text" class="edit" id="pedigreeInput"
+                                            value="{{ .mascota.Pedigree }}" style="display:none;">
+                                    </div>
+                                    {{ end }}
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Fecha de
                                             Nacimiento:</strong>
                                         <span class="view value" id="fechaNacimiento">{{ if
@@ -379,49 +389,49 @@
                                         <div class="carousel-inner" id="carousel-inner-{{ .mascota.UID }}">
                                             <!-- Las imágenes se cargarán aquí -->
                                         </div>
-                                        <a class="carousel-control-prev" href="#carousel-{{ .mascota.UID }}" role="button"
-                                            data-slide="prev">
+                                        <a class="carousel-control-prev" href="#carousel-{{ .mascota.UID }}"
+                                            role="button" data-slide="prev">
                                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                             <span class="sr-only">Previous</span>
                                         </a>
-                                        <a class="carousel-control-next" href="#carousel-{{ .mascota.UID }}" role="button"
-                                            data-slide="next">
+                                        <a class="carousel-control-next" href="#carousel-{{ .mascota.UID }}"
+                                            role="button" data-slide="next">
                                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                             <span class="sr-only">Next</span>
                                         </a>
                                     </div>
                                     <div style="margin-top: 20px; text-align: center;">
-					<strong>Ubicacion de la ultima vez visto</strong>
+                                        <strong>Ubicacion de la ultima vez visto</strong>
                                         {{ if .mascota.UltimaVezVisto }}
-                                            <iframe
-                                                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD1oaNnqs-ao_i2ZBjLMCZoi53C3oJ3_Co&q={{ .mascota.Latitud }},{{ .mascota.Longitud }}"
-                                                width="100%"
-                                                height="300"
-                                                style="border:0;"
-                                                allowfullscreen=""
-                                                loading="lazy">
-                                            </iframe>
+                                        <iframe
+                                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD1oaNnqs-ao_i2ZBjLMCZoi53C3oJ3_Co&q={{ .mascota.Latitud }},{{ .mascota.Longitud }}"
+                                            width="100%" height="300" style="border:0;" allowfullscreen=""
+                                            loading="lazy">
+                                        </iframe>
                                         {{ else }}
-                                            <span style="font-size: 1.2rem; font-weight: bold;">No hay ubicación disponible.</span>
+                                        <span style="font-size: 1.2rem; font-weight: bold;">No hay ubicación
+                                            disponible.</span>
                                         {{ end }}
-                                     </div>
+                                    </div>
                                 </div>
                             </div>
-                          <div class="mt-4" id="Buttons">
-			    <button id="editButton" class="btn btn-warning" onclick="enableEdit()">
-			        <i class="fas fa-edit"></i> Editar Datos
-			    </button>
-			    <button id="petlist" class="btn btn-primary" onclick="window.location.href='/pet-list'">
-			        <i class="fas fa-list"></i> Volver a la Lista de Mascotas
-			    </button>
-			    <button id="petview" class="btn btn-primary" style= "background-color: ffc107; border-color: ffc107;" 
-				onclick="window.location.href='/api/v1/resource?uid={{ .mascota.UID }}'">
-			        <i class="fas fa-eye"></i> Landing Page
-			    </button>
-			    <button id="cancelButton" class="btn btn-danger" style="display: none;" onclick="cancelEdit()">
-			        <i class="fas fa-times"></i> Cancelar
-			    </button>
-			</div>
+                            <div class="mt-4" id="Buttons">
+                                <button id="editButton" class="btn btn-warning" onclick="enableEdit()">
+                                    <i class="fas fa-edit"></i> Editar Datos
+                                </button>
+                                <button id="petlist" class="btn btn-primary" onclick="window.location.href='/pet-list'">
+                                    <i class="fas fa-list"></i> Volver a la Lista de Mascotas
+                                </button>
+                                <button id="petview" class="btn btn-primary"
+                                    style="background-color: ffc107; border-color: ffc107;"
+                                    onclick="window.location.href='/api/v1/resource?uid={{ .mascota.UID }}'">
+                                    <i class="fas fa-eye"></i> Landing Page
+                                </button>
+                                <button id="cancelButton" class="btn btn-danger" style="display: none;"
+                                    onclick="cancelEdit()">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                            </div>
 
 
                         </div>
@@ -450,30 +460,30 @@
 
         <script>
             // Función para habilitar la edición
- 	function enableEdit() {
-	    const views = document.querySelectorAll('.view');
-	    const edits = document.querySelectorAll('.edit');
-	    const button = document.getElementById('editButton');
-	    const petlist = document.getElementById('petlist');
-	    const petview = document.getElementById('petview');
-	    const cancelButton = document.getElementById('cancelButton');
+            function enableEdit() {
+                const views = document.querySelectorAll('.view');
+                const edits = document.querySelectorAll('.edit');
+                const button = document.getElementById('editButton');
+                const petlist = document.getElementById('petlist');
+                const petview = document.getElementById('petview');
+                const cancelButton = document.getElementById('cancelButton');
 
-	    button.innerHTML = '<i class="fas fa-check"></i> Guardar';
-	    button.setAttribute('onclick', 'saveChanges()'); // Cambiar la función del botón
+                button.innerHTML = '<i class="fas fa-check"></i> Guardar';
+                button.setAttribute('onclick', 'saveChanges()'); // Cambiar la función del botón
 
-	    // Ocultar enlaces y mostrar el botón de cancelar
-	    petlist.style.display = 'none';
-	    petview.style.display = 'none';
-	    cancelButton.style.display = 'inline'; // Mostrar botón de cancelar
+                // Ocultar enlaces y mostrar el botón de cancelar
+                petlist.style.display = 'none';
+                petview.style.display = 'none';
+                cancelButton.style.display = 'inline'; // Mostrar botón de cancelar
 
-	    // Alternar entre vista y edición
-	    views.forEach((view, index) => {
-	        view.style.display = 'none'; // Ocultar vista
-	        edits[index].style.display = 'inline'; // Mostrar input
-	    });
-	}
+                // Alternar entre vista y edición
+                views.forEach((view, index) => {
+                    view.style.display = 'none'; // Ocultar vista
+                    edits[index].style.display = 'inline'; // Mostrar input
+                });
+            }
 
-	function cancelEdit() {
+            function cancelEdit() {
                 const views = document.querySelectorAll('.view');
                 const edits = document.querySelectorAll('.edit');
                 const button = document.getElementById('editButton');
@@ -523,11 +533,11 @@
                         return response.json();
                     })
                     .then(data => {
-                        alert(data.message); // Mensaje de éxito
+                        showAlert(data.message, 'success'); // Mensaje de éxito
                         updateView(mascota); // Actualizar vista con nuevos valores
                     })
                     .catch(error => {
-                        alert('Error: ' + error.message);
+                        showAlert('Error: ' + error.message, 'danger');
                     });
             }
 
@@ -599,40 +609,41 @@
             // Llama a la función al cargar el documento
             document.addEventListener("DOMContentLoaded", function () {
                 loadImages(); // Cargar imágenes al iniciar la página
+                cargarFotoPerfil();
             });
-	
-	    // Función para cerrar sesión
-        function logout() {
-            fetch('/logout', {
-                method: 'GET', // Método para cerrar sesión
-            })
-                .then(response => {
-                    if (response.ok) {
-                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
-                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
-                    } else {
-                        // Si hubo un error, mostrar una alerta estilizada
-                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
-                    }
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
                 })
-                .catch(error => {
-                    console.error('Error:', error);
-                    // Si hay un error de red, mostrar una alerta estilizada
-                    showAlert('Error de red. Intenta nuevamente.', 'danger');
-                });
-        }
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
 
-        // Función para mostrar alertas estilizadas con logo y nombre de la app
-        function showAlert(message, type) {
-            const alertContainer = document.getElementById('alertContainer');
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
 
-            // Crear un div de alerta con las clases de Bootstrap
-            const alertDiv = document.createElement('div');
-            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
-            alertDiv.setAttribute('role', 'alert');
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
 
-            // Contenido de la alerta con el logo y el nombre de la app centrados
-            alertDiv.innerHTML = `
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
                 <div class="alert-content">
                     <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
                     <div class="alert-text">
@@ -644,15 +655,40 @@
                 </button>
             `;
 
-            // Agregar la alerta al contenedor
-            alertContainer.appendChild(alertDiv);
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
 
-            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
-            setTimeout(() => {
-                alertDiv.classList.remove('show');
-                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
-            }, 5000);
-        }
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            // --- Cargar imagen del perfil al inicio ---
+            function cargarFotoPerfil() {
+                const email = "{{ .email }}";
+
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            const imageUrl = data.files[0];
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                    });
+            }
         </script>
 </body>
 

@@ -142,8 +142,7 @@
         #previewImagenMascota {
             max-width: 18.75rem;
             /* 300px */
-            max-height: 21.875rem;
-            /* 350px */
+            max-height: 14rem;
             border-radius: 0.3125rem;
             /* 5px */
             display: none;
@@ -164,7 +163,7 @@
         .carousel-item img {
             max-width: 18.75rem;
             /* 300px */
-            max-height: 21.875rem;
+            max-height: 14rem;
             /* 350px */
             width: auto;
             height: auto;
@@ -301,11 +300,11 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/home">
+                                <a class="dropdown-item" href="/User-Profile">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
@@ -436,6 +435,15 @@
                                                         id="CondicionMedica" name="CondicionMedica"
                                                         placeholder="Condición médica" required></textarea>
                                                 </div>
+                                                <div class="form-group">
+                                                    <label for="Pedigree" class="d-flex align-items-center">
+                                                        Pedigrí
+                                                        <input type="checkbox" class="ml-2" id="enablePedigree">
+                                                    </label>
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="Pedigree" name="Pedigree" placeholder="Pedigrí" required
+                                                        disabled>
+                                                </div>
                                                 <div class="form-group" id="imagePreviewContainer">
                                                     <label for="foto">Foto de la mascota</label>
                                                     <input type="file" class="form-control" name="files"
@@ -511,7 +519,48 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
     <script>
+        function cargarFotoPerfil() {
+            const email = "{{ .email }}";
+
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                });
+        }
+
         $(document).ready(function () {
+            cargarFotoPerfil();
+
+            $('#enablePedigree').on('change', function () {
+                const isChecked = $(this).is(':checked');
+                const pedigreeField = $('#Pedigree');
+
+                if (isChecked) {
+                    pedigreeField.prop('disabled', false); // Habilitar el campo Pedigree
+                    pedigreeField.attr('required', true);  // Requerir el campo cuando esté habilitado
+                } else {
+                    pedigreeField.prop('disabled', true); // Deshabilitar el campo Pedigree
+                    pedigreeField.removeAttr('required');  // Eliminar el requisito cuando esté deshabilitado
+                }
+
+                enableSubmitButton(); // Verificar si habilitar el botón de envío
+            });
+
             const uidInput = $('#UID');
 
             // Validate name confirmation
@@ -572,6 +621,8 @@
                 const name = $('#NombreM').val();
                 const confirmName = $('#NombreMConfirm').val();
                 const isUIDAvailable = $('#UID').hasClass('border-green');
+                const isPedigreeEnabled = !$('#Pedigree').prop('disabled'); // Verificar si Pedigree está habilitado
+                const isPedigreeValid = isPedigreeEnabled ? $('#Pedigree').val() !== "" : true; // Verificar si Pedigree tiene valor solo si está habilitado
 
                 // Habilita el botón solo si ambos campos coinciden y el UID está disponible
                 if (name === confirmName && isUIDAvailable) {

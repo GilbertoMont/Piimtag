@@ -173,11 +173,11 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="/home">
+                                <a class="dropdown-item" href="/User-Profile">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Perfil
                                 </a>
@@ -451,8 +451,34 @@
             });
         }
 
+        // --- Cargar imagen del perfil al inicio ---
+        function cargarFotoPerfil() {
+            const email = "{{ .email }}";
+
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
+                });
+        }
+
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
+            cargarFotoPerfil();
             // Realizamos la solicitud AJAX cuando la página se carga
             $.ajax({
                 url: '/citas/clienteObtain',
@@ -463,6 +489,7 @@
                     Limit: 0
                 }),
                 success: function (response) {
+                    console.log('Respondiendo citas:', response);  // Debug: Ver la respuesta del servidor
                     response.forEach(cita => {
                         const citaFecha = new Date(cita.Fecha);
                         const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
@@ -479,95 +506,11 @@
                     });
 
                     citasBkp = [...response];
-                    citas = [...response]
+                    citas = [...response];
 
                     $('#citasTableBody').empty();
 
                     if (citas && citas.length > 0) {
-                        /*citas.forEach(function (cita) {
-                            console.log("Cita:", cita);
-
-                            const citaFecha = new Date(cita.Fecha);
-                            const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
-
-                            const day = String(citaFechaLocal.getDate()).padStart(2, '0');
-                            const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');
-                            const year = citaFechaLocal.getFullYear();
-
-                            const hours = String(citaFechaLocal.getHours()).padStart(2, '0');
-                            const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');
-
-                            let statusBadgeClass = {
-                                background: '',
-                                text: '',
-                                border: '',
-                                statusText: ''
-                            };
-
-                            let isReprogramarDisabled = false;  // Variable para controlar si el botón debe estar deshabilitado
-                            
-                            switch (cita.Status) {
-                                case 'Completada':
-                                    statusBadgeClass = {
-                                        background: 'bg-green-important',
-                                        text: 'text-green-important',
-                                        border: 'border-green-important',
-                                        statusText: 'Completada'
-                                    };
-                                    isReprogramarDisabled = true;  // Deshabilitar el botón de reprogramar si la cita está completada
-                                    break;
-                                case 'Programada':
-                                    statusBadgeClass = {
-                                        background: 'bg-yellow-important',
-                                        text: 'text-yellow-important',
-                                        border: 'border-yellow-important',
-                                        statusText: 'Programada'
-                                    };
-                                    break;
-                                case 'Reprogramada':
-                                    statusBadgeClass = {
-                                        background: 'bg-orange-important',
-                                        text: 'text-orange-important',
-                                        border: 'border-orange-important',
-                                        statusText: 'Reprogramada'
-                                    };
-                                    break;
-                                case 'Cancelada':
-                                    statusBadgeClass = {
-                                        background: 'bg-red-important',
-                                        text: 'text-red-important',
-                                        border: 'border-red-important',
-                                        statusText: 'Cancelada'
-                                    };
-                                    isReprogramarDisabled = true;  // Deshabilitar el botón de reprogramar si la cita está cancelada
-                                    break;
-                                default:
-                                    statusBadgeClass = {
-                                        background: 'bg-gray-important',
-                                        text: 'text-gray-important',
-                                        border: 'border-gray-important',
-                                        statusText: 'Desconocido'
-                                    };
-                            }
-
-                            const citaRow = `
-                                <tr class="border ${statusBadgeClass.background} ${statusBadgeClass.text} ${statusBadgeClass.border}">
-                                    <td class="px-4 py-2">${day}-${month}-${year}</td> 
-                                    <td class="px-4 py-2">${hours}:${minutes}</td>
-                                    <td class="px-4 py-2">${cita.Mascota}</td>
-                                    <td class="px-4 py-2">${cita.Veterinario}</td>
-                                    <td class="px-4 py-2">${cita.Veterinaria}</td>
-                                    <td class="px-4 py-2">${cita.Descripcion}</td>
-                                    <td class="px-4 py-2">${statusBadgeClass.statusText}</td>
-                                    <td class="px-4 py-2">
-                                        <button class="btn btn-primary btn-sm reprogramar-btn" data-cita-id="${cita.ID}" ${isReprogramarDisabled ? 'disabled' : ''}>Reprogramar</button>
-                                    </td>
-                                </tr>
-                            `;
-
-                            $('#citasTableBody').append(citaRow);
-                        }); */
-
                         // Inicializar DataTables
                         citasTable.destroy();
                         citasTable = $('#citasTable').DataTable({
@@ -575,50 +518,43 @@
                             data: citas,
                         });
 
+                        // Asignar evento al botón de reprogramar
+                        $('.reprogramar-btn').click(function () {
+                            const citaId = $(this).data('cita-id');
+                            const cita = citas.find(c => c.ID === citaId); // Encuentra la cita correspondiente
+                            console.log('Cita seleccionada:', cita);  // Debug: Ver la cita seleccionada
+
+                            // Hacer el fetch para enviar la solicitud de reprogramación
+                            fetch('/solicitud-reprogramcion', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify(cita) // Enviar todo el objeto de la cita
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    console.log('Respuesta del servidor:', data);  // Debug: Ver respuesta del servidor
+                                    if (data.message) {
+                                        showAlert('Solicitud de reprogramación enviada exitosamente', 'success');
+                                    } else {
+                                        showAlert('Hubo un error al enviar la solicitud de reprogramación', 'danger');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.log('Error al enviar la solicitud de reprogramación:', error);  // Debug: Error en la solicitud
+                                    showAlert('Hubo un error al enviar la solicitud de reprogramación', 'danger');
+                                });
+                        });
+
                     } else {
                         $('#citasTableBody').append('<tr><td colspan="9">No hay citas registradas.</td></tr>');
                     }
                 },
                 error: function (xhr, status, error) {
-                    console.log('Error al obtener citas:', error);
+                    console.log('Error al obtener citas:', error);  // Debug: Ver error al obtener citas
                     $('#citasTableBody').append('<tr><td colspan="9">Hubo un error al obtener las citas.</td></tr>');
                 }
-            });
-
-            // Mostrar el modal de reprogramación
-            $(document).on('click', '.reprogramar-btn', function () {
-                const citaId = $(this).data('cita-id');
-                // Mostrar modal o formulario para reprogramar la cita
-                $('#reprogramarModal').modal('show');
-                $('#reprogramarCitaId').val(citaId);
-            });
-
-            // Guardar la nueva fecha y hora de la cita
-            $('#reprogramarCitaForm').on('submit', function (e) {
-                e.preventDefault();
-
-                const nuevaFecha = $('#nuevaFecha').val();
-                const nuevaHora = $('#nuevaHora').val();
-                const citaId = $('#reprogramarCitaId').val();
-
-                $.ajax({
-                    url: '/citas/reprogramar',
-                    method: 'POST',
-                    contentType: 'application/json',
-                    data: JSON.stringify({
-                        citaId: citaId,
-                        nuevaFecha: nuevaFecha,
-                        nuevaHora: nuevaHora
-                    }),
-                    success: function (response) {
-                        alert('Cita reprogramada con éxito');
-                        $('#reprogramarModal').modal('hide');
-                        location.reload();  // Recargar la página para mostrar la cita actualizada
-                    },
-                    error: function (xhr, status, error) {
-                        alert('Error al reprogramar la cita');
-                    }
-                });
             });
         });
     </script>

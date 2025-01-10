@@ -15,6 +15,7 @@ func HandlePetDetails(c *gin.Context) {
 
 	session := sessions.Default(c)
 	name := session.Get("nombre")
+	email := session.Get("email")
 
 	// Validar el token
 	if token == "" {
@@ -39,6 +40,7 @@ func HandlePetDetails(c *gin.Context) {
 	c.HTML(http.StatusOK, "pet-details.html", gin.H{
 		"nombre_usuario": name,
 		"mascota":        pet,
+		"email":          email,
 	})
 }
 

@@ -15,6 +15,8 @@ func HandleRegister(c *gin.Context) {
 	fmt.Println("handleRegister called")
 	nombre := c.PostForm("nombre")
 	direccion := c.PostForm("direccion")
+	municipio := c.PostForm("municipio")
+	estado := c.PostForm("estado")
 	telefono := c.PostForm("telefono")
 	email := c.PostForm("email")
 	password := c.PostForm("password")
@@ -31,6 +33,8 @@ func HandleRegister(c *gin.Context) {
 	fmt.Println("Datos a enviar:")
 	fmt.Printf("Nombre: %s\n", nombre)
 	fmt.Printf("Dirección: %s\n", direccion)
+	fmt.Printf("Municipio: %s\n", municipio)
+	fmt.Printf("Estado: %s\n", estado)
 	fmt.Printf("Teléfono: %s\n", telefono)
 	fmt.Printf("Email: %s\n", email)
 	fmt.Printf("Password: %s\n", password)
@@ -39,6 +43,8 @@ func HandleRegister(c *gin.Context) {
 	userData := map[string]string{
 		"Nombre":    nombre,
 		"Direccion": direccion,
+		"Municipio": municipio,
+		"Estado":    estado,
 		"Telefono":  telefono,
 		"Email":     email,
 		"Password":  password,
@@ -53,7 +59,7 @@ func HandleRegister(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("https://piimtag.com/usuarios", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("http://127.0.0.1:8080/usuarios", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
 			"error": "Error al registrar el usuario",
@@ -90,30 +96,19 @@ func HandleRegister(c *gin.Context) {
 // Registro de superusuario
 func HandleSuperUserRegister(c *gin.Context) {
 	log.Println("handleSuperUserRegister called")
-	nombre := c.PostForm("nombre")
-	direccion := c.PostForm("direccion")
-	telefono := c.PostForm("telefono")
-	email := c.PostForm("email")
-	password := c.PostForm("password")
 
-	// Validación simple
-	if nombre == "" || direccion == "" || telefono == "" || email == "" || password == "" {
-		log.Println("Error: Todos los campos son requeridos")
-		c.HTML(http.StatusBadRequest, "register-superU.html", gin.H{
-			"error": "Todos los campos son requeridos",
-		})
+	var userData map[string]string
+
+	// Usamos BindJSON para recibir los datos del formulario como JSON
+	if err := c.BindJSON(&userData); err != nil {
+		log.Println("Error al procesar los datos:", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
 		return
 	}
 
-	log.Printf("Datos a enviar: Nombre: %s, Dirección: %s, Teléfono: %s, Email: %s", nombre, direccion, telefono, email)
-
-	userData := map[string]string{
-		"Nombre":    nombre,
-		"Direccion": direccion,
-		"Telefono":  telefono,
-		"Email":     email,
-		"Password":  password,
-	}
+	// Debugging: Verificamos los datos recibidos
+	log.Printf("Datos a enviar: Nombre: %s, Dirección: %s, Municipio: %s, Estado: %s, Teléfono: %s, Email: %s",
+		userData["Nombre"], userData["Direccion"], userData["Municipio"], userData["Estado"], userData["Telefono"], userData["Email"])
 
 	jsonData, err := json.Marshal(userData)
 	if err != nil {
@@ -124,7 +119,7 @@ func HandleSuperUserRegister(c *gin.Context) {
 		return
 	}
 
-	resp, err := http.Post("https://piimtag.com/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("http://127.0.0.1:8080/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		log.Println("Error al registrar el superusuario:", err)
 		c.HTML(http.StatusInternalServerError, "register-superU.html", gin.H{

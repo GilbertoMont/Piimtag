@@ -34,6 +34,55 @@
             object-fit: cover;
             border-radius: 5px;
         }
+
+        /* Estilos para el popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-image {
+            max-width: 100%;
+            max-height: 80vh;
+            /* Limitar la altura máxima para que no se desborde */
+            object-fit: contain;
+            /* Asegura que la imagen se ajuste sin distorsionarse */
+            margin-bottom: 20px;
+            /* Separar la imagen del botón */
+        }
+
+        .popup-delete-button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .popup-delete-button:hover {
+            background-color: darkred;
+        }
     </style>
 </head>
 
@@ -321,15 +370,17 @@
 
                             // Crear un elemento para mostrar el nombre de la imagen sin la extensión
                             const nameElement = document.createElement('p');
-                            // Extraemos el nombre del archivo desde la URL y eliminamos la extensión
                             const fileNameWithExt = file.split('/').pop();  // Obtener el nombre del archivo con extensión
                             const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, "");  // Eliminar la extensión del archivo
                             nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
                             nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
 
+                            // El promoID es el nombre del archivo sin la extensión
+                            const promoID = fileNameWithExt;
+
                             // Añadir el evento click para abrir el popup con la imagen en grande
                             imgElement.addEventListener('click', function () {
-                                openPopup(file);  // Llamamos a la función que abre el popup con la imagen
+                                openPopup(file, promoItem, promoID, UIDVets);  // Llamamos a la función que abre el popup con la imagen y el promoID
                             });
 
                             // Añadir la imagen y el nombre al contenedor del item
@@ -346,34 +397,77 @@
                 .catch(error => console.error('Error fetching promociones:', error));
         }
 
-        function openPopup(imageUrl) {
-            const popupContainer = document.querySelector('#popup-container');
-            const popupImage = document.querySelector('#popup-image');  // Asegúrate de tener esta imagen en tu HTML
+        function openPopup(imageUrl, promoItem, promoID, UIDVets) {
+            // Crear el popup
+            const popup = document.createElement('div');
+            popup.classList.add('popup-overlay');
 
-            // Verificar si los elementos existen
-            if (!popupContainer || !popupImage) {
-                console.error('Elementos para el popup no encontrados.');
-                return;
-            }
+            // Crear el contenido del popup (imagen en grande)
+            const popupContent = document.createElement('div');
+            popupContent.classList.add('popup-content');
 
-            // Establecer la URL de la imagen
-            popupImage.src = imageUrl;
+            const largeImage = document.createElement('img');
+            largeImage.src = imageUrl;
+            largeImage.alt = 'Promoción en grande';
+            largeImage.classList.add('popup-image');
 
-            // Mostrar el modal con animación
-            popupContainer.classList.add('show');
+            // Botón de eliminar
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Eliminar';
+            deleteButton.classList.add('popup-delete-button');
 
-            // Cerrar el modal si se hace clic en el botón de cerrar
-            const closeButton = document.querySelector('#popup-close');
-            closeButton.addEventListener('click', function () {
-                popupContainer.classList.remove('show');
+            deleteButton.addEventListener('click', function () {
+                fetch('/vet/promotions/delete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        UIDVets: UIDVets,   // El UID de la veterinaria
+                        PromoID: promoID    // El ID de la promoción (el nombre del archivo sin extensión)
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message === "Promoción eliminada con éxito") {
+                            // Si la eliminación fue exitosa, eliminar la imagen del contenedor
+                            promoItem.remove();
+                            // Mostrar un mensaje de éxito al usuario
+                            showAlert(data.message, 'success');  // O puedes mostrarlo de otra forma más amigable en la UI
+                            // Cerrar el popup
+                            closePopup(popup);
+                        } else {
+                            // Si algo falla, mostrar el mensaje de error
+                            showAlert('Error al eliminar la promoción: ' + data.message, 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al hacer la solicitud de eliminación:', error);
+                        showAlert('Hubo un error al eliminar la promoción.', 'danger');
+                    });
             });
 
-            // Cerrar el modal si se hace clic fuera de la imagen
-            popupContainer.addEventListener('click', function (event) {
-                if (event.target === popupContainer) {
-                    popupContainer.classList.remove('show');
+            // Añadir la imagen y el botón de eliminar al contenido del popup
+            popupContent.appendChild(largeImage);
+            popupContent.appendChild(deleteButton);
+
+            // Añadir el contenido del popup al overlay
+            popup.appendChild(popupContent);
+
+            // Añadir el popup al body
+            document.body.appendChild(popup);
+
+            // Evento para cerrar el popup cuando se haga clic fuera del contenido
+            popup.addEventListener('click', function (event) {
+                if (event.target === popup) {
+                    closePopup(popup);
                 }
             });
+        }
+
+        // Función para cerrar el popup
+        function closePopup(popup) {
+            document.body.removeChild(popup);
         }
 
         function cargarFotoPerfil() {
@@ -664,7 +758,7 @@
 
             // Función que se llama cuando un acceso no está autorizado
             function alertUnauthorized() {
-                alert("Este acceso no está autorizado. Contacte al administrador.");
+                showAlert("Este acceso no está autorizado. Contacte al administrador.", 'danger');
             }
 
             const UIDVets = "{{ .UIDVets }}";  // Este valor debe ser un string
@@ -682,7 +776,7 @@
                 // Asegúrate de que el UIDVets es un string
                 if (!UIDVets || UIDVets.trim() === "") {
                     console.log("UID de veterinaria no disponible o vacío");
-                    alert("El UID de la veterinaria no está disponible.");
+                    showAlert("El UID de la veterinaria no está disponible.", 'danger');
                     submitButton.disabled = false;
                     return;
                 }
@@ -706,16 +800,16 @@
                     success: function (data) {
                         console.log("Respuesta recibida:", data);
                         if (data.message) {
-                            alert(data.message);  // Subida exitosa
+                            showAlert(data.message, 'success');  // Subida exitosa
                             // Puedes llamar a otra función aquí para actualizar la vista si es necesario
                             cargarPromociones();  // Actualiza las promociones (esto es solo un ejemplo)
                         } else {
-                            alert(data.error || 'Error al subir las promociones');
+                            showAlert(data.error || 'Error al subir las promociones', 'danger');
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
-                        alert('Hubo un problema con la subida de las promociones');
+                        showAlert('Hubo un problema con la subida de las promociones', 'danger');
                     },
                     complete: function () {
                         console.log("Petición AJAX completada");

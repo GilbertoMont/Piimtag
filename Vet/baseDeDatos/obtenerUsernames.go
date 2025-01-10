@@ -4,6 +4,7 @@ import (
 	models "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
 	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -50,7 +51,7 @@ func GetUsersVet(c *gin.Context) {
 	// Realizar la consulta en la base de datos con UIDVets
 	fmt.Println("Consultando usuarios de tipo 'Veterinario' con UIDVets:", UIDVets)
 
-	if err := setup.DB.Where("UIDVets = ?", UIDVets).Find(&usuarios).Error; err != nil {
+	if err := setup.DB.Where("UIDVets = ? AND Status != ?", UIDVets, 2).Find(&usuarios).Error; err != nil {
 		// Si ocurre un error en la consulta a la base de datos, devolverlo
 		fmt.Println("Error al realizar la consulta:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
@@ -143,4 +144,19 @@ func BuscarEmailMascota(uid string) (string, error) {
 
 	// Retorna el email de la mascota encontrado
 	return mascota.Email, nil
+}
+
+func BuscarVetsHandler(c *gin.Context) {
+	// Obtener todas las veterinarias cuyo Status sea 1
+	var veterinarias []models.Veterinarias
+
+	// Filtrar por Status = 1
+	if err := setup.DB.Where("status = ?", 1).Find(&veterinarias).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener veterinarias"})
+		return
+	}
+
+	// Responder con el listado de veterinarias filtradas
+	log.Printf("Veterinarias obtenidas: %v", veterinarias)
+	c.JSON(http.StatusOK, veterinarias)
 }

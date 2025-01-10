@@ -133,6 +133,56 @@ func EnviarCorreoActivacion(to, nombre, token string) error {
 	return nil
 }
 
+func EnviarCorreoReactivacion(to, nombre, token string) error {
+	// Cargar la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/reactivate-Account.html") // Ajusta el nombre de la plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Nombre string
+		Link   string
+	}{
+		Nombre: nombre,
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear un nuevo mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")       // Dirección del remitente
+	m.SetHeader("To", to)                            // Dirección del destinatario
+	m.SetHeader("Subject", "Reactivación de cuenta") // Asunto del correo
+	m.SetBody("text/html", body.String())            // Usamos el contenido HTML generado por la plantilla
+
+	// Configuración del servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
+	)
+
+	// Intentar enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Println("Correo de activación enviado exitosamente.")
+	return nil
+}
+
 func EnviarAccesoPeticion(to, nombre, token, UIDVets, VetName string) error {
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/access-Petition.html") // Ajusta el nombre de la plantilla
@@ -595,11 +645,34 @@ func EnviarCodigoReset(to string) error {
 
 func EnviarCorreoConfirmacionPassword(to string) error {
 	var usuario models.Usuario
-	// Buscar la mascota por UID
-	if err := setup.DB.Where("Email = ?", to).First(&usuario).Error; err != nil {
-		log.Println("Error al buscar el email del dueño:", err)
+	var veterinario models.Veterinarios
+	var veterinaria models.Veterinarias
+
+	// Buscar en la tabla mo.Usuario
+	if err := setup.DB.Where("Email = ?", to).First(&usuario).Error; err == nil {
+		// Si se encuentra el usuario en mo.Usuario
+		return enviarCorreo(usuario.Nombre, to)
 	}
 
+	// Si no se encuentra en mo.Usuario, buscar en mo.Veterinarios
+	if err := setup.DB.Where("Email = ?", to).First(&veterinario).Error; err == nil {
+		// Si se encuentra el veterinario en mo.Veterinarios
+		return enviarCorreo(veterinario.Nombre, to)
+	}
+
+	// Si no se encuentra en mo.Veterinarios, buscar en mo.Veterinarias
+	if err := setup.DB.Where("Email = ?", to).First(&veterinaria).Error; err == nil {
+		// Si se encuentra en mo.Veterinarias
+		return enviarCorreo(veterinaria.Nombre, to)
+	}
+
+	// Si no se encuentra en ninguna tabla
+	log.Println("Usuario no encontrado en ninguna de las tablas")
+	return fmt.Errorf("usuario no encontrado en ninguna de las tablas")
+}
+
+// Función auxiliar para enviar el correo
+func enviarCorreo(nombre, to string) error {
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/confirmacion-password.html") // Ajusta el nombre de la plantilla
 	if err != nil {
@@ -611,7 +684,7 @@ func EnviarCorreoConfirmacionPassword(to string) error {
 	data := struct {
 		Nombre string
 	}{
-		Nombre: usuario.Nombre,
+		Nombre: nombre,
 	}
 
 	// Renderizar la plantilla con los datos proporcionados
@@ -641,4 +714,302 @@ func EnviarCorreoConfirmacionPassword(to string) error {
 	}
 
 	return nil
+}
+
+func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre, to string, imageUrls []string) error {
+	log.Printf("Iniciando el envío de correo a: %s", to)
+
+	// Cargar la plantilla HTML para el correo
+	tmpl, err := template.ParseFiles("templates/promotion-message.html") // Ajusta la ruta del archivo de plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla HTML: %v", err)
+		return err
+	}
+	log.Printf("Plantilla HTML cargada exitosamente")
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Nombre      string
+		Veterinaria models.Veterinarias
+		ImageUrls   []string
+	}{
+		Nombre:      nombre,
+		Veterinaria: veterinaria,
+		ImageUrls:   imageUrls, // Pasa las URLs de las imágenes
+	}
+	log.Printf("Datos de la plantilla preparados: Nombre=%s, Veterinaria=%s", nombre, veterinaria.Nombre)
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+	log.Printf("Plantilla renderizada correctamente")
+
+	// Crear el mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")
+	m.SetHeader("To", to)
+	m.SetHeader("Subject", "Promoción Nueva") // Cambia el asunto según sea necesario
+	m.SetBody("text/html", body.String())
+
+	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", to, "Confirmación de cambio de contraseña")
+
+	// Configurar el servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",    // Dirección SMTP
+		587,                   // Puerto SMTP
+		"noreply@piimtag.com", // Correo de remitente
+		"P1mtag2025",          // Contraseña del correo
+	)
+
+	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
+
+	// Enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", to, err)
+		return err
+	}
+
+	log.Printf("Correo enviado exitosamente a: %s", to)
+	return nil
+}
+
+func EnviarCorreoReprogramacion(c *gin.Context) {
+	var Cita models.Citas
+	// Vincula los datos del JSON en la solicitud
+	if err := c.ShouldBindJSON(&Cita); err != nil {
+		log.Printf("Error al vincular los datos del JSON: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos", "details": err.Error()})
+		return
+	}
+
+	// Buscar la veterinaria por email del cliente
+	var veterinaria models.Veterinarias
+	if err := setup.DB.Where("UIDVets = ?", Cita.UIDVets).First(&veterinaria).Error; err != nil {
+		log.Println("Veterinaria no encontrada:", err)
+		c.JSON(http.StatusNotFound, gin.H{"error": "Veterinaria no encontrada"})
+		return
+	}
+
+	log.Printf("Iniciando el envío de correo a: %s", veterinaria.Email)
+
+	// Procesar la fecha y hora para el correo
+	// Convertir la fecha y hora a formato "dd/mm/yyyy" y "hh:mm"
+	// Supongo que `Cita.Fecha` es de tipo time.Time
+	fechaFormateada := Cita.Fecha.Format("02/01/2006") // dd/mm/yyyy
+	horaFormateada := Cita.Fecha.Format("15:04")       // hh:mm
+
+	log.Printf("Fecha procesada: %s, Hora procesada: %s", fechaFormateada, horaFormateada)
+
+	// Cargar la plantilla HTML para el correo
+	tmpl, err := template.ParseFiles("templates/Rescheduling-request.html") // Ajusta la ruta del archivo de plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla HTML: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al cargar la plantilla HTML"})
+		return
+	}
+	log.Printf("Plantilla HTML cargada exitosamente")
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Cita            models.Citas
+		FechaFormateada string
+		HoraFormateada  string
+	}{
+		Cita:            Cita,
+		FechaFormateada: fechaFormateada,
+		HoraFormateada:  horaFormateada,
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al procesar la plantilla"})
+		return
+	}
+	log.Printf("Plantilla renderizada correctamente")
+
+	// Crear el mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")
+	m.SetHeader("To", veterinaria.Email)
+	m.SetHeader("Subject", "Solicitud de Reprogramación de Cita") // Cambia el asunto según sea necesario
+	m.SetBody("text/html", body.String())
+
+	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", veterinaria.Email, "Solicitud de Reprogramación de Cita")
+
+	// Configurar el servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",    // Dirección SMTP
+		587,                   // Puerto SMTP
+		"noreply@piimtag.com", // Correo de remitente
+		"P1mtag2025",          // Contraseña del correo
+	)
+
+	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
+
+	// Enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", veterinaria.Email, err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo"})
+		return
+	}
+
+	log.Printf("Correo enviado exitosamente a: %s", veterinaria.Email)
+	c.JSON(http.StatusOK, gin.H{"message": "Correo enviado exitosamente a la veterinaria"})
+}
+
+func EnviarCorreoRecordatorio(Cita models.Citas) {
+	// Buscar la veterinaria por UIDVets de la cita
+	var veterinaria models.Veterinarias
+	if err := setup.DB.Where("UIDVets = ?", Cita.UIDVets).First(&veterinaria).Error; err != nil {
+		log.Println("Veterinaria no encontrada:", err)
+		return
+	}
+
+	log.Printf("Iniciando el envío de correo a: %s", Cita.EmailCliente)
+
+	// Procesar la fecha y hora para el correo
+	// Convertir la fecha y hora a formato "dd/mm/yyyy" y "hh:mm"
+	fechaFormateada := Cita.Fecha.Format("02/01/2006") // dd/mm/yyyy
+	horaFormateada := Cita.Fecha.Format("15:04")       // hh:mm
+
+	log.Printf("Fecha procesada: %s, Hora procesada: %s", fechaFormateada, horaFormateada)
+
+	// Cargar la plantilla HTML para el correo
+	tmpl, err := template.ParseFiles("templates/appointment-reminder.html") // Ajusta la ruta del archivo de plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla HTML: %v", err)
+		return
+	}
+	log.Printf("Plantilla HTML cargada exitosamente")
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Veterinaria     models.Veterinarias
+		Cita            models.Citas
+		FechaFormateada string
+		HoraFormateada  string
+	}{
+		Veterinaria:     veterinaria,
+		Cita:            Cita,
+		FechaFormateada: fechaFormateada,
+		HoraFormateada:  horaFormateada,
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return
+	}
+	log.Printf("Plantilla renderizada correctamente")
+
+	// Crear el mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")
+	m.SetHeader("To", Cita.EmailCliente)
+	m.SetHeader("Subject", "Recordatorio de Cita") // Cambia el asunto según sea necesario
+	m.SetBody("text/html", body.String())
+
+	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", Cita.EmailCliente, "Solicitud de Reprogramación de Cita")
+
+	// Configurar el servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",    // Dirección SMTP
+		587,                   // Puerto SMTP
+		"noreply@piimtag.com", // Correo de remitente
+		"P1mtag2025",          // Contraseña del correo
+	)
+
+	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
+
+	// Enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", Cita.EmailCliente, err)
+		return
+	}
+
+	log.Printf("Correo enviado exitosamente a: %s", Cita.EmailCliente)
+}
+
+func EnviarCorreoProgramacion(Cita models.Citas) {
+	// Buscar la veterinaria por UIDVets de la cita
+	var veterinaria models.Veterinarias
+	if err := setup.DB.Where("UIDVets = ?", Cita.UIDVets).First(&veterinaria).Error; err != nil {
+		log.Println("Veterinaria no encontrada:", err)
+		return
+	}
+
+	log.Printf("Iniciando el envío de correo a: %s", Cita.EmailCliente)
+
+	// Procesar la fecha y hora para el correo
+	// Convertir la fecha y hora a formato "dd/mm/yyyy" y "hh:mm"
+	fechaFormateada := Cita.Fecha.Format("02/01/2006") // dd/mm/yyyy
+	horaFormateada := Cita.Fecha.Format("15:04")       // hh:mm
+
+	log.Printf("Fecha procesada: %s, Hora procesada: %s", fechaFormateada, horaFormateada)
+
+	// Cargar la plantilla HTML para el correo
+	tmpl, err := template.ParseFiles("templates/appointment-scheduled.html") // Ajusta la ruta del archivo de plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla HTML: %v", err)
+		return
+	}
+	log.Printf("Plantilla HTML cargada exitosamente")
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Veterinaria     models.Veterinarias
+		Cita            models.Citas
+		FechaFormateada string
+		HoraFormateada  string
+	}{
+		Veterinaria:     veterinaria,
+		Cita:            Cita,
+		FechaFormateada: fechaFormateada,
+		HoraFormateada:  horaFormateada,
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return
+	}
+	log.Printf("Plantilla renderizada correctamente")
+
+	// Crear el mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")
+	m.SetHeader("To", Cita.EmailCliente)
+	m.SetHeader("Subject", "Cita Programada") // Cambia el asunto según sea necesario
+	m.SetBody("text/html", body.String())
+
+	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", Cita.EmailCliente, "Solicitud de Reprogramación de Cita")
+
+	// Configurar el servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",    // Dirección SMTP
+		587,                   // Puerto SMTP
+		"noreply@piimtag.com", // Correo de remitente
+		"P1mtag2025",          // Contraseña del correo
+	)
+
+	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
+
+	// Enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", Cita.EmailCliente, err)
+		return
+	}
+
+	log.Printf("Correo enviado exitosamente a: %s", Cita.EmailCliente)
 }
