@@ -1113,9 +1113,20 @@
               previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
               previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
               previewButton.style.alignItems = 'center';  // Centrar verticalmente
-              previewButton.onclick = function () {
-                previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
-              };
+
+              // Verificar si el usuario está en un dispositivo móvil
+              var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+              // Si estamos en un dispositivo móvil, abrir el archivo directamente en una nueva ventana
+              if (isMobile) {
+                previewButton.onclick = function () {
+                  window.open(fileUrl, '_blank');  // Abrir el archivo en una nueva pestaña
+                };
+              } else {
+                previewButton.onclick = function () {
+                  previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
+                };
+              }
 
               // Añadir los elementos a la lista
               listItem.appendChild(fileNameElement);
