@@ -22,6 +22,10 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
+        .dropdown-menu {
+            z-index: 1050 !important;
+        }
+
         .icono-grande {
             font-size: 50px;
         }
@@ -175,6 +179,7 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <ul class="navbar-nav ml-auto">
+                        <!-- Dropdown de usuario -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -594,6 +599,17 @@
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
             cargarFotoPerfil();
+            $(document).on('click', function (e) {
+                // Si el clic es fuera del dropdown, cerramos el menú
+                if (!$(e.target).closest('.dropdown-menu').length && !$(e.target).closest('.dropdown-toggle').length) {
+                    $('.dropdown-menu').removeClass('show');
+                }
+            });
+
+            // También puedes forzar el comportamiento del dropdown
+            $('#userDropdown').on('click', function (e) {
+                $(this).next('.dropdown-menu').toggleClass('show');
+            });
             // Definir el campo de email y el botón de submit
             const emailInput = $('#clientEmail');
             const submitButton = $('#submitButton');
