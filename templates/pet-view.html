@@ -1114,15 +1114,19 @@
               previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
               previewButton.style.alignItems = 'center';  // Centrar verticalmente
 
+              // Verificar si el archivo es PDF
+              var isPdf = fileUrl.toLowerCase().endsWith('.pdf');
+
               // Verificar si el usuario está en un dispositivo móvil
               var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-              // Si estamos en un dispositivo móvil, abrir el archivo directamente en una nueva ventana
-              if (isMobile) {
+              // Si el archivo es PDF y estamos en un dispositivo móvil, abrir directamente el PDF
+              if (isPdf && isMobile) {
                 previewButton.onclick = function () {
-                  window.open(fileUrl, '_blank');  // Abrir el archivo en una nueva pestaña
+                  window.open(fileUrl, '_blank');  // Abrir el archivo PDF en una nueva pestaña
                 };
               } else {
+                // Si el archivo no es PDF, o no estamos en un dispositivo móvil, usar la vista previa
                 previewButton.onclick = function () {
                   previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
                 };
