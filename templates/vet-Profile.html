@@ -9,7 +9,6 @@
     <meta name="author" content="">
     <title>Detalles de Mascota</title>
 
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -27,6 +26,18 @@
                 width: 100%;
                 /* Botones ocupan el 100% del ancho en pantallas pequeñas */
                 margin-bottom: 5px;
+            }
+
+            .modal-dialog.custom-width {
+                width: 90% !important;
+                /* El modal ocupará el 90% del ancho de la pantalla */
+                max-width: 400px !important;
+                /* Añadimos un límite máximo de 400px */
+            }
+
+            .modal-dialog {
+                margin: 0 auto !important;
+                /* Aplica el margen automático para centrar */
             }
         }
 

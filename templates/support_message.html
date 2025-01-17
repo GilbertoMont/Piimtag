@@ -1179,10 +1179,10 @@
                               <strong>Ubicación del Escaneo:</strong> <br>
                               {{ if .Latitud }}
                               <!-- Generamos la URL del mapa de Google con las coordenadas -->
-                              <img
-                                src="https://maps.googleapis.com/maps/api/staticmap?center={{.Latitud}},{{.Longitud}}&zoom=15&size=600x300&markers=color:red%7Clabel:U%7C{{.Latitud}},{{.Longitud}}&key=AIzaSyD1oaNnqs-ao_i2ZBjLMCZoi53C3oJ3_Co"
+                              <img style="width:100%; height:auto; border-radius:8px; margin-top:16px"
                                 alt="Ubicación de la Mascota"
-                                style="width: 100%; height: auto; border-radius: 8px; margin-top: 16px;">
+                                src="https://maps.googleapis.com/maps/api/staticmap?center=22.5701387,-102.2580641&zoom=15&size=600x300&markers=color:red%7Clabel:U%7C22.5701387,-102.2580641&key=AIzaSyC-vvstGxG784CskR8XPprRKxGddq-hEbc"
+                                data-imagetype="External">
                               <br>
                               <!-- Enlace que luce como un botón -->
                               <a href="https://www.google.com/maps?q={{.Latitud}},{{.Longitud}}" target="_blank"

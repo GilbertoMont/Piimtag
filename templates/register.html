@@ -11,7 +11,7 @@
     <title>Registro de Cuenta</title>
 
     <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -59,15 +59,6 @@
             width: 100%;
             /* Asegúrate de que los inputs ocupen el 100% de su columna */
         }
-
-
-        .input-centrado {
-            text-align: center;
-            /* Centra el texto dentro de los inputs */
-            width: 100%;
-            /* Asegúrate de que ocupe todo el ancho */
-        }
-
 
         .form-control:focus {
             border-color: #1cc88a;
@@ -128,6 +119,16 @@
         .border-green {
             border-color: green !important;
         }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            /* Alinea el checkbox con el texto */
+            gap: 8px;
+            /* Espacio entre el checkbox y el texto */
+            flex-wrap: wrap;
+            /* Permite que los elementos se ajusten si hay espacio limitado */
+        }
     </style>
 </head>
 
@@ -181,13 +182,13 @@
                                 </div>
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
-                                        <input type="text" class="form-control form-control-user input-centrado"
-                                            id="estado" name="estado" placeholder="Estado" required
+                                        <input type="text" class="form-control form-control-user" id="estado"
+                                            name="estado" placeholder="Estado" required
                                             style="font-size: 1.1rem; padding: 0.75rem;">
                                     </div>
                                     <div class="col-sm-6">
-                                        <input type="text" class="form-control form-control-user input-centrado"
-                                            id="municipio" name="municipio" placeholder="Municipio" required
+                                        <input type="text" class="form-control form-control-user" id="municipio"
+                                            name="municipio" placeholder="Municipio" required
                                             style="font-size: 1.1rem; padding: 0.75rem;">
                                     </div>
                                 </div>
@@ -198,34 +199,31 @@
                                 </div>
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
-                                        <input type="password" class="form-control form-control-user input-centrado"
-                                            id="password" name="password" placeholder="Contraseña" required
+                                        <input type="password" class="form-control form-control-user" id="password"
+                                            name="password" placeholder="Contraseña" required
                                             style="font-size: 1.1rem; padding: 0.75rem;">
                                     </div>
                                     <div class="col-sm-6">
-                                        <input type="password" class="form-control form-control-user input-centrado"
+                                        <input type="password" class="form-control form-control-user"
                                             id="repeatPassword" placeholder="Repetir contraseña" required
                                             style="font-size: 1.1rem; padding: 0.75rem;">
                                         <span id="password-error" class="error">Las contraseñas no coinciden.</span>
                                     </div>
                                 </div>
                                 <div class="form-group text-center" style="margin-bottom: 5px;">
-                                    <div class="custom-control custom-checkbox d-inline-block">
+                                    <div class="custom-control custom-checkbox d-flex align-items-center justify-content-center">
                                         <input type="checkbox" class="custom-control-input" id="termsCheckbox" required>
                                         <label class="custom-control-label" for="termsCheckbox">
-                                            Acepto los <a href="#" onclick="showTermsModal()">términos y
-                                                condiciones</a>.
+                                            Acepto los <a href="#" onclick="handleTermsClick()">términos y condiciones</a>.
                                         </label>
                                     </div>
                                 </div>
-
+                                
                                 <div class="form-group text-center">
-                                    <div class="custom-control custom-checkbox d-inline-block">
-                                        <input type="checkbox" class="custom-control-input" id="privacyCheckbox"
-                                            required>
+                                    <div class="custom-control custom-checkbox d-flex align-items-center justify-content-center">
+                                        <input type="checkbox" class="custom-control-input" id="privacyCheckbox" required>
                                         <label class="custom-control-label" for="privacyCheckbox">
-                                            He leído el <a href="#" onclick="showPrivacyModal()">aviso de
-                                                privacidad</a>.
+                                            He leído el <a href="#" onclick="handlePrivacyClick()">aviso de privacidad</a>.
                                         </label>
                                     </div>
                                 </div>
@@ -487,6 +485,31 @@
                     showAlert(errorMessage, 'danger'); // Mensaje de error
                 });
         });
+
+        function isMobile() {
+            // Verifica si el dispositivo es móvil
+            return /Mobi|Android/i.test(navigator.userAgent);
+        }
+
+        function handleTermsClick() {
+            if (isMobile()) {
+                // Redirigir a la URL del PDF de los términos en dispositivos móviles
+                window.location.href = '/pdfs/Terminosycondiciones.pdf';
+            } else {
+                // Mostrar el modal de términos en dispositivos de escritorio
+                showTermsModal();
+            }
+        }
+
+        function handlePrivacyClick() {
+            if (isMobile()) {
+                // Redirigir a la URL del PDF del aviso de privacidad en dispositivos móviles
+                window.location.href = '/pdfs/AvisodePrivacidad.pdf';
+            } else {
+                // Mostrar el modal del aviso de privacidad en dispositivos de escritorio
+                showPrivacyModal();
+            }
+        }
 
         function showTermsModal() {
             // Cargar el archivo PDF de Términos y Condiciones en el iframe

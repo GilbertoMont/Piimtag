@@ -12,7 +12,6 @@
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <!-- Bootstrap JS -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -82,6 +81,24 @@
 
         .popup-delete-button:hover {
             background-color: darkred;
+        }
+
+        @media (max-width: 768px) {
+
+            /* Estilos para pantallas pequeñas */
+            .flex {
+                flex-direction: column;
+                /* Cambia la dirección a columna */
+                align-items: stretch;
+            }
+
+            .flex>span {
+                margin-top: 10px;
+                /* Añadimos un margen para separar el badge del contenido */
+                margin-left: auto !important;
+                margin-right: auto !important;
+                display: block;
+            }
         }
     </style>
 </head>
@@ -213,7 +230,7 @@
 
                     <!-- Card para mostrar citas -->
                     <div class="row">
-                        <div class="col-xl-6 col-lg-6">
+                        <div class="col-xl-4 col-lg-4">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                                     <h6 class="m-0 font-weight-bold text-primary mb-0">Próximas Citas</h6>
@@ -227,7 +244,7 @@
                             </div>
                         </div>
                         <!-- Card para mostrar accesos -->
-                        <div class="col-xl-6 col-lg-6">
+                        <div class="col-xl-4 col-lg-4">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                                     <h6 class="m-0 font-weight-bold text-primary mb-0">Clientes Recientes</h6>
@@ -240,30 +257,46 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Promociones</h6>
-                        </div>
-                        <div class="card-body">
-                            <form id="promotionsForm" enctype="multipart/form-data" method="POST"
-                                action="/promotions/upload">
-                                <div class="form-group d-flex">
-                                    <!-- El input y el botón estarán pegados -->
-                                    <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
-                                    <input type="file" class="form-control mr-0" id="promotionsInput" name="promotions"
-                                        accept="image/*" multiple
-                                        style="border-right: 0; height: auto; padding: .5rem;">
-                                    <button type="submit" class="btn btn-primary btn-m" id="submitPromotionsButton"
-                                        style="border-left: 0; white-space: nowrap;">Subir Promociones</button>
+                        <div class="col-xl-4 col-lg-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Promociones</h6>
                                 </div>
-                            </form>
+                                <div class="card-body">
+                                    <form id="promotionsForm" enctype="multipart/form-data" method="POST"
+                                        action="/promotions/upload">
+                                        <div class="form-group d-flex">
+                                            <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
+                                            <input type="file" class="form-control mr-0" id="promotionsInput"
+                                                name="promotions" accept="image/*" multiple
+                                                style="border-right: 0; height: auto; padding: .5rem;">
+                                            <button type="submit" class="btn btn-primary btn-m"
+                                                id="submitPromotionsButton"
+                                                style="border-left: 0; white-space: nowrap;">Subir Promociones</button>
+                                        </div>
+                                    </form>
 
-                            <div class="mt-4">
-                                <h6 class="m-0 font-weight-bold text-primary">Promociones Actuales</h6>
-                                <div id="promotionsThumbnails" class="row mt-2">
-                                    <!-- Las miniaturas de las imágenes seleccionadas aparecerán aquí -->
+                                    <div class="mt-4">
+                                        <h6 class="m-0 font-weight-bold text-primary">Promociones Actuales</h6>
+
+                                        <!-- Carrusel de Promociones -->
+                                        <div id="promotionsCarousel" class="carousel slide" data-ride="carousel">
+                                            <div class="carousel-inner" id="promotionsThumbnails">
+                                                <!-- Las miniaturas de las imágenes seleccionadas aparecerán aquí -->
+                                            </div>
+                                            <a class="carousel-control-prev" href="#promotionsCarousel" role="button"
+                                                data-slide="prev">
+                                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                <span class="sr-only">Anterior</span>
+                                            </a>
+                                            <a class="carousel-control-next" href="#promotionsCarousel" role="button"
+                                                data-slide="next">
+                                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                <span class="sr-only">Siguiente</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -281,7 +314,10 @@
         </div>
     </div>
 
+
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
         // Función para cerrar sesión
@@ -344,7 +380,6 @@
             fetch(`/vet/promotions/images/${UIDVets}`)
                 .then(response => response.json())
                 .then(promoData => {
-
                     // Seleccionamos el contenedor común de promociones
                     const promoContainer = document.querySelector('#promotionsThumbnails');
 
@@ -359,14 +394,20 @@
 
                     // Verificar si hay promociones
                     if (promoData.files && promoData.files.length > 0) {
-                        promoData.files.forEach(file => {
+                        promoData.files.forEach((file, index) => {
                             const promoItem = document.createElement('div');
-                            promoItem.classList.add('mr-3', 'text-center');
+                            promoItem.classList.add('carousel-item'); // Clase para el carrusel
+
+                            // Si es el primer elemento, añadir la clase 'active' para mostrarlo
+                            if (index === 0) {
+                                promoItem.classList.add('active');
+                            }
 
                             const imgElement = document.createElement('img');
                             imgElement.src = file;  // La URL de la imagen de la promoción
                             imgElement.alt = 'Promoción';
-                            imgElement.classList.add('pet-thumbnail', 'w-32', 'h-32', 'object-cover');
+                            // Mantener los estilos previos: objeto cubriendo el área, tamaño, etc.
+                            imgElement.classList.add('d-block', 'w-32', 'h-32', 'object-cover', 'mx-auto');  // Estilos de imagen previos
 
                             // Crear un elemento para mostrar el nombre de la imagen sin la extensión
                             const nameElement = document.createElement('p');
@@ -375,18 +416,17 @@
                             nameElement.textContent = fileNameWithoutExt;  // Mostrar el nombre sin la extensión
                             nameElement.classList.add('text-center', 'mt-2');  // Centramos el texto y le damos un margen superior
 
-                            // El promoID es el nombre del archivo sin la extensión
-                            const promoID = fileNameWithExt;
-
-                            // Añadir el evento click para abrir el popup con la imagen en grande
-                            imgElement.addEventListener('click', function () {
-                                openPopup(file, promoItem, promoID, UIDVets);  // Llamamos a la función que abre el popup con la imagen y el promoID
-                            });
-
                             // Añadir la imagen y el nombre al contenedor del item
                             promoItem.appendChild(imgElement);
                             promoItem.appendChild(nameElement);  // Agregar el nombre debajo de la imagen
+
+                            // Añadir el item al contenedor del carrusel
                             promoContainer.appendChild(promoItem);
+
+                            imgElement.addEventListener('click', function () {
+                                openPopup(file, promoItem, fileNameWithExt, UIDVets);  // Abrir el popup con la imagen y el promoID
+                            });
+
                         });
                     } else {
                         const noPromoText = document.createElement('p');
@@ -398,6 +438,8 @@
         }
 
         function openPopup(imageUrl, promoItem, promoID, UIDVets) {
+            console.log("Abriendo popup para la promoción:", promoID);  // Debug: Ver qué promoción se está abriendo
+
             // Crear el popup
             const popup = document.createElement('div');
             popup.classList.add('popup-overlay');
@@ -417,6 +459,8 @@
             deleteButton.classList.add('popup-delete-button');
 
             deleteButton.addEventListener('click', function () {
+                console.log("Intentando eliminar promoción:", promoID);  // Debug: Ver qué promoción se intenta eliminar
+
                 fetch('/vet/promotions/delete', {
                     method: 'POST',
                     headers: {
@@ -429,15 +473,37 @@
                 })
                     .then(response => response.json())
                     .then(data => {
+                        console.log("Respuesta del servidor al eliminar:", data);  // Debug: Ver qué nos devuelve el servidor
+
                         if (data.message === "Promoción eliminada con éxito") {
+                            console.log("Promoción eliminada con éxito:", promoID);  // Debug: Verificación de eliminación exitosa
+
                             // Si la eliminación fue exitosa, eliminar la imagen del contenedor
                             promoItem.remove();
+
+                            // Verificar si el carrusel sigue teniendo elementos
+                            const carouselItems = document.querySelectorAll('#promotionsThumbnails .carousel-item');
+                            console.log("Elementos restantes en el carrusel:", carouselItems.length);  // Debug: Cuántos elementos quedan en el carrusel
+
+                            if (carouselItems.length === 0) {
+                                // Si no hay elementos en el carrusel, mostrar un mensaje
+                                const promoContainer = document.querySelector('#promotionsThumbnails');
+                                const noPromoText = document.createElement('p');
+                                noPromoText.textContent = 'No hay promociones disponibles.';
+                                promoContainer.appendChild(noPromoText);
+                            } else {
+                                // Si hay elementos restantes en el carrusel, actualizamos el carrusel
+                                console.log("Actualizando carrusel");  // Debug: Verificación de que estamos actualizando el carrusel
+                                updateCarousel();
+                            }
+
                             // Mostrar un mensaje de éxito al usuario
-                            showAlert(data.message, 'success');  // O puedes mostrarlo de otra forma más amigable en la UI
+                            showAlert(data.message, 'success');
                             // Cerrar el popup
                             closePopup(popup);
                         } else {
                             // Si algo falla, mostrar el mensaje de error
+                            console.log("Error al eliminar promoción:", data.message);  // Debug: Ver el error
                             showAlert('Error al eliminar la promoción: ' + data.message, 'danger');
                         }
                     })
@@ -463,6 +529,34 @@
                     closePopup(popup);
                 }
             });
+        }
+
+        // Función para actualizar el carrusel
+        function updateCarousel() {
+            console.log("Actualizando carrusel...");  // Debug: Verificación de que estamos actualizando el carrusel
+
+            // Obtener el contenedor de las promociones
+            const promoContainer = document.querySelector('#promotionsThumbnails');
+            const carouselItems = promoContainer.querySelectorAll('.carousel-item');
+
+            // Si no hay más items, mostrar mensaje
+            if (carouselItems.length === 0) {
+                const noPromoText = document.createElement('p');
+                noPromoText.textContent = 'No hay promociones disponibles.';
+                promoContainer.appendChild(noPromoText);
+                return;
+            }
+
+            // Si quedan elementos, asegurarnos de que el primer item tenga la clase 'active'
+            carouselItems[0].classList.add('active'); // Aseguramos que el primer elemento del carrusel sea visible
+
+            // Si se está usando Bootstrap Carousel, podemos forzar el reinicio
+            if (typeof bootstrap !== 'undefined' && bootstrap.Carousel) {
+                const carouselInstance = new bootstrap.Carousel(promoContainer, {
+                    ride: 'carousel'
+                });
+                carouselInstance.to(0); // Volver al inicio del carrusel (opcional)
+            }
         }
 
         // Función para cerrar el popup
@@ -623,7 +717,7 @@
 
                             // Crear el elemento HTML para mostrar la cita
                             const citaElement = `
-                            <li class="flex flex-col justify-between mb-2 h-full bg-${badgeClass.split('-')[1]}-100 rounded-lg p-2">
+                            <div class="flex flex-col justify-between mb-2 h-full bg-${badgeClass.split('-')[1]}-100 rounded-lg p-2">
                             <div class="flex justify-between items-center">  <!-- Cambio a items-center para centrar verticalmente -->
                                 <div>
                                     <strong>${formattedDate}</strong><br>
@@ -635,7 +729,7 @@
                                         ${badgeText}
                                     </span>
                                 </div>
-                             </li>
+                             </div>
                             `;
                             $('#citasList').append(citaElement);  // Agregar cada cita a la lista
                         });

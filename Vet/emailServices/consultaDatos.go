@@ -698,7 +698,7 @@ func enviarCorreo(nombre, to string) error {
 	m := gomail.NewMessage()
 	m.SetHeader("From", "noreply@piimtag.com")
 	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Confirmacion de cambio de contraseña")
+	m.SetHeader("Subject", "Confirmación de cambio de contraseña")
 	m.SetBody("text/html", body.String())
 
 	dialer := gomail.NewDialer(

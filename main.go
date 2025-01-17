@@ -214,6 +214,7 @@ func main() {
 	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
 		log.Fatalf("Error al iniciar el servidor: %v", err)
 	}
+
 }
 
 func performLogout(c *gin.Context) {

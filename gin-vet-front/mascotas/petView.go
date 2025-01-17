@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	mo "Vet-Unificado/Vet/Models"
+	setup "Vet-Unificado/Vet/Setup"
 	bd "Vet-Unificado/gin-vet-front/BaseDeDatos"
 
 	"github.com/gin-gonic/gin"
@@ -52,6 +53,21 @@ func ShowPetView(c *gin.Context) {
 		direccion = *user.Direccion // Asegúrate de que `Direccion` no sea nil
 	}
 
+	var acceso mo.Accesos
+	err = setup.DB.Where("Cliente = ?", user.Email).
+		First(&acceso).Error
+
+	var veterinaria mo.Veterinarias
+
+	err = setup.DB.Where("UIDVets = ?", acceso.UIDVets).
+		First(&veterinaria).Error
+
+	// Si ocurre un error al obtener la veterinaria, se puede manejar de alguna manera
+	if err != nil {
+		// Si no se puede encontrar la veterinaria, podrías asignar un valor vacío o predeterminado
+		veterinaria = mo.Veterinarias{}
+	}
+
 	// Renderizar la página con la información de la mascota obtenida del servidor
 	c.HTML(http.StatusOK, "pet-view.html", gin.H{
 		"nombre_usuario":     user.Nombre,
@@ -74,5 +90,15 @@ func ShowPetView(c *gin.Context) {
 		"telefono":           telefono,  // Solo se incluye si es válido
 		"direccion":          direccion, // Solo se incluye si es válido
 		"uid":                pet.UID,
+
+		// Información de la veterinaria
+		"nombre_veterinaria":    veterinaria.Nombre,
+		"telefono_veterinaria":  veterinaria.Telefono,
+		"direccion_veterinaria": veterinaria.Direccion,
+		"municipio_veterinaria": veterinaria.Municipio,
+		"estado_veterinaria":    veterinaria.Estado,
+		"email_veterinaria":     veterinaria.Email,
+		"encargado_veterinaria": veterinaria.Encargado,
+		"foto_veterinaria":      veterinaria.FotoPerfil,
 	})
 }

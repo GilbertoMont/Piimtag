@@ -8,12 +8,14 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <title>Piimtag - Login</title>
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
+    <!-- CSS de Bootstrap -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
             background-color: #4e73df;
@@ -94,7 +96,7 @@
                                         <span style="display: block; margin-bottom: 10px;">Tu cuenta está inhabilitada.
                                             <strong>¿Deseas habilitar tu cuenta?</strong> <a href="#"
                                                 data-toggle="modal" data-target="#reactivateModal" class="alert-link"
-                                                style="text-decoration: underline; color: #74cc6f; cursor: pointer;">
+                                                style="text-decoration: underline; color: #6f0b0b; cursor: pointer;">
                                                 Reactivar cuenta
                                             </a> </span>
                                     </div>
@@ -160,8 +162,15 @@
             </div>
         </div>
     </div>
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery (necesario para Bootstrap 4) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+    <!-- Popper.js (requerido para los modales) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.5.4/umd/popper.min.js"></script>
+
+    <!-- JS de Bootstrap -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>

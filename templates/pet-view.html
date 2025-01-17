@@ -136,6 +136,62 @@
     opacity: 0.7;
     /* Efecto al pasar el mouse */
   }
+
+  #vetModal {
+    display: none;
+    top: 50%;
+    /* Centrar verticalmente */
+    left: 50%;
+    /* Centrar horizontalmente */
+    transform: translate(-50%, -50%);
+    /* Ajusta el centro correctamente */
+    width: auto;
+    /* Ancho automático */
+    max-width: 600px;
+    /* Máximo ancho */
+    padding: 20px;
+    border-radius: 10px;
+    overflow: auto;
+    /* Permite scroll si el contenido es demasiado largo */
+  }
+
+  .modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-height: 90vh;
+    /* Máxima altura (90% de la altura de la ventana) */
+    overflow-y: auto;
+    /* Desplazamiento vertical si el contenido es demasiado alto */
+  }
+
+  .modal-img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+  }
+
+  #closeModal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    color: #333;
+    cursor: pointer;
+  }
+
+  #vetInfo p {
+    margin: 5px 0;
+  }
+
+  .vet-name {
+    font-weight: bold;
+  }
+
+  #vetModal strong {
+    color: blue;
+    /* Color azul para los textos dentro de <strong> */
+  }
 </style>
 </head>
 
@@ -552,8 +608,23 @@
               tabindex="0">
               <h2>Recomendaciones en caso de encontrar a <span class="text-primary"><b>{{ .nombre_mascota }}</b></span>
                 extraviado</h2>
+              <p><strong>Llevar a la veterinaria:</strong>
+                <span id="vetNameLink" class="vet-name-link" style="cursor: pointer; color: blue;" onclick="openVetModal(
+                        '{{ .email_veterinaria }}', 
+                        '{{ .nombre_veterinaria }}', 
+                        '{{ .encargado_veterinaria }}', 
+                        '{{ .direccion_veterinaria }}', 
+                        '{{ .municipio_veterinaria }}', 
+                        '{{ .estado_veterinaria }}', 
+                        '{{ .telefono_veterinaria }}', 
+                        '{{ .email_veterinaria }}'
+                    )">
+                  {{ .nombre_veterinaria }}
+                </span>
+              </p>
               <p>{{ .recomendaciones }}</p>
             </div>
+
             <div class="tab-pane fade" id="v-pills-reviews" role="tabpanel" aria-labelledby="v-pills-reviews-tab"
               tabindex="0">
               <h3>Condición médica de <span class="text-primary"><b>{{ .nombre_mascota }}</b></span></h3>
@@ -573,6 +644,25 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vetModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <!-- Imagen más pequeña -->
+        <img id="modalImg" class="modal-img" src="" alt="Imagen de veterinaria"
+          style="max-width: 100%; max-height: 250px; object-fit: contain;">
+        <div id="vetInfo">
+          <!-- Nombre de la veterinaria en negrita -->
+          <h3 id="vetName" class="text-primary"></h3>
+          <p><strong>Encargado:</strong> <span id="vetEncargado"></span></p>
+          <p><strong>Email:</strong> <span id="vetEmail"></span></p>
+          <p><strong>Teléfono:</strong> <span id="vetTelefono"></span></p>
+          <p><strong>Dirección:</strong> <span id="vetDireccion"></span></p>
+          <p><strong>Municipio:</strong> <span id="vetMunicipio"></span></p>
+          <p><strong>Estado:</strong> <span id="vetEstado"></span></p>
         </div>
       </div>
     </div>
@@ -967,17 +1057,25 @@
 
     // Función para determinar el tipo de archivo basado en la URL
     function getFileType(fileUrl) {
-      const extension = fileUrl.split('.').pop().toLowerCase();
+      // Usamos una expresión regular para capturar correctamente la extensión de la URL
+      const extensionMatch = fileUrl.match(/\.(\w+)(\?.*)?$/); // Captura la extensión incluso si tiene parámetros
 
-      if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(extension)) {
-        return 'image/' + extension;
-      } else if (extension === 'pdf') {
-        return 'application/pdf';
-      } else if (extension === 'txt') {
-        return 'text/plain';
-      } else {
-        return 'unknown';
+      if (extensionMatch) {
+        const extension = extensionMatch[1].toLowerCase();
+
+        // Revisamos las extensiones conocidas y devolvemos el tipo MIME adecuado
+        if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(extension)) {
+          return 'image/' + extension;
+        } else if (extension === 'pdf') {
+          return 'application/pdf';
+        } else if (extension === 'txt') {
+          return 'text/plain';
+        } else {
+          return 'unknown';
+        }
       }
+
+      return 'unknown'; // Si no se encuentra una extensión válida
     }
 
     function loadUploadedFiles(uid) {
@@ -1037,6 +1135,77 @@
     function closePreview() {
       document.getElementById('filePreviewContainer').style.display = 'none';
       document.getElementById('uploadedFilesListContainer').style.display = 'block';
+    }
+
+    function cargarFotoPerfilCarrusel(email) {
+      return new Promise((resolve, reject) => {
+        fetch(`/vet/profile/images/${email}`)
+          .then(response => {
+            if (!response.ok) {
+              console.error(`Error al obtener la foto de perfil para ${email}: ${response.status}`);
+              reject(new Error(`Error HTTP: ${response.status}`));
+            }
+            return response.json();
+          })
+          .then(data => {
+            if (data.files && data.files.length > 0) {
+              const imageUrl = data.files[0];
+              resolve(imageUrl); // Devolvemos la URL de la imagen
+            } else {
+              console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
+              resolve(''); // Devolvemos una cadena vacía si no se encuentra foto
+            }
+          })
+          .catch(error => {
+            console.error(`Error al cargar la foto de perfil para ${email}:`, error);
+            reject(error); // Rechazamos la promesa en caso de error
+          });
+      });
+    }
+
+    // Función para abrir el modal con la imagen y la información de la veterinaria
+    function openVetModal(email, name, encargado, direccion, municipio, estado, telefono, vetEmail) {
+      // Llamar a cargarFotoPerfilCarrusel para obtener la URL de la imagen de la veterinaria
+      cargarFotoPerfilCarrusel(email).then(imageUrl => {
+        // Mostrar el modal
+        const modal = document.getElementById('vetModal');
+        const modalImg = document.getElementById('modalImg');
+        const vetName = document.getElementById('vetName');
+        const vetEncargado = document.getElementById('vetEncargado');
+        const vetDireccion = document.getElementById('vetDireccion');
+        const vetMunicipio = document.getElementById('vetMunicipio');
+        const vetEstado = document.getElementById('vetEstado');
+        const vetTelefono = document.getElementById('vetTelefono');
+        const vetEmail = document.getElementById('vetEmail');
+
+        // Asignar los valores a los elementos del modal
+        modalImg.src = imageUrl || '';  // Si la URL está vacía, no mostrar ninguna imagen
+        vetName.textContent = name;
+        vetEncargado.textContent = encargado;
+        vetDireccion.textContent = direccion;
+        vetMunicipio.textContent = municipio;
+        vetEstado.textContent = estado;
+        vetTelefono.textContent = telefono;
+        vetEmail.textContent = email;
+
+        // Mostrar el modal
+        modal.style.display = 'block';
+
+        // Cerrar el modal cuando se haga clic en el botón de cerrar
+        const closeModal = document.getElementById('closeModal');
+        closeModal.addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+
+        // Cerrar el modal si se hace clic fuera del contenido del modal
+        window.addEventListener('click', (event) => {
+          if (event.target === modal) {
+            modal.style.display = 'none';
+          }
+        });
+      }).catch(error => {
+        console.error('Error al obtener la foto de perfil:', error);
+      });
     }
   </script>
 
