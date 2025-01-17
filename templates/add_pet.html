@@ -6,14 +6,31 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Agregar Nueva Mascota - Piimtag</title>
+    
+    <!-- Cargar Normalize para estilos base -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    
+    <!-- Cargar FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap"
-        rel="stylesheet">
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Cargar fuentes -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados -->
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
+
+    <!-- Cargar Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Cargar jQuery (asegúrate de que es la versión completa) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <!-- Cargar Select2 desde cdnjs -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
     <style>
         @media (max-width: 768px) {
             .container-fluid {
@@ -505,18 +522,9 @@
         <i class="fas fa-angle-up"></i>
     </a>
 
-    <!-- jQuery -->
-    <script src="vendor/jquery/jquery.min.js"></script> <!-- Asegúrate de que este es el jQuery completo -->
-    <!-- Popper.js (necesario para Bootstrap) -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <!-- Bootstrap Bundle (incluye jQuery) -->
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <!-- Script de tu aplicación -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
     <script>
         function cargarFotoPerfil() {
@@ -546,6 +554,14 @@
         $(document).ready(function () {
             cargarFotoPerfil();
 
+            console.log(jQuery);
+            console.log($.fn.select2);
+            $('select').select2({
+                placeholder: "Selecciona una opción",
+                allowClear: true,
+                minimumResultsForSearch: Infinity // Desactiva el campo de búsqueda si no es necesario
+            });
+
             $('#enablePedigree').on('change', function () {
                 const isChecked = $(this).is(':checked');
                 const pedigreeField = $('#Pedigree');
@@ -573,12 +589,6 @@
                     $('#NombreM, #NombreMConfirm').addClass('border-red').removeClass('border-green');
                 }
                 enableSubmitButton(); // Verificar si se debe habilitar el botón de envío
-            });
-
-            $('select.form-control-user').select2({
-                placeholder: "Selecciona una opción",
-                allowClear: true,
-                minimumResultsForSearch: Infinity // Desactiva el campo de búsqueda si no es necesario
             });
 
             // Verify UID Tag
