@@ -294,8 +294,8 @@
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
-                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
-                        <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos Veterinarios</a>
                     </div>
                 </div>
             </li>
@@ -374,7 +374,7 @@
 
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
-                    <h1 class="h3 mb-4 text-gray-800">Detalles del Usuario</h1>
+                    <h1 class="h3 mb-4" style="color:#4e73df !important;">Detalles del Usuario</h1>
 
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
@@ -391,7 +391,7 @@
                                 <div class="col-md-6">
                                     <!-- Mostrar detalles según el tipo de usuario -->
                                     {{ if eq .user_type "Veterinario" }}
-                                    <h4>Detalles del Veterinario</h4>
+                                    <h4>Detalles del Médico Veterinario</h4>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Email:</strong>
                                         <span class="view value" id="emailVeterinario">{{ .usuario.Email }}</span>
                                     </div>
@@ -411,7 +411,7 @@
                                             }}</span>
                                     </div>
                                     <div style="font-size: 1.2rem; margin-bottom: 10px;"><strong>UID
-                                            Veterinario:</strong>
+                                            Médico Veterinario:</strong>
                                         <span class="view value" id="uidVeterinario">{{ .usuario.UIDVets }}</span>
                                     </div>
                                     {{ else if eq .user_type "Veterinaria" }}
@@ -556,7 +556,7 @@
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
                             </div>
                         </div>
                     </footer>
@@ -725,7 +725,6 @@
                     })
                     .catch(error => {
                         console.error('Error al cargar la foto de perfil:', error);
-                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                     });
             }
 

@@ -124,8 +124,8 @@
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
-                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
-                        <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos Veterinarios</a>
                     </div>
                 </div>
             </li>
@@ -206,7 +206,7 @@
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Registro de Veterinario</h1>
+                        <h1 class="h3 mb-0" style="color:#4e73df !important;">Registro de Médico Veterinario</h1>
                     </div>
 
                     <div class="row">
@@ -275,11 +275,13 @@
                                         <!-- Campo para cargar documentos -->
                                         <div class="form-group">
                                             <label for="files"
-                                                style="font-size: 1.1rem; padding-left: 0.75rem; margin-bottom: 0.5rem;">Cargar
-                                                documentos</label>
+                                                style="font-size: 1.1rem; padding-left: 0.75rem; margin-bottom: 0.5rem;">
+                                                Doumentos profesionales</label>
                                             <input type="file" class="form-control form-control-user" id="files"
                                                 style="height: auto; padding: .75rem;" name="files"
                                                 accept=".pdf,.doc,.docx,.jpg,.png" multiple>
+                                            <small id="fileHelp" class="form-text text-muted"
+                                                style="margin-top: 0.5rem;">Tales como Curriculum, titulo profesional o cedula profesional.</small>
                                             <small id="fileHelp" class="form-text text-muted"
                                                 style="margin-top: 0.5rem;">Puedes cargar documentos como PDF, Word, JPG
                                                 o PNG.</small>
@@ -301,7 +303,7 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
                         </div>
                     </div>
                 </footer>
@@ -444,7 +446,6 @@
                 })
                 .catch(error => {
                     console.error('Error al cargar la foto de perfil:', error);
-                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                 });
         }
 

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"time"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
@@ -49,6 +50,21 @@ func ShowUserAndPetList(c *gin.Context) {
 	// Obtener sesión
 	session := sessions.Default(c)
 	userEmail := session.Get("email")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Verificar si el usuario está autenticado
 	if userEmail == nil {
@@ -100,6 +116,21 @@ func ShowUserProfile(c *gin.Context) {
 	// Obtener sesión
 	session := sessions.Default(c)
 	userEmail := session.Get("email")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Verificar si el usuario está autenticado
 	if userEmail == nil {
@@ -131,6 +162,62 @@ func ShowUserProfile(c *gin.Context) {
 
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
 	c.HTML(http.StatusOK, "user-profile.html", gin.H{
+		"usuario": userInfo,
+	})
+}
+
+func ShowSuperuserProfile(c *gin.Context) {
+	fmt.Println("ShowUserAndPetList called")
+
+	// Obtener sesión
+	session := sessions.Default(c)
+	userEmail := session.Get("email")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	// Verificar si el usuario está autenticado
+	if userEmail == nil {
+		c.HTML(http.StatusUnauthorized, "superuser-profile.html", gin.H{
+			"error": "Usuario no autenticado, por favor inicia sesión.",
+		})
+		return
+	}
+
+	// Convertir a string
+	username, ok := userEmail.(string)
+	if !ok {
+		c.HTML(http.StatusInternalServerError, "superuser-profile.html", gin.H{
+			"error": "Error al procesar el usuario en la sesión.",
+		})
+		return
+	}
+
+	// Obtener información del usuario
+	userInfo, err := FetchUserInfo(username)
+	if err != nil {
+		c.HTML(http.StatusInternalServerError, "superuser-profile.html", gin.H{
+			"error": "Error al obtener la información del usuario.",
+		})
+		return
+	}
+
+	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
+
+	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
+	c.HTML(http.StatusOK, "superuser-profile.html", gin.H{
 		"usuario": userInfo,
 	})
 }
@@ -191,6 +278,21 @@ func ShowClientDetails(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Renderizar la plantilla HTML con los datos obtenidos del usuario y las mascotas
 	c.HTML(http.StatusOK, "vet-client-details.html", gin.H{
@@ -286,6 +388,21 @@ func ShowVetProfile(c *gin.Context) {
 	// Obtener email y tipo de usuario desde la sesión
 	userEmail := session.Get("email")
 	userType := session.Get("user_type")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Depurar valores de sesión
 	fmt.Printf("Sesion obtenida - Email: %v, UserType: %v\n", userEmail, userType)

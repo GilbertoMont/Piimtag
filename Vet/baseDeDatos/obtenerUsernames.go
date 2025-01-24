@@ -14,8 +14,40 @@ import (
 func GetUsers(c *gin.Context) {
 	var usuarios []models.Usuario // Cambiado a Usuario
 
-	// Consultar todos los usuarios de tipo Veterinario y SuperUsuario
-	if err := setup.DB.Where("usertype IN ?", []string{"Veterinario", "SuperUsuario"}).Find(&usuarios).Error; err != nil {
+	if err := setup.DB.Where("usertype IN ?", []string{"Cliente"}).Find(&usuarios).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+}
+
+func GetSuperusers(c *gin.Context) {
+	var usuarios []models.Usuario // Cambiado a Usuario
+
+	if err := setup.DB.Where("usertype IN ?", []string{"SuperUsuario"}).Find(&usuarios).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+}
+
+func GetMedVets(c *gin.Context) {
+	var usuarios []models.Veterinarios // Cambiado a Usuario
+
+	if err := setup.DB.Find(&usuarios).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+}
+
+func GetVets(c *gin.Context) {
+	var usuarios []models.Veterinarias // Cambiado a Usuario
+
+	if err := setup.DB.Find(&usuarios).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}

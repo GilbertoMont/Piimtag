@@ -199,7 +199,7 @@ func InsertarUsuarioSuperUser(c *gin.Context) {
 	}
 
 	// Enviar el correo electrónico con el enlace único
-	err = email.EnviarCorreoActivacion(*newUsuario.Email, newUsuario.Nombre, token)
+	err = email.EnviarCorreoActivacionSuperuser(*newUsuario.Email, newUsuario.Nombre, token)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo de activación"})
 		return
@@ -369,7 +369,7 @@ func InsertarVeterinario(c *gin.Context) {
 	}
 
 	// Enviar el correo electrónico con el enlace único
-	err = email.EnviarCorreoActivacion(newVeterinario.Email, newVeterinario.Nombre, token)
+	err = email.EnviarCorreoActivacionSuperuser(newVeterinario.Email, newVeterinario.Nombre, token)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo de activación"})
 		return
@@ -475,7 +475,7 @@ func RegistrarVeterinaria(c *gin.Context) {
 	}
 
 	// Enviar el correo electrónico con el enlace único
-	err = email.EnviarCorreoActivacion(veterinaria.Email, veterinaria.Nombre, token)
+	err = email.EnviarCorreoActivacionVet(veterinaria.Email, veterinaria.Nombre, token)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo de activación"})
 		return
@@ -615,7 +615,7 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 	}
 
 	// Responder con la veterinaria actualizada
-	c.JSON(http.StatusOK, gin.H{"message": "Promociones agregadas con éxito", "veterinaria": veterinaria})
+	c.JSON(http.StatusOK, gin.H{"message": "Promoción agregada con éxito", "veterinaria": veterinaria})
 }
 
 func ServePromotionImages(c *gin.Context) {
@@ -774,6 +774,10 @@ func AgregarFotoPerfil(c *gin.Context) {
 		var cliente models.Usuario
 		err = setup.DB.Where("Email = ?", email).First(&cliente).Error
 		usuario = &cliente
+	} else if tipoUsuario == "SuperUsuario" {
+		var cliente models.Usuario
+		err = setup.DB.Where("Email = ?", email).First(&cliente).Error
+		usuario = &cliente
 	}
 
 	// Validar si el usuario existe
@@ -847,6 +851,14 @@ func AgregarFotoPerfil(c *gin.Context) {
 			return
 		}
 	} else if tipoUsuario == "Cliente" {
+		cliente := usuario.(*models.Usuario)
+		cliente.FotoPerfil = usuarioDir
+		if err := setup.DB.Save(cliente).Error; err != nil {
+			log.Println("Error al actualizar foto de perfil del cliente:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la foto de perfil"})
+			return
+		}
+	} else if tipoUsuario == "SuperUsuario" {
 		cliente := usuario.(*models.Usuario)
 		cliente.FotoPerfil = usuarioDir
 		if err := setup.DB.Save(cliente).Error; err != nil {

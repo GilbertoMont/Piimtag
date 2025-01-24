@@ -133,6 +133,106 @@ func EnviarCorreoActivacion(to, nombre, token string) error {
 	return nil
 }
 
+func EnviarCorreoActivacionVet(to, nombre, token string) error {
+	// Cargar la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/activate-AccountVet.html") // Ajusta el nombre de la plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Nombre string
+		Link   string
+	}{
+		Nombre: nombre,
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear un nuevo mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
+	m.SetHeader("To", to)                          // Dirección del destinatario
+	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
+	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
+
+	// Configuración del servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
+	)
+
+	// Intentar enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Println("Correo de activación enviado exitosamente.")
+	return nil
+}
+
+func EnviarCorreoActivacionSuperuser(to, nombre, token string) error {
+	// Cargar la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/activate-AccountSuperuser.html") // Ajusta el nombre de la plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Nombre string
+		Link   string
+	}{
+		Nombre: nombre,
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear un nuevo mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
+	m.SetHeader("To", to)                          // Dirección del destinatario
+	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
+	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
+
+	// Configuración del servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
+	)
+
+	// Intentar enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Println("Correo de activación enviado exitosamente.")
+	return nil
+}
+
 func EnviarCorreoReactivacion(to, nombre, token string) error {
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/reactivate-Account.html") // Ajusta el nombre de la plantilla

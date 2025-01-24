@@ -418,6 +418,21 @@ func CitaDetalles(c *gin.Context) {
 
 	// Obtener email y tipo de usuario desde la sesión
 	userEmail := session.Get("email")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Devolvemos los detalles de la cita en la vista
 	c.HTML(http.StatusOK, "cita-details.html", gin.H{

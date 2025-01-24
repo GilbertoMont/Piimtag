@@ -131,8 +131,8 @@
                 </a>
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/register-Veterinario">Registrar Veterinario</a>
-                        <a class="collapse-item" href="/Vets-list">Lista Veterinarios</a>
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos Veterinarios</a>
                     </div>
                 </div>
             </li>
@@ -269,22 +269,13 @@
                                     <h6 class="m-0 font-weight-bold text-primary">Promociones</h6>
                                 </div>
                                 <div class="card-body">
-                                    <form id="promotionsForm" enctype="multipart/form-data" method="POST"
-                                        action="/promotions/upload">
-                                        <div class="form-group d-flex">
-                                            <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
-                                            <input type="file" class="form-control mr-0" id="promotionsInput"
-                                                name="promotions" accept="image/*" multiple
-                                                style="border-right: 0; height: auto; padding: .5rem;">
-                                            <button type="submit" class="btn btn-primary btn-m"
-                                                id="submitPromotionsButton"
-                                                style="border-left: 0; white-space: nowrap;">Subir Promociones</button>
-                                        </div>
-                                    </form>
+                                    <!-- Botón que abre el modal -->
+                                    <button type="button" class="btn btn-primary btn-m" data-toggle="modal"
+                                        data-target="#fileUploadModal">
+                                        Subir Promociones
+                                    </button>
 
                                     <div class="mt-4">
-                                        <h6 class="m-0 font-weight-bold text-primary">Promociones Actuales</h6>
-
                                         <!-- Carrusel de Promociones -->
                                         <div id="promotionsCarousel" class="carousel slide" data-ride="carousel">
                                             <div class="carousel-inner" id="promotionsThumbnails">
@@ -305,13 +296,53 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Modal para Subir Promociones -->
+                        <div class="modal fade" id="fileUploadModal" tabindex="-1"
+                            aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="fileUploadModalLabel">Subir Promociones</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form id="promotionsForm" enctype="multipart/form-data" method="POST">
+                                            <div class="form-group">
+                                                <label for="promotionsInput">Selecciona las imágenes de las
+                                                    promociones</label>
+                                                <input type="file" class="form-control" id="promotionsInput"
+                                                    name="promotions" accept="image/*" multiple
+                                                    onchange="previewPromotions(event)" style="height: auto;">
+                                            </div>
+
+                                            <!-- Contenedor para la vista previa de las imágenes seleccionadas dentro del modal -->
+                                            <div id="promotionsPreviewContainer" style="display: none;">
+                                                <h6>Vista previa de las promociones:</h6>
+                                                <div id="promotionsThumbnailsModal" class="d-flex flex-wrap">
+                                                    <!-- Las miniaturas de las imágenes seleccionadas aparecerán aquí -->
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-3">
+                                                <button type="button" class="btn btn-primary"
+                                                    id="submitPromotionsButton" onclick="uploadPromotions()">Subir
+                                                    Promociones</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                            <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
                         </div>
                     </div>
                 </footer>
@@ -325,6 +356,73 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
+        function previewPromotions(event) {
+            const previewContainer = document.getElementById("promotionsPreviewContainer");
+            const thumbnailsContainer = document.getElementById("promotionsThumbnailsModal");
+
+            // Limpiar las miniaturas previas
+            thumbnailsContainer.innerHTML = "";
+
+            // Mostrar el contenedor de vista previa
+            previewContainer.style.display = "block";
+
+            const files = event.target.files;
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+                    img.style.marginRight = "10px";
+                    img.style.marginBottom = "10px";
+                    img.style.borderRadius = "8px";
+
+                    thumbnailsContainer.appendChild(img);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Función para subir las promociones usando AJAX
+        function uploadPromotions() {
+            const UIDVets = "{{ .UIDVets }}";  // Este valor debe ser un string
+            const form = document.getElementById('promotionsForm');
+            const formData = new FormData(form);  // Recoger los datos del formulario
+            formData.append('UIDVets', UIDVets);
+
+            // Obtener el botón de submit y deshabilitarlo para evitar múltiples clics
+            const submitButton = document.getElementById('submitPromotionsButton');
+            submitButton.disabled = true;
+
+            // Realizar la solicitud AJAX
+            $.ajax({
+                url: '/vet/promotions/upload',
+                type: 'POST',
+                data: formData,
+                processData: false,  // Impide que jQuery intente procesar el FormData
+                contentType: false,  // Esto es importante para mantener el tipo de contenido multipart/form-data
+                success: function (data) {
+                    console.log("Respuesta recibida:", data);
+                    if (data.message) {
+                        showAlert(data.message, 'success');  // Subida exitosa
+                        cargarPromociones();  // Actualiza las promociones (esto es solo un ejemplo)
+                    } else {
+                        showAlert(data.error || 'Error al subir las promociones', 'danger');
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                    showAlert('Hubo un problema con la subida de las promociones', 'danger');
+                },
+                complete: function () {
+                    console.log("Petición AJAX completada");
+                    submitButton.disabled = false;  // Habilitar nuevamente el botón
+                    $('#fileUploadModal').modal('hide');  // Cerrar el modal después de la subida
+                }
+            });
+        }
+
         // Función para cerrar sesión
         function logout() {
             fetch('/logout', {
@@ -592,7 +690,6 @@
                 })
                 .catch(error => {
                     console.error('Error al cargar la foto de perfil:', error);
-                    showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                 });
         }
 
@@ -649,9 +746,116 @@
                         // Mostrar alerta de éxito utilizando showAlert
                         showAlert('Cliente registrado con éxito.', 'success');
                         console.log(response); // Ver la respuesta del servidor en consola
+
+                        // Después de registrar al cliente, hacer la segunda llamada AJAX
+                        $.ajax({
+                            url: '/accesos/obtain',  // URL para obtener los accesos
+                            method: 'POST',
+                            contentType: 'application/json',  // Especificamos que estamos enviando datos JSON
+                            data: JSON.stringify({
+                                UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                                Limit: 5                  // Limitamos a 5 accesos
+                            }),
+                            success: function (response) {
+                                console.log("Respuesta del servidor:", response);  // Depuración para verificar la respuesta
+
+                                const accesos = response.accesos;  // Asumimos que la respuesta es un array de accesos
+                                console.log("Accesos:", accesos);  // Verificar que el array de accesos se recibe correctamente
+
+                                // Limpiar la lista antes de agregar nuevos accesos
+                                $('#accesosList').empty();
+
+                                if (accesos && accesos.length > 0) {
+                                    accesos.forEach(function (acceso) {
+                                        console.log("Acceso:", acceso);  // Depuración para ver cada acceso
+
+                                        // Hacer el fetch para obtener el nombre del cliente
+                                        fetch('/clientes/obtainName', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/json'
+                                            },
+                                            body: JSON.stringify({
+                                                email: acceso.Cliente  // Enviar el correo del cliente como email
+                                            })
+                                        })
+                                            .then(response => response.json())  // Convertir la respuesta a JSON
+                                            .then(data => {
+                                                // Si el fetch es exitoso, obtenemos el nombre del cliente
+                                                const clienteNombre = data.nombre || acceso.Cliente; // Si no se obtiene nombre, usar el correo
+
+                                                // Convertir la fecha en el formato "dd-mm-aaaa"
+                                                const fecha = new Date(acceso.Fecha);
+                                                const day = String(fecha.getDate()).padStart(2, '0');
+                                                const month = String(fecha.getMonth() + 1).padStart(2, '0');
+                                                const year = fecha.getFullYear();
+                                                const formattedDate = `${day}-${month}-${year}`;
+
+                                                // Cambiar el valor de Autorizacion: true -> "Completa", false -> "Pendiente"
+                                                const autorizacion = acceso.Autorizacion ? "Completa" : "Pendiente";
+
+                                                // Determinar las clases para el fondo de la fila según el estado de autorización
+                                                const autorizacionClase = acceso.Autorizacion ? "bg-green-100 text-green-800 border-green-400" : "bg-red-100 text-red-800 border-red-400"; // Verde si Completa, Rojo si Pendiente
+                                                const claseAutorizacion = acceso.Autorizacion ? "" : "text-red";  // Rojo y texto blanco si no está autorizado
+
+                                                // Crear el elemento HTML con el nombre y el correo en líneas separadas
+                                                const accesoElement = `
+                                                    <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
+                                                        <div>
+                                                            ${acceso.Autorizacion ?
+                                                        // Si está autorizado, el nombre es un enlace
+                                                        `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800">
+                                                            ${clienteNombre}
+                                                        </a>` :
+                                                        // Si no está autorizado, solo el nombre como texto
+                                                        `<strong class="${claseAutorizacion} text-lg font-semibold">${clienteNombre}</strong>`}
+
+                                                                    <br>
+                                                                    <span class="text-base text-gray-800">${acceso.Cliente}</span><br> <!-- Correo en línea separada -->
+                                                                    <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
+                                                                </div>
+
+                                                                <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
+                                                                    ${autorizacion}
+                                                                </span> <!-- Badge que ocupa toda la fila -->
+                                                            </li>
+                                                        `;
+
+                                                $('#accesosList').append(accesoElement);  // Agregar cada acceso a la lista
+                                            })
+                                            .catch(error => {
+                                                console.error('Error al obtener el nombre del cliente:', error);
+                                                // Si no se obtiene el nombre, usar el correo electrónico
+                                                const accesoElement = `
+                                                    <li class="flex justify-between items-center p-4 mb-2 border rounded-lg bg-red-100 text-red-800 border-red-400">
+                                                        <div>
+                                                            <a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-red-600">
+                                                                <strong>${acceso.Cliente}</strong>
+                                                            </a><br>
+                                                            <span class="text-s text-gray-500">Fecha: ${formattedDate}</span><br>
+                                                        </div>
+
+                                                        <span class="text-xs font-medium py-1 px-3 rounded-full border bg-red-100 text-red-800 border-red-400">
+                                                            Pendiente
+                                                        </span> <!-- Badge roja que ocupa toda la fila -->
+                                                    </li>
+                                                `;
+                                                $('#accesosList').append(accesoElement);  // Agregar el acceso a la lista
+                                            });
+                                    });
+                                } else {
+                                    $('#accesosList').append('<li class="p-4 text-center text-gray-500">No hay accesos registrados.</li>');
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                // Si hay un error en la solicitud
+                                console.log('Error al obtener los accesos:', error);
+                                $('#accesosList').append('<li class="p-4 text-center text-gray-500">Hubo un error al obtener los accesos.</li>');
+                            }
+                        });
                     },
                     error: function (xhr, status, error) {
-                        // En caso de error, se maneja de la siguiente manera
+                        // En caso de error en el primer AJAX (al registrar el cliente)
                         let errorMessage = 'Ocurrió un error al registrar el cliente.';
 
                         // Verificar si el servidor ha enviado un mensaje de error
@@ -870,63 +1074,6 @@
             function alertUnauthorized() {
                 showAlert("Este acceso no está autorizado. Contacte al administrador.", 'danger');
             }
-
-            const UIDVets = "{{ .UIDVets }}";  // Este valor debe ser un string
-
-            // Función para manejar la subida de promociones
-            document.getElementById('promotionsForm').addEventListener('submit', function (e) {
-                e.preventDefault();  // Evitar el envío tradicional del formulario
-                console.log("Formulario de promociones enviado");
-
-                const form = e.target;
-                const formData = new FormData(form);
-                const submitButton = document.getElementById('submitPromotionsButton');
-                submitButton.disabled = true;  // Deshabilitar el botón mientras sube las imágenes
-
-                // Asegúrate de que el UIDVets es un string
-                if (!UIDVets || UIDVets.trim() === "") {
-                    console.log("UID de veterinaria no disponible o vacío");
-                    showAlert("El UID de la veterinaria no está disponible.", 'danger');
-                    submitButton.disabled = false;
-                    return;
-                }
-
-                // Añadir el UIDVets al FormData como string
-                formData.append('UIDVets', UIDVets);
-                console.log("UIDVets agregado al FormData:", UIDVets);
-
-                // Imprimir todos los datos en el FormData (esto no se puede ver directamente, pero podemos inspeccionarlos)
-                for (let pair of formData.entries()) {
-                    console.log(pair[0] + ": " + pair[1]);
-                }
-
-                // Usar AJAX (jQuery) para enviar los datos
-                $.ajax({
-                    url: '/vet/promotions/upload',
-                    type: 'POST',
-                    data: formData,
-                    processData: false,  // Impide que jQuery intente procesar el FormData
-                    contentType: false,  // Esto es importante para mantener el tipo de contenido multipart/form-data
-                    success: function (data) {
-                        console.log("Respuesta recibida:", data);
-                        if (data.message) {
-                            showAlert(data.message, 'success');  // Subida exitosa
-                            // Puedes llamar a otra función aquí para actualizar la vista si es necesario
-                            cargarPromociones();  // Actualiza las promociones (esto es solo un ejemplo)
-                        } else {
-                            showAlert(data.error || 'Error al subir las promociones', 'danger');
-                        }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
-                        showAlert('Hubo un problema con la subida de las promociones', 'danger');
-                    },
-                    complete: function () {
-                        console.log("Petición AJAX completada");
-                        submitButton.disabled = false;  // Habilitar nuevamente el botón
-                    }
-                });
-            });
             cargarPromociones();
         });
     </script>

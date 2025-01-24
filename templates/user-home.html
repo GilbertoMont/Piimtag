@@ -269,6 +269,22 @@
             font-size: 20px;
             margin: 5px 0;
         }
+
+        /* Media Query para pantallas más pequeñas */
+        @media (max-width: 768px) {
+            .modal-img {
+                max-height: 300px;
+                /* Ajusta la altura máxima en pantallas más pequeñas */
+            }
+        }
+
+        /* Media Query para pantallas muy pequeñas (por ejemplo, móviles) */
+        @media (max-width: 480px) {
+            .modal-img {
+                max-height: 250px;
+                /* Ajusta aún más la altura */
+            }
+        }
     </style>
 </head>
 
@@ -518,7 +534,7 @@
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2024</span>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
                             </div>
                         </div>
                     </footer>
@@ -1047,7 +1063,6 @@
                     })
                     .catch(error => {
                         console.error('Error al cargar la foto de perfil:', error);
-                        showAlert("Hubo un error al cargar la foto de perfil.", 'danger');
                     });
             }
 
