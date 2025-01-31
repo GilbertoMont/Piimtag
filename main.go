@@ -2,12 +2,12 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 
 	ha "Vet-Unificado/Vet/Handlers"
 	setup "Vet-Unificado/Vet/Setup"
+	stripe "Vet-Unificado/Vet/Stripe"
 	utils "Vet-Unificado/Vet/Utils"
 	bd "Vet-Unificado/Vet/baseDeDatos"
 	email "Vet-Unificado/Vet/emailServices"
@@ -86,6 +86,7 @@ func main() {
 	router.GET("/Client-List", AuthRequired(), showVetClientList)
 	router.GET("/fetch-usernames", bdf.FetchUsernames)
 	router.GET("/cita-details-:id", bd.CitaDetalles)
+	router.GET("/checkout-prueba", stripe.HandleCheckoutPrueba)
 	//router.GET("/profile", user.ShowUserAndPetList)
 	router.GET("/user-list", func(c *gin.Context) {
 		session := sessions.Default(c)
@@ -321,22 +322,7 @@ func main() {
 	router.POST("/solicitud-reprogramcion", email.EnviarCorreoReprogramacion)
 	router.GET("/getVets", bd.BuscarVetsHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func performLogout(c *gin.Context) {
