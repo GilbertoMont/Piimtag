@@ -86,7 +86,7 @@ func HandleAddPet(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("https://piimtag.com/mascotas", writer.FormDataContentType(), &buf)
+	resp, err := http.Post("http://127.0.0.1:8080/mascotas", writer.FormDataContentType(), &buf)
 	if err != nil {
 		log.Printf("Error al hacer la solicitud POST: %v", err)
 		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
@@ -127,7 +127,6 @@ func validatePetFields(pet AddPet) error {
 		"Raza":              pet.Raza,
 		"Sexo":              pet.Sexo,
 		"Talla":             pet.Talla,
-		"Pedigree":          pet.Pedigree,
 		"RasgosEspecificos": pet.RasgosEspecificos,
 		"FechaNacimiento":   pet.FechaNacimiento,
 		"Vacunacion":        pet.Vacunacion,

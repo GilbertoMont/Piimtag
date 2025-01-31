@@ -304,23 +304,28 @@
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="fileUploadModalLabel">Subir Promociones</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"
+                                            onclick="closeModal()">
                                             <span aria-hidden="true">&times;</span>
                                         </button>
                                     </div>
                                     <div class="modal-body">
                                         <form id="promotionsForm" enctype="multipart/form-data" method="POST">
                                             <div class="form-group">
-                                                <label for="promotionsInput">Selecciona las imágenes de las
-                                                    promociones</label>
+                                                <label for="promotionsInput">Selecciona la imágen de la
+                                                    promoción</label>
                                                 <input type="file" class="form-control" id="promotionsInput"
                                                     name="promotions" accept="image/*" multiple
-                                                    onchange="previewPromotions(event)" style="height: auto;">
+                                                    onchange="previewPromotions(event)"
+                                                    style="height: auto; margin-bottom: 5px;">
+                                                <input type="text" class="form-control" id="nombre" name="nombre"
+                                                    style="height: auto; margin-bottom: 5px;"
+                                                    placeholder="Nombre de la promoción">
                                             </div>
 
                                             <!-- Contenedor para la vista previa de las imágenes seleccionadas dentro del modal -->
                                             <div id="promotionsPreviewContainer" style="display: none;">
-                                                <h6>Vista previa de las promociones:</h6>
+                                                <h6>Vista previa de la promoción:</h6>
                                                 <div id="promotionsThumbnailsModal" class="d-flex flex-wrap">
                                                     <!-- Las miniaturas de las imágenes seleccionadas aparecerán aquí -->
                                                 </div>
@@ -329,7 +334,7 @@
                                             <div class="mt-3">
                                                 <button type="button" class="btn btn-primary"
                                                     id="submitPromotionsButton" onclick="uploadPromotions()">Subir
-                                                    Promociones</button>
+                                                    Promoción</button>
                                             </div>
                                         </form>
                                     </div>
@@ -342,10 +347,15 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
                         </div>
                     </div>
-                </footer>
+                </footer> 
             </div>
         </div>
     </div>
@@ -356,6 +366,13 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
     <script>
+        function closeModal() {
+            $('#fileUploadModal').modal('hide');  // Cerrar el modal usando Bootstrap 4
+
+            // Opcional: Reiniciar el backdrop manualmente (si persiste)
+            $('.modal-backdrop').remove();  // Eliminar el backdrop manualmente
+        }
+
         function previewPromotions(event) {
             const previewContainer = document.getElementById("promotionsPreviewContainer");
             const thumbnailsContainer = document.getElementById("promotionsThumbnailsModal");
@@ -390,6 +407,8 @@
             const form = document.getElementById('promotionsForm');
             const formData = new FormData(form);  // Recoger los datos del formulario
             formData.append('UIDVets', UIDVets);
+            formData.append("nombre", document.getElementById('nombre').value);
+            console.log(document.getElementById('nombre').value);  // Debería mostrar el valor de 'nombre'
 
             // Obtener el botón de submit y deshabilitarlo para evitar múltiples clics
             const submitButton = document.getElementById('submitPromotionsButton');
@@ -418,7 +437,7 @@
                 complete: function () {
                     console.log("Petición AJAX completada");
                     submitButton.disabled = false;  // Habilitar nuevamente el botón
-                    $('#fileUploadModal').modal('hide');  // Cerrar el modal después de la subida
+                    closeModal();
                 }
             });
         }

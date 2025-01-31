@@ -250,7 +250,7 @@ func AgregarArchivosHistorialClinico(c *gin.Context) {
 
 		// Crear un nombre de archivo único
 		extension := filepath.Ext(fileHeader.Filename)
-		nombreArchivo := strings.ToLower(mascota.NombreM + "-" + time.Now().Format("02-01-2006") + extension)
+		nombreArchivo := strings.ToLower(mascota.NombreM + "-" + req.Nombre + "-" + time.Now().Format("02-01-2006") + extension)
 		filePath := filepath.Join(mascotaHistorialDir, nombreArchivo)
 
 		// Guardar el archivo en el directorio de historial clínico

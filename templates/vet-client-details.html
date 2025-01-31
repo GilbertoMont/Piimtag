@@ -237,7 +237,7 @@
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0" style="color:#4e73df !important;">Bienvenido, {{ .usuario.Nombre }}</h1>
+                        <h1 class="h3 mb-0" style="color:#4e73df !important;">Detalles de {{ .usuario.Nombre }}</h1>
                     </div>
 
                     <!-- User Information Section -->
@@ -271,10 +271,15 @@
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                <div style="margin-bottom: 5px;">
+                                    <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                                </div>
+                                <div>
+                                    <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                </div>
                             </div>
                         </div>
-                    </footer>
+                    </footer> 
                 </div>
             </div>
         </div>

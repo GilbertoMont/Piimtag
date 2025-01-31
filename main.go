@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 
@@ -255,6 +254,8 @@ func main() {
 	router.PUT("/mascotas/actualizar/:id", bd.ActualizarMascota)
 	router.PUT("/mascotas/ubicacion", utils.UpdateLocationHandler(setup.DB))
 	router.PUT("/usuarios/actualizar", bd.ActualizarUsuario)
+	router.PUT("/veterinarios/actualizar", bd.ActualizarVeterinario)
+	router.PUT("/veterinarias/actualizar", bd.ActualizarVeterinaria)
 	router.GET("/images/:uid", bd.ServeImages)
 	router.GET("/images/:uid/:imageName", bd.ServeImage)
 	router.GET("/UrlGenerate", bd.GenerateAndSaveURL)
@@ -319,23 +320,7 @@ func main() {
 	router.POST("/solicitud-reprogramcion", email.EnviarCorreoReprogramacion)
 	router.GET("/getVets", bd.BuscarVetsHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
-
+	router.Run(":8080")
 }
 
 func performLogout(c *gin.Context) {

@@ -489,6 +489,7 @@ func RegistrarVeterinaria(c *gin.Context) {
 func AgregarPromocionesVeterinaria(c *gin.Context) {
 	var req struct {
 		UIDVets string                  `json:"UIDVets" binding:"required"`
+		Nombre  string                  `form:"nombre" json:"nombre" binding:"required"`
 		Files   []*multipart.FileHeader `json:"files,omitempty"`
 	}
 
@@ -498,6 +499,9 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos", "details": err.Error()})
 		return
 	}
+
+	// Verificar qué valores están llegando
+	log.Printf("Datos recibidos: UIDVets = %s, Nombre = %s", req.UIDVets, req.Nombre)
 
 	// Verificar que UIDVets no esté vacío
 	if req.UIDVets == "" {
@@ -548,16 +552,13 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		}
 
 		// Obtener el nombre original del archivo
-		originalName := fileHeader.Filename
-		originalName = strings.ReplaceAll(originalName, " ", "_")
-		originalName = filepath.Base(originalName)
-
-		// Crear la ruta del archivo en el directorio de promociones
-		filePath := filepath.Join(promocionesDir, originalName)
+		extension := filepath.Ext(fileHeader.Filename)
+		nombreArchivo := req.Nombre + extension
+		filePath := filepath.Join(promocionesDir, nombreArchivo)
 
 		// Verificar si el archivo ya existe
 		if _, err := os.Stat(filePath); err == nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo " + originalName + " ya existe."})
+			c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo " + req.Nombre + " ya existe."})
 			return
 		}
 

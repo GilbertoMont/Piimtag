@@ -258,6 +258,10 @@
             z-index: 10;
         }
 
+        #editUserForm label{
+            color: salmon;
+        }
+
         .modal {
             z-index: 1050 !important;
             /* Asegurarte de que el modal esté por encima de otros elementos */
@@ -379,6 +383,10 @@
 
                                     <!-- Botones para cambiar la contraseña y eliminar cuenta -->
                                     <div class="form-group mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal"
+                                            data-target="#editUserModal">
+                                            Editar Datos
+                                        </button>
                                         <button type="button" class="btn btn-warning btn-sm" data-toggle="modal"
                                             data-target="#changePasswordModal" style="color: #ffffff;">
                                             Cambiar Contraseña
@@ -484,16 +492,81 @@
                                 </div>
                             </div>
 
+                            <!-- Modal para Editar Datos -->
+                            <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog"
+                                aria-labelledby="editUserModalLabel" aria-hidden="true">
+                                <div class="modal-dialog custom-width" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="editUserModalLabel" style="color: #4e73df;">Editar Datos del Usuario
+                                            </h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="editUserForm" style="display: block;">
+                                                <!-- Email (No editable) -->
+                                                <div class="form-group">
+                                                    <label for="emailInput">Email</label>
+                                                    <input type="email" class="form-control" id="emailInput"
+                                                        value="{{ .usuario.Email }}" readonly>
+                                                </div>
+
+                                                <!-- Teléfono -->
+                                                <div class="form-group">
+                                                    <label for="telefonoInput">Teléfono</label>
+                                                    <input type="text" class="form-control" id="telefonoInput"
+                                                        value="{{ .usuario.Telefono }}">
+                                                </div>
+
+                                                <!-- Dirección -->
+                                                <div class="form-group">
+                                                    <label for="direccionInput">Dirección</label>
+                                                    <input type="text" class="form-control" id="direccionInput"
+                                                        value="{{ .usuario.Direccion }}">
+                                                </div>
+
+                                                <!-- Municipio -->
+                                                <div class="form-group">
+                                                    <label for="municipioInput">Municipio</label>
+                                                    <input type="text" class="form-control" id="municipioInput"
+                                                        value="{{ .usuario.Municipio }}">
+                                                </div>
+
+                                                <!-- Estado -->
+                                                <div class="form-group">
+                                                    <label for="estadoInput">Estado</label>
+                                                    <input type="text" class="form-control" id="estadoInput"
+                                                        value="{{ .usuario.Estado }}">
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger"
+                                                data-dismiss="modal">Cancelar</button>
+                                            <button type="button" class="btn btn-success"
+                                                onclick="saveUserData()">Guardar Cambios</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                <div style="margin-bottom: 5px;">
+                                    <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                                </div>
+                                <div>
+                                    <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                </div>
                             </div>
                         </div>
-                    </footer>
+                    </footer> 
                 </div>
             </div>
         </div>
@@ -503,7 +576,7 @@
         </a>
 
         <!-- jQuery -->
-        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 
         <!-- Popper.js (Requerido por Bootstrap) -->
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
@@ -743,6 +816,50 @@
                             showAlert("Hubo un error al intentar eliminar la cuenta. Por favor, intenta más tarde.", 'danger');
                         });
                 }
+            }
+
+            function saveUserData() {
+                var email = document.getElementById("emailInput").value;
+                var telefono = document.getElementById("telefonoInput").value;
+                var direccion = document.getElementById("direccionInput").value;
+                var municipio = document.getElementById("municipioInput").value;
+                var estado = document.getElementById("estadoInput").value;
+
+                // Crear el objeto de datos a enviar al backend
+                var userData = {
+                    email: email,
+                    telefono: telefono,
+                    direccion: direccion,
+                    municipio: municipio,
+                    estado: estado
+                };
+
+                // Hacer la solicitud AJAX usando el método PUT
+                $.ajax({
+                    url: '/usuarios/actualizar',  // Cambia la ruta si es necesario
+                    method: 'PUT',
+                    contentType: 'application/json',  // Indica que los datos son JSON
+                    data: JSON.stringify(userData),  // Convertir el objeto a una cadena JSON
+                    success: function (response) {
+                        if (response.usuario) {
+                            showAlert("Datos actualizados correctamente.", 'success');
+
+                            // Actualizar los valores en la vista (UI)
+                            document.getElementById("telefonoVeterinaria").innerText = telefono;
+                            document.getElementById("direccionVeterinaria").innerText = direccion;
+                            document.getElementById("municipioVeterinaria").innerText = municipio;
+                            document.getElementById("estadoVeterinaria").innerText = estado;
+
+                            // Cerrar el modal
+                            $('#editUserModal').modal('hide');
+                        } else {
+                            showAlert("Hubo un error al actualizar los datos.", 'danger');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        showAlert("Error de conexión o fallo en la actualización.", 'danger');
+                    }
+                });
             }
 
             // --- Inicialización y configuraciones de eventos ---

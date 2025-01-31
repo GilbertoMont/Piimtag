@@ -43,8 +43,9 @@ type RequestClienteParams struct {
 }
 
 type MascotaHistorialRequest struct {
-	UID   string                  `form:"uid" json:"uid" binding:"required"`     // UID de la mascota
-	Files []*multipart.FileHeader `form:"files" json:"files" binding:"required"` // Archivos a cargar (deben ser archivos multipart)
+	UID    string                  `form:"uid" json:"uid" binding:"required"` // UID de la mascota
+	Nombre string                  `form:"nombre" json:"nombre" binding:"required"`
+	Files  []*multipart.FileHeader `form:"files" json:"files" binding:"required"` // Archivos a cargar (deben ser archivos multipart)
 }
 
 type UpdateCitaRequest struct {
@@ -99,7 +100,7 @@ type Mascotas struct {
 	Raza              string         `gorm:"type:varchar(32);column:Raza" json:"raza,omitempty"`
 	Sexo              string         `gorm:"type:varchar(16);column:Sexo" json:"sexo,omitempty"`
 	Talla             string         `gorm:"type:varchar(32);column:Talla" json:"talla,omitempty"`
-	Pedigree          string         `gorm:"type:varchar(32);column:Pedigree" json:"pedigree,omitempty"`
+	Pedigree          string         `gorm:"type:varchar(32);default:NULL;column:Pedigree" json:"pedigree,omitempty"`
 	RasgosEspecificos string         `gorm:"type:varchar(128);column:RasgosEspecificos" json:"rasgosespecificos,omitempty"`
 	FechaNacimiento   string         `gorm:"type:date;column:FechaNacimiento" json:"fechanacimiento"` // Formato YYYY-MM-DD
 	Vacunacion        int            `gorm:"type:year;column:Vacunacion" json:"vacunacion"`           // Asumido como un año
@@ -178,11 +179,34 @@ type VeterinarioAddRequest struct {
 }
 
 type UsuarioUpdateRequest struct {
-	Email     *string `json:"email"`
-	Password  string  `json:"password,omitempty"` // La contraseña es opcional para la actualización
-	Nombre    string  `json:"nombre"`
-	Direccion *string `json:"direccion"`
-	Telefono  *string `json:"telefono"`
+	Email     string `json:"email" binding:"required"`
+	Nombre    string `json:"nombre"`
+	Telefono  string `json:"telefono"`
+	Direccion string `json:"direccion"`
+	Municipio string `json:"municipio"`
+	Estado    string `json:"estado"`
+	Password  string `json:"password,omitempty"` // La contraseña es opcional
+}
+
+type VeterinarioUpdateRequest struct {
+	Email     string `json:"email" binding:"required"`
+	Nombre    string `json:"nombre"`
+	Telefono  string `json:"telefono"`
+	Direccion string `json:"direccion"`
+	Municipio string `json:"municipio"`
+	Estado    string `json:"estado"`
+	UIDVets   string `json:"uid_vets,omitempty"` // La contraseña es opcional
+}
+
+type VeterinariaUpdateRequest struct {
+	Email     string `json:"email" binding:"required"`
+	Nombre    string `json:"nombre"`
+	Telefono  string `json:"telefono"`
+	Direccion string `json:"direccion"`
+	Municipio string `json:"municipio"`
+	Estado    string `json:"estado"`
+	Encargado string `json:"encargado"`
+	UIDVets   string `json:"uid_vets,omitempty"` // La contraseña es opcional
 }
 
 type Tag struct {

@@ -507,8 +507,8 @@
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="fileUploadModalLabel">Historial Clínico</h5>
-                                            <button type="button" class="close" data-dismiss="modal"
-                                                aria-label="Cerrar">
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"
+                                                onclick="closeModal()">
                                                 <span aria-hidden="true">&times;</span>
                                             </button>
                                         </div>
@@ -519,7 +519,9 @@
                                                     <div class="form-group row">
                                                         <div class="col-md-9">
                                                             <input type="file" class="form-control" id="files"
-                                                                name="files" style="height: auto;">
+                                                                name="files" style="height: auto; margin-bottom: 5px;">
+                                                            <input type="text" class="form-control" id="nombre"
+                                                                name="nombre" style="height: auto; margin-bottom: 5px;" placeholder="Nombre del archivo">
                                                         </div>
                                                         <div class="col-md-3">
                                                             <button type="button" class="btn btn-success w-100"
@@ -538,9 +540,9 @@
 
                                             <!-- Vista previa del archivo seleccionado -->
                                             <div id="filePreviewContainer" style="display:none;">
+                                                <h6>Vista Previa del Archivo Seleccionado:</h6>
                                                 <button class="btn btn-danger" onclick="closePreview()">Cerrar Vista
                                                     Previa</button>
-                                                <h6>Vista Previa del Archivo Seleccionado:</h6>
                                                 <div id="filePreview"></div>
                                             </div>
                                         </div>
@@ -552,10 +554,15 @@
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                <div style="margin-bottom: 5px;">
+                                    <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                                </div>
+                                <div>
+                                    <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                </div>
                             </div>
                         </div>
-                    </footer>
+                    </footer> 
                 </div>
             </div>
         </div>
@@ -574,6 +581,10 @@
     <script src="js/sb-admin-2.min.js"></script>
 
     <script>
+        function closeModal() {
+            $('#fileUploadModal').modal('hide');  // Esto cierra el modal
+        }
+
         function cargarFotoPerfil() {
             // Obtener el email del usuario desde el template
             const email = "{{ .email }}";
@@ -691,6 +702,9 @@
             var formData = new FormData();
             var uid = "{{ .Mascota.UID }}"; // Asegúrate de que este valor esté disponible
             formData.append("uid", uid);
+            formData.append("nombre", document.getElementById('nombre').value);
+
+            console.log(formData);
 
             for (var i = 0; i < files.length; i++) {
                 formData.append("files", files[i]);
@@ -725,25 +739,47 @@
             var previewElement = document.getElementById('filePreview');
             var uploadFormContainer = document.getElementById('uploadFormContainer');
 
+            // Ocultar el formulario de carga y mostrar el contenedor de vista previa
             uploadFormContainer.style.display = 'none';
             previewContainer.style.display = 'block';
 
-            previewElement.innerHTML = '';
-            var fileType = getFileType(fileUrl);
+            previewElement.innerHTML = '';  // Limpiar el contenedor de vista previa
+            var fileType = getFileType(fileUrl);  // Obtener el tipo de archivo
 
+            // Si el archivo es un PDF y estamos en móvil, abrir en una nueva ventana
+            if (fileType === 'application/pdf' && isMobileDevice()) {
+                console.log("Abriendo PDF en una nueva ventana...");
+                window.open(fileUrl, '_blank');  // Abre en una nueva ventana del navegador
+                previewContainer.style.display = 'none';  // Esconder el modal
+                uploadFormContainer.style.display = 'block';
+                return;  // Detener la ejecución de la función para no cargarlo en el modal
+            }
+
+            // Si el archivo es una imagen
             if (fileType.startsWith('image/')) {
                 var img = document.createElement('img');
                 img.src = fileUrl;
-                img.style.maxWidth = '100%';
-                img.style.maxHeight = '700px';
+                img.style.maxWidth = '100%';  // Ajusta la imagen al contenedor
+                img.style.maxHeight = '700px';  // Controla la altura máxima de la imagen
+                img.style.display = 'block';  // Asegura que la imagen se muestre
+
+                // Manejo de errores al cargar la imagen
+                img.onerror = function () {
+                    previewElement.innerHTML = "<p>No se pudo cargar la imagen. Verifique la URL o el formato del archivo.</p>";
+                };
+
                 previewElement.appendChild(img);
-            } else if (fileType === 'application/pdf') {
+            }
+            // Si el archivo es un PDF y estamos en escritorio, mostrar en un iframe
+            else if (fileType === 'application/pdf') {
                 var iframe = document.createElement('iframe');
                 iframe.src = fileUrl;
                 iframe.style.width = '100%';
                 iframe.style.height = '700px';
                 previewElement.appendChild(iframe);
-            } else if (fileType === 'text/plain') {
+            }
+            // Si el archivo es de texto
+            else if (fileType === 'text/plain') {
                 fetch(fileUrl)
                     .then(response => response.text())
                     .then(text => {
@@ -771,6 +807,11 @@
             } else {
                 return 'unknown';
             }
+        }
+
+        // Función para detectar si el usuario está en un dispositivo móvil
+        function isMobileDevice() {
+            return /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile/i.test(navigator.userAgent);
         }
 
         function openFileUploadModal() {

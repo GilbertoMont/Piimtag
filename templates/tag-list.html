@@ -190,10 +190,15 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
                         </div>
                     </div>
-                </footer>
+                </footer> 
             </div>
         </div>
 
@@ -268,6 +273,12 @@
                                 paging: true,
                                 searching: true,
                                 info: true,
+                                columnDefs: [
+                                    {
+                                        targets: [1, 2], // Ajusta estos índices según las columnas de UID y URL
+                                        responsivePriority: 1, // Asegúrate de que estas columnas no se oculten en pantallas pequeñas
+                                    }
+                                ],
                                 language: {
                                     "sEmptyTable": "No hay datos disponibles en la tabla",
                                     "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
@@ -291,8 +302,11 @@
                                 }
                             });
 
+                            console.log('DataTable inicializado correctamente');
+
                             // Función para agregar la funcionalidad de copiar al portapapeles
                             addCopyFunctionality();
+                            console.log('Funcionalidad de copiar añadida');
                         } else {
                             console.log('No hay datos disponibles o el filtro no devuelve resultados:', asignado);
                             document.getElementById('tagsTableBody').innerHTML = '<tr><td colspan="5">No se encontraron registros.</td></tr>';
@@ -306,37 +320,37 @@
 
             // Función para agregar la funcionalidad de copiar al portapapeles
             function addCopyFunctionality() {
-                const uids = document.querySelectorAll('.copy-uid');
-                const urls = document.querySelectorAll('.copy-url');
+                // Utiliza un delegado de eventos para que funcione incluso cuando las celdas se ocultan o muestren
+                const tableBody = document.getElementById('tagsTableBody');
 
-                // Agregar el evento de clic para copiar al portapapeles
-                uids.forEach(function (uidCell) {
-                    const icon = uidCell.querySelector('.copy-icon');
-                    icon.addEventListener('click', function () {
-                        // Copiar solo el texto de la celda sin el ícono
-                        copiarAlPortapapeles(getTextWithoutIcon(uidCell));
-                    });
-                });
+                tableBody.addEventListener('click', function (event) {
+                    const icon = event.target.closest('.copy-icon');
 
-                urls.forEach(function (urlCell) {
-                    const icon = urlCell.querySelector('.copy-icon');
-                    icon.addEventListener('click', function () {
-                        // Copiar solo el texto de la celda sin el ícono
-                        copiarAlPortapapeles(getTextWithoutIcon(urlCell));
-                    });
+                    if (icon) {
+                        const cell = icon.closest('td');
+                        const text = getTextWithoutIcon(cell);
+                        copiarAlPortapapeles(text);
+                    }
                 });
             }
 
-            // Función para obtener el texto de la celda sin el ícono
             function getTextWithoutIcon(cell) {
-                // Extraemos solo el texto que está fuera de los elementos `span` (íconos)
                 let textContent = '';
-                cell.childNodes.forEach(function (node) {
-                    if (node.nodeType === Node.TEXT_NODE) {
-                        textContent += node.textContent.trim();
-                    }
-                });
-                return textContent;
+
+                // Verificamos si la celda contiene un enlace <a> y extraemos su href si es el caso
+                const anchor = cell.querySelector('a');
+                if (anchor) {
+                    textContent = anchor.href;  // Obtener la URL directamente desde el atributo href
+                } else {
+                    // Si no es un enlace, seguimos con el texto plano de la celda
+                    cell.childNodes.forEach(function (node) {
+                        if (node.nodeType === Node.TEXT_NODE && node.parentNode.tagName !== 'SPAN') {
+                            textContent += node.textContent.trim();
+                        }
+                    });
+                }
+
+                return textContent.trim();
             }
 
             // Función para copiar al portapapeles

@@ -6,15 +6,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Agregar Nueva Mascota - Piimtag</title>
-    
+
     <!-- Cargar Normalize para estilos base -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    
+
     <!-- Cargar FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+
     <!-- Cargar fuentes -->
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap"
+        rel="stylesheet">
 
     <!-- Estilos personalizados -->
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
@@ -167,7 +168,7 @@
             /* 10px */
         }
 
-        #petForm label{
+        #petForm label {
             color: salmon;
         }
 
@@ -349,7 +350,8 @@
                                 <div class="col-lg-12 p-5">
 
                                     <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4" style="font-size: 30px; color:#4e73df !important;">Agregar Nueva
+                                        <h1 class="h4 text-gray-900 mb-4"
+                                            style="font-size: 30px; color:#4e73df !important;">Agregar Nueva
                                             Mascota</h1>
                                     </div>
                                     <form class="user" method="post" action="/add-pet" enctype="multipart/form-data"
@@ -374,8 +376,9 @@
                                                             id="NombreMConfirm" name="NombreMConfirm"
                                                             placeholder="Confirmar Nombre" required>
                                                     </div>
-                                                    <small class="form-text text-muted"
-                                                        style="text-align: center">La confirmación del nombre se requiere por que no se podrá cambiar en el futuro.</small>
+                                                    <small class="form-text text-muted" style="text-align: center">La
+                                                        confirmación del nombre se requiere por que no se podrá cambiar
+                                                        en el futuro.</small>
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="Especie">Especie</label>
@@ -516,7 +519,12 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
                         </div>
                     </div>
                 </footer>
@@ -700,11 +708,20 @@
                 }, 5000);
             }
 
-            $('#petForm').on('submit', function () {
+            $('#petForm').on('submit', function (event) {
+                event.preventDefault();  // Prevenir el envío para depuración
+
+                const nombre = $('#Nombre').val();
+                const email = $('#Email').val();
+                console.log('Nombre:', nombre);
+                console.log('Email:', email);
+
+                // Asignar valores a los campos
                 $('#Nombre').val('{{.nombre_usuario}}');
                 $('#Email').val('{{.email}}');
-                console.log('Nombre:', $('#Nombre').val());
-                console.log('Email:', $('#Email').val());
+
+                // Si todo es correcto, puedes permitir el envío aquí
+                this.submit();  // Esto se enviará solo después de que se haya procesado el código.
             });
 
             // Carga de imágenes

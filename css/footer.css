@@ -1,0 +1,50 @@
+/* Estilo para el footer */
+footer.sticky-footer {
+    background-color: #2c3e50;  /* Fondo oscuro para el footer */
+    color: white;  /* Texto blanco */
+    padding: 20px 0;  /* Espaciado vertical */
+    position: fixed;  /* Se mantiene al final de la página */
+    width: 100%;
+    bottom: 0;
+    left: 0;
+}
+
+/* Contenedor del footer */
+footer .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Estilo para el texto y el enlace de contacto */
+footer .copyright {
+    font-size: 14px;  /* Tamaño de fuente pequeño */
+    text-align: center;  /* Centrar el contenido */
+}
+
+/* Estilo del enlace de contacto */
+footer .contact-link {
+    color: #f39c12;  /* Color dorado para el enlace */
+    text-decoration: none;  /* Sin subrayado */
+    font-weight: bold;  /* Negrita */
+    margin-bottom: 8px;  /* Separación entre el enlace y el texto de copyright */
+}
+
+footer .contact-link:hover {
+    text-decoration: underline;  /* Subrayado al pasar el mouse */
+}
+
+/* Estilo para el texto de copyright */
+footer .copyright-text {
+    font-size: 12px;  /* Tamaño de fuente más pequeño */
+    color: rgba(255, 255, 255, 0.7);  /* Color blanco con un poco de transparencia */
+    margin-top: 8px;
+}
+
+/* Media query para mejorar la visualización en pantallas pequeñas */
+@media (max-width: 600px) {
+    footer .copyright {
+        font-size: 12px;  /* Reducir tamaño de texto en pantallas pequeñas */
+    }
+}

@@ -258,6 +258,10 @@
             z-index: 10;
         }
 
+        #editUserForm label{
+            color: salmon;
+        }
+
         .modal {
             z-index: 1050 !important;
             /* Asegurarte de que el modal esté por encima de otros elementos */
@@ -445,6 +449,10 @@
 
                                     <!-- Botones para cambiar la contraseña y eliminar cuenta -->
                                     <div class="form-group mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal"
+                                            data-target="#editUserModal">
+                                            Editar Datos
+                                        </button>
                                         <button type="button" class="btn btn-warning btn-sm" data-toggle="modal"
                                             data-target="#changePasswordModal" style="color: #ffffff;">
                                             Cambiar Contraseña
@@ -550,16 +558,110 @@
                                 </div>
                             </div>
 
+                            <!-- Modal para editar datos -->
+                            <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog"
+                                aria-labelledby="editUserModalLabel" aria-hidden="true">
+                                <div class="modal-dialog custom-width" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="editUserModalLabel" style="color: #4e73df;">Editar Datos del Usuario
+                                            </h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <!-- Formulario de edición -->
+                                            <form id="editUserForm" style="display: block;">
+                                                <!-- Email (no editable) -->
+                                                <div class="form-group">
+                                                    <label for="emailInput">Email:</label>
+                                                    <input type="text" class="form-control" id="emailInput" readonly>
+                                                </div>
+
+                                                <!-- UID (no editable) -->
+                                                <div class="form-group">
+                                                    <label for="uidInput">UID:</label>
+                                                    <input type="text" class="form-control" id="uidInput" readonly>
+                                                </div>
+
+                                                <!-- Campos específicos según el tipo de usuario -->
+                                                {{ if eq .user_type "Veterinario" }}
+                                                <!-- Teléfono -->
+                                                <div class="form-group">
+                                                    <label for="telefonoInput">Teléfono:</label>
+                                                    <input type="text" class="form-control" id="telefonoInput">
+                                                </div>
+                                                <!-- Dirección -->
+                                                <div class="form-group">
+                                                    <label for="direccionInput">Dirección:</label>
+                                                    <input type="text" class="form-control" id="direccionInput">
+                                                </div>
+                                                <!-- Municipio -->
+                                                <div class="form-group">
+                                                    <label for="municipioInput">Municipio:</label>
+                                                    <input type="text" class="form-control" id="municipioInput">
+                                                </div>
+                                                <!-- Estado -->
+                                                <div class="form-group">
+                                                    <label for="estadoInput">Estado:</label>
+                                                    <input type="text" class="form-control" id="estadoInput">
+                                                </div>
+
+                                                {{ else if eq .user_type "Veterinaria" }}
+                                                <!-- Encargado -->
+                                                <div class="form-group">
+                                                    <label for="encargadoInput">Encargado:</label>
+                                                    <input type="text" class="form-control" id="encargadoInput">
+                                                </div>
+                                                <!-- Teléfono -->
+                                                <div class="form-group">
+                                                    <label for="telefonoInput">Teléfono:</label>
+                                                    <input type="text" class="form-control" id="telefonoInput">
+                                                </div>
+                                                <!-- Dirección -->
+                                                <div class="form-group">
+                                                    <label for="direccionInput">Dirección:</label>
+                                                    <input type="text" class="form-control" id="direccionInput">
+                                                </div>
+                                                <!-- Municipio -->
+                                                <div class="form-group">
+                                                    <label for="municipioInput">Municipio:</label>
+                                                    <input type="text" class="form-control" id="municipioInput">
+                                                </div>
+                                                <!-- Estado -->
+                                                <div class="form-group">
+                                                    <label for="estadoInput">Estado:</label>
+                                                    <input type="text" class="form-control" id="estadoInput">
+                                                </div>
+                                                {{ end }}
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger"
+                                                data-dismiss="modal">Cancelar</button>
+                                            <button type="button" class="btn btn-success"
+                                                onclick="saveUserData()">Guardar Cambios</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
-                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                <div style="margin-bottom: 5px;">
+                                    <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                                </div>
+                                <div>
+                                    <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                                </div>
                             </div>
                         </div>
-                    </footer>
+                    </footer> 
                 </div>
             </div>
         </div>
@@ -811,6 +913,151 @@
                 }
             }
 
+            function loadUserData() {
+                var userType = '{{ .user_type }}'; // Esto lo obtienes de Go y lo usas en JS
+
+                if (userType === "Veterinario") {
+                    // Obtener los detalles de Veterinario
+                    var email = document.getElementById("emailVeterinario").innerText;
+                    var uid = document.getElementById("uidVeterinario").innerText;
+                    var telefono = document.getElementById("telefonoVeterinario").innerText;
+                    var direccion = document.getElementById("direccionVeterinario").innerText;
+                    var municipio = document.getElementById("municipioVeterinario").innerText;
+                    var estado = document.getElementById("estadoVeterinario").innerText;
+
+                    // Llenar los campos del modal con los datos de Veterinario
+                    document.getElementById("emailInput").value = email;
+                    document.getElementById("uidInput").value = uid;
+                    document.getElementById("telefonoInput").value = telefono;
+                    document.getElementById("direccionInput").value = direccion;
+                    document.getElementById("municipioInput").value = municipio;
+                    document.getElementById("estadoInput").value = estado;
+                } else if (userType === "Veterinaria") {
+                    // Obtener los detalles de Veterinaria
+                    var email = document.getElementById("emailVeterinaria").innerText;
+                    var uid = document.getElementById("uidVeterinaria").innerText;
+                    var encargado = document.getElementById("encargado").innerText;
+                    var telefono = document.getElementById("telefonoVeterinaria").innerText;
+                    var direccion = document.getElementById("direccionVeterinaria").innerText;
+                    var municipio = document.getElementById("municipioVeterinaria").innerText;
+                    var estado = document.getElementById("estadoVeterinaria").innerText;
+
+                    // Llenar los campos del modal con los datos de Veterinaria
+                    document.getElementById("emailInput").value = email;
+                    document.getElementById("uidInput").value = uid;
+                    document.getElementById("encargadoInput").value = encargado;
+                    document.getElementById("telefonoInput").value = telefono;
+                    document.getElementById("direccionInput").value = direccion;
+                    document.getElementById("municipioInput").value = municipio;
+                    document.getElementById("estadoInput").value = estado;
+                }
+            }
+
+            function saveUserData() {
+                // Obtener el tipo de usuario
+                var userType = '{{ .user_type }}';  // Este valor debe estar correctamente inyectado en el frontend
+
+                var email = document.getElementById("emailInput").value; // No editable
+                var uid = document.getElementById("uidInput").value; // No editable
+
+                // Obtener los campos comunes
+                var telefono = document.getElementById("telefonoInput").value;
+                var direccion = document.getElementById("direccionInput").value;
+                var municipio = document.getElementById("municipioInput").value;
+                var estado = document.getElementById("estadoInput").value;
+
+                // Crear el objeto de datos dependiendo del tipo de usuario
+                var userData = {};
+
+                if (userType === 'Veterinario') {
+                    userData = {
+                        email: email,  // Este campo no se puede modificar
+                        uid: uid,  // Este campo no se puede modificar
+                        telefono: telefono,
+                        direccion: direccion,
+                        municipio: municipio,
+                        estado: estado
+                    };
+                } else if (userType === 'Veterinaria') {
+                    var encargado = document.getElementById("encargadoInput").value; // Solo se envía en Veterinaria
+                    userData = {
+                        email: email,  // Este campo no se puede modificar
+                        uid: uid,  // Este campo no se puede modificar
+                        telefono: telefono,
+                        direccion: direccion,
+                        municipio: municipio,
+                        estado: estado,
+                        encargado: encargado // Solo en Veterinaria
+                    };
+                } else {
+                    alert("Tipo de usuario no reconocido.");
+                    return;
+                }
+
+                // Determinar la URL de acuerdo con el tipo de usuario
+                var url = '';
+                if (userType === 'Veterinario') {
+                    url = '/veterinarios/actualizar'; // Cambia a la URL correspondiente para Veterinarios
+                } else if (userType === 'Veterinaria') {
+                    url = '/veterinarias/actualizar'; // Cambia a la URL correspondiente para Veterinarias
+                }
+
+                // Hacer la solicitud AJAX para actualizar los datos
+                $.ajax({
+                    url: url,  // Aquí usamos la URL dinámica dependiendo del tipo de usuario
+                    method: 'PUT',
+                    contentType: 'application/json',
+                    data: JSON.stringify(userData),
+                    success: function (response) {
+
+                        if (response.usuario) {
+                            showAlert("Datos actualizados correctamente.", 'success');
+
+                            // Actualizar los valores en la vista dependiendo del tipo de usuario
+                            try {
+                                if (userType === 'Veterinario') {
+                                    // Para Veterinario
+
+                                    document.getElementById("telefonoVeterinario").innerText = telefono;
+
+                                    document.getElementById("direccionVeterinario").innerText = direccion;
+
+                                    document.getElementById("municipioVeterinario").innerText = municipio;
+
+                                    document.getElementById("estadoVeterinario").innerText = estado;
+                                } else if (userType === 'Veterinaria') {
+                                    // Para Veterinaria
+
+                                    document.getElementById("telefonoVeterinaria").innerText = telefono;
+
+                                    document.getElementById("direccionVeterinaria").innerText = direccion;
+
+                                    document.getElementById("municipioVeterinaria").innerText = municipio;
+
+                                    document.getElementById("estadoVeterinaria").innerText = estado;
+
+                                    // Si es Veterinaria, actualizar encargado también
+                                    document.getElementById("encargado").innerText = encargado;
+                                }
+
+                                // Cerrar el modal
+                                $('#editUserModal').modal('hide');
+                            } catch (error) {
+                                console.error("Error al actualizar la vista:", error);  // Imprimir errores si hay problemas al actualizar la vista
+                            }
+
+                        } else {
+                            console.error("Hubo un error al recibir los datos del servidor.");
+                            showAlert("Hubo un error al actualizar los datos.", 'danger');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error de AJAX:", error);
+                        showAlert("Error al guardar los cambios.", 'danger');
+                    }
+                });
+            }
+
             // --- Inicialización del documento ---
             $(document).ready(function () {
                 // Cargar la foto de perfil al inicio
@@ -822,6 +1069,10 @@
                 });
 
                 changePassword();
+                // Llamar a loadUserData() cuando se abre el modal
+                $('#editUserModal').on('shown.bs.modal', function () {
+                    loadUserData();
+                });
             });
         </script>
 </body>
