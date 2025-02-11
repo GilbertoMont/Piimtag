@@ -281,7 +281,7 @@ func ServeImages(c *gin.Context) {
 			extension := filepath.Ext(file.Name())
 			for _, validExt := range validImageExtensions {
 				if strings.EqualFold(extension, validExt) {
-					imageUrl := fmt.Sprintf("http://%s/images/%s/%s", c.Request.Host, uid, file.Name())
+					imageUrl := fmt.Sprintf("http://%s/imgs/%s/%s", c.Request.Host, uid, file.Name())
 					imageUrls = append(imageUrls, imageUrl)
 					break
 				}
