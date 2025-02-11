@@ -56,6 +56,18 @@ func GetVets(c *gin.Context) {
 	c.JSON(http.StatusOK, usuarios) // Responder con la lista filtrada de usuarios
 }
 
+func GetVetsList(c *gin.Context) {
+	var usuarios []models.Veterinarias // Cambiado a Usuario
+
+	// Agregar condición para filtrar solo las veterinarias con Status = true
+	if err := setup.DB.Find(&usuarios).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista filtrada de usuarios
+}
+
 func GetUsersVet(c *gin.Context) {
 	var requestBody struct {
 		UIDVets string `json:"UIDVets"` // Definimos un campo para UIDVets

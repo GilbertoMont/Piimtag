@@ -248,7 +248,7 @@ func main() {
 	router.GET("/UserList", bd.GetUsers)
 	router.GET("/SuperuserList", bd.GetSuperusers)
 	router.GET("/MedVetsList", bd.GetMedVets)
-	router.GET("/SuperuserVetsList", bd.GetVets)
+	router.GET("/SuperuserVetsList", bd.GetVetsList)
 	router.POST("/VetList", bd.GetUsersVet)
 	router.POST("/MascotaList", bd.BuscarMascotasHandler)
 	router.POST("/Login", bd.Login)
