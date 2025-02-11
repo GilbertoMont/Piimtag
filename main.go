@@ -52,6 +52,7 @@ func main() {
 	// Rutas para servir archivos estáticos de librerias de JS, CSS etc  y plantillas
 	router.Static("/css", "./css")
 	router.Static("/img", "./img")
+	router.Static("/images", "./images")
 	router.Static("/js", "./js")
 	router.Static("/vendor", "./vendor")
 	router.Static("/fonts", "./fonts")
