@@ -303,9 +303,9 @@
                     console.log(`Procesando mascota con UID: ${uid}`);  // Debug: muestra el UID de la mascota que se está procesando
 
                     // Realizar el fetch para obtener la imagen
-                    fetch(`/images/${uid}`)
+                    fetch(`/imgs/${uid}`)
                         .then(response => {
-                            console.log(`Respuesta del servidor para /images/${uid}:`, response);  // Debug: mostrar la respuesta del fetch
+                            console.log(`Respuesta del servidor para /imgs/${uid}:`, response);  // Debug: mostrar la respuesta del fetch
                             if (!response.ok) {
                                 throw new Error(`Error al obtener la imagen para UID: ${uid}`);
                             }

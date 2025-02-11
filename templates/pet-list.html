@@ -524,7 +524,7 @@
                         return; // Salir si no hay UID
                     }
 
-                    fetch(`/images/${uid}`)
+                    fetch(`/imgs/${uid}`)
                         .then(response => response.json())
                         .then(data => {
                             const imageContainer = document.querySelector(`#image-container-${uid}`);

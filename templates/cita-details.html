@@ -614,7 +614,7 @@
         // Función para cargar las imágenes del carrusel
         function loadImages() {
             const uid = '{{ .Mascota.UID }}'; // Asegúrate de que esto sea correcto
-            fetch(`/images/${uid}`)
+            fetch(`/imgs/${uid}`)
                 .then(response => response.json())
                 .then(data => {
                     const carouselInner = document.getElementById(`carousel-inner-${uid}`);

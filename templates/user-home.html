@@ -589,7 +589,7 @@
                 petDivs.forEach(div => {
                     const uid = div.id.split('-')[1]; // Extraer el UID del id del div
 
-                    fetch(`/images/${uid}`)
+                    fetch(`/imgs/${uid}`)
                         .then(response => {
                             if (!response.ok) {
                                 throw new Error('Error al obtener la imagen');

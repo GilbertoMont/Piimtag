@@ -640,7 +640,7 @@
 
             function loadImages() {
                 const uid = '{{ .mascota.UID }}'; // Asegúrate de que esto sea correcto
-                fetch(`/images/${uid}`)
+                fetch(`/imgs/${uid}`)
                     .then(response => response.json())
                     .then(data => {
                         const carouselInner = document.getElementById(`carousel-inner-${uid}`);

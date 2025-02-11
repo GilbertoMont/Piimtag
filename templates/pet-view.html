@@ -780,7 +780,7 @@
         let firstImageUrl;
         // Función para cargar las imágenes de la mascota
         function loadImages(uid) {
-          $.get(`/images/${uid}`)
+          $.get(`/imgs/${uid}`)
             .done(function (data) {
               if (data.files.length > 0) {
                 // Asignar la primera imagen como imagen grande
