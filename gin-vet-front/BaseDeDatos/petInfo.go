@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"time"
 
@@ -128,10 +129,18 @@ func FetchUserAndPetInfo(uid string) (UserMascotaResponse, error) {
 			userPetResponse.Mascota.FechaNacimiento = fechaNacimiento.Format("02-01-2006")
 		}
 	}
-	if userPetResponse.Mascota.FechaExtraviado != "" {
-		fechaExtraviado, err := time.Parse(time.RFC3339, userPetResponse.Mascota.FechaExtraviado)
+	// Verificar si FechaExtraviado no es nil y si tiene valor (no está vacío)
+	if userPetResponse.Mascota.FechaExtraviado != nil && *userPetResponse.Mascota.FechaExtraviado != "" {
+		// Intentamos parsear la fecha con el formato RFC3339
+		fechaExtraviado, err := time.Parse(time.RFC3339, *userPetResponse.Mascota.FechaExtraviado)
 		if err == nil {
-			userPetResponse.Mascota.FechaExtraviado = fechaExtraviado.Format("02-01-2006")
+			// Si la fecha es válida, la formateamos en el formato "DD-MM-YYYY"
+			formattedDate := fechaExtraviado.Format("02-01-2006")
+			// Asignamos la fecha formateada al campo FechaExtraviado
+			userPetResponse.Mascota.FechaExtraviado = &formattedDate
+		} else {
+			// Si el parseo falla, puedes manejar el error aquí
+			log.Println("Error al parsear la fecha:", err)
 		}
 	}
 	if userPetResponse.Mascota.UltimaVezVisto != nil {

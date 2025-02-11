@@ -362,7 +362,7 @@
                 };
 
                 // Enviar la solicitud a la API
-                fetch('/Usuarios/Status', {
+                fetch('/Account/Status', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -377,6 +377,7 @@
                     })
                     .then(data => {
                         console.log('Éxito:', data);
+                        loadUsers();
                         showAlert('Estado actualizado correctamente', 'success');
                     })
                     .catch(error => {

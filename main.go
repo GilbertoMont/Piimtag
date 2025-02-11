@@ -8,7 +8,6 @@ import (
 
 	ha "Vet-Unificado/Vet/Handlers"
 	setup "Vet-Unificado/Vet/Setup"
-	stripe "Vet-Unificado/Vet/Stripe"
 	utils "Vet-Unificado/Vet/Utils"
 	bd "Vet-Unificado/Vet/baseDeDatos"
 	email "Vet-Unificado/Vet/emailServices"
@@ -87,7 +86,6 @@ func main() {
 	router.GET("/Client-List", AuthRequired(), showVetClientList)
 	router.GET("/fetch-usernames", bdf.FetchUsernames)
 	router.GET("/cita-details-:id", bd.CitaDetalles)
-	router.GET("/checkout-prueba", stripe.HandleCheckoutPrueba)
 	//router.GET("/profile", user.ShowUserAndPetList)
 	router.GET("/user-list", func(c *gin.Context) {
 		session := sessions.Default(c)
@@ -294,6 +292,8 @@ func main() {
 	router.GET("/vet/profile/images/:email", bd.ServeProfileImages)
 	router.GET("/vet/profile/images/:email/:imageName", bd.ServeProfileImage)
 	router.POST("/vet/obtainName", bd.BuscarVetNameHandler)
+	router.DELETE("/mascotas/eliminar-imagen", bd.EliminarImagen)
+	router.POST("/mascotas/agregar-imagen", bd.AgregarImagen)
 
 	router.POST("/send-email", func(c *gin.Context) {
 		to := c.DefaultPostForm("to", "sktlamontiel@outlook.com")

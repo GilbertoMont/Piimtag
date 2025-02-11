@@ -162,6 +162,107 @@ func InsertarMascota(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"mascota": mascota})
 }
 
+func AgregarImagen(c *gin.Context) {
+	var req models.ImagenRequest
+
+	// Obtener los datos de la solicitud
+	if err := c.ShouldBind(&req); err != nil {
+		handleError(c, err, http.StatusBadRequest)
+		return
+	}
+
+	// Verificar que la mascota existe por UID
+	if !uidExists(req.UID) {
+		handleError(c, errors.New("La mascota con el UID proporcionado no existe"), http.StatusBadRequest)
+		return
+	}
+
+	// Obtener el directorio de la mascota
+	mascotaDir := filepath.Join(uploadBaseDir, req.UID)
+	if _, err := os.Stat(mascotaDir); os.IsNotExist(err) {
+		handleError(c, errors.New("El directorio de la mascota no existe"), http.StatusBadRequest)
+		return
+	}
+
+	// Verificar el número actual de archivos en el directorio de la mascota
+	files, err := os.ReadDir(mascotaDir)
+	if err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Contar los archivos existentes (solo imágenes)
+	validImageExtensions := []string{".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
+	var existingImagesCount int
+	for _, file := range files {
+		if !file.IsDir() {
+			extension := filepath.Ext(file.Name())
+			for _, validExt := range validImageExtensions {
+				if strings.EqualFold(extension, validExt) {
+					existingImagesCount++
+					break
+				}
+			}
+		}
+	}
+
+	// Verificar si ya se han alcanzado los 5 archivos
+	if existingImagesCount >= maxFiles {
+		handleError(c, errors.New("Ya se han alcanzado el número máximo de 5 archivos"), http.StatusBadRequest)
+		return
+	}
+
+	// Validar el número de archivos enviados
+	if len(req.Files) != 1 {
+		handleError(c, errors.New("Se debe enviar solo una imagen"), http.StatusBadRequest)
+		return
+	}
+
+	// Procesar el archivo
+	fileHeader := req.Files[0]
+	log.Printf("Recibiendo archivo: %s (tamaño: %d bytes)", fileHeader.Filename, fileHeader.Size)
+
+	// Validar el tamaño del archivo
+	if fileHeader.Size > maxFileSize {
+		handleError(c, errors.New("El archivo "+fileHeader.Filename+" es demasiado grande. El tamaño máximo permitido es de 5 MB."), http.StatusBadRequest)
+		return
+	}
+
+	// Validar extensión del archivo
+	extension := strings.ToLower(filepath.Ext(fileHeader.Filename))
+	isValidExtension := false
+	for _, validExt := range validImageExtensions {
+		if extension == validExt {
+			isValidExtension = true
+			break
+		}
+	}
+
+	if !isValidExtension {
+		handleError(c, errors.New("El archivo debe ser una imagen con una extensión válida (.jpg, .jpeg, .png, .gif, .bmp, .webp)"), http.StatusBadRequest)
+		return
+	}
+
+	// Crear un nombre único para la imagen
+	nombreArchivo := strings.ToLower(req.UID + "-" + req.Email + "-" + utils.GenerarContraseña(12) + extension)
+	filePath := filepath.Join(mascotaDir, nombreArchivo)
+
+	// Guardar el archivo
+	if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+	log.Println("Imagen guardada en:", filePath)
+
+	// Opcional: Agregar la imagen a la base de datos si es necesario (esto depende de si deseas registrar la imagen en la DB o no)
+	// Para este ejemplo, no estamos agregando ninguna entrada en la base de datos, solo se guarda en el sistema de archivos.
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Imagen agregada con éxito",
+		"file":    filePath,
+	})
+}
+
 func ServeImages(c *gin.Context) {
 	uid := c.Param("uid")
 	log.Printf("Request received for UID: %s", uid)
@@ -325,4 +426,51 @@ func ServeHistorialClinico(c *gin.Context) {
 
 	// Enviar la lista de URLs de los archivos válidos
 	c.JSON(http.StatusOK, gin.H{"fileUrls": fileUrls})
+}
+
+type EliminarImagenRequest struct {
+	UID       string `json:"uid"`
+	ImageName string `json:"imageName"`
+}
+
+func EliminarImagen(c *gin.Context) {
+	// Parsear los parámetros del cuerpo de la solicitud
+	var req EliminarImagenRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		handleError(c, errors.New("Parámetros no válidos"), http.StatusBadRequest)
+		return
+	}
+
+	// Obtener los parámetros del cuerpo JSON
+	uid := req.UID
+	imageName := req.ImageName
+	mascotaDir := filepath.Join(uploadBaseDir, uid)
+
+	// Comprobar si la mascota existe
+	var mascota models.Mascotas
+	if err := setup.DB.Where("uid = ?", uid).First(&mascota).Error; err != nil {
+		handleError(c, errors.New("Mascota no encontrada"), http.StatusNotFound)
+		return
+	}
+
+	// Construir la ruta completa de la imagen
+	imagePath := filepath.Join(mascotaDir, imageName)
+
+	// Verificar si la imagen existe en el sistema de archivos
+	if _, err := os.Stat(imagePath); os.IsNotExist(err) {
+		handleError(c, errors.New("La imagen no existe"), http.StatusNotFound)
+		return
+	}
+
+	// Eliminar la imagen del sistema de archivos
+	if err := os.Remove(imagePath); err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Aquí puedes agregar lógica para actualizar la base de datos si es necesario.
+	// Por ejemplo, si tienes una columna para imágenes, puedes eliminarla o actualizarla.
+
+	log.Println("Imagen eliminada correctamente:", imagePath)
+	c.JSON(http.StatusOK, gin.H{"message": "Imagen eliminada correctamente"})
 }

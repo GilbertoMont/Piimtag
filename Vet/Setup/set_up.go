@@ -12,10 +12,11 @@ import (
 )
 
 var (
-	DB            *gorm.DB       // Base de datos global
-	StripePrivate string         // API key de Mailersend (si lo usas)
-	GmailSrv      *gmail.Service // Servicio de Gmail para enviar correos
-	CredsFile     string         // Ruta del archivo JSON de credenciales de la cuenta de servicio de Google
+	DB             *gorm.DB // Base de datos global
+	StripePrivate  string   // API key de Mailersend (si lo usas)
+	StripeEndpoint string
+	GmailSrv       *gmail.Service // Servicio de Gmail para enviar correos
+	CredsFile      string         // Ruta del archivo JSON de credenciales de la cuenta de servicio de Google
 )
 
 // Setup inicializa las variables globales y carga las variables de entorno
@@ -31,6 +32,11 @@ func Setup() error {
 	if StripePrivate == "" {
 		log.Fatal("No se ha encontrado la clave privada de Stripe")
 	}
+	StripeEndpoint = os.Getenv("ENDPOINT_SECRET")
+	if StripeEndpoint == "" {
+		log.Fatal("No se ha encontrado la clave privada de Stripe")
+	}
+	log.Println("Endpoint de Stripe cargada correctamente")
 	log.Println("API key de Stripe cargada correctamente")
 
 	// Configurar Stripe con la clave secreta

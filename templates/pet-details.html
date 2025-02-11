@@ -409,6 +409,9 @@
                                 </div>
                             </div>
                             <div class="mt-4" id="Buttons">
+                                <button id="uploadPhotoButton" class="btn btn-info" onclick="openUploadPhotoModal()">
+                                    <i class="fas fa-upload"></i> Subir Foto
+                                </button>
                                 <button id="editButton" class="btn btn-warning" onclick="enableEdit()">
                                     <i class="fas fa-edit"></i> Editar Datos
                                 </button>
@@ -426,7 +429,69 @@
                                 </button>
                             </div>
 
+                            <div class="modal fade" id="imageModal" tabindex="-1" role="dialog"
+                                aria-labelledby="imageModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="imageModalLabel">Imagen en Grande</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <img id="modal-image" class="d-block w-100" src="" alt="Imagen Ampliada">
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" id="deleteImageBtn">Eliminar
+                                                Imagen</button>
+                                            <button type="button" class="btn btn-secondary"
+                                                data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
+                            <!-- Modal para Subir Foto de Mascota -->
+                            <div class="modal fade" id="fileUploadModal" tabindex="-1"
+                                aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="fileUploadModalLabel">Subir Foto de Mascota</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"
+                                                onclick="closeModalPet()">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="petPictureForm" enctype="multipart/form-data" method="POST">
+                                                <div class="form-group">
+                                                    <label for="petPictureInput">Selecciona la foto de tu
+                                                        mascota</label>
+                                                    <input type="file" class="form-control" id="petPictureInput"
+                                                        name="files" accept="image/*"
+                                                        onchange="previewPetPicture(event)"
+                                                        style="height: auto; margin-bottom: 5px;">
+                                                </div>
+                                                <!-- Contenedor para la vista previa de la imagen seleccionada -->
+                                                <div id="petPicturePreviewContainer" style="display: none;">
+                                                    <h6>Vista previa de la foto:</h6>
+                                                    <div id="petPictureThumbnailModal" class="d-flex flex-wrap">
+                                                        <!-- La miniatura de la imagen seleccionada aparecerá aquí -->
+                                                    </div>
+                                                </div>
+
+                                                <div class="mt-3">
+                                                    <button type="button" class="btn btn-primary"
+                                                        id="submitPetPictureButton" onclick="uploadPetPicture()">Subir
+                                                        Foto</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -441,7 +506,7 @@
                                 </div>
                             </div>
                         </div>
-                    </footer> 
+                    </footer>
                 </div>
             </div>
         </div>
@@ -450,8 +515,7 @@
             <i class="fas fa-angle-up"></i>
         </a>
 
-        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
@@ -586,10 +650,10 @@
                             data.files.forEach((imgUrl, index) => {
                                 const activeClass = index === 0 ? 'active' : '';
                                 const carouselItem = `
-                        <div class="carousel-item ${activeClass}">
-                            <img src="${imgUrl}" class="d-block w-100" alt="Foto de ${uid}">
-                        </div>
-                    `;
+                    <div class="carousel-item ${activeClass}">
+                        <img src="${imgUrl}" class="d-block w-100" alt="Foto de ${uid}" data-img-url="${imgUrl}" onclick="openImageModal('${imgUrl}')">
+                    </div>
+                `;
                                 carouselInner.innerHTML += carouselItem; // Agregar cada imagen al carrusel
                             });
 
@@ -602,6 +666,136 @@
                     .catch(error => {
                         console.error('Error fetching images:', error);
                     });
+            }
+
+            // Función para abrir el modal con la imagen seleccionada
+            function openImageModal(imgUrl) {
+                const modalImage = document.getElementById('modal-image');
+                modalImage.src = imgUrl; // Asignar la imagen al modal
+                $('#imageModal').modal('show'); // Mostrar el modal
+
+                const imageName = imgUrl.split('/').pop(); // Obtener el nombre de la imagen (última parte de la URL)
+                setupDeleteButton(imageName); // Configurar el botón de eliminar con el nombre de la imagen
+            }
+
+            function closeModal() {
+                $('#imageModal').modal('hide'); // Utiliza jQuery para ocultar el modal
+            }
+
+            // Función para configurar el botón de eliminar
+            function setupDeleteButton(imageName) {
+                const deleteButton = document.getElementById('deleteImageBtn');
+                const uid = '{{ .mascota.UID }}'; // Asegúrate de que este UID es accesible en el contexto actual
+                deleteButton.onclick = () => deleteImageFromServer(uid, imageName);
+            }
+
+            // Función para eliminar la imagen
+            function deleteImageFromServer(uid, imageName) {
+                fetch('/mascotas/eliminar-imagen', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        uid: uid,
+                        imageName: imageName
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            showAlert(data.message, 'success'); // Mostrar mensaje de éxito
+                            loadImages(); // Recargar las imágenes para reflejar el cambio
+                            closeModal();
+                        } else {
+                            showAlert('Hubo un problema al eliminar la imagen', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al eliminar la imagen:', error);
+                        showAlert('Error al eliminar la imagen', 'danger');
+                    });
+            }
+
+            // Función para previsualizar la imagen seleccionada
+            function previewPetPicture(event) {
+                const file = event.target.files[0]; // Solo el primer archivo
+                const previewContainer = document.getElementById('petPictureThumbnailModal');
+                previewContainer.innerHTML = ''; // Limpiar las miniaturas anteriores
+
+                // Verificar si el archivo es una imagen
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.width = '100%'; // Tamaño de la miniatura
+                        img.style.marginRight = '5px';
+                        previewContainer.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+
+                    // Mostrar la vista previa
+                    document.getElementById('petPicturePreviewContainer').style.display = 'block';
+                } else {
+                    alert('Por favor selecciona un archivo de imagen.');
+                    document.getElementById('petPicturePreviewContainer').style.display = 'none';
+                }
+            }
+
+            // Función para subir la foto seleccionada
+            function uploadPetPicture() {
+                const form = document.getElementById('petPictureForm');
+                const formData = new FormData(form);
+                const fileInput = document.getElementById('petPictureInput');
+                const file = fileInput.files[0];
+                const uid = '{{ .mascota.UID }}';
+                const email = '{{ .email}}';
+                console.log(uid);
+                console.log(email);
+
+                // Verificar si se seleccionó un archivo
+                if (!file) {
+                    alert('Por favor, selecciona una foto.');
+                    return;
+                }
+                // Agregar email y uid al FormData
+                formData.append('uid', uid);
+                formData.append('email', email);
+
+                // Enviar el archivo al servidor
+                fetch('/mascotas/agregar-imagen', {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            showAlert('Foto subida con éxito.', 'success');
+                            loadImages();
+                            closeModalPet(); // Cerrar el modal después de subir la foto
+                        } else {
+                            showAlert('Hubo un error al subir la foto.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showAlert('Hubo un error al subir la foto.', 'danger');
+                    });
+            }
+
+            function openUploadPhotoModal() {
+                // Suponiendo que el modal se llama 'fileUploadModal'
+                $('#fileUploadModal').modal('show');
+            }
+
+            // Función para cerrar el modal y limpiar el formulario
+            function closeModalPet() {
+                $('#fileUploadModal').modal('hide');
+                // Limpiar los campos del formulario después de cerrar el modal
+                document.getElementById('petPictureForm').reset();
+                document.getElementById('petPicturePreviewContainer').style.display = 'none';
+                document.getElementById('petPictureThumbnailModal').innerHTML = '';
             }
 
             // Llama a la función al cargar el documento

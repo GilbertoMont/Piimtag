@@ -55,6 +55,12 @@ type UpdateCitaRequest struct {
 	// Otros campos si es necesario, como Cliente, EmailCliente, etc.
 }
 
+type ImagenRequest struct {
+	UID   string                  `form:"uid" binding:"required"`
+	Email string                  `form:"email" binding:"required"`
+	Files []*multipart.FileHeader `form:"files" binding:"required"`
+}
+
 type MascotaResponse struct {
 	Nombre          string `json:"nombre"`
 	UID             string `json:"uid"`
@@ -112,7 +118,7 @@ type Mascotas struct {
 	Recomendaciones   string         `gorm:"type:varchar(256);column:Recomendaciones" json:"recomendaciones,omitempty"`
 	CondicionMedica   string         `gorm:"type:varchar(256);column:CondicionMedica" json:"condicionmedica,omitempty"`
 	Extraviado        bool           `gorm:"column:Extraviado" json:"extraviado"`
-	FechaExtraviado   string         `gorm:"type:date;default:NULL;column:FechaExtraviado" json:"fecha_extraviado,omitempty"`
+	FechaExtraviado   *string        `gorm:"type:date;default:NULL;column:FechaExtraviado" json:"fecha_extraviado,omitempty"`
 	RutaImagen        string         `gorm:"type:varchar(256);column:RutaImagen" json:"ruta_imagen,omitempty"`
 	HistorialClinico  string         `gorm:"type:varchar(256);column:HistorialClinico" json:"historial_clinico,omitempty"`
 	DeletedAt         gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"` // Soporte para soft delete (opcional)

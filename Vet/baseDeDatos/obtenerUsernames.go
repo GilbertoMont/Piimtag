@@ -47,12 +47,13 @@ func GetMedVets(c *gin.Context) {
 func GetVets(c *gin.Context) {
 	var usuarios []models.Veterinarias // Cambiado a Usuario
 
-	if err := setup.DB.Find(&usuarios).Error; err != nil {
+	// Agregar condición para filtrar solo las veterinarias con Status = true
+	if err := setup.DB.Where("status = ?", true).Find(&usuarios).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+	c.JSON(http.StatusOK, usuarios) // Responder con la lista filtrada de usuarios
 }
 
 func GetUsersVet(c *gin.Context) {

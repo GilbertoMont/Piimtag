@@ -129,6 +129,9 @@ func ActualizarMascota(c *gin.Context) {
 	mascota.Recomendaciones = req.Mascota.Recomendaciones
 	mascota.CondicionMedica = req.Mascota.CondicionMedica
 	mascota.Extraviado = req.Mascota.Extraviado
+	if mascota.FechaExtraviado == nil || *mascota.FechaExtraviado == "" {
+		mascota.FechaExtraviado = nil // Asignamos nil si no tiene valor
+	}
 
 	log.Printf("Guardando cambios para mascota: %+v", mascota) // Debugging
 
