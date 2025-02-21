@@ -21,7 +21,7 @@ func HandleCheckoutPrueba(c *gin.Context) {
 		return
 	}
 
-	var priceID = "price_1QsV8MBe4BJQG7LlRrlC38xq" // Reemplaza con tu precio real
+	var priceID = "price_1PtCANBe4BJQG7LlhZOJ32WP" // Reemplaza con tu precio real
 
 	// Aquí usas metadata para identificar qué tipo de pago es
 	metadata := map[string]string{
