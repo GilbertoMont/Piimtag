@@ -264,7 +264,7 @@
                                     <td>${tag.Veterinaria || 'N/A'}</td>
                                     <td>${tag.FechaEntrega ? formatDate(tag.FechaEntrega) : 'N/A'}</td>
                                     <td>${tag.UIDTag || 'N/A'}</td>
-                                    <td>${tag.Status === 1 ? 'Sí' : 'No'}</td>
+                                    <td>${tag.Status === true ? 'Sí' : 'No'}</td>
                                 `;
                                 tagsTableBody.appendChild(row);
                             });

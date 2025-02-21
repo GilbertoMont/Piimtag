@@ -44,9 +44,6 @@
 			color: #FA8072;
 		}
 
-
-
-
 		/* CSS */
 		.button-24 {
 			background: #FF4742;
@@ -1026,7 +1023,7 @@
 
 			// Verificar si los campos están completos antes de enviarlos
 			if (!nombre || !email) {
-				alert('Por favor, completa todos los campos');
+				showAlert('Por favor, completa todos los campos', 'danger');
 				return;
 			}
 
@@ -1047,17 +1044,48 @@
 				.then(response => response.json()) // Esperar la respuesta como JSON
 				.then(data => {
 					if (data.error) {
-						alert(data.error); // Mostrar cualquier error proveniente del backend
+						showAlert(data.error, 'danger'); // Mostrar cualquier error proveniente del backend
 					} else {
-						alert("Formulario enviado correctamente");
+						showAlert("Formulario enviado correctamente", 'success');
 						window.location.href = data.checkout_url; // Redirigir al checkout de Stripe
 					}
 				})
 				.catch(error => {
 					console.error('Error:', error);
-					alert("Hubo un error al enviar los datos");
+					showAlert("Hubo un error al enviar los datos", 'danger');
 				});
 		});
+
+		function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
 	</script>
 
 
