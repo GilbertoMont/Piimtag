@@ -310,7 +310,7 @@ type Placas struct {
 	FechaCompra  time.Time `gorm:"column:FechaCompra;type:date"`
 	Codigo       string    `gorm:"column:Codigo;size:6"`
 	Veterinaria  string    `gorm:"column:Veterinaria;size:128;null"`
-	FechaEntrega time.Time `gorm:"column:FechaEntrega;type:date;null"`
+	FechaEntrega time.Time `gorm:"column:FechaEntrega;type:date;default:null"`
 	UIDTag       string    `gorm:"column:UIDTag;size:6;null"`
 	Status       bool      `gorm:"column:Status;default:false"`
 }
