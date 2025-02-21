@@ -32,10 +32,6 @@ func Setup() error {
 	if StripePrivate == "" {
 		log.Fatal("No se ha encontrado la clave privada de Stripe")
 	}
-	StripeEndpoint = os.Getenv("ENDPOINT_SECRET")
-	if StripeEndpoint == "" {
-		log.Fatal("No se ha encontrado la clave privada de Stripe")
-	}
 	log.Println("Endpoint de Stripe cargada correctamente")
 	log.Println("API key de Stripe cargada correctamente")
 

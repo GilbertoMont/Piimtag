@@ -10,23 +10,42 @@ import (
 )
 
 func HandleCheckoutPrueba(c *gin.Context) {
-	var productID = "price_1PtCANBe4BJQG7LlRuz1dXgP"
+	var inputData struct {
+		Nombre string `json:"nombre"`
+		Email  string `json:"email"`
+	}
 
+	// Parsear el cuerpo JSON de la solicitud
+	if err := c.ShouldBindJSON(&inputData); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON input"})
+		return
+	}
+
+	var priceID = "price_1QsV8MBe4BJQG7LlRrlC38xq" // Reemplaza con tu precio real
+
+	// Aquí usas metadata para identificar qué tipo de pago es
+	metadata := map[string]string{
+		"order_type": "Placa",
+		"nombre":     inputData.Nombre,
+		"email":      inputData.Email,
+	}
+
+	// Crear la sesión de Stripe Checkout
 	params := &stripe.CheckoutSessionParams{
-		PaymentMethodTypes: stripe.StringSlice([]string{
-			"card",
-		}),
+		PaymentMethodTypes: stripe.StringSlice([]string{"card"}),
 		LineItems: []*stripe.CheckoutSessionLineItemParams{
 			{
-				Price:    stripe.String(productID),
+				Price:    stripe.String(priceID),
 				Quantity: stripe.Int64(1),
 			},
 		},
-		Mode:       stripe.String(string(stripe.CheckoutSessionModeSubscription)),
-		SuccessURL: stripe.String("http://localhost:8080/success?session_id={CHECKOUT_SESSION_ID}"),
-		CancelURL:  stripe.String("http://localhost:8080/cancel"),
+		Mode:       stripe.String(string(stripe.CheckoutSessionModePayment)),
+		SuccessURL: stripe.String("https://piimtag.com/success"),
+		CancelURL:  stripe.String("https://piimtag.com/cancel"),
+		Metadata:   metadata, // Metadata que indica el tipo de pago
 	}
 
+	// Crear la sesión
 	sess, err := session.New(params)
 	if err != nil {
 		fmt.Printf("Error creating checkout session: %v\n", err)
@@ -34,8 +53,8 @@ func HandleCheckoutPrueba(c *gin.Context) {
 		return
 	}
 
-	fmt.Println("Generated Success URL:", sess.SuccessURL)
-
-	// Redirect the client to the Stripe checkout page
-	c.Redirect(http.StatusFound, sess.URL)
+	// Devolver la URL de Stripe Checkout al cliente como JSON
+	c.JSON(http.StatusOK, gin.H{
+		"checkout_url": sess.URL,
+	})
 }

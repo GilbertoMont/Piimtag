@@ -245,16 +245,14 @@ github.com/pelletier/go-toml/v2/unstable
 # github.com/stoewer/go-strcase v1.3.0
 ## explicit; go 1.11
 github.com/stoewer/go-strcase
-# github.com/stripe/stripe-go/v74 v74.30.0
-## explicit; go 1.13
-github.com/stripe/stripe-go/v74
-github.com/stripe/stripe-go/v74/form
-github.com/stripe/stripe-go/v74/webhook
+# github.com/stripe/stripe-go v70.15.0+incompatible
+## explicit
 # github.com/stripe/stripe-go/v79 v79.12.0
 ## explicit; go 1.13
 github.com/stripe/stripe-go/v79
 github.com/stripe/stripe-go/v79/checkout/session
 github.com/stripe/stripe-go/v79/form
+github.com/stripe/stripe-go/v79/webhook
 # github.com/twitchyliquid64/golang-asm v0.15.1
 ## explicit; go 1.13
 github.com/twitchyliquid64/golang-asm/asm/arch

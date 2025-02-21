@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Piimtag - Programar Cita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+
+    <style>
+        /* Centrar el formulario en la pantalla */
+        .container-fluid {
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .card {
+            width: 400px;
+            /* Hacer la tarjeta más estrecha */
+        }
+
+        .form-group textarea.form-control {
+            padding-top: 0.3125rem;
+            /* 5px */
+            resize: none;
+            border-radius: 1.5625rem;
+            /* 25px */
+            height: 7rem;
+        }
+
+        .text-salmon {
+            color: #ff6f61;
+            /* Color salmon */
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/Client-List">Lista de Clientes</a>
+                        <a class="collapse-item" href="/Tag-Sell">Venta de Tags</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Vet-Profile">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header text-center" style="color:#4e73df !important;">
+                                    <h4>Venta de Tag</h4>
+                                </div>
+                                <div class="card-body">
+                                    <!-- Formulario de registro de cita -->
+                                    <form class="user" method="POST" action="/vet/venta-placa" id="cita-form">
+                                        <input type="hidden" id="UIDVets" name="UIDVets" value="{{.UIDVets}}">
+                                        <!-- Campo oculto para UIDVets que se obtiene de la sesión -->
+
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="nombre"
+                                                name="cliente" placeholder="Nombre del cliente" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input type="email" class="form-control form-control-user" id="email"
+                                                name="email" placeholder="Correo electrónico del cliente" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user" id="UIDTag"
+                                                name="UIDTag" placeholder="UID del Tag" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                        </div>
+
+                                        <button type="submit" class="btn btn-primary btn-user btn-block"
+                                            id="register-button" style="font-size: 1.1rem; padding: 0.75rem; background-color: green" disabled>
+                                            Venta
+                                        </button>
+                                        <a href="/Vet-home" class="btn btn-danger btn-user btn-block mt-3"
+                                            style="font-size: 1.1rem; padding: 0.75rem;">Regresar</a>
+
+                                        <!-- Botón para abrir el modal -->
+                                        <button type="button" class="btn btn-secondary btn-user btn-block mt-3"
+                                            id="entregar-tag-btn" data-toggle="modal" data-target="#entregarTagModal"
+                                            style="font-size: 1.1rem; padding: 0.75rem; background-color:#4e73df">
+                                            Entregar Tag
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal para entregar el Tag -->
+                    <div class="modal fade" id="entregarTagModal" tabindex="-1" role="dialog"
+                        aria-labelledby="entregarTagModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="entregarTagModalLabel"
+                                        style="color:#4e73df !important;">Confirmación de Entrega de Tag
+                                    </h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- Campo para ingresar el código -->
+                                    <div id="codigo-input-container">
+                                        <label for="codigo-input" class="text-salmon" style="font-weight: bold;">Código de Compra:</label>
+                                        <input type="text" class="form-control" id="codigo-input"
+                                            placeholder="Ingrese el código" />
+                                    </div>
+
+                                    <!-- Detalles de la compra (inicialmente ocultos) -->
+                                    <div id="compra-details" class="mt-3" style="display: none;">
+                                        <input type="hidden" id="UIDVets" name="UIDVets" value="{{.UIDVets}}">
+                                        <!-- Campo oculto para UIDVets que se obtiene de la sesión -->
+                                        <div><strong class="text-salmon">Email:</strong> <span id="emailTag"></span>
+                                        </div>
+                                        <div><strong class="text-salmon">Nombre:</strong> <span id="nombreTag"></span>
+                                        </div>
+                                        <div><strong class="text-salmon">Fecha de Compra:</strong> <span
+                                                id="fecha-compra"></span></div>
+                                        <div><strong class="text-salmon">Código:</strong> <span id="codigo"></span>
+                                        </div>
+                                        <div>
+                                            <label for="uidtag-input" class="text-salmon"
+                                                style="font-weight: bold;">Ingrese UID del Tag a
+                                                Entregar:</label>
+                                            <input type="text" class="form-control" id="uidtag-input"
+                                                placeholder="Ingrese UID del Tag" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Mensaje de error (inicialmente oculto) -->
+                                    <div id="error-message" class="mt-3" style="display: none; color: red;">
+                                        <p>No se encontraron registros con este código.</p>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <!-- Botón de verificar código y entregar -->
+                                    <button type="button" class="btn btn-primary" id="verificar-codigo-btn">Verificar
+                                        Código</button>
+                                    <button type="button" class="btn btn-primary" id="entregar-btn"
+                                        style="display: none;">Entregar</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        data-dismiss="modal">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+    <script>
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Crear un div de alerta con las clases de Bootstrap
+            const alertDiv = document.createElement('div');
+            alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+            alertDiv.setAttribute('role', 'alert');
+
+            // Contenido de la alerta con el logo y el nombre de la app centrados
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                    <div class="alert-text">
+                        <strong>${message}</strong>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            // Agregar la alerta al contenedor
+            alertContainer.appendChild(alertDiv);
+
+            // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+            }, 5000);
+        }
+
+        function cargarFotoPerfil() {
+            // Obtener el email del usuario desde el template
+            const email = "{{ .email }}";
+
+            // Hacer un fetch a la API del backend para obtener la imagen
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json(); // Parsear la respuesta JSON
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Si hay imágenes disponibles, actualizar la foto de perfil
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            cargarFotoPerfil();
+
+            $('#cita-form').on('submit', function (e) {
+                e.preventDefault();  // Evitar el envío tradicional del formulario
+
+                // Obtener los datos del formulario
+                const formData = {
+                    UIDVets: $('#UIDVets').val(),  // Obtener UIDVets del campo oculto
+                    Nombre: $('#nombre').val(),
+                    Email: $('#email').val(),
+                    UIDTag: $('#UIDTag').val(),
+                };
+
+                // Realizar la solicitud AJAX
+                $.ajax({
+                    url: $(this).attr('action'),  // La URL de destino del formulario
+                    method: 'POST',
+                    contentType: 'application/json',  // Especificamos que vamos a enviar JSON
+                    data: JSON.stringify(formData),  // Convertimos los datos a JSON
+                    success: function (response) {
+                        showAlert('Venta Ralizada con exito', 'success');
+                        console.log(response);
+                    },
+                    error: function (xhr, status, error) {
+                        showAlert('Ocurrió un error al registrar la cita', 'danger');
+                        console.log(xhr.responseText);  // Mostrar el error del servidor en consola
+                    }
+                });
+            });
+        });
+
+        document.getElementById('cita-form').addEventListener('input', function () {
+            // Obtén los valores de los campos
+            var nombre = document.getElementById('nombre').value;
+            var email = document.getElementById('email').value;
+            var UIDTag = document.getElementById('UIDTag').value;
+
+            // Habilita o deshabilita el botón de "Venta" dependiendo de los valores
+            var botonVenta = document.getElementById('register-button');
+            if (nombre && email && UIDTag) {
+                botonVenta.disabled = false; // Activa el botón de Venta
+            } else {
+                botonVenta.disabled = true; // Desactiva el botón de Venta
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const verificarCodigoBtn = document.getElementById("verificar-codigo-btn");
+            const entregarBtn = document.getElementById("entregar-btn");
+            const codigoInput = document.getElementById("codigo-input");
+            const errorMessage = document.getElementById("error-message");
+            const compraDetails = document.getElementById("compra-details");
+            const emailTag = document.getElementById("emailTag");
+            const nombreTag = document.getElementById("nombreTag");
+            const fechaCompra = document.getElementById("fecha-compra");
+            const codigo = document.getElementById("codigo");  // Correcto ID
+            const uidtagInput = document.getElementById("uidtag-input");
+            const UIDVets = document.getElementById("UIDVets");
+            console.log("Elemento con id 'codigo' encontrado:", codigo);
+
+            verificarCodigoBtn.addEventListener("click", async function () {
+                const codigo1 = codigoInput.value.trim();
+
+                if (!codigo1) {
+                    showAlert("Por favor ingrese un código de compra.", 'danger');
+                    return;
+                }
+
+                console.log("Código ingresado:", codigo1);  // Depuración: Mostrar el código ingresado
+
+                try {
+                    const response = await fetch('/GetCompra', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ codigo: codigo1 })
+                    });
+
+                    const data = await response.json();
+                    console.log("Datos recibidos del backend:", data);  // Depuración: Mostrar los datos recibidos del backend
+
+                    if (data && data.length > 0) {
+                        // Si se encuentra el registro
+                        const compra = data[0];
+
+                        // Mostrar los detalles en el modal
+                        emailTag.textContent = compra.Email;
+                        nombreTag.textContent = compra.Nombre;
+                        fechaCompra.textContent = new Date(compra.FechaCompra).toLocaleDateString();
+                        console.log("Código recibido del backend:", compra.Codigo); // Asegurémonos de que el valor sea un string
+
+                        if (codigo) {
+                            codigo.textContent = compra.Codigo; // Asignar el código correctamente al span
+                            console.log("Código asignado al span:", codigo.textContent); // Verificamos si se asignó correctamente
+                        } else {
+                            console.log("El elemento con id 'codigo' no existe en el DOM");
+                        }
+
+                        uidtagInput.value = compra.UIDTag || ''; // Dejar vacío si no existe UIDTag
+
+                        // Mostrar los detalles de la compra y ocultar el código de compra
+                        compraDetails.style.display = 'block';
+                        document.getElementById("codigo-input-container").style.display = 'none';
+                        errorMessage.style.display = 'none'; // Ocultar mensaje de error si hay datos
+
+                        // Mostrar el botón de "Entregar"
+                        verificarCodigoBtn.style.display = 'none';
+                        entregarBtn.style.display = 'inline-block';
+                        console.log("Compra encontrada, detalles mostrados");  // Depuración: Confirmar que los detalles fueron mostrados
+                    } else {
+                        // Si no se encuentra la compra, mostrar mensaje de error
+                        errorMessage.style.display = 'block';
+                        compraDetails.style.display = 'none';
+                        entregarBtn.style.display = 'none';
+                        console.log("No se encontró una compra con ese código.");  // Depuración: Si no se encuentra el código
+                    }
+                } catch (error) {
+                    console.error("Error al verificar el código:", error);
+                }
+            });
+
+            entregarBtn.addEventListener("click", async function () {
+                const UIDVetsValue = UIDVets.value.trim();
+                const codigoValue = codigo.textContent.trim();  // Asegúrate de obtener el código del span
+                const UIDTagValue = uidtagInput.value.trim();
+
+                console.log("Datos a enviar para entregar Tag:", { UIDVetsValue, codigoValue, UIDTagValue });  // Depuración: Mostrar datos a enviar
+
+                if (!UIDTagValue) {
+                    showAlert("Por favor ingrese el UID del Tag.", 'danger');
+                    return;
+                }
+
+                const data = {
+                    UIDVets: UIDVetsValue,
+                    Codigo: codigoValue,
+                    UIDTag: UIDTagValue
+                };
+
+                try {
+                    const response = await fetch('/Tag/Delivered', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+                    console.log("Resultado de la entrega del Tag:", result);  // Depuración: Mostrar el resultado del PUT
+
+                    if (response.ok) {
+                        showAlert("El Tag ha sido entregado exitosamente.", 'success');
+                        $('#entregarTagModal').modal('hide'); // Cerrar el modal si la entrega fue exitosa
+                    } else {
+                        showAlert(`Error al entregar el Tag: ${result.error}`, 'danger');
+                    }
+                } catch (error) {
+                    console.error("Error al entregar el Tag:", error);
+                }
+            });
+        }); 
+    </script>
+
+</body>
+
+</html>

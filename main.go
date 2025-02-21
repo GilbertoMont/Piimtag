@@ -8,6 +8,7 @@ import (
 
 	ha "Vet-Unificado/Vet/Handlers"
 	setup "Vet-Unificado/Vet/Setup"
+	stripe "Vet-Unificado/Vet/Stripe"
 	utils "Vet-Unificado/Vet/Utils"
 	bd "Vet-Unificado/Vet/baseDeDatos"
 	email "Vet-Unificado/Vet/emailServices"
@@ -31,11 +32,11 @@ func main() {
 	router := gin.Default()
 
 	config := cors.Config{
-		AllowAllOrigins:  true,                                     // Permite todos los orígenes
-		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE"}, // Métodos permitidos
-		AllowHeaders:     []string{"Origin", "Content-Type"},       // Encabezados permitidos
-		ExposeHeaders:    []string{"Content-Length"},               // Encabezados expuestos
-		AllowCredentials: true,                                     // Permitir credenciales
+		AllowOrigins:     []string{"*"},                                       // Permite todos los orígenes, puedes cambiar "*" por URLs específicas si es necesario
+		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}, // Métodos permitidos
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"}, // Encabezados permitidos
+		ExposeHeaders:    []string{"Content-Length"},                          // Encabezados expuestos
+		AllowCredentials: true,                                                // Permitir credenciales
 	}
 
 	// Configurar las sesiones
@@ -82,11 +83,15 @@ func main() {
 	router.POST("/register-SuperUsuario", AuthRequired(), bdf.HandleSuperUserRegister)
 	router.GET("/register-Veterinario", AuthRequired(), showVetRegisterPage)
 	router.GET("/register-Date", AuthRequired(), showVetRegisterDate)
+	router.GET("/Tag-Sell", AuthRequired(), showTagSell)
 	router.GET("/Date-List", AuthRequired(), showVetDateList)
 	router.GET("/Cliente-Date-List", AuthRequired(), showClientDateList)
 	router.GET("/Client-List", AuthRequired(), showVetClientList)
 	router.GET("/fetch-usernames", bdf.FetchUsernames)
 	router.GET("/cita-details-:id", bd.CitaDetalles)
+	router.GET("/success", successHandler)
+	router.GET("/cancel", cancelHandler)
+	router.POST("/Ventas-Placa", stripe.HandleCheckoutPrueba)
 	//router.GET("/profile", user.ShowUserAndPetList)
 	router.GET("/user-list", func(c *gin.Context) {
 		session := sessions.Default(c)
@@ -223,6 +228,7 @@ func main() {
 	})
 
 	router.GET("/tag-list", showTagList)
+	router.GET("/tag-selling", showTagSells)
 
 	// Ruta para ver la vista de la mascota
 	router.GET("/api/v1/resource", mas.ShowPetView)
@@ -237,6 +243,7 @@ func main() {
 
 	// Ruta para cerrar sesión
 	router.GET("/logout", performLogout)
+	router.POST("/webhook", stripe.HandleStripeWebhook)
 
 	router.POST("/mascotas", bd.InsertarMascota)
 	router.POST("/usuarios", bd.InsertarUsuario)
@@ -251,6 +258,8 @@ func main() {
 	router.GET("/SuperuserVetsList", bd.GetVetsList)
 	router.POST("/VetList", bd.GetUsersVet)
 	router.POST("/MascotaList", bd.BuscarMascotasHandler)
+	router.GET("/GetCompras", bd.GetVentas)
+	router.POST("/GetCompra", bd.GetCompra)
 	router.POST("/Login", bd.Login)
 	router.PUT("/mascotas/extraviado", bd.ActualizarExtraviado)
 	router.PUT("/mascotas/actualizar/:id", bd.ActualizarMascota)
@@ -261,8 +270,9 @@ func main() {
 	router.GET("/imgs/:uid", bd.ServeImages)
 	router.GET("/imgs/:uid/:imageName", bd.ServeImage)
 	router.GET("/UrlGenerate", bd.GenerateAndSaveURL)
-	router.GET("TagList", bd.GetAllTags)
-	router.PUT("Tag/Assigned", bd.UpdateAssignedStatus)
+	router.GET("/TagList", bd.GetAllTags)
+	router.PUT("/Tag/Assigned", bd.UpdateAssignedStatus)
+	router.PUT("/Tag/Delivered", bd.EntregarPlaca)
 	router.PUT("/Usuarios/Status", bd.UpdateUserStatus)
 	router.PUT("/Account/Status", bd.UpdateAccountStatus)
 	router.GET("/verificaciones/email", bd.VerificarEmail)
@@ -295,6 +305,7 @@ func main() {
 	router.POST("/vet/obtainName", bd.BuscarVetNameHandler)
 	router.DELETE("/mascotas/eliminar-imagen", bd.EliminarImagen)
 	router.POST("/mascotas/agregar-imagen", bd.AgregarImagen)
+	router.POST("/vet/venta-placa", stripe.AgregarCompraVet)
 
 	router.POST("/send-email", func(c *gin.Context) {
 		to := c.DefaultPostForm("to", "sktlamontiel@outlook.com")
@@ -342,6 +353,14 @@ func main() {
 	}
 }
 
+func successHandler(c *gin.Context) {
+	c.HTML(http.StatusOK, "success.html", gin.H{})
+}
+
+func cancelHandler(c *gin.Context) {
+	c.HTML(http.StatusOK, "cancel.html", gin.H{})
+}
+
 func performLogout(c *gin.Context) {
 	session := sessions.Default(c)
 
@@ -381,6 +400,33 @@ func showTagList(c *gin.Context) {
 	session.Save()
 
 	c.HTML(http.StatusOK, "tag-list.html", gin.H{
+		"username": username,
+		"email":    email,
+	})
+}
+
+func showTagSells(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	c.HTML(http.StatusOK, "Sell-List.html", gin.H{
 		"username": username,
 		"email":    email,
 	})
@@ -600,6 +646,37 @@ func showVetRegisterDate(c *gin.Context) {
 	session.Save()
 
 	c.HTML(http.StatusOK, "Registrar-Cita.html", gin.H{
+		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
+		"email":          email,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+	})
+}
+
+func showTagSell(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	c.HTML(http.StatusOK, "Tag-sell.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,

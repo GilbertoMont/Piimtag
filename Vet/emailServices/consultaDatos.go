@@ -1113,3 +1113,53 @@ func EnviarCorreoProgramacion(Cita models.Citas) {
 
 	log.Printf("Correo enviado exitosamente a: %s", Cita.EmailCliente)
 }
+
+func EnviarCodigoVenta(to, codigo, nombre string) error {
+	// Cargar la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/codigo-Compra.html") // Ajusta el nombre de la plantilla
+	if err != nil {
+		log.Printf("Error al cargar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Codigo string
+		Nombre string
+	}{
+		Codigo: codigo,
+		Nombre: nombre,
+	}
+
+	// Renderizar la plantilla con los datos proporcionados
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear un nuevo mensaje de correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")      // Dirección del remitente
+	m.SetHeader("To", to)                           // Dirección del destinatario
+	m.SetHeader("Subject", "Gracias por tu compra") // Asunto del correo
+	m.SetBody("text/html", body.String())           // Usamos el contenido HTML generado por la plantilla
+
+	// Configuración del servidor SMTP
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
+	)
+
+	// Intentar enviar el correo
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Println("Correo de compra de placa enviado exitosamente.")
+	return nil
+}

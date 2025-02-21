@@ -205,3 +205,45 @@ func BuscarVetsHandler(c *gin.Context) {
 	log.Printf("Veterinarias obtenidas: %v", veterinarias)
 	c.JSON(http.StatusOK, veterinarias)
 }
+
+func GetCompras(c *gin.Context) {
+	var Compras []models.Placas // Cambiado a Usuario
+
+	// Agregar condición para filtrar solo las veterinarias con Status = true
+	if err := setup.DB.Find(&Compras).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, Compras) // Responder con la lista filtrada de usuarios
+}
+
+func GetCompra(c *gin.Context) {
+	var compras []models.Placas // Cambiado a Placas (o Usuario según el caso)
+
+	// Estructura para recibir el JSON con el campo 'codigo'
+	var requestData struct {
+		Codigo string `json:"codigo"`
+	}
+
+	// Bind JSON del cuerpo de la solicitud a la estructura requestData
+	if err := c.ShouldBindJSON(&requestData); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON data"})
+		return
+	}
+
+	// Filtrar por el 'codigo' recibido
+	if err := setup.DB.Where("codigo = ?", requestData.Codigo).Find(&compras).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Si no se encuentran registros, devolver mensaje de error
+	if len(compras) == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"message": "No se encontraron registros con el código especificado"})
+		return
+	}
+
+	// Responder con los registros encontrados
+	c.JSON(http.StatusOK, compras)
+}

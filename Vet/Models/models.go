@@ -302,3 +302,28 @@ type PeticionHistorialRequest struct {
 	Nombre string `json:"nombre" binding:"required"`
 	UID    string `json:"uid" binding:"required"`
 }
+
+type Placas struct {
+	StripeID     string    `gorm:"column:StripeID;primaryKey;size:128"`
+	Email        string    `gorm:"column:Email;size:128"`
+	Nombre       string    `gorm:"column:Nombre;size:128"`
+	FechaCompra  time.Time `gorm:"column:FechaCompra;type:date"`
+	Codigo       string    `gorm:"column:Codigo;size:6"`
+	Veterinaria  string    `gorm:"column:Veterinaria;size:128;null"`
+	FechaEntrega time.Time `gorm:"column:FechaEntrega;type:date;null"`
+	UIDTag       string    `gorm:"column:UIDTag;size:6;null"`
+	Status       bool      `gorm:"column:Status;default:false"`
+}
+
+type CompraRequest struct {
+	UIDVets string `json:"UIDVets"`
+	Email   string `json:"Email"`
+	Nombre  string `json:"Nombre"`
+	UIDTag  string `json:"UIDTag"`
+}
+
+type EntregaRequest struct {
+	UIDVets string `json:"UIDVets"`
+	Codigo  string `json:"codigo"`
+	UIDTag  string `json:"UIDTag"`
+}
