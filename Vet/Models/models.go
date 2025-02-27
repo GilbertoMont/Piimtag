@@ -16,7 +16,7 @@ type NameResponse struct {
 }
 
 type Username struct {
-	Username string `gorm:"column:username`
+	Username string `gorm:"column:username"`
 }
 
 type BuscarMascotasRequest struct {
@@ -92,7 +92,7 @@ type Usuario struct {
 	StatusEmail     bool           `gorm:"default:0;column:StatusEmail" json:"status_email"`
 	StatusDireccion bool           `gorm:"default:0;column:StatusDireccion" json:"status_direccion"`
 	StatusTelefono  bool           `gorm:"default:0;column:StatusTelefono" json:"status_telefono"`
-	FotoPerfil      string         `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
+	FotoPerfil      string         `gorm:"type:varchar(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 	DeletedAt       gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"`
 }
 
@@ -168,7 +168,7 @@ type Veterinarios struct {
 	UIDVets    string         `json:"uidVets" gorm:"type:varchar(6);column:UIDVets;index"` // Este es opcional, por lo que es un puntero
 	Status     int            `json:"status" gorm:"type:tinyint(1);default:0"`
 	Archivos   string         `json:"archivos" gorm:"type:varchar(256)"`
-	FotoPerfil string         `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
+	FotoPerfil string         `gorm:"type:varchar(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 	DeletedAt  gorm.DeletedAt `json:"deletedAt,omitempty" gorm:"type:datetime;column:DeletedAt"`
 }
 
@@ -261,7 +261,7 @@ type Veterinarias struct {
 	Password    string `gorm:"column:Password" json:"password"`
 	Status      int    `json:"status" gorm:"type:tinyint(1);default:0"`
 	Promociones string `gorm:"type:varchar(256);column:Promociones" json:"promociones,omitempty"`
-	FotoPerfil  string `gorm:"type:varcahr(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
+	FotoPerfil  string `gorm:"type:varchar(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
 }
 
 type Accesos struct {

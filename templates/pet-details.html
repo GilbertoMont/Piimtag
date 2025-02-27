@@ -412,8 +412,12 @@
                                 <button id="uploadPhotoButton" class="btn btn-info" onclick="openUploadPhotoModal()">
                                     <i class="fas fa-upload"></i> Subir Foto
                                 </button>
-                                <button id="editButton" class="btn btn-warning" onclick="enableEdit()">
+                                <button id="editButton" class="btn btn-warning" style="color: #ffffff;"
+                                    onclick="enableEdit()">
                                     <i class="fas fa-edit"></i> Editar Datos
+                                </button>
+                                <button id="checkPlateButton" class="btn btn-secondary" onclick="openCheckPlateModal()">
+                                    <i class="fas fa-check"></i> ¿Cambiaste de Placa?
                                 </button>
                                 <button id="petlist" class="btn btn-primary" onclick="window.location.href='/pet-list'">
                                     <i class="fas fa-list"></i> Volver a la Lista de Mascotas
@@ -488,6 +492,29 @@
                                                         Foto</button>
                                                 </div>
                                             </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modal de Verificación de Placa -->
+                            <div class="modal fade" id="checkPlateModal" tabindex="-1"
+                                aria-labelledby="checkPlateModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="checkPlateModalLabel">Verificar Compra</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div id="verificationMessage" class="mt-3" style="display: none;"></div>
+                                            <label for="codigoCompra">Código de Compra</label>
+                                            <input type="text" id="codigoCompra" class="form-control"
+                                                placeholder="Ingrese el código de compra" />
+                                            <button type="button" class="btn btn-primary mt-2" id="verificationButton"
+                                                onclick="verifyCompra()">Verificar</button>
+                                            <div id="changeButton" class="mt-3" style="display: none;"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -880,6 +907,108 @@
                         console.error('Error al cargar la foto de perfil:', error);
                     });
             }
+
+            function openCheckPlateModal() {
+                $('#checkPlateModal').modal('show'); // Usando Bootstrap para mostrar el modal
+            }
+            
+
+            function verifyCompra() {
+                var codigo = document.getElementById('codigoCompra').value;
+
+                // Validar que el código no esté vacío
+                if (!codigo) {
+                    showAlert("Por favor, ingrese el código de compra.", 'danger');
+                    return;
+                }
+
+                // Hacer la solicitud POST al endpoint GetCompra
+                fetch('/GetCompra', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ codigo: codigo })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Si la compra es válida
+                        if (data.length > 0) {
+                            // Mensaje de verificación exitosa
+                            document.getElementById('verificationMessage').innerHTML = "Compra verificada correctamente.";
+                            document.getElementById('verificationMessage').style.display = "block";
+                            // Cambiar el texto del label a "Nuevo UID"
+                            document.querySelector('label[for="codigoCompra"]').innerText = "Nuevo UID";
+
+                            // Limpiar el campo de entrada
+                            document.getElementById('codigoCompra').value = "";
+
+                            // Cambiar el placeholder del input a "Nuevo UID"
+                            document.getElementById('codigoCompra').placeholder = "Nuevo UID";
+
+                            // Ocultar el botón de verificar
+                            document.getElementById('verificationButton').style.display = 'none';
+
+                            // Crear y mostrar el botón para Cambiar UID
+                            var changeUIDButton = document.createElement('button');
+                            changeUIDButton.classList.add('btn', 'btn-success', 'mt-2');
+                            changeUIDButton.innerHTML = "Cambiar UID";
+                            changeUIDButton.onclick = function () { changeUID(); };
+
+                            // Agregar el botón al mensaje de verificación
+                            document.getElementById('changeButton').appendChild(changeUIDButton);
+                            document.getElementById('changeButton').style.display = "block";
+                        } else {
+                            document.getElementById('verificationMessage').innerHTML = "No se encontró ninguna compra con ese código.";
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showAlert("Ocurrió un error al verificar el código.", 'danger');
+                    });
+            }
+
+            function changeUID() {
+                var nuevoUID = document.getElementById('codigoCompra').value;
+                var UID = '{{ .mascota.UID }}';
+
+                // Verificar que el nuevo UID no esté vacío
+                if (!nuevoUID) {
+                    showAlert("Por favor, ingrese el nuevo UID.", 'danger');
+                    return;
+                }
+
+                // Crear el objeto que se enviará al backend
+                var body = {
+                    OldUID: UID,
+                    NewUID: nuevoUID
+                };
+
+                // Realizar la solicitud PUT al endpoint /mascotas/cambio-uid
+                fetch('/mascotas/cambio-uid', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Manejar la respuesta del servidor
+                        if (data.message == "UID y rutas actualizados con éxito") {
+                            showAlert("UID actualizado correctamente.", 'success');
+                            // Aquí puedes agregar código para hacer algo tras una actualización exitosa
+                            $('#checkPlateModal').modal('hide');
+                        } else {
+                            showAlert("Hubo un error al actualizar el UID.", 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showAlert("Ocurrió un error al cambiar el UID.", 'danger');
+                    });
+            }
+
         </script>
 </body>
 

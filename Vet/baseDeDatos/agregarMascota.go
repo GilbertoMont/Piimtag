@@ -474,3 +474,176 @@ func EliminarImagen(c *gin.Context) {
 	log.Println("Imagen eliminada correctamente:", imagePath)
 	c.JSON(http.StatusOK, gin.H{"message": "Imagen eliminada correctamente"})
 }
+
+func ActualizarUIDMascota(c *gin.Context) {
+	var req struct {
+		OldUID string `json:"OldUID"`
+		NewUID string `json:"NewUID"`
+	}
+
+	// Bind JSON to the request struct
+	if err := c.ShouldBindJSON(&req); err != nil {
+		handleError(c, err, http.StatusBadRequest)
+		return
+	}
+
+	// Verificar si el UID actual existe
+	var mascotaExistente models.Mascotas
+	if err := setup.DB.Where("uid = ?", req.OldUID).First(&mascotaExistente).Error; err != nil {
+		handleError(c, errors.New("No se encontró la mascota con el UID actual"), http.StatusBadRequest)
+		return
+	}
+	log.Println("Mascota existente encontrada:", mascotaExistente)
+
+	// Verificar si el nuevo UID ya existe
+	var mascotaConNuevoUID models.Mascotas
+	if err := setup.DB.Where("uid = ?", req.NewUID).First(&mascotaConNuevoUID).Error; err == nil {
+		handleError(c, errors.New("El nuevo UID ya está en uso por otra mascota"), http.StatusBadRequest)
+		return
+	}
+	log.Println("Nuevo UID verificado, no está en uso por otra mascota.")
+
+	// Actualizar el UID de la mascota en la base de datos
+	mascotaExistente.UID = req.NewUID
+	if err := setup.DB.Model(&mascotaExistente).Where("UID = ?", req.OldUID).Update("UID", req.NewUID).Error; err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+	log.Println("UID actualizado con éxito en la base de datos:", mascotaExistente)
+
+	// Definir las extensiones válidas
+	validFileExtensions := []string{".pdf", ".jpg", ".jpeg", ".png", ".docx", ".xlsx", ".txt"}
+	validImageExtensions := []string{".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
+
+	// 1. Actualizar los archivos de Historial Clínico
+	oldHistorialDir := filepath.Join(uploadBaseDir, req.OldUID+"-HistorialClinico")
+	log.Println("Verificando existencia de historial clínico para el UID:", oldHistorialDir)
+
+	// Declarar newHistorialDir fuera del bloque
+	var newHistorialDir string
+
+	// Verificar si el directorio de historial clínico existe
+	if _, err := os.Stat(oldHistorialDir); os.IsNotExist(err) {
+		log.Println("El directorio de historial clínico no existe. Continuando con el siguiente paso.")
+	} else {
+		// Si el directorio existe, proceder con el renombramiento
+		newHistorialDir = filepath.Join(uploadBaseDir, req.NewUID+"-HistorialClinico")
+		if oldHistorialDir != newHistorialDir {
+			log.Println("Renombrando historial clínico a nuevo directorio:", newHistorialDir)
+
+			// Renombrar el directorio de historial clínico
+			if err := os.Rename(oldHistorialDir, newHistorialDir); err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+
+			// Renombrar archivos dentro del directorio de historial clínico
+			files, err := os.ReadDir(newHistorialDir)
+			if err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+
+			var renamedFiles []string
+			for _, file := range files {
+				if !file.IsDir() {
+					extension := filepath.Ext(file.Name())
+					isValidExtension := false
+					for _, validExt := range validFileExtensions {
+						if strings.EqualFold(extension, validExt) {
+							isValidExtension = true
+							break
+						}
+					}
+
+					if isValidExtension {
+						oldFilePath := filepath.Join(newHistorialDir, file.Name())
+						newFileName := req.NewUID + "-" + file.Name()[len(req.OldUID)+1:]
+						newFilePath := filepath.Join(newHistorialDir, newFileName)
+
+						log.Println("Renombrando archivo de historial clínico:", oldFilePath, "a", newFilePath)
+						if err := os.Rename(oldFilePath, newFilePath); err != nil {
+							handleError(c, err, http.StatusInternalServerError)
+							return
+						}
+
+						renamedFiles = append(renamedFiles, newFileName)
+					}
+				}
+			}
+
+			// Actualizar la ruta del historial clínico en la base de datos
+			if err := setup.DB.Model(&mascotaExistente).Where("uid = ?", req.NewUID).Update("HistorialClinico", newHistorialDir).Error; err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+			log.Println("Historial clínico actualizado con éxito:", newHistorialDir)
+		}
+	}
+
+	// 2. Actualizar las imágenes
+	oldMascotaDir := filepath.Join(uploadBaseDir, req.OldUID)
+	log.Println("Verificando existencia de imágenes para el UID:", oldMascotaDir)
+
+	// Verificar si el directorio de imágenes existe
+	if _, err := os.Stat(oldMascotaDir); os.IsNotExist(err) {
+		log.Println("El directorio de imágenes no existe. Continuando con el siguiente paso.")
+	} else {
+		// Si el directorio existe, proceder con el renombramiento
+		newMascotaDir := filepath.Join(uploadBaseDir, req.NewUID)
+		if oldMascotaDir != newMascotaDir {
+			log.Println("Renombrando imágenes a nuevo directorio:", newMascotaDir)
+
+			// Renombrar el directorio de imágenes
+			if err := os.Rename(oldMascotaDir, newMascotaDir); err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+
+			// Renombrar archivos dentro del directorio de imágenes
+			files, err := os.ReadDir(newMascotaDir)
+			if err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+
+			for _, file := range files {
+				if !file.IsDir() {
+					extension := filepath.Ext(file.Name())
+					for _, validExt := range validImageExtensions {
+						if strings.EqualFold(extension, validExt) {
+							oldFilePath := filepath.Join(newMascotaDir, file.Name())
+							newFileName := req.NewUID + "-" + file.Name()[len(req.OldUID)+1:]
+							newFilePath := filepath.Join(newMascotaDir, newFileName)
+
+							log.Println("Renombrando imagen:", oldFilePath, "a", newFilePath)
+							if err := os.Rename(oldFilePath, newFilePath); err != nil {
+								handleError(c, err, http.StatusInternalServerError)
+								return
+							}
+
+							log.Println("Imagen renombrada exitosamente:", newFilePath)
+							break
+						}
+					}
+				}
+			}
+
+			// Actualizar la ruta de las imágenes en la base de datos
+			if err := setup.DB.Model(&mascotaExistente).Where("uid = ?", req.NewUID).Update("RutaImagen", newMascotaDir).Error; err != nil {
+				handleError(c, err, http.StatusInternalServerError)
+				return
+			}
+
+			log.Println("Ruta de las imágenes actualizada con éxito:", newMascotaDir)
+		}
+	}
+
+	// Responder con el éxito de la operación
+	c.JSON(http.StatusOK, gin.H{
+		"message":         "UID y rutas actualizados con éxito",
+		"mascota":         mascotaExistente,
+		"newHistorialDir": newHistorialDir, // this can be nil if not used
+		"newMascotaDir":   oldMascotaDir,
+	})
+}

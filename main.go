@@ -92,7 +92,7 @@ func main() {
 	router.GET("/success", successHandler)
 	router.GET("/cancel", cancelHandler)
 	router.POST("/Ventas-Placa", stripe.HandleCheckoutPrueba)
-	//router.GET("/profile", user.ShowUserAndPetList)
+	router.POST("/Ventas-Reposición", stripe.HandleCheckoutReposicion)
 	router.GET("/user-list", func(c *gin.Context) {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
@@ -306,6 +306,7 @@ func main() {
 	router.DELETE("/mascotas/eliminar-imagen", bd.EliminarImagen)
 	router.POST("/mascotas/agregar-imagen", bd.AgregarImagen)
 	router.POST("/vet/venta-placa", stripe.AgregarCompraVet)
+	router.PUT("/mascotas/cambio-uid", bd.ActualizarUIDMascota)
 
 	router.POST("/send-email", func(c *gin.Context) {
 		to := c.DefaultPostForm("to", "sktlamontiel@outlook.com")

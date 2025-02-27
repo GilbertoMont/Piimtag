@@ -330,7 +330,7 @@
 						<h2 class="mb-3">Preguntas frecuentes</h2>
 						<p>A continuación te presentamos una serie de preguntas frecuentes referentes a piimtag, si
 							tienes alguna otra duda te invitamos a que nos contactes al correo: <a
-								href="maito:ventas@piimtag.com">ventas@piimtag.com</a> </p>
+								href="maito:contacto@piimtag.com">contacto@piimtag.com</a> </p>
 					</div>
 					<div id="accordion" class="myaccordion w-100" aria-multiselectable="true">
 						<div class="card">
@@ -557,7 +557,10 @@
 								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
 							</ul>
 
-							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+							<a href="#" class="btn btn-primary d-block px-2 py-3" data-bs-toggle="modal"
+								data-bs-target="#formModalRep">
+								Adquirir
+							</a>
 						</div>
 					</div>
 				</div>
@@ -604,6 +607,32 @@
 									<div class="mb-3">
 										<label for="email" class="form-label">Email</label>
 										<input type="email" class="form-control" id="email" required>
+									</div>
+									<button type="submit" class="btn btn-primary">Enviar</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="formModalRep" tabindex="-1" aria-labelledby="formModalLabel"
+					aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title" id="formModalLabel">Formulario de Pago</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+							</div>
+							<div class="modal-body">
+								<form id="paymentFormRep">
+									<div class="mb-3">
+										<label for="nombre" class="form-label">Nombre</label>
+										<input type="text" class="form-control" id="nombreRep" required>
+									</div>
+									<div class="mb-3">
+										<label for="email" class="form-label">Email</label>
+										<input type="email" class="form-control" id="emailRep" required>
 									</div>
 									<button type="submit" class="btn btn-primary">Enviar</button>
 								</form>
@@ -1037,6 +1066,48 @@
 
 			// Enviar los datos al backend
 			fetch('/Ventas-Placa', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(data)
+			})
+				.then(response => response.json()) // Esperar la respuesta como JSON
+				.then(data => {
+					if (data.error) {
+						showAlert(data.error, 'danger'); // Mostrar cualquier error proveniente del backend
+					} else {
+						showAlert("Formulario enviado correctamente", 'success');
+						window.location.href = data.checkout_url; // Redirigir al checkout de Stripe
+					}
+				})
+				.catch(error => {
+					console.error('Error:', error);
+					showAlert("Hubo un error al enviar los datos", 'danger');
+				});
+		});
+
+		document.getElementById('paymentFormRep').addEventListener('submit', function (event) {
+			event.preventDefault(); // Evitar que se recargue la página al enviar el formulario
+
+			// Obtener los datos del formulario
+			const nombre = document.getElementById('nombreRep').value;
+			const email = document.getElementById('emailRep').value;
+
+			// Verificar si los campos están completos antes de enviarlos
+			if (!nombre || !email) {
+				showAlert('Por favor, completa todos los campos', 'danger');
+				return;
+			}
+
+			// Crear el objeto JSON para enviar
+			const data = {
+				nombre: nombre,
+				email: email
+			};
+
+			// Enviar los datos al backend
+			fetch('/Ventas-Reposición', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
