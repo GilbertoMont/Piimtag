@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>piimtag - Tecnología NFC</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap"
+		rel="stylesheet">
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+	<link rel="manifest" href="/Local/site.webmanifest">
+
+	<link rel="stylesheet" href="css/animate.css">
+
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+
+
+	<link rel="stylesheet" href="css/bootstrap-datepicker.css">
+	<link rel="stylesheet" href="css/jquery.timepicker.css">
+
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- Importación de Font Awesome (versión 6) -->
+
+	<style>
+		.gradient {
+			background: rgb(213,85,70);
+			background: linear-gradient(97deg, rgba(213,85,70,1) 24%, rgba(255,161,150,1) 100%);
+
+		}
+
+		.nav-link
+		{
+			color: #FA8072;
+		}
+
+		.color-salmon
+		{
+			color: #FA8072;
+		}
+		
+		
+		
+
+		/* CSS */
+		.button-24 {
+		  background: #FF4742;
+		  border: 1px solid #FF4742;
+		  border-radius: 6px;
+		  box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+		  box-sizing: border-box;
+		  color: #FFFFFF;
+		  cursor: pointer;
+		  display: inline-flex; /* Cambio a inline-flex para alinear icono y texto */
+		  align-items: center;  /* Centrar verticalmente */
+		  gap: 8px;            /* Espacio entre icono y texto */
+		  font-family: nunito,roboto,proxima-nova,"proxima nova",sans-serif;
+		  font-size: 16px;
+		  font-weight: 800;
+		  line-height: 16px;
+		  min-height: 40px;
+		  outline: 0;
+		  padding: 12px 14px;
+		  text-align: center;
+		  text-rendering: geometricprecision;
+		  text-transform: none;
+		  user-select: none;
+		  -webkit-user-select: none;
+		  touch-action: manipulation;
+		  vertical-align: middle;
+		  margin-top: 25px;
+		}
+
+		.button-24:hover,
+		.button-24:active {
+		  background-color: initial;
+		  background-position: 0 0;
+		  color: #FF4742;
+		}
+
+		.button-24:active {
+		  opacity: .5;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="wrap gradient">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 d-flex align-items-center">
+					<p class="mb-0 phone pl-md-2">
+						<!--<a href="#" class="mr-2"><span class="fa fa-phone mr-1"></span> +33 1479 5456</a>-->
+						<a href="#"><span class="fa fa-paper-plane mr-1"></span> contacto@piimtag.com</a>
+					</p>
+				</div>
+				<div class="col-md-6 d-flex justify-content-md-end">
+					<div class="social-media">
+						<p class="mb-0 d-flex">
+							<a href="https://www.instagram.com/piimtag" class="d-flex align-items-center justify-content-center"><span
+									class="fa fa-instagram"><i class="sr-only">Instagram</i></span></a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+		<div class="container">
+			<a class="navbar-brand" href="index.html"><img src="images/logo_piimtag.png" width="200px"></a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+				aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="fa fa-bars"></span> Menu
+			</button>
+			<div class="collapse navbar-collapse" id="ftco-nav">
+				<ul class="navbar-nav ml-auto">
+					<li class="nav-item active"><a href="index.html" class="nav-link">Inicio</a></li>
+					<li class="nav-item"><a href="#about-us" class="nav-link">Acerca&nbsp;de</a></li>
+					<li class="nav-item"><a href="#faq" class="nav-link">Preguntas&nbsp;frecuentes</a></li>
+					<!--<li class="nav-item"><a href="#testimonios" class="nav-link">Testimonios</a></li>-->
+					<li class="nav-item"><a href="#precios" class="nav-link">Precios</a></li>
+					<li class="nav-item"><a href="#producto" class="nav-link">Producto</a></li>
+					<li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>					
+					<li class="nav-item">
+						<button class="button-24" role="button" onclick="window.location.href='https://piimtag.com/login';">
+							<i class="fa fa-user-circle"></i> Login
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+	<!-- END nav -->
+	<div class="hero-wrap js-fullheight" style="background-image: url('images/bg_1.jpg');"
+		data-stellar-background-ratio="0.9">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row no-gutters slider-text js-fullheight align-items-center justify-content-center"
+				data-scrollax-parent="true">
+				<div class="col-md-11 ftco-animate text-center">
+					<h1 class="mb-4">Tecnología NFC para tu mascota</h1>
+					<p><a href="#beneficios" class="btn btn-primary mr-md-4 py-3 px-4">Más información <span
+								class="ion-ios-arrow-forward"></span></a></p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="ftco-section bg-light ftco-no-pt ftco-intro" id="about-us">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-4 d-flex align-self-stretch px-4 ftco-animate">
+					<div class="d-block services text-center">
+						<div class="icon d-flex align-items-center justify-content-center">
+							<span class="flaticon-blind"></span>
+						</div>
+						<div class="media-body">
+							<h3 class="heading">Información de tu mascota</h3>
+							<p>Cuando tu <b>piimtag</b> sea escaneado, podrán acceder a toda la información que tú quieras mostrar de tú mascota, por ejemplo: fotos, nombre, raza, tamaño, características físicas, rasgos físicos, condiciones médicas, etc.</p>
+							<a href="#" class="btn-custom d-flex align-items-center justify-content-center"><span
+									class="fa fa-chevron-right"></span><i class="sr-only">Read more</i></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 d-flex align-self-stretch px-4 ftco-animate">
+					<div class="d-block services text-center">
+						<div class="icon d-flex align-items-center justify-content-center">
+							<span class="flaticon-pawprint-1"></span>
+						</div>
+						<div class="media-body">
+							<h3 class="heading">Ubica a tu Mascota</h3>
+							<p>Al escanear el <b>piimtag</b> de tu mascota, se envía la ubicación en tiempo real a una dirección de correo electrónico.</p>
+							<a href="#" class="btn-custom d-flex align-items-center justify-content-center"><span
+									class="fa fa-chevron-right"></span><i class="sr-only">Read more</i></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 d-flex align-self-stretch px-4 ftco-animate">
+					<div class="d-block services text-center">
+						<div class="icon d-flex align-items-center justify-content-center">
+							<span class="flaticon-grooming"></span>
+						</div>
+						<div class="media-body">
+							<h3 class="heading">Cuidados y Salud</h3>
+							<p>Manten los datos médicos de tu mascota, así como fechas importantes para sus cuidados básicos, los cuales vas a poder ver en tu perfil de dueño, también puedes recomendar a tu veterinario de confianza, para darse de alta en nuestra red.</p>
+							<a href="#" class="btn-custom d-flex align-items-center justify-content-center"><span
+									class="fa fa-chevron-right"></span><i class="sr-only">Read more</i></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="ftco-section ftco-no-pt ftco-no-pb" id="beneficios">
+		<div class="container">
+			<div class="row d-flex no-gutters">
+				<div class="col-md-5 d-flex">
+					<div class="img img-video d-flex align-self-stretch align-items-center justify-content-center justify-content-md-center mb-4 mb-sm-0"
+						style="background-image:url(images/about-1.jpg);">
+					</div>
+				</div>
+				<div class="col-md-7 pl-md-5 py-md-5">
+					<div class="heading-section pt-md-5">
+						<h2 class="mb-4">Ventajas de contar con un <span class="color-salmon">piimtag</span></h2>
+					</div>
+					<div class="row">
+						<div class="col-md-6 services-2 w-100 d-flex">
+							<div class="icon d-flex align-items-center justify-content-center"><span
+									class="flaticon-stethoscope"></span></div>
+							<div class="text pl-3">
+								<h4>Cuidados de tu mascota</h4>
+								<p>Accede a todoa información de tu mascota de forma rápida y segura.</p>
+							</div>
+						</div>
+						<div class="col-md-6 services-2 w-100 d-flex">
+							<div class="icon d-flex align-items-center justify-content-center"><span
+									class="flaticon-customer-service"></span></div>
+							<div class="text pl-3">
+								<h4>Soporte técnico</h4>
+								<p>Te brindamos asesoría y el apoyo técnico necesario, para que puedas disfrutar de las ventajas de tener un piimtag</p>
+							</div>
+						</div>
+						<div class="col-md-6 services-2 w-100 d-flex">
+							<div class="icon d-flex align-items-center justify-content-center"><span
+									class="flaticon-pawprint"></span></div>
+							<div class="text pl-3">
+								<h4>Tu mascota en el Mapa</h4>
+								<p>El <b>piimtag</b> no lleva baterías, por lo que no funciona como un GPS; necesita que alguien la escanee para enviar la ubicación a tu correo electrónico.</p>
+							</div>
+						</div>
+						<div class="col-md-6 services-2 w-100 d-flex">
+							<div class="icon d-flex align-items-center justify-content-center"><span
+									class="flaticon-veterinarian"></span></div>
+							<div class="text pl-3">
+								<h4>Red de veterinarias</h4>
+								<p>Encuentra una veterinaria en nuestra red y puedas generar fechas importantes para sus servicios médicos y cuidados básicos.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--
+	<section class="ftco-counter" id="section-counter">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+					<div class="block-18 text-center">
+						<div class="text">
+							<strong class="number" data-number="1123">0</strong>
+						</div>
+						<div class="text">
+							<span>piimtags activos</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+					<div class="block-18 text-center">
+						<div class="text">
+							<strong class="number" data-number="50">0</strong>
+						</div>
+						<div class="text">
+							<span>Veterinarias en nuestra red</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+					<div class="block-18 text-center">
+						<div class="text">
+							<strong class="number" data-number="65">0</strong>
+						</div>
+						<div class="text">
+							<span>Mascotas encontradas</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+					<div class="block-18 text-center">
+						<div class="text">
+							<strong class="number" data-number="12">0</strong>
+						</div>
+						<div class="text">
+							<span>Puntos de distribución</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	-->
+	<section class="ftco-section bg-light ftco-faqs" id="faq">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-6 order-md-last">
+					<div class="img img-video d-flex align-self-stretch align-items-center justify-content-center justify-content-md-center mb-4 mb-sm-0"
+						style="background-image:url(images/about.jpg);">
+						<a href="https://www.youtube.com/watch?v=enNYIOIAk2A"
+							class="icon-video popup-youtube d-flex justify-content-center align-items-center">
+							<span class="fa fa-play"></span>
+						</a>
+					</div>
+					<div class="d-flex mt-3">
+						<div class="img img-2 mr-md-2" style="background-image:url(images/about-2.jpg);"></div>
+						<div class="img img-2 ml-md-2" style="background-image:url(images/about-3.jpg);"></div>
+					</div>
+				</div>
+
+				<div class="col-lg-6">
+					<div class="heading-section mb-5 mt-5 mt-lg-0">
+						<h2 class="mb-3">Preguntas frecuentes</h2>
+						<p>A continuación te presentamos una serie de preguntas frecuentes referentes a piimtag, si tienes alguna otra duda te invitamos a que nos contactes al correo: <a href="maito:ventas@piimtag.com">ventas@piimtag.com</a> </p>
+					</div>
+					<div id="accordion" class="myaccordion w-100" aria-multiselectable="true">
+						<div class="card">
+							<div class="card-header p-0" id="headingOne">
+								<h2 class="mb-0">
+									<button href="#collapseOne"
+										class="d-flex py-3 px-4 align-items-center justify-content-between btn btn-link"
+										data-parent="#accordion" data-toggle="collapse" aria-expanded="true"
+										aria-controls="collapseOne">
+										<p class="mb-0">¿Qué necesito para escanear un piimtag?</p>
+										<i class="fa" aria-hidden="true"></i>
+									</button>
+								</h2>
+							</div>
+							<div class="collapse show" id="collapseOne" role="tabpanel" aria-labelledby="headingOne">
+								<div class="card-body py-3 px-0">
+									<p class="ml-5">
+										Para escanear un <b>piimtag</b> con tecnología NFC (Near Field Communication), necesitas:
+									</p>
+									<ol>
+										<li>Un dispositivo compatible con NFC: La mayoría de los smartphones modernos, tanto Android como iPhone (modelos a partir del iPhone XS en adelante), tienen NFC integrado.</li>
+										<li><b>Activar NFC</b> en el dispositivo:</li>
+										<ul>
+											<li>En <b>Android</b>, ve a Ajustes > Conexiones y asegúrate de que NFC esté activado.</li>
+											<li>En <b>iPhone</b>, NFC se activa automáticamente cuando acercas el dispositivo a una etiqueta NFC, así que no necesitas encenderlo manualmente.</li>											
+										</ul>
+										<li><b>Acercar el dispositivo al tag NFC:</b> Para leer la etiqueta, solo debes acercar tu dispositivo a unos pocos centímetros de la etiqueta NFC; el lector detectará automáticamente la información.</li>
+										
+										
+									</ol>
+								</div>
+							</div>
+						</div>
+
+						<div class="card">
+							<div class="card-header p-0" id="headingTwo" role="tab">
+								<h2 class="mb-0">
+									<button href="#collapseTwo"
+										class="d-flex py-3 px-4 align-items-center justify-content-between btn btn-link"
+										data-parent="#accordion" data-toggle="collapse" aria-expanded="false"
+										aria-controls="collapseTwo">
+										<p class="mb-0">¿Puedo geolocalizar a mi mascota en todo momento?</p>
+										<i class="fa" aria-hidden="true"></i>
+									</button>
+								</h2>
+							</div>
+							<div class="collapse" id="collapseTwo" role="tabpanel" aria-labelledby="headingTwo">
+								<div class="card-body py-3 px-0">
+									<p class="ml-5">
+										<b>No.</b> Si tu mascota se extravía y alguien la encuentra, esa persona al escanear el <b>piimtag</b>, puede enviarte su <b>ubicación a tu correo electrónico</b>. <b>No lleva baterías</b>, por lo que <b>no funciona como un GPS</b>; reiteramos que se necesita que <b>alguien la escanee para proporcionarte la ubicación</b>.
+
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="card">
+							<div class="card-header p-0" id="headingThree" role="tab">
+								<h2 class="mb-0">
+									<button href="#collapseThree"
+										class="d-flex py-3 px-4 align-items-center justify-content-between btn btn-link"
+										data-parent="#accordion" data-toggle="collapse" aria-expanded="false"
+										aria-controls="collapseThree">
+										<p class="mb-0">¿Qué resistencia tiene el <b>piimtag</b> al agua o polvo?</p>
+										<i class="fa" aria-hidden="true"></i>
+									</button>
+								</h2>
+							</div>
+							<div class="collapse" id="collapseThree" role="tabpanel" aria-labelledby="headingTwo">
+								<div class="card-body py-3 px-0">
+									<p class="ml-5">
+										Si tu mascota se moja o se ensucia, no hay problema, el <b>piimtag</b> está hecho de un material resistente a golpes, polvo y al agua.
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="card">
+							<div class="card-header p-0" id="headingFour" role="tab">
+								<h2 class="mb-0">
+									<button href="#collapseFour"
+										class="d-flex py-3 px-4 align-items-center justify-content-between btn btn-link"
+										data-parent="#accordion" data-toggle="collapse" aria-expanded="false"
+										aria-controls="collapseFour">
+										<p class="mb-0">¿Por qué elegir <b>piimtag</b>?</p>
+										<i class="fa" aria-hidden="true"></i>
+									</button>
+								</h2>
+							</div>
+							<div class="collapse" id="collapseFour" role="tabpanel" aria-labelledby="headingTwo">
+								<div class="card-body py-3 px-0">
+									<p class="ml-3">
+										Las <b>Placas de Identificación Inteligente para Mascotas (PIIM)</b>, son una gran ventaja para proteger a tu mascota en emergencias médicas, 
+										extravíos y cuidados o tratos especiales en caso de tu ausencia, además podrás mantener un vínculo más especial y responsable.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--
+	<section class="ftco-section testimony-section" style="background-image: url('images/bg_2.jpg');" id="testimonios">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row justify-content-center pb-5 mb-3">
+				<div class="col-md-7 heading-section text-center ftco-animate">
+					<h2>Testimonios de clientes</h2>
+				</div>
+			</div>
+			<div class="row ftco-animate">
+				<div class="col-md-12">
+					<div class="carousel-testimony owl-carousel ftco-owl">
+						<div class="item">
+							<div class="testimony-wrap py-4">
+								<div class="icon d-flex align-items-center justify-content-center"><span
+										class="fa fa-quote-left"></span></div>
+								<div class="text">
+									<p class="mb-4">Son una excelente opción, tengo acceso en todo momento a la información de mi mascota.</p>
+									<div class="d-flex align-items-center">
+										<div class="user-img" style="background-image: url(images/staff-5.jpg)"></div>
+										<div class="pl-3">
+											<p class="name">Roberto Franco</p>
+											<span class="position">Cliente</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="item">
+							<div class="testimony-wrap py-4">
+								<div class="icon d-flex align-items-center justify-content-center"><span
+										class="fa fa-quote-left"></span></div>
+								<div class="text">
+									<p class="mb-4">Mantengo un enlace directa con la veterinaria en cuanto a cuidados de mi mascota.</p>
+									<div class="d-flex align-items-center">
+										<div class="user-img" style="background-image: url(images/person_1.jpg)"></div>
+										<div class="pl-3">
+											<p class="name">Ruben Torres</p>
+											<span class="position">Cliente</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="item">
+							<div class="testimony-wrap py-4">
+								<div class="icon d-flex align-items-center justify-content-center"><span
+										class="fa fa-quote-left"></span></div>
+								<div class="text">
+									<p class="mb-4">Puedo establecer un vinculo con mis clientes y sus mascotas, además de enviar promociones y descuentos.</p>
+									<div class="d-flex align-items-center">
+										<div class="user-img" style="background-image: url(images/staff-6.jpg)"></div>
+										<div class="pl-3">
+											<p class="name">Andrea Hernández</p>
+											<span class="position">Dueña de Veterinaria</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	-->
+	<section class="ftco-section bg-light" id="precios">
+		<div class="container">
+			<div class="row justify-content-center pb-5 mb-3">
+				<div class="col-md-7 heading-section text-center ftco-animate">
+					<h2>Precios</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6 ftco-animate">
+					<div class="block-7">
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
+						<div class="text-center p-4">
+							<span class="excerpt d-block">piimtag</span>
+							<span class="price"><sup>$</sup> <span class="number">349</span> <sub>/MXN</sub></span>
+
+							<ul class="pricing-text mb-5">
+								<li><span class="fa fa-check mr-2"></span>1 piimtag (Impresión 3D en PLA de alta durabilidad con TAG de escaneo) y collar para una Mascota</li>
+								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
+							</ul>
+
+							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-6 ftco-animate">
+					<div class="block-7">
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
+						<div class="text-center p-4">
+							<span class="excerpt d-block">Reposición de piimtag</span>
+							<span class="price"><sup>$</sup> <span class="number">199</span> <sub>/MXN</sub></span>
+
+							<ul class="pricing-text mb-5">
+								<li><span class="fa fa-check mr-2"></span>Costo de reposición por unidad de Identificación Inteligente para Mascota (piimtag)</li>
+								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
+							</ul>
+
+							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-12 ftco-animate">
+					<div class="block-7">
+						<div class="img" style="background-image: url(images/logo_price.png);"></div>
+						<div class="text-center p-4">
+							<span class="excerpt d-block">Plataforma para Veterinaria <br />(Plan Anual)</span>
+							<span class="price"><sup>$</sup> <span class="number">6,999</span> <sub>/MXN</sub></span>
+
+							<ul class="pricing-text mb-5">
+								<li><span class="fa fa-check mr-2"></span>Crea citas para: Consulta médica, vacunación, exámenes de laboratorio, esterilización, estética y mucho más.</li>
+								<li><span class="fa fa-check mr-2"></span>Mantén actualizado y accesible el historial clínico por mascota.</li>
+								<li><span class="fa fa-check mr-2"></span>Envía promociones y descuentos.</li>
+								<li><span class="fa fa-check mr-2"></span>Recibe a consignación nuestras Placas de identificación (Piimtags)</li>
+								<li><span class="fa fa-check mr-2"></span>Mejora el servicio y aumenta tu cartera de clientes al ofrecer una manera inteligente de cuidar a las mascotas.</li>
+								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
+							</ul>
+
+							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+
+	<section class="ftco-section" id="producto">
+		<div class="container">
+			<div class="row justify-content-center pb-5 mb-3">
+				<div class="col-md-7 heading-section text-center ftco-animate">
+					<h2>Conoce <b class="color-salmon">piimtag</b></h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s1.jpg);">
+						<a href="images/piimtag/s1.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>piimtag</span>
+								<h2><a href="work-single.html">Producto</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s2.jpg);">
+						<a href="images/piimtag/s2.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>piimtag</span>
+								<h2><a href="work-single.html">Estuche</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s3.jpg);">
+						<a href="images/piimtag/s3.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>piimtag</span>
+								<h2><a href="work-single.html">Hueso</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s4.jpg);">
+						<a href="images/piimtag/s4.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>piimtag</span>
+								<h2><a href="work-single.html">Huella</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s5.jpg);">
+						<a href="images/piimtag/s5.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>Estuche</span>
+								<h2><a href="work-single.html">Huella</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-2 ftco-animate">
+					<div class="work mb-4 img d-flex align-items-end"
+						style="background-image: url(images/piimtag/s6.jpg);">
+						<a href="images/piimtag/s6.jpg"
+							class="icon image-popup d-flex justify-content-center align-items-center">
+							<span class="fa fa-expand"></span>
+						</a>
+						<div class="desc w-100 px-4">
+							<div class="text w-100 mb-3">
+								<span>piimtag</span>
+								<h2><a href="work-single.html">Correa</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--
+	<section class="ftco-section bg-light">
+		<div class="container">
+			<div class="row justify-content-center pb-5 mb-3">
+				<div class="col-md-7 heading-section text-center ftco-animate">
+					<h2>Latest news from our blog</h2>
+				</div>
+			</div>
+			<div class="row d-flex">
+				<div class="col-md-4 d-flex ftco-animate">
+					<div class="blog-entry align-self-stretch">
+						<a href="blog-single.html" class="block-20 rounded"
+							style="background-image: url('images/image_1.jpg');">
+						</a>
+						<div class="text p-4">
+							<div class="meta mb-2">
+								<div><a href="#">April 07, 2020</a></div>
+								<div><a href="#">Admin</a></div>
+								<div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+							</div>
+							<h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the
+									blind texts</a></h3>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 d-flex ftco-animate">
+					<div class="blog-entry align-self-stretch">
+						<a href="blog-single.html" class="block-20 rounded"
+							style="background-image: url('images/image_2.jpg');">
+						</a>
+						<div class="text p-4">
+							<div class="meta mb-2">
+								<div><a href="#">April 07, 2020</a></div>
+								<div><a href="#">Admin</a></div>
+								<div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+							</div>
+							<h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the
+									blind texts</a></h3>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 d-flex ftco-animate">
+					<div class="blog-entry align-self-stretch">
+						<a href="blog-single.html" class="block-20 rounded"
+							style="background-image: url('images/image_3.jpg');">
+						</a>
+						<div class="text p-4">
+							<div class="meta mb-2">
+								<div><a href="#">April 07, 2020</a></div>
+								<div><a href="#">Admin</a></div>
+								<div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+							</div>
+							<h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the
+									blind texts</a></h3>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	-->
+	<section class="ftco-appointment ftco-section ftco-no-pt ftco-no-pb img"
+		style="background-image: url(images/bg_3.jpg);" id="contacto">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row d-md-flex justify-content-end">
+				<div class="col-md-12 col-lg-6 half p-3 py-5 pl-lg-5 ftco-animate">
+					<h2 class="mb-4">¿Tienes una veterinaria y quieres ser parte de la red de piimtag?</h2>
+					<form action="mailto:contacto@piimtag.com" method="post" enctype="text/plain" class="appointment">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-group">
+									<input type="text" name="nombre_veterinaria" class="form-control" placeholder="Nombre de la veterinaria">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<input type="text" name="nombre" class="form-control" placeholder="Nombre">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<input type="text" name="apellido" class="form-control" placeholder="Apellido">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<div class="form-field">
+										<div class="select-wrap">
+											<div class="icon"><span class="fa fa-chevron-down"></span></div>
+											<select name="estado" id="estado" class="form-control">
+												<option value="">Estado</option>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<div class="form-field">
+										<div class="select-wrap">
+											<div class="icon"><span class="fa fa-chevron-down"></span></div>
+											<select name="municipio" id="municipio" class="form-control">
+												<option value="">Municipio</option>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							
+							<div class="col-md-12">
+								<div class="form-group">
+									<textarea name="comentarios" id="comentarios" cols="30" rows="7" class="form-control"
+										placeholder="Comentarios"></textarea>
+								</div>
+							</div>
+							<div class="col-md-12">
+								<div class="form-group">
+									<input type="submit" value="Enviar" class="btn btn-primary py-3 px-4">
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+					<h2 class="footer-heading">piimtag</h2>
+					<p>Placas de Identificación Inteligente para Mascotas (PIIM), incorporando tecnología NFC.</p>
+					<ul class="ftco-footer-social p-0">
+						
+						<li class="ftco-animate"><a href="https://www.instagram.com/piimtag" data-toggle="tooltip" data-placement="top"
+								title="Instagram"><span class="fa fa-instagram"></span></a></li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+					<h2 class="footer-heading">Últimas noticias</h2>
+					<div class="block-21 mb-4 d-flex">
+						<a class="img mr-4 rounded" style="background-image: url(images/image_2.jpg);"></a>
+						<div class="text">
+							<h3 class="heading"><a href="#">Por que es importante cuidar la vacunación de tu mascota</a></h3>
+							<div class="meta">
+								<div><a href="#"><span class="icon-calendar"></span> Noviembre 12, 2024</a></div>
+							</div>
+						</div>
+					</div>
+					<div class="block-21 mb-4 d-flex">
+						<a class="img mr-4 rounded" style="background-image: url(images/image_1.jpg);"></a>
+						<div class="text">
+							<h3 class="heading"><a href="#">5 consejos para sacar a pasear a tu mascota</a></h3>
+							<div class="meta">
+								<div><a href="#"><span class="icon-calendar"></span> Noviembre 8, 2024</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 pl-lg-5 mb-4 mb-md-0">
+					<h2 class="footer-heading">Accesos directos</h2>
+					<ul class="list-unstyled">
+						<li><a href="#" class="py-2 d-block">Inicio</a></li>
+						<li><a href="#" class="py-2 d-block">Acerca de</a></li>
+						<li><a href="#" class="py-2 d-block">Ventajas</a></li>
+						<li><a href="#" class="py-2 d-block">Precios</a></li>
+						<li><a href="#" class="py-2 d-block">Testimonio</a></li>
+						<li><a href="#" class="py-2 d-block">Contacto</a></li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+					<h2 class="footer-heading">Contacto</h2>
+					<div class="block-23 mb-3">
+						<ul>
+							<!--<li><span class="icon fa fa-map"></span><span class="text">Av. de las Americas 1586 Guadalajara, MX</span></li>-->
+							<li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+52 33 1479 5456</span></a></li>
+							<li><a href="#"><span class="icon fa fa-paper-plane"></span><span
+										class="text">contacto@piimtag.com</span></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row mt-5">
+				<div class="col-md-12 text-center">
+
+					<p class="copyright">
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						Copyright &copy;
+						<script>document.write(new Date().getFullYear());</script> All rights reserved | <a href="https://piimtag.com"
+							target="_blank">piimtag.com</a>
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+					</p>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+
+
+
+	<!-- loader -->
+	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+			<circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+				stroke="#F96D00" />
+		</svg></div>
+
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/jquery-migrate-3.0.1.min.js"></script>
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/jquery.easing.1.3.js"></script>
+	<script src="js/jquery.waypoints.min.js"></script>
+	<script src="js/jquery.stellar.min.js"></script>
+	<script src="js/jquery.animateNumber.min.js"></script>
+	<script src="js/bootstrap-datepicker.js"></script>
+	<script src="js/jquery.timepicker.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/scrollax.min.js"></script>
+	<script
+		src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+	<script src="js/google-map.js"></script>
+	<script src="js/main.js"></script>
+	
+	<script>
+    // Objeto que contiene los estados y municipios de México
+    const estadosYMunicipios = {
+        "Aguascalientes": ["Aguascalientes", "Asientos", "Calvillo", "Cosío", "Jesús María", "Pabellón de Arteaga", "Rincón de Romos", "San José de Gracia", "Tepezalá", "El Llano"],
+        "Baja California": ["Ensenada", "Mexicali", "Tecate", "Tijuana", "Playas de Rosarito"],
+        "Baja California Sur": ["Comondú", "La Paz", "Loreto", "Los Cabos", "Mulegé"],
+        "Campeche": ["Calkiní", "Campeche", "Candelaria", "Carmen", "Champotón", "Hecelchakán", "Hopelchén", "Palizada", "Tenabo", "Escárcega", "Calakmul", "Candelaria"],
+        "Chiapas": ["Tuxtla Gutiérrez", "San Cristóbal de las Casas", "Tapachula", "Comitán", "Palenque"],
+        "Chihuahua": ["Chihuahua", "Ciudad Juárez", "Delicias", "Parral", "Cuauhtémoc"],
+        "Ciudad de México": ["Álvaro Obregón", "Azcapotzalco", "Benito Juárez", "Coyoacán", "Cuajimalpa", "Cuauhtémoc", "Gustavo A. Madero", "Iztacalco", "Iztapalapa", "Magdalena Contreras", "Miguel Hidalgo", "Milpa Alta", "Tláhuac", "Tlalpan", "Venustiano Carranza", "Xochimilco"],
+        "Coahuila": ["Saltillo", "Torreón", "Monclova", "Piedras Negras", "Ramos Arizpe"],
+        "Colima": ["Colima", "Manzanillo", "Tecomán", "Villa de Álvarez"],
+        "Durango": ["Durango", "Gómez Palacio", "Lerdo", "Ciudad Lerdo", "Canatlán"],
+        "Guanajuato": ["León", "Irapuato", "Celaya", "Guanajuato", "San Miguel de Allende"],
+        "Guerrero": ["Acapulco", "Chilpancingo", "Iguala", "Taxco", "Zihuatanejo"],
+        "Hidalgo": ["Pachuca", "Tulancingo", "Tula", "Huejutla", "Ixmiquilpan"],
+        "Jalisco": ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá", "Puerto Vallarta"],
+        "Estado de México": ["Toluca", "Naucalpan", "Ecatepec", "Nezahualcóyotl", "Tlalnepantla"],
+        "Michoacán": ["Morelia", "Uruapan", "Zamora", "Lázaro Cárdenas", "Apatzingán"],
+        "Morelos": ["Cuernavaca", "Jiutepec", "Cuautla", "Yautepec", "Temixco"],
+        "Nayarit": ["Tepic", "Bahía de Banderas", "Xalisco", "Compostela", "San Blas"],
+        "Nuevo León": ["Monterrey", "San Nicolás", "Apodaca", "Guadalupe", "Santa Catarina"],
+        "Oaxaca": ["Oaxaca de Juárez", "Salina Cruz", "Tuxtepec", "Juchitán", "Huajuapan"],
+        "Puebla": ["Puebla", "Tehuacán", "San Andrés Cholula", "Atlixco", "Huauchinango"],
+        "Querétaro": ["Querétaro", "San Juan del Río", "El Marqués", "Corregidora", "Tequisquiapan"],
+        "Quintana Roo": ["Cancún", "Chetumal", "Playa del Carmen", "Tulum", "Cozumel"],
+        "San Luis Potosí": ["San Luis Potosí", "Soledad", "Ciudad Valles", "Matehuala", "Rioverde"],
+        "Sinaloa": ["Culiacán", "Mazatlán", "Los Mochis", "Guasave", "Navolato"],
+        "Sonora": ["Hermosillo", "Nogales", "Cajeme", "Guaymas", "Navojoa"],
+        "Tabasco": ["Villahermosa", "Cárdenas", "Comalcalco", "Macuspana", "Paraiso"],
+        "Tamaulipas": ["Tampico", "Ciudad Victoria", "Reynosa", "Matamoros", "Nuevo Laredo"],
+        "Tlaxcala": ["Tlaxcala", "Apizaco", "Chiautempan", "Huamantla", "Zacatelco"],
+        "Veracruz": ["Xalapa", "Veracruz", "Córdoba", "Coatzacoalcos", "Orizaba"],
+        "Yucatán": ["Mérida", "Valladolid", "Progreso", "Tizimín", "Tekax"],
+        "Zacatecas": ["Zacatecas", "Guadalupe", "Fresnillo", "Jerez", "Río Grande"]
+    };
+
+    // Referencias a los elementos del DOM
+    const estadoSelect = document.getElementById("estado");
+    const municipioSelect = document.getElementById("municipio");
+
+    // Cargar los estados en el campo de selección
+    window.addEventListener("DOMContentLoaded", () => {
+        for (let estado in estadosYMunicipios) {
+            const option = document.createElement("option");
+            option.value = estado;
+            option.textContent = estado;
+            estadoSelect.appendChild(option);
+        }
+    });
+
+    // Evento para cargar los municipios según el estado seleccionado
+    estadoSelect.addEventListener("change", () => {
+        const estadoSeleccionado = estadoSelect.value;
+        municipioSelect.innerHTML = '<option value="">Selecciona un Municipio</option>'; // Limpiar los municipios anteriores
+
+        if (estadoSeleccionado) {
+            estadosYMunicipios[estadoSeleccionado].forEach(municipio => {
+                const option = document.createElement("option");
+                option.value = municipio;
+                option.textContent = municipio;
+                municipioSelect.appendChild(option);
+            });
+        }
+    });
+</script>
+
+
+
+</body>
+
+</html>
