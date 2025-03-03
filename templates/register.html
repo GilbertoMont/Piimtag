@@ -474,7 +474,7 @@
                 .done(function (response) {
                     showAlert('¡Cuenta creada con éxito!', 'success'); // Mensaje de éxito
                     // Opcionalmente, redirigir a otra página
-                    window.location.href = '/login';
+                    window.location.href = '/messages?message=' + encodeURIComponent('Se te ha enviado un correo electrónico para activar tu cuenta');
                 })
                 .fail(function (xhr) {
                     // Personalizar el mensaje de error basado en la respuesta

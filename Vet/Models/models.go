@@ -142,7 +142,7 @@ type MascotaRequest struct {
 	Recomendaciones   string                  `json:"recomendaciones,omitempty"`
 	CondicionMedica   string                  `json:"condicionmedica,omitempty"`
 	Extraviado        bool                    `json:"extraviado,omitempty"`
-	Files             []*multipart.FileHeader `form:"files" binding:"required"`
+	Files             []*multipart.FileHeader `form:"files"`
 }
 
 type UsuarioAddRequest struct {

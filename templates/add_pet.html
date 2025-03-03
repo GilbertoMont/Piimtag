@@ -397,8 +397,15 @@
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="Talla">Talla</label>
-                                                    <input type="text" class="form-control form-control-user" id="Talla"
-                                                        name="Talla" placeholder="Talla" required>
+                                                    <select class="form-control form-control-user" id="Talla"
+                                                        name="Talla" style="width:100%" required>
+                                                        <option value="" disabled selected>Especie</option>
+                                                        <option value="Extra Chica">Extra Chica</option>
+                                                        <option value="Chica">Chica</option>
+                                                        <option value="Mediana">Mediana</option>
+                                                        <option value="Grande">Grande</option>
+                                                        <option value="Extra Grande">Extra Grande</option>
+                                                    </select>
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="FechaNacimiento">Fecha de nacimiento</label>
@@ -473,7 +480,7 @@
                                                 <div class="form-group" id="imagePreviewContainer">
                                                     <label for="foto">Foto de la mascota</label>
                                                     <input type="file" class="form-control" name="files"
-                                                        accept="image/*" id="imagenMascotaInput" multiple required
+                                                        accept="image/*" id="imagenMascotaInput" multiple
                                                         style="border: 0; align-items: center; padding: 0%;">
                                                     <small class="form-text text-muted"
                                                         style="text-align: center">Formato: JPG, PNG. Tamaño
