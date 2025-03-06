@@ -171,27 +171,6 @@
                 flex-wrap: wrap;
             }
         }
-
-        .collapse-item {
-            white-space: normal;
-            /* Permite que el texto se ajuste a varias líneas */
-            word-wrap: break-word;
-            /* Permite que las palabras largas se dividan si es necesario */
-            overflow-wrap: break-word;
-            /* Similar a word-wrap, pero más moderno */
-            display: block;
-            /* Asegura que cada enlace ocupe su propia línea */
-            width: 100%;
-            /* Asegura que los elementos ocupen todo el ancho disponible */
-            box-sizing: border-box;
-            /* Incluye los márgenes y el padding en el cálculo del ancho */
-            padding: 10px;
-            /* Espaciado alrededor del texto */
-            max-width: 100%;
-            /* Asegura que no se exceda el ancho del contenedor */
-            word-break: break-word;
-            /* Rompe las palabras largas si es necesario */
-        }
     </style>
 </head>
 
@@ -220,10 +199,10 @@
                 <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
-                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico Veterinario</a>
-                        <a class="collapse-item" href="/Vets-list">Lista Médicos Veterinarios</a>
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico <br>Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos <br>Veterinarios</a>
                     </div>
-                </div>                
+                </div>
             </li>
             {{ end }}
 
