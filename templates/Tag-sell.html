@@ -9,7 +9,7 @@
     <meta name="author" content="">
     <title>Piimtag - Venta de Tag</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -50,6 +50,15 @@
                 width: 100%;
                 max-width: 100%;
             }
+        }
+
+        .collapse-item {
+            white-space: normal;
+            /* Permite que el texto se ajuste a varias líneas */
+            word-wrap: break-word;
+            /* Permite que las palabras largas se dividan si es necesario */
+            overflow-wrap: break-word;
+            /* Similar a word-wrap, pero más moderno */
         }
     </style>
 </head>
@@ -188,7 +197,9 @@
                                         </div>
 
                                         <button type="submit" class="btn btn-primary btn-user btn-block"
-                                            id="register-button" style="font-size: 1.1rem; padding: 0.75rem; background-color: green" disabled>
+                                            id="register-button"
+                                            style="font-size: 1.1rem; padding: 0.75rem; background-color: green"
+                                            disabled>
                                             Venta
                                         </button>
                                         <a href="/Vet-home" class="btn btn-danger btn-user btn-block mt-3"
@@ -222,7 +233,8 @@
                                 <div class="modal-body">
                                     <!-- Campo para ingresar el código -->
                                     <div id="codigo-input-container">
-                                        <label for="codigo-input" class="text-salmon" style="font-weight: bold;">Código de Compra:</label>
+                                        <label for="codigo-input" class="text-salmon" style="font-weight: bold;">Código
+                                            de Compra:</label>
                                         <input type="text" class="form-control" id="codigo-input"
                                             placeholder="Ingrese el código" />
                                     </div>

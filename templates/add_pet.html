@@ -8,7 +8,7 @@
     <title>Agregar Nueva Mascota - Piimtag</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
     <!-- Cargar Normalize para estilos base -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
 
@@ -263,6 +263,15 @@
             font-size: 1.2rem;
             /* Tamaño de letra en el dropdown */
         }
+
+        .collapse-item {
+            white-space: normal;
+            /* Permite que el texto se ajuste a varias líneas */
+            word-wrap: break-word;
+            /* Permite que las palabras largas se dividan si es necesario */
+            overflow-wrap: break-word;
+            /* Similar a word-wrap, pero más moderno */
+        }
     </style>
 
 </head>
@@ -370,7 +379,8 @@
                                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                                         <label for="NombreM">Nombre</label>
                                                         <input type="text" class="form-control form-control-user"
-                                                            id="NombreM" name="NombreM" placeholder="Nombre (Mascota)" required>
+                                                            id="NombreM" name="NombreM" placeholder="Nombre (Mascota)"
+                                                            required>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <label for="NombreMConfirm">Confirmar Nombre</label>
@@ -460,7 +470,8 @@
                                                     <label for="Recomendaciones">Recomendaciones</label>
                                                     <textarea class="form-control form-control-user"
                                                         id="Recomendaciones" name="Recomendaciones"
-                                                        placeholder="Recomendaciones en caso de Extravio o dejar al cuidado de alguien" required></textarea>
+                                                        placeholder="Recomendaciones en caso de Extravio o dejar al cuidado de alguien"
+                                                        required></textarea>
                                                 </div>
                                             </div>
                                             <div class="col-md-4 col-sm-12 mb-3">

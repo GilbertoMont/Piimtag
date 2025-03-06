@@ -9,7 +9,7 @@
     <meta name="author" content="">
     <title>Piimtag - Programar Cita</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -39,11 +39,21 @@
             /* 25px */
             height: 7rem;
         }
+
         @media (max-width: 768px) {
             .card {
-            width: 100%;
-            max-width: 100%;
+                width: 100%;
+                max-width: 100%;
+            }
         }
+
+        .collapse-item {
+            white-space: normal;
+            /* Permite que el texto se ajuste a varias líneas */
+            word-wrap: break-word;
+            /* Permite que las palabras largas se dividan si es necesario */
+            overflow-wrap: break-word;
+            /* Similar a word-wrap, pero más moderno */
         }
     </style>
 </head>
@@ -183,12 +193,14 @@
 
                                         <div class="form-group">
                                             <input type="date" class="form-control form-control-user" id="fecha"
-                                                name="fecha" placeholder="Fecha" required style="font-size: 1.1rem; padding: 0.75rem;">
+                                                name="fecha" placeholder="Fecha" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
                                         </div>
 
                                         <div class="form-group">
                                             <input type="time" class="form-control form-control-user" id="hora"
-                                                name="hora" placeholder="Hora" required style="font-size: 1.1rem; padding: 0.75rem;">
+                                                name="hora" placeholder="Hora" required
+                                                style="font-size: 1.1rem; padding: 0.75rem;">
                                         </div>
 
                                         <div class="form-group">
@@ -229,7 +241,7 @@
                             </div>
                         </div>
                     </div>
-                </footer> 
+                </footer>
             </div>
         </div>
     </div>
@@ -294,30 +306,30 @@
         }
 
         function cargarFotoPerfil() {
-                // Obtener el email del usuario desde el template
-                const email = "{{ .email }}";
+            // Obtener el email del usuario desde el template
+            const email = "{{ .email }}";
 
-                // Hacer un fetch a la API del backend para obtener la imagen
-                fetch(`/vet/profile/images/${email}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`Error HTTP: ${response.status}`);
-                        }
-                        return response.json(); // Parsear la respuesta JSON
-                    })
-                    .then(data => {
-                        if (data.files && data.files.length > 0) {
-                            // Si hay imágenes disponibles, actualizar la foto de perfil
-                            const imageUrl = data.files[0];
-                            document.getElementById("fototopbar").src = imageUrl;
-                        } else {
-                            console.log("No se encontraron imágenes para este usuario.");
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al cargar la foto de perfil:', error);
-                    });
-            }
+            // Hacer un fetch a la API del backend para obtener la imagen
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json(); // Parsear la respuesta JSON
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Si hay imágenes disponibles, actualizar la foto de perfil
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
 
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {

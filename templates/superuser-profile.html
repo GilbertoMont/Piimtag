@@ -10,7 +10,7 @@
     <title>Piimtag - Perfil</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -260,7 +260,7 @@
             z-index: 10;
         }
 
-        #editUserForm label{
+        #editUserForm label {
             color: salmon;
         }
 
@@ -272,6 +272,15 @@
         .modal-dialog.custom-width {
             max-width: 25%;
             /* Esto ajusta el ancho a aproximadamente 33% de la pantalla */
+        }
+
+        .collapse-item {
+            white-space: normal;
+            /* Permite que el texto se ajuste a varias líneas */
+            word-wrap: break-word;
+            /* Permite que las palabras largas se dividan si es necesario */
+            overflow-wrap: break-word;
+            /* Similar a word-wrap, pero más moderno */
         }
     </style>
 </head>
@@ -501,7 +510,8 @@
                                 <div class="modal-dialog custom-width" role="document">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title" id="editUserModalLabel" style="color: #4e73df;">Editar Datos del Usuario
+                                            <h5 class="modal-title" id="editUserModalLabel" style="color: #4e73df;">
+                                                Editar Datos del Usuario
                                             </h5>
                                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                 <span aria-hidden="true">&times;</span>
@@ -569,7 +579,7 @@
                                 </div>
                             </div>
                         </div>
-                    </footer> 
+                    </footer>
                 </div>
             </div>
         </div>

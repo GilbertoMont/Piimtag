@@ -13,7 +13,7 @@
     <!-- Bootstrap JS -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -21,6 +21,17 @@
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
+
+    <style>
+        .collapse-item {
+            white-space: normal;
+            /* Permite que el texto se ajuste a varias líneas */
+            word-wrap: break-word;
+            /* Permite que las palabras largas se dividan si es necesario */
+            overflow-wrap: break-word;
+            /* Similar a word-wrap, pero más moderno */
+        }
+    </style>
 </head>
 
 <body id="page-top">
@@ -138,7 +149,7 @@
                             </div>
                         </div>
                     </div>
-                </footer> 
+                </footer>
             </div>
         </div>
     </div>
@@ -192,52 +203,52 @@
 
         // Cargar imagen del perfil al inicio
         function cargarFotoPerfil() {
-                const email = "{{ .email }}";
-                console.log("Cargando foto de perfil para el email:", email);
+            const email = "{{ .email }}";
+            console.log("Cargando foto de perfil para el email:", email);
 
-                // Usar window.location.origin para obtener el dominio base
-                const baseUrl = window.location.origin;
+            // Usar window.location.origin para obtener el dominio base
+            const baseUrl = window.location.origin;
 
-                fetch(`/vet/profile/images/${email}`)
-                    .then(response => {
-                        console.log("Respuesta recibida del servidor:", response);
-                        if (!response.ok) {
-                            throw new Error(`Error HTTP: ${response.status}`);
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    console.log("Respuesta recibida del servidor:", response);
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Datos recibidos del servidor:", data);
+
+                    if (data.files && data.files.length > 0) {
+                        let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                        console.log("Imagen encontrada:", imageUrl);
+
+                        // Verifica si la URL parece incorrecta y corrígela si es necesario
+                        if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+                            // Si la URL es relativa, agrega la base URL completa
+                            imageUrl = `${baseUrl}${imageUrl}`;
+                            console.log("URL corregida:", imageUrl);
                         }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log("Datos recibidos del servidor:", data);
 
-                        if (data.files && data.files.length > 0) {
-                            let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
-                            console.log("Imagen encontrada:", imageUrl);
+                        // Forzar la recarga de la imagen con un parámetro único (timestamp)
+                        const timestamp = new Date().getTime();  // Generar un timestamp único
+                        imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
 
-                            // Verifica si la URL parece incorrecta y corrígela si es necesario
-                            if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
-                                // Si la URL es relativa, agrega la base URL completa
-                                imageUrl = `${baseUrl}${imageUrl}`;
-                                console.log("URL corregida:", imageUrl);
-                            }
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
 
-                            // Forzar la recarga de la imagen con un parámetro único (timestamp)
-                            const timestamp = new Date().getTime();  // Generar un timestamp único
-                            imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
-
-                            document.getElementById("fototopbar").src = imageUrl;
-                        } else {
-                            console.log("No se encontraron imágenes para este usuario.");
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al cargar la foto de perfil:', error);
-                    });
-            }
-
-            $(document).ready(function () {
-                // Cargar la foto de perfil
-                cargarFotoPerfil();
-            });
+        $(document).ready(function () {
+            // Cargar la foto de perfil
+            cargarFotoPerfil();
+        });
     </script>
 </body>
 

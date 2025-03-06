@@ -41,7 +41,7 @@ func VerificarEmail(c *gin.Context) {
 		return
 	}
 
-	// Si no se encontró en Usuario ni en Veterinario, verificar en Veterinaria
+	// Si no se encontró en Veterinario, verificar en Veterinaria
 	var veterinaria mo.Veterinarias
 	result = Set.DB.Where("email = ?", email).First(&veterinaria)
 	if result.Error != nil && !errors.Is(result.Error, gorm.ErrRecordNotFound) {
@@ -55,8 +55,8 @@ func VerificarEmail(c *gin.Context) {
 		return
 	}
 
-	// Si no se encontró en ninguna de las tablas, retornar exists: false
-	c.JSON(http.StatusOK, gin.H{"exists": false})
+	// Si no se encontró en ninguna de las tablas, retornar ok
+	c.JSON(http.StatusOK, gin.H{"ok": true})
 }
 
 func VerificarEmailVet(c *gin.Context) {
