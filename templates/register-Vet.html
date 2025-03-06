@@ -504,7 +504,7 @@
             $('#Email').on('blur', function () {
                 const email = $(this).val();
                 if (email) {
-                    $.get(`/verificar_email?email=${email}`, function (data) {
+                    $.get(`/verificaciones/email?email=${email}`, function (data) {
                         if (data.ok) {
                             // El correo NO está registrado en ninguna tabla
                             $('#email-status').text('El correo está disponible.')
