@@ -20,7 +20,7 @@ type UserMascotaResponse struct {
 
 // FetchPetInfo retrieves pet information from the backend based on the given UID.
 func FetchPetInfo(uid string) (models.Pet, error) {
-	url := "https://piimtag.com0/getMascota"
+	url := "https://piimtag.com/getMascota"
 
 	// Create the request body as JSON
 	requestBody, err := json.Marshal(map[string]string{"uid": uid})
