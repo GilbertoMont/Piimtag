@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
@@ -1023,4 +1024,49 @@ func ReactivarCuenta(c *gin.Context) {
 
 	// Responder con mensaje de éxito
 	c.JSON(http.StatusOK, gin.H{"message": "Correo de reactivación enviado"})
+}
+
+func actualizarEstadoVeterinarias() error {
+	// Obtengo la fecha actual
+	fechaActual := time.Now()
+
+	// Buscar todas las suscripciones
+	var suscripciones []models.Suscripciones
+	if err := setup.DB.Where("FechaVencimiento < ?", fechaActual).Find(&suscripciones).Error; err != nil {
+		return fmt.Errorf("error al obtener las suscripciones vencidas: %v", err)
+	}
+
+	// Iterar sobre cada suscripción vencida
+	for _, suscripcion := range suscripciones {
+		// Buscar la veterinaria con el mismo email de la suscripción
+		var veterinaria models.Veterinarias
+		if err := setup.DB.Where("Email = ?", suscripcion.Email).First(&veterinaria).Error; err != nil {
+			// Si no se encuentra la veterinaria, continuamos con la siguiente suscripción
+			if gorm.ErrRecordNotFound == err {
+				continue
+			}
+			return fmt.Errorf("error al buscar la veterinaria con el email %s: %v", suscripcion.Email, err)
+		}
+
+		// Actualizar el estado de la veterinaria a 0 (inactivo)
+		veterinaria.Status = 0
+		if err := setup.DB.Save(&veterinaria).Error; err != nil {
+			return fmt.Errorf("error al actualizar el estado de la veterinaria: %v", err)
+		}
+
+		log.Printf("El estado de la veterinaria con email %s ha sido actualizado a 0", suscripcion.Email)
+	}
+
+	return nil
+}
+
+func ActualizarEstadoVeterinariasHandler(c *gin.Context) {
+	if err := actualizarEstadoVeterinarias(); err != nil {
+		// En caso de error, devolvemos el error como respuesta
+		c.JSON(500, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Si la operación es exitosa, devolvemos un mensaje de éxito
+	c.JSON(200, gin.H{"message": "Estado de veterinarias actualizado exitosamente."})
 }

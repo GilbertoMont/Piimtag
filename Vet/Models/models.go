@@ -327,3 +327,39 @@ type EntregaRequest struct {
 	Codigo  string `json:"codigo"`
 	UIDTag  string `json:"UIDTag"`
 }
+
+type Inventario struct {
+	UIDVets  string `gorm:"column:UIDVets;type:varchar(6);primaryKey;not null"`
+	Sucursal string `gorm:"column:Sucursal;type:varchar(64);not null"`
+	Stock    int    `gorm:"column:Stock;type:int;default:0"`
+	Ventas   int    `gorm:"column:Ventas;type:int;default:0"`
+	Entregas int    `gorm:"column:Entregas;type:int;default:0"`
+}
+
+func (Inventario) TableName() string {
+	return "Inventario" // Especifica el nombre exacto de la tabla
+}
+
+type RegistroInventario struct {
+	UIDRegistro string `gorm:"primaryKey;size:6;column:UIDRegistro" json:"UIDRegistro"` // UID único del registro
+	UIDVets     string `gorm:"size:6;column:UIDVets" json:"UIDVets"`                    // UID del producto o Vets
+	Sucursal    string `gorm:"size:64;column:Sucursal" json:"Sucursal"`                 // Sucursal donde se realizó el movimiento
+	Tipo        string `gorm:"size:32;column:Tipo" json:"Tipo"`                         // Tipo de movimiento: Entrada o Salida
+	Cantidad    int    `gorm:"type:int;column:Cantidad" json:"Cantidad"`                // Cantidad del movimiento
+	Fecha       string `gorm:"size:10;column:Fecha" json:"Fecha"`                       // Fecha del movimiento (formato: yyyy-mm-dd)
+	Hora        string `gorm:"size:8;column:Hora" json:"Hora"`                          // Hora del movimiento (formato: hh:mm:ss)
+}
+
+func (RegistroInventario) TableName() string {
+	return "RegistroInventario" // Especifica el nombre exacto de la tabla
+}
+
+type Suscripciones struct {
+	SuscripcionID    string    `gorm:"type:varchar(128);column:SuscripcionID"`            // ID de la sesión Stripe
+	Nombre           string    `gorm:"type:varchar(64);column:Nombre;not null"`           // Nombre del usuario
+	Email            string    `gorm:"type:varchar(128)column:Email;not null;primaryKey"` // Correo electrónico del usuario
+	Telefono         string    `gorm:"type:varchar(10);column:Telefono;not null"`         // Teléfono del usuario
+	FechaSuscripcion time.Time `gorm:"column:FechaSuscripcion;not null"`                  // Fecha de la suscripción
+	FechaVencimiento time.Time `gorm:"column:FechaVencimiento;not null"`                  // Fecha de vencimiento (3 meses después)
+	Tipo             string    `gorm:"column:Tipo;type:varchar(16);not null"`             // Tipo de suscripción (Ej. trimestral)
+}

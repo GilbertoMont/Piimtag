@@ -584,7 +584,8 @@
 								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
 							</ul>
 
-							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+							<a href="#" class="btn btn-primary d-block px-2 py-3"  data-bs-toggle="modal"
+							data-bs-target="#formModalSus3">>Adquirir</a>
 						</div>
 					</div>
 				</div>
@@ -609,7 +610,8 @@
 								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
 							</ul>
 
-							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+							<a href="#" class="btn btn-primary d-block px-2 py-3" data-bs-toggle="modal"
+							data-bs-target="#formModalSus6">Adquirir</a>
 						</div>
 					</div>
 				</div>
@@ -634,7 +636,8 @@
 								<li><span class="fa fa-check mr-2"></span>Soporte gratuito vía WhatsApp y Mail</li>
 							</ul>
 
-							<a href="#" class="btn btn-primary d-block px-2 py-3">Adquirir</a>
+							<a href="#" class="btn btn-primary d-block px-2 py-3" data-bs-toggle="modal"
+							data-bs-target="#formModalSus1">Adquirir</a>
 						</div>
 					</div>
 				</div>
@@ -691,6 +694,95 @@
 					</div>
 				</div>
 
+				<div class="modal fade" id="formModalSus3" tabindex="-1" aria-labelledby="formModalLabel"
+					aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title" id="formModalLabel">Formulario de Pago</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+							</div>
+							<div class="modal-body">
+								<form id="paymentFormSus3">
+									<div class="mb-3">
+										<label for="nombre" class="form-label">Nombre</label>
+										<input type="text" class="form-control" id="nombreSus3" required>
+									</div>
+									<div class="mb-3">
+										<label for="email" class="form-label">Email</label>
+										<input type="email" class="form-control" id="emailSus3" required>
+									</div>
+									<div class="mb-3">
+										<label for="telefono" class="form-label">Telefono</label>
+										<input type="telefono" class="form-control" id="telefonoSus3" required>
+									</div>
+									<button type="submit" class="btn btn-primary">Enviar</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="formModalSus6" tabindex="-1" aria-labelledby="formModalLabel"
+					aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title" id="formModalLabel">Formulario de Pago</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+							</div>
+							<div class="modal-body">
+								<form id="paymentFormSus6">
+									<div class="mb-3">
+										<label for="nombre" class="form-label">Nombre</label>
+										<input type="text" class="form-control" id="nombreSus6" required>
+									</div>
+									<div class="mb-3">
+										<label for="email" class="form-label">Email</label>
+										<input type="email" class="form-control" id="emailSus6" required>
+									</div>
+									<div class="mb-3">
+										<label for="telefono" class="form-label">Telefono</label>
+										<input type="telefono" class="form-control" id="telefonoSus6" required>
+									</div>
+									<button type="submit" class="btn btn-primary">Enviar</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="formModalSus1" tabindex="-1" aria-labelledby="formModalLabel"
+					aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title" id="formModalLabel">Formulario de Pago</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+							</div>
+							<div class="modal-body">
+								<form id="paymentFormSus1">
+									<div class="mb-3">
+										<label for="nombre" class="form-label">Nombre</label>
+										<input type="text" class="form-control" id="nombreSus1" required>
+									</div>
+									<div class="mb-3">
+										<label for="email" class="form-label">Email</label>
+										<input type="email" class="form-control" id="emailSus1" required>
+									</div>
+									<div class="mb-3">
+										<label for="telefono" class="form-label">Telefono</label>
+										<input type="telefono" class="form-control" id="telefonoSus1" required>
+									</div>
+									<button type="submit" class="btn btn-primary">Enviar</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -1158,6 +1250,138 @@
 
 			// Enviar los datos al backend
 			fetch('/Ventas-Reposición', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(data)
+			})
+				.then(response => response.json()) // Esperar la respuesta como JSON
+				.then(data => {
+					if (data.error) {
+						showAlert(data.error, 'danger'); // Mostrar cualquier error proveniente del backend
+					} else {
+						showAlert("Formulario enviado correctamente", 'success');
+						window.location.href = data.checkout_url; // Redirigir al checkout de Stripe
+					}
+				})
+				.catch(error => {
+					console.error('Error:', error);
+					showAlert("Hubo un error al enviar los datos", 'danger');
+				});
+		});
+
+		document.getElementById('paymentFormSus3').addEventListener('submit', function (event) {
+			event.preventDefault(); // Evitar que se recargue la página al enviar el formulario
+
+			// Obtener los datos del formulario
+			const nombre = document.getElementById('nombreSus3').value;
+			const email = document.getElementById('emailSus3').value;
+			const telefono = document.getElementById('telefonoSus3').value;
+
+			// Verificar si los campos están completos antes de enviarlos
+			if (!nombre || !email) {
+				showAlert('Por favor, completa todos los campos', 'danger');
+				return;
+			}
+
+			// Crear el objeto JSON para enviar
+			const data = {
+				nombre: nombre,
+				email: email,
+				telefono: telefono
+			};
+
+			// Enviar los datos al backend
+			fetch('/Ventas-Suscripcion-3', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(data)
+			})
+				.then(response => response.json()) // Esperar la respuesta como JSON
+				.then(data => {
+					if (data.error) {
+						showAlert(data.error, 'danger'); // Mostrar cualquier error proveniente del backend
+					} else {
+						showAlert("Formulario enviado correctamente", 'success');
+						window.location.href = data.checkout_url; // Redirigir al checkout de Stripe
+					}
+				})
+				.catch(error => {
+					console.error('Error:', error);
+					showAlert("Hubo un error al enviar los datos", 'danger');
+				});
+		});
+
+		document.getElementById('paymentFormSus6').addEventListener('submit', function (event) {
+			event.preventDefault(); // Evitar que se recargue la página al enviar el formulario
+
+			// Obtener los datos del formulario
+			const nombre = document.getElementById('nombreSus6').value;
+			const email = document.getElementById('emailSus6').value;
+			const telefono = document.getElementById('telefonoSus6').value;
+
+			// Verificar si los campos están completos antes de enviarlos
+			if (!nombre || !email) {
+				showAlert('Por favor, completa todos los campos', 'danger');
+				return;
+			}
+
+			// Crear el objeto JSON para enviar
+			const data = {
+				nombre: nombre,
+				email: email,
+				telefono: telefono
+			};
+
+			// Enviar los datos al backend
+			fetch('/Ventas-Suscripcion-6', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(data)
+			})
+				.then(response => response.json()) // Esperar la respuesta como JSON
+				.then(data => {
+					if (data.error) {
+						showAlert(data.error, 'danger'); // Mostrar cualquier error proveniente del backend
+					} else {
+						showAlert("Formulario enviado correctamente", 'success');
+						window.location.href = data.checkout_url; // Redirigir al checkout de Stripe
+					}
+				})
+				.catch(error => {
+					console.error('Error:', error);
+					showAlert("Hubo un error al enviar los datos", 'danger');
+				});
+		});
+
+		document.getElementById('paymentFormSus1').addEventListener('submit', function (event) {
+			event.preventDefault(); // Evitar que se recargue la página al enviar el formulario
+
+			// Obtener los datos del formulario
+			const nombre = document.getElementById('nombreSus1').value;
+			const email = document.getElementById('emailSus1').value;
+			const telefono = document.getElementById('telefonoSus1').value;
+
+			// Verificar si los campos están completos antes de enviarlos
+			if (!nombre || !email) {
+				showAlert('Por favor, completa todos los campos', 'danger');
+				return;
+			}
+
+			// Crear el objeto JSON para enviar
+			const data = {
+				nombre: nombre,
+				email: email,
+				telefono: telefono
+			};
+
+			// Enviar los datos al backend
+			fetch('/Ventas-Suscripcion-1', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',

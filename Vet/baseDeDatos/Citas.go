@@ -343,6 +343,25 @@ func ActualizarCita(c *gin.Context) {
 func CitaDetalles(c *gin.Context) {
 	citaID := c.Param("id")
 
+	session := sessions.Default(c)
+	userEmail := session.Get("email")
+	UserType := session.Get("user_type")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
 	// Inicializar las variables para la cita
 	var rows *sql.Rows
 	var err error
@@ -414,33 +433,14 @@ func CitaDetalles(c *gin.Context) {
 	log.Printf("Detalles de la Cita: %+v", cita) // Esto imprime los detalles de la cita
 	log.Printf("Detalles de la Mascota: %+v", mascota)
 
-	session := sessions.Default(c)
-
-	// Obtener email y tipo de usuario desde la sesión
-	userEmail := session.Get("email")
-	lastActivity := session.Get("last_activity")
-	if lastActivity != nil {
-		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
-		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
-			session.Clear()                        // Limpiar la sesión
-			session.Save()                         // Guardar los cambios
-			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
-			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
-			return
-		}
-	}
-
-	// Actualizar la hora de la última actividad
-	session.Set("last_activity", time.Now())
-	session.Save()
-
 	// Devolvemos los detalles de la cita en la vista
 	c.HTML(http.StatusOK, "cita-details.html", gin.H{
-		"Cita":    cita,
-		"Mascota": mascota,
-		"email":   userEmail,
-		"Fecha":   fechaFormateada, // Fecha en formato dd-mm-aaaa
-		"Hora":    horaFormateada,  // Hora en formato hh:mm
+		"Cita":      cita,
+		"Mascota":   mascota,
+		"email":     userEmail,
+		"user_type": UserType,
+		"Fecha":     fechaFormateada, // Fecha en formato dd-mm-aaaa
+		"Hora":      horaFormateada,
 	})
 }
 

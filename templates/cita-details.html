@@ -19,7 +19,7 @@
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/body.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
     <style>
         @media (max-width: 768px) {
@@ -257,7 +257,7 @@
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
-                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-height: 90%; align-items:center;">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
                     <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
                 </div>
             </a>
@@ -343,7 +343,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -428,23 +429,53 @@
                                         <span class="view value" id="estado">{{ .Cita.Status }}</span>
                                     </div>
                                     <div class="mt-4" id="Buttons">
-                                        <button id="reprogramar-btn" class="btn btn-md mb-2"
-                                            data-cita-id="{{ .Cita.ID }}" data-fecha="{{ .Fecha }}"
-                                            data-hora="{{ .Hora }}" data-cliente="{{ .Cita.Cliente }}"
-                                            data-email="{{ .Cita.EmailCliente }}" data-mascota="{{ .Cita.Mascota }}"
-                                            data-veterinario="{{ .Cita.Veterinario }}"
-                                            data-descripcion="{{ .Cita.Descripcion }}"
-                                            style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
-                                            <i class="fas fa-sync-alt"></i> Reprogramar
-                                        </button>
+                                        <!-- Fila 1 -->
+                                        <div class="row mb-2">
+                                            <div class="col-12 col-md-6">
+                                                <button id="uploadButton" class="btn btn-md w-100" onclick="openFileUploadModal()"
+                                                    style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
+                                                    <i class="fas fa-upload"></i> Historial Clínico
+                                                </button>
+                                            </div>
 
-                                        <!-- Botón Historial Clínico con tamaño moderado -->
-                                        <button id="uploadButton" class="btn btn-md mb-2"
-                                            onclick="openFileUploadModal()"
-                                            style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
-                                            <i class="fas fa-upload"></i> Historial Clínico
-                                        </button>
-                                    </div>
+                                            <div class="col-12 col-md-6">
+                                                {{ if and (ne .Cita.Status "Cancelada") (ne .Cita.Status "Completada") }}
+                                                <button id="reprogramar-btn" class="btn btn-md w-100"
+                                                    data-cita-id="{{ .Cita.ID }}" data-fecha="{{ .Fecha }}"
+                                                    data-hora="{{ .Hora }}" data-cliente="{{ .Cita.Cliente }}"
+                                                    data-email="{{ .Cita.EmailCliente }}" data-mascota="{{ .Cita.Mascota }}"
+                                                    data-veterinario="{{ .Cita.Veterinario }}"
+                                                    data-descripcion="{{ .Cita.Descripcion }}"
+                                                    style="background-color: #0dcaf0; color: black; border: 1px solid #4CAF50; padding: 10px 20px; font-size: 16px;">
+                                                    <i class="fas fa-sync-alt"></i> Reprogramar
+                                                </button>
+                                                {{ end }}
+                                            </div>
+                                        </div>
+                                    
+                                        <!-- Fila 2 -->
+                                        {{ if and (ne .Cita.Status "Cancelada") (ne .Cita.Status "Completada") }}
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <button id="cancelarCitaButton" class="btn btn-md w-100"
+                                                    data-cita-id="{{.Cita.ID}}" data-fecha="{{.Cita.Fecha}}"
+                                                    data-hora="{{.Cita.Hora}}"
+                                                    style="background-color: #dc3545; color: black; border: 1px solid #a71d2a; padding: 10px 20px; font-size: 16px;">
+                                                    <i class="fas fa-times"></i> Cancelar Cita
+                                                </button>
+                                            </div>
+                                    
+                                            <div class="col-12 col-md-6">
+                                                <button id="completarCitaButton" class="btn btn-md w-100"
+                                                    data-cita-id="{{.Cita.ID}}" data-fecha="{{.Cita.Fecha}}"
+                                                    data-hora="{{.Cita.Hora}}"
+                                                    style="background-color: #4CAF50; color: black; border: 1px solid #419627; padding: 10px 20px; font-size: 16px;">
+                                                    <i class="fas fa-check"></i> Cita Completada
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {{ end }}
+                                    </div>                                    
                                 </div>
                             </div>
                             <!-- Modal para reprogramar cita -->
@@ -585,7 +616,7 @@
     <!-- Popper.js (Bootstrap 4/5) -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
 
     <script>
@@ -653,6 +684,7 @@
         // Llama a la función al cargar el documento
         document.addEventListener("DOMContentLoaded", function () {
             loadImages(); // Cargar imágenes al iniciar la página
+            console.log("User type: ", "{{ .user_type }}");
         });
 
         // Función para cerrar sesión
@@ -1012,6 +1044,101 @@
             });
         });
 
+        document.getElementById('cancelarCitaButton').addEventListener('click', function () {
+            // Obtener los datos desde los atributos data-* del botón
+            const citaId = this.getAttribute('data-cita-id');
+            const fecha = this.getAttribute('data-fecha'); // Fecha en formato DD-MM-YYYY
+            const hora = this.getAttribute('data-hora'); // Hora en formato HH:MM
+
+            const fechaParts = fecha.split(' ');
+            const horaParts = fechaParts[1].split(':');
+            nuevaFecha = fechaParts[0];
+            nuevaHora = horaParts[0] + ":" + horaParts[1];
+
+            // Verificamos que los valores sean correctos
+            console.log('Datos enviados para cancelar la cita:');
+            console.log('citaId:', citaId);
+            console.log('fecha:', nuevaFecha);
+            console.log('hora:', nuevaHora);
+
+            // Realizamos la solicitud fetch para actualizar la cita
+            fetch(`/citas/actualizar/${citaId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    Fecha: nuevaFecha,
+                    Hora: nuevaHora,
+                    Status: "Cancelada"
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Respuesta del servidor:', data);
+                    showAlert('Cita cancelada correctamente', 'success');
+                    // Recargamos la página para reflejar los cambios
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error('Error al cancelar la cita:', error);
+                    showAlert('Error al cancelar la cita: ' + error, 'danger');
+                });
+        });
+
+        document.getElementById('completarCitaButton').addEventListener('click', function () {
+            // Obtener los datos desde los atributos data-* del botón
+            const citaId = this.getAttribute('data-cita-id');
+            const fecha = this.getAttribute('data-fecha'); // Fecha en formato DD-MM-YYYY
+            const hora = this.getAttribute('data-hora'); // Hora en formato HH:MM
+
+            const fechaParts = fecha.split(' ');
+            const horaParts = fechaParts[1].split(':');
+            nuevaFecha = fechaParts[0];
+            nuevaHora = horaParts[0] + ":" + horaParts[1];
+
+            // Verificamos que los valores sean correctos
+            console.log('Datos enviados para cancelar la cita:');
+            console.log('citaId:', citaId);
+            console.log('fecha:', nuevaFecha);
+            console.log('hora:', nuevaHora);
+
+            // Verificamos que los valores sean correctos
+            console.log('Datos enviados para cancelar la cita:');
+            console.log('citaId:', citaId);
+            console.log('fecha:', nuevaFecha);
+            console.log('hora:', nuevaHora);
+
+            // Verificar si los campos están vacíos
+            if (!fecha || !hora) {
+                showAlert('Por favor ingresa todos los campos necesarios.', 'danger');
+                return;
+            }
+
+            // Realizamos la solicitud fetch para actualizar la cita
+            fetch(`/citas/actualizar/${citaId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    Fecha: nuevaFecha,
+                    Hora: nuevaHora,
+                    Status: "Completada"
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Respuesta del servidor:', data);
+                    showAlert('Cita completada correctamente', 'success');
+                    // Recargamos la página para reflejar los cambios
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error('Error al completar la cita:', error);
+                    showAlert('Error al completar la cita: ' + error, 'danger');
+                });
+        });
     </script>
 </body>
 

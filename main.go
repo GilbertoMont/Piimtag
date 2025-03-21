@@ -67,6 +67,7 @@ func main() {
 	router.NoRoute(HandleNotFound)
 
 	// Rutas
+	router.GET("/Suscripciones-vigencia", bd.ActualizarEstadoVeterinariasHandler)
 	router.GET("/", showLandingHome)
 	router.GET("/login", showLoginPage)
 	router.GET("/messages", showMessagesPage)
@@ -80,6 +81,7 @@ func main() {
 	router.GET("/Superuser-Profile", AuthRequired("SuperUsuario"), user.ShowSuperuserProfile)
 	router.GET("/register", showRegisterPage)
 	router.POST("/register", bdf.HandleRegister)
+	router.GET("/register-Vet", showRegisterVetPage)
 	router.GET("/register-SuperUsuario", AuthRequired(), showSuperUserRegisterPage)
 	router.POST("/register-SuperUsuario", AuthRequired(), bdf.HandleSuperUserRegister)
 	router.GET("/register-Veterinario", AuthRequired(), showVetRegisterPage)
@@ -90,10 +92,13 @@ func main() {
 	router.GET("/Client-List", AuthRequired(), showVetClientList)
 	router.GET("/fetch-usernames", bdf.FetchUsernames)
 	router.GET("/cita-details-:id", bd.CitaDetalles)
-	router.GET("/success", successHandler)
+	router.GET("/success/:orderType/:randomCode/:email", stripe.HandleRedirectToSuccessPage)
 	router.GET("/cancel", cancelHandler)
 	router.POST("/Ventas-Placa", stripe.HandleCheckoutPrueba)
 	router.POST("/Ventas-Reposición", stripe.HandleCheckoutReposicion)
+	router.POST("/Ventas-Suscripcion-3", stripe.HandleCheckoutSuscripcion3)
+	router.POST("/Ventas-Suscripcion-6", stripe.HandleCheckoutSuscripcion6)
+	router.POST("/Ventas-Suscripcion-1", stripe.HandleCheckoutSuscripcion1)
 	router.GET("/user-list", func(c *gin.Context) {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
@@ -229,7 +234,10 @@ func main() {
 	})
 
 	router.GET("/tag-list", showTagList)
+	router.GET("/tag-registers", showTagRegisters)
+	router.GET("/tag-inventory", showTagInventory)
 	router.GET("/tag-selling", showTagSells)
+	router.GET("/Subscriptions-list", showSubscriptions)
 
 	// Ruta para ver la vista de la mascota
 	router.GET("/api/v1/resource", mas.ShowPetView)
@@ -271,9 +279,14 @@ func main() {
 	router.GET("/imgs/:uid", bd.ServeImages)
 	router.GET("/imgs/:uid/:imageName", bd.ServeImage)
 	router.GET("/UrlGenerate", bd.GenerateAndSaveURL)
+	router.GET("/Suscriptions", bd.GetAllSuscriptions)
 	router.GET("/TagList", bd.GetAllTags)
+	router.GET("/Tag/Inventory/Registers", bd.GetAllRegisters)
 	router.PUT("/Tag/Assigned", bd.UpdateAssignedStatus)
 	router.PUT("/Tag/Delivered", bd.EntregarPlaca)
+	router.GET("/Tag/Inventory", bd.GetInventario)
+	router.POST("/Tag/Inventory/Stock/Winery", bd.AgregarStock)
+	router.POST("/Tag/Invetory/Stock/Branch", bd.AgregarStockSucursal)
 	router.PUT("/Usuarios/Status", bd.UpdateUserStatus)
 	router.PUT("/Account/Status", bd.UpdateAccountStatus)
 	router.GET("/verificaciones/email", bd.VerificarEmail)
@@ -355,10 +368,6 @@ func main() {
 	}
 }
 
-func successHandler(c *gin.Context) {
-	c.HTML(http.StatusOK, "success.html", gin.H{})
-}
-
 func cancelHandler(c *gin.Context) {
 	c.HTML(http.StatusOK, "cancel.html", gin.H{})
 }
@@ -402,6 +411,87 @@ func showTagList(c *gin.Context) {
 	session.Save()
 
 	c.HTML(http.StatusOK, "tag-list.html", gin.H{
+		"username": username,
+		"email":    email,
+	})
+}
+
+func showTagRegisters(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	c.HTML(http.StatusOK, "inventory-register.html", gin.H{
+		"username": username,
+		"email":    email,
+	})
+}
+
+func showSubscriptions(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	c.HTML(http.StatusOK, "suscription-list.html", gin.H{
+		"username": username,
+		"email":    email,
+	})
+}
+
+func showTagInventory(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	c.HTML(http.StatusOK, "tag-inventory.html", gin.H{
 		"username": username,
 		"email":    email,
 	})
@@ -565,6 +655,30 @@ func showRegisterPage(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 	c.HTML(http.StatusOK, "register.html", gin.H{
+		"email": email,
+	})
+}
+
+func showRegisterVetPage(c *gin.Context) {
+	session := sessions.Default(c)
+	email := session.Get("email")
+
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+	c.HTML(http.StatusOK, "register-Veterinaria.html", gin.H{
 		"email": email,
 	})
 }

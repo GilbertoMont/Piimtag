@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Lista de Tags</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.23/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+        }
+
+        /* Por defecto, ocultar los botones en el card-header en pantallas pequeñas */
+        #buttonsHeader {
+            display: none !important;
+        }
+
+        /* Mostrar los botones en el card-body en pantallas pequeñas */
+        #buttonsBody {
+            display: block !important;
+            /* Oculta los botones en el card-body */
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* En pantallas grandes (laptops/desktops), ocultar los botones en el card-body y mostrarlos en el card-header */
+        @media (min-width: 992px) {
+            #buttonsHeader {
+                display: flex !important;
+                /* Muestra los botones en el card-header */
+                justify-content: flex-end;
+                /* Alinea los botones a la derecha */
+            }
+
+            #buttonsBody {
+                display: none !important;
+            }
+        }
+
+        /* Estilos específicos para los botones en el card-body */
+        #buttonsBody button {
+            margin-bottom: 10px;
+            /* Margen solo en la parte inferior de los botones */
+            width: auto;
+            /* El ancho de los botones será automáticamente ajustado */
+        }
+
+        /* Estilos para los botones en el card-header (en pantallas grandes) */
+        #buttonsHeader button {
+            margin-left: 10px;
+            /* Espacio entre los botones en el card-header */
+        }
+
+        .form-label {
+            font-size: 1rem;
+            /* O el tamaño que desees */
+        }
+
+        .form-select,
+        .form-control {
+            font-size: 1rem;
+            /* Aseguramos que el tamaño del texto sea igual */
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/superusuario-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <!-- User Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
+                    aria-expanded="false" aria-controls="collapseUsers">
+                    <i class="fas fa-fw fa-user"></i> <!-- Estetoscopio -->
+                    <span>Gestionar Usuarios</span>
+                </a>
+                <div id="collapseUsers" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o
+                            Super-Usuario</a>
+                        <a class="collapse-item" href="/user-list">Lista Usuarios</a>
+                        <a class="collapse-item" href="/MedVets-list">Lista Médicos <br>Veterinarios</a>
+                        <a class="collapse-item" href="/SuperuserVets-list">Lista Veterinarias</a>
+                        <a class="collapse-item" href="/Superuser-list">Lista Super-Usuarios</a>
+                        <a class="collapse-item" href="/Subscriptions-list">Lista Suscripciones</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Tag Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTags"
+                    aria-expanded="true" aria-controls="collapseTags">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Gestión de Tags</span>
+                </a>
+                <div id="collapseTags" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/tag-list">Lista de Tags</a>
+                        <a class="collapse-item" href="/tag-selling">Lista de Ventas</a>
+                        <a class="collapse-item" href="/tag-inventory">Inventario</a>
+                        <a class="collapse-item" href="/tag-registers">Registro de Inventario</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Superuser-Profile">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                    <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Reportar un problema
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <h1 class="h3 mb-4" style="color:#4e73df !important;">Inventario de Tags</h1>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 font-weight-bold text-primary">Datos de Inventario</h6>
+                            <div id="buttonsHeader" class="d-none d-md-flex">
+                                <button class="btn btn-success btn-create" data-bs-toggle="modal"
+                                    data-bs-target-header="#addStockModal">Agregar Stock a Bodega</button>
+                                <button class="btn btn-success btn-create" data-bs-toggle="modal"
+                                    data-bs-target-headers="#addStockModalSucursal"
+                                    style="background-color:#4e73df">Agregar
+                                    Stock a Sucursal</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-center" id="buttonsBody">
+                                <button class="btn btn-success btn-create" data-bs-toggle="modal"
+                                    data-bs-target-body="#addStockModal">Agregar Stock <br>a Bodega</button>
+                                <button class="btn btn-success btn-create" data-bs-toggle="modal"
+                                    data-bs-target-bodys="#addStockModalSucursal"
+                                    style="background-color:#4e73df">Agregar
+                                    Stock <br>a Sucursal</button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Sucursal</th>
+                                            <th>UIDVets</th>
+                                            <th>Stock</th>
+                                            <th>Vendidos</th>
+                                            <th>Entregados</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tagsTableBody">
+                                        <!-- Las filas se llenarán dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal para agregar stock a Bodega -->
+                    <div class="modal fade" id="addStockModal" tabindex="-1" aria-labelledby="addStockModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="addStockModalLabel">Agregar Stock a Bodega</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label for="quantityInput" class="form-label">Cantidad</label>
+                                        <input type="number" class="form-control" id="quantityInput"
+                                            placeholder="Ingresa la cantidad">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="button" class="btn btn-primary" id="addStockButton">Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal para agregar stock a sucursal -->
+                    <div class="modal fade" id="addStockModalSucursal" tabindex="-1"
+                        aria-labelledby="addStockModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="addStockModalLabel">Agregar Stock a Sucursal</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- Formulario para agregar stock -->
+                                    <form id="addStockForm">
+                                        <div class="mb-3">
+                                            <label for="vetSelect" class="form-label">Seleccionar Veterinaria</label>
+                                            <select class="form-select" id="vetSelect">
+                                                <option value="">Seleccione una Veterinaria</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="uidvets" class="form-label">UIDVets</label>
+                                            <input type="text" class="form-control" id="uidvets" readonly>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="stockAmount" class="form-label">Cantidad de Stock</label>
+                                            <input type="number" class="form-control" id="stockAmount" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Agregar Stock</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <!-- Cargar Bootstrap JS -->
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.23/js/dataTables.bootstrap4.min.js"></script>
+        <script type="text/javascript" charset="utf8"
+            src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                cargarInventario();
+                cargarFotoPerfil();
+            });
+
+            const addStockModal = new bootstrap.Modal(document.getElementById('addStockModal'));
+            const addStockModalSucursal = new bootstrap.Modal(document.getElementById('addStockModalSucursal'));
+
+            // Evento para abrir el modal
+            document.querySelector('[data-bs-target-header="#addStockModal"]').addEventListener('click', function () {
+                addStockModal.show();
+            });
+            document.querySelector('[data-bs-target-body="#addStockModal"]').addEventListener('click', function () {
+                addStockModal.show();
+            });
+
+            document.querySelector('[data-bs-target-headers="#addStockModalSucursal"]').addEventListener('click', function () {
+                addStockModalSucursal.show();
+            });
+            document.querySelector('[data-bs-target-bodys="#addStockModalSucursal"]').addEventListener('click', function () {
+                addStockModalSucursal.show();
+            });
+
+            // Función para obtener los datos del inventario y llenar la tabla
+            function cargarInventario() {
+                // Realizar la solicitud fetch al endpoint
+                fetch('/Tag/Inventory')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error al obtener los datos');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Datos del inventario recibidos:', data);  // Verificar los datos recibidos
+
+                        // Obtener el contenedor del cuerpo de la tabla
+                        const tagsTableBody = document.getElementById('tagsTableBody');
+                        tagsTableBody.innerHTML = '';  // Limpiar la tabla antes de cargar los nuevos datos
+
+                        // Si DataTable ya está inicializada, destruirla
+                        if ($.fn.dataTable.isDataTable('#dataTable')) {
+                            $('#dataTable').DataTable().clear().destroy();
+                        }
+
+                        // Verificar si los datos no están vacíos
+                        if (!data || data.length === 0) {
+                            tagsTableBody.innerHTML = '<tr><td colspan="5">No hay datos disponibles</td></tr>';  // Mensaje en la tabla
+                            return;
+                        }
+
+                        // Recorrer los datos y agregar filas a la tabla
+                        data.forEach(item => {
+                            const row = document.createElement('tr');
+
+                            // Crear celdas para cada dato y agregar las filas
+                            row.innerHTML = `
+                    <td>${item.Sucursal}</td>
+                    <td>${item.UIDVets}</td>
+                    <td>${item.Stock}</td>
+                    <td>${item.Ventas}</td>
+                    <td>${item.Entregas}</td>
+                `;
+
+                            // Agregar la fila al cuerpo de la tabla
+                            tagsTableBody.appendChild(row);
+                        });
+
+                        // Inicializar DataTable después de llenar la tabla
+                        $('#dataTable').DataTable({
+                            "language": {
+                                "decimal": "",
+                                "emptyTable": "No hay datos disponibles",
+                                "info": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                                "infoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                                "infoFiltered": "(filtrado de _MAX_ entradas totales)",
+                                "lengthMenu": "Mostrar _MENU_ entradas",
+                                "loadingRecords": "Cargando...",
+                                "processing": "Procesando...",
+                                "search": "Buscar:",
+                                "zeroRecords": "No se encontraron resultados",
+                                "paginate": {
+                                    "first": "Primera",
+                                    "last": "Última",
+                                    "next": "Siguiente",
+                                    "previous": "Anterior"
+                                }
+                            },
+                            "paging": true,  // Habilitar la paginación
+                            "pageLength": 10, // Mostrar 10 entradas por página
+                            "lengthChange": true, // Permitir que el usuario elija cuántas entradas mostrar
+                            "responsive": true, // Hacer la tabla responsive
+                        });
+                    })
+                    .catch(error => {
+                        // Si hay un error al realizar la solicitud, mostrar un mensaje de error
+                        console.error('Error:', error);
+                        const alertContainer = document.getElementById('alertContainer');
+                        alertContainer.innerHTML = `
+                <div class="alert alert-danger" role="alert">
+                    Hubo un problema al cargar los datos de inventario.
+                </div>
+            `;
+                    });
+            }
+
+            // Función para agregar stock
+            document.getElementById('addStockButton').addEventListener('click', function () {
+                // Obtener la cantidad ingresada
+                const quantity = document.getElementById('quantityInput').value;
+
+                // Validar si la cantidad es un número válido
+                if (!quantity || quantity <= 0) {
+                    alert('Por favor ingresa una cantidad válida');
+                    return;
+                }
+
+                // Crear el objeto con la cantidad de stock
+                const stockData = {
+                    stock: parseInt(quantity)  // Aseguramos que el valor sea un número
+                };
+
+                // Hacer un fetch al endpoint para agregar el stock
+                fetch('/Tag/Inventory/Stock/Winery', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(stockData)  // Enviamos el JSON con la cantidad de stock
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error al actualizar el stock');
+                        }
+                        return response.json();  // Parsear la respuesta JSON
+                    })
+                    .then(data => {
+                        console.log('Respuesta de agregar stock:', data);  // Verificar la respuesta
+
+                        // Mostrar el mensaje de éxito
+                        showAlert(`${data.message}.`, 'success');
+
+                        // Cerrar el modal
+                        closeModal();
+
+                        // Recargar los datos de la tabla
+                        cargarInventario();  // Aquí recargamos los datos de la tabla
+
+                        // Limpiar el campo de entrada
+                        document.getElementById('quantityInput').value = '';
+                    })
+                    .catch(error => {
+                        // Mostrar un mensaje de error si ocurre algún problema
+                        showAlert(error.message, 'danger');
+                    });
+            });
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            // Cargar imagen del perfil al inicio
+            function cargarFotoPerfil() {
+                const email = "{{ .email }}";
+                console.log("Cargando foto de perfil para el email:", email);
+
+                // Usar window.location.origin para obtener el dominio base
+                const baseUrl = window.location.origin;
+
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        console.log("Respuesta recibida del servidor:", response);
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("Datos recibidos del servidor:", data);
+
+                        if (data.files && data.files.length > 0) {
+                            let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            console.log("Imagen encontrada:", imageUrl);
+
+                            // Verifica si la URL parece incorrecta y corrígela si es necesario
+                            if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+                                // Si la URL es relativa, agrega la base URL completa
+                                imageUrl = `${baseUrl}${imageUrl}`;
+                                console.log("URL corregida:", imageUrl);
+                            }
+
+                            // Forzar la recarga de la imagen con un parámetro único (timestamp)
+                            const timestamp = new Date().getTime();  // Generar un timestamp único
+                            imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
+
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                    });
+            }
+
+            function closeModal() {
+                addStockModal.hide();  // Cierra el modal
+            }
+
+            function closeSucursalModal() {
+                addStockModalSucursal.hide();  // Cierra el modal
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                // Obtener los elementos del formulario
+                const vetSelect = document.getElementById('vetSelect');
+                const uidVetsInput = document.getElementById('uidvets');
+                const stockAmountInput = document.getElementById('stockAmount');
+                const addStockForm = document.getElementById('addStockForm');
+
+                // Función para cargar las veterinarias
+                function loadVets() {
+                    fetch('/getVets')  // Endpoint para obtener veterinarias
+                        .then(response => response.json())
+                        .then(data => {
+                            // Llenar el select con las veterinarias obtenidas
+                            data.forEach(vet => {
+                                const option = document.createElement('option');
+                                option.value = vet.uidvets;  // ID de la veterinaria
+                                option.textContent = vet.nombre;  // Nombre de la veterinaria
+                                vetSelect.appendChild(option);
+                            });
+                        })
+                        .catch(error => console.error('Error al cargar veterinarias:', error));
+                }
+
+                // Cargar veterinarias al cargar la página
+                loadVets();
+
+                // Evento para manejar la selección de veterinarias
+                vetSelect.addEventListener('change', function () {
+                    const selectedVetId = vetSelect.value;
+                    const selectedVetName = vetSelect.options[vetSelect.selectedIndex].text;  // Obtener el nombre de la veterinaria seleccionada
+
+                    if (selectedVetId) {
+                        // Llenar el input UIDVets con el UID correspondiente
+                        uidVetsInput.value = selectedVetId;
+                    } else {
+                        uidVetsInput.value = '';
+                    }
+                });
+
+                // Manejar el envío del formulario para agregar stock
+                addStockForm.addEventListener('submit', function (e) {
+                    e.preventDefault(); // Evitar el envío tradicional del formulario
+
+                    const uidvets = uidVetsInput.value;
+                    const stockAmount = parseInt(stockAmountInput.value);
+                    const sucursal = vetSelect.options[vetSelect.selectedIndex].text;  // El nombre de la veterinaria será la "Sucursal"
+
+                    console.log("UIDVets:", uidvets);  // Verificar que UIDVets esté correcto
+                    console.log("Sucursal:", sucursal);  // Verificar que la Sucursal esté correcta
+                    console.log("Stock Amount:", stockAmount);  // Verificar el valor de stockAmount
+
+                    // Validar los campos antes de hacer el fetch
+                    if (!uidvets || !sucursal || stockAmount <= 0) {
+                        showAlert('Por favor, seleccione una veterinaria y una cantidad válida de stock.');
+                        return;  // Evitar que se ejecute el fetch si la validación falla
+                    }
+
+                    // Enviar los datos al endpoint
+                    fetch('/Tag/Invetory/Stock/Branch', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            UIDVets: uidvets,
+                            Sucursal: sucursal,  // Enviar el nombre de la veterinaria como "Sucursal"
+                            Stock: stockAmount
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log('Respuesta de agregar stock:', data);
+                            showAlert(`${data.message}.`, 'success');
+                            cargarInventario();
+                            // Cerrar el modal después de la respuesta positiva
+                            closeSucursalModal();
+                        })
+                        .catch(error => {
+                            console.error('Error al agregar stock:', error);
+                            showAlert('Hubo un error al procesar la solicitud.', 'danger');
+                        });
+                });
+            });
+        </script>
+</body>
+
+</html>

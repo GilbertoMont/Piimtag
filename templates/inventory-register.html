@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Lista de Tags</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.23/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+        }
+
+        .btn-create {
+            white-space: nowrap;
+            /* Evita que el texto se divida */
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center" href="/superusuario-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <!-- User Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
+                    aria-expanded="false" aria-controls="collapseUsers">
+                    <i class="fas fa-fw fa-user"></i> <!-- Estetoscopio -->
+                    <span>Gestionar Usuarios</span>
+                </a>
+                <div id="collapseUsers" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o
+                            Super-Usuario</a>
+                        <a class="collapse-item" href="/user-list">Lista Usuarios</a>
+                        <a class="collapse-item" href="/MedVets-list">Lista Médicos <br>Veterinarios</a>
+                        <a class="collapse-item" href="/SuperuserVets-list">Lista Veterinarias</a>
+                        <a class="collapse-item" href="/Superuser-list">Lista Super-Usuarios</a>
+                        <a class="collapse-item" href="/Subscriptions-list">Lista Suscripciones</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Tag Management -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTags"
+                    aria-expanded="true" aria-controls="collapseTags">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Gestión de Tags</span>
+                </a>
+                <div id="collapseTags" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/tag-list">Lista de Tags</a>
+                        <a class="collapse-item" href="/tag-selling">Lista de Ventas</a>
+                        <a class="collapse-item" href="/tag-inventory">Inventario</a>
+                        <a class="collapse-item" href="/tag-registers">Registro de Inventario</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{.nombre_usuario}}</span>
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Superuser-Profile">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                    <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Reportar un problema
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <h1 class="h3 mb-4" style="color:#4e73df !important;">Lista de Registros</h1>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Datos de Registros</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="filterSelect">Filtrar por Tipo:</label>
+                                <div class="d-flex align-items-center">
+                                    <select id="filterSelect" class="form-control mr-2" onchange="filterTags()">
+                                        <option value="all">Todos</option>
+                                        <option value="Entrada">Entradas</option>
+                                        <option value="Salida">Salidas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>UIDRegistro</th>
+                                            <th>UIDVets</th>
+                                            <th>Sucursal</th>
+                                            <th>Tipo</th>
+                                            <th>Cantidad</th>
+                                            <th>Fecha</th>
+                                            <th>Hora</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tagsTableBody">
+                                        <!-- Las filas se llenarán dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <!-- Cargar Bootstrap JS -->
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.23/js/dataTables.bootstrap4.min.js"></script>
+        <script type="text/javascript" charset="utf8"
+            src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                loadTags();
+                cargarFotoPerfil();
+            });
+
+            function loadTags(tipo = '') {
+                const url = `/Tag/Inventory/Registers?tipo=${tipo}`;
+
+                fetch(url)
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error('Error en la respuesta:', response.statusText);
+                            throw new Error('Error en la respuesta del servidor');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Datos recibidos:', data);  // Ver los datos recibidos del servidor
+
+                        if (data && Array.isArray(data) && data.length > 0) {
+                            const tagsTableBody = document.getElementById('tagsTableBody');
+                            tagsTableBody.innerHTML = '';  // Limpiar la tabla antes de cargar los nuevos datos
+                            $('#dataTable').DataTable().clear().destroy();
+
+                            // Iterar sobre los datos recibidos
+                            data.forEach(tag => {
+                                const row = document.createElement('tr');
+
+                                // Formatear fecha y hora
+                                const formattedDate = formatDate(tag.Fecha);
+                                const formattedTime = formatTime(tag.Hora);
+
+                                row.innerHTML = `
+                                    <td>${tag.UIDRegistro}</td>
+                                    <td>${tag.UIDVets}</td>
+                                    <td>${tag.Sucursal}</td>
+                                    <td>${tag.Tipo}</td>
+                                    <td>${tag.Cantidad}</td>
+                                    <td>${formattedDate}</td>
+                                    <td>${formattedTime}</td>
+                                `;
+                                tagsTableBody.appendChild(row);
+                            });
+
+                            $('#dataTable').DataTable({
+                                responsive: true,
+                                order: [[4, 'desc']],  // Ordenar por la fecha (Índice 4) descendente
+                                paging: true,
+                                searching: true,
+                                info: true,
+                                columnDefs: [
+                                    {
+                                        targets: [1, 2], // Ajusta estos índices según las columnas de Sucursal y Tipo
+                                        responsivePriority: 1, // Asegúrate de que estas columnas no se oculten en pantallas pequeñas
+                                    }
+                                ],
+                                language: {
+                                    "sEmptyTable": "No hay datos disponibles en la tabla",
+                                    "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                                    "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                                    "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                                    "sLengthMenu": "Mostrar _MENU_ entradas",
+                                    "sLoadingRecords": "Cargando...",
+                                    "sProcessing": "Procesando...",
+                                    "sSearch": "Buscar:",
+                                    "sZeroRecords": "No se encontraron resultados",
+                                    "oPaginate": {
+                                        "sFirst": "Primero",
+                                        "sLast": "Último",
+                                        "sNext": "Siguiente",
+                                        "sPrevious": "Anterior"
+                                    },
+                                    "oAria": {
+                                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                    }
+                                }
+                            });
+
+                            console.log('DataTable inicializado correctamente');
+                        } else {
+                            console.log('No hay datos disponibles o el filtro no devuelve resultados');
+                            document.getElementById('tagsTableBody').innerHTML = '<tr><td colspan="6">No se encontraron registros.</td></tr>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar los tags:', error);  // Mensaje detallado de error
+                        showAlert('No se pudieron cargar los tags.', 'danger');
+                    });
+            }
+
+            // Función para formatear la fecha en formato dd-mm-aaaa
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                const day = String(date.getDate()).padStart(2, '0'); // Agregar cero si es un solo dígito
+                const month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses son de 0 a 11, así que sumamos 1
+                const year = date.getFullYear();
+
+                return `${day}-${month}-${year}`;
+            }
+
+            // Función para formatear la hora en formato hh:mm
+            function formatTime(timeString) {
+                const time = new Date('1970-01-01T' + timeString + 'Z');  // Aseguramos que la hora esté en formato UTC
+                const hours = String(time.getUTCHours()).padStart(2, '0'); // Formatear la hora a 2 dígitos
+                const minutes = String(time.getUTCMinutes()).padStart(2, '0'); // Formatear los minutos a 2 dígitos
+
+                return `${hours}:${minutes}`;
+            }
+
+            function filterTags() {
+                const filterValue = document.getElementById('filterSelect').value;
+
+                // El filtro será 'assigned' para asignadas, 'not_assigned' para no asignadas, y vacío para todas.
+                let filter = '';
+
+                if (filterValue === 'Entrada') {
+                    filter = 'Entrada';  // Filtrar asignados
+                } else if (filterValue === 'Salida') {
+                    filter = 'Salida'; // Filtrar no asignados
+                }
+
+                // Llamar a loadTags con el valor adecuado
+                loadTags(filter);  // Pasar el filtro
+            }
+
+            function handleResponse(response) {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+                return response.json();
+            }
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            // Cargar imagen del perfil al inicio
+            function cargarFotoPerfil() {
+                const email = "{{ .email }}";
+                console.log("Cargando foto de perfil para el email:", email);
+
+                // Usar window.location.origin para obtener el dominio base
+                const baseUrl = window.location.origin;
+
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        console.log("Respuesta recibida del servidor:", response);
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("Datos recibidos del servidor:", data);
+
+                        if (data.files && data.files.length > 0) {
+                            let imageUrl = data.files[0];  // Suponiendo que solo hay una imagen
+                            console.log("Imagen encontrada:", imageUrl);
+
+                            // Verifica si la URL parece incorrecta y corrígela si es necesario
+                            if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+                                // Si la URL es relativa, agrega la base URL completa
+                                imageUrl = `${baseUrl}${imageUrl}`;
+                                console.log("URL corregida:", imageUrl);
+                            }
+
+                            // Forzar la recarga de la imagen con un parámetro único (timestamp)
+                            const timestamp = new Date().getTime();  // Generar un timestamp único
+                            imageUrl = `${imageUrl}?t=${timestamp}`;  // Agregar el parámetro para evitar caché
+
+                            document.getElementById("fototopbar").src = imageUrl;
+                        } else {
+                            console.log("No se encontraron imágenes para este usuario.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al cargar la foto de perfil:', error);
+                    });
+            }
+        </script>
+</body>
+
+</html>

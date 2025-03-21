@@ -650,6 +650,7 @@
         // Esperamos que el DOM se cargue completamente antes de ejecutar el script
         $(document).ready(function () {
             cargarFotoPerfil();
+            console.log("User type: ", "{{ .user_type }}");
             // Realizamos la solicitud AJAX cuando la página se carga
             $.ajax({
                 url: '/citas/obtain',

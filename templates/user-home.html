@@ -287,6 +287,38 @@
                 /* Ajusta aún más la altura */
             }
         }
+
+        /* Botón Mostrar ubicación centrado con fondo azul */
+        #showLocationBtn {
+            background-color: #007bff;
+            /* Fondo azul */
+            color: white;
+            /* Texto en blanco */
+            padding: 10px 20px;
+            /* Espaciado */
+            font-size: 16px;
+            /* Tamaño de texto */
+            border: none;
+            /* Sin borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            cursor: pointer;
+            /* Cursor de puntero */
+            margin-top: 20px;
+            /* Espacio superior */
+            width: auto;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: auto;
+            /* Centrar el botón */
+        }
+
+        /* Botón Mostrar ubicación en hover */
+        #showLocationBtn:hover {
+            background-color: #0056b3;
+            /* Cambiar color al pasar el mouse */
+        }
     </style>
 </head>
 
@@ -338,7 +370,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -534,7 +567,11 @@
                                 <p><strong>Dirección:</strong> <span id="vetDireccion"></span></p>
                                 <p><strong>Municipio:</strong> <span id="vetMunicipio"></span></p>
                                 <p><strong>Estado:</strong> <span id="vetEstado"></span></p>
+                                <!-- Botón para mostrar la ubicación -->
+                                <button id="showLocationBtn">Mostrar ubicación</button>
                             </div>
+                            <!-- El contenedor del mapa -->
+                            <div id="map" style="height: 400px; width: 100%; display: none; margin-top: 10px;"></div>
                         </div>
                     </div>
 
@@ -1079,7 +1116,6 @@
             }
 
             function cargarVets() {
-
                 fetch('/getVets')
                     .then(response => {
                         if (!response.ok) {
@@ -1096,30 +1132,28 @@
                             return;
                         }
 
+                        // Imprimir los datos recibidos para depuración
+                        console.log('Datos de veterinarias recibidos:', data);
+
                         // Itera sobre las veterinarias
                         data.forEach((vet, index) => {
-                            // Si index es 0, asignamos 'active' al primer elemento, el resto no
-                            const isActive = index === 0 ? 'active' : '';
+                            console.log(`Procesando veterinaria: ${vet.nombre}, índice: ${index}`);
 
-                            const uid = vet.uidvets;
-                            const email = vet.email;
-                            const name = vet.nombre;
-                            const encargado = vet.encargado;
-                            const direccion = vet.direccion;
-                            const municipio = vet.municipio;
-                            const estado = vet.estado;
-                            const telefono = vet.telefono;
+                            const isActive = index === 0 ? 'active' : ''; // Solo el primer ítem será activo
 
-                            if (!uid || !email || !name) {
-                                console.error(`Datos incompletos para la veterinaria: ${name}, UID: ${uid}, Email: ${email}`);
+                            const { uidvets, email, nombre, encargado, direccion, municipio, estado, telefono } = vet;
+
+                            if (!uidvets || !email || !nombre) {
+                                console.error(`Datos incompletos para la veterinaria: ${nombre}, UID: ${uidvets}, Email: ${email}`);
                                 return;
                             }
 
                             // Crear el item del carrusel
                             const carouselItem = document.createElement('div');
-                            carouselItem.classList.add('carousel-item');  // Agregar 'carousel-item'
+                            carouselItem.classList.add('carousel-item');
                             if (isActive) {
-                                carouselItem.classList.add(isActive);  // Solo agregar 'active' si es el primer ítem
+                                console.log(`Asignando 'active' a la veterinaria: ${nombre}`);
+                                carouselItem.classList.add(isActive); // Solo agregar 'active' al primer ítem
                             }
 
                             // Crear contenedor con la imagen y el nombre de la veterinaria
@@ -1129,18 +1163,18 @@
                             // Crear la imagen
                             const imgElement = document.createElement('img');
                             imgElement.src = '';  // Imagen por defecto, luego se actualizará
-                            imgElement.alt = `Veterinaria ${name}`;
+                            imgElement.alt = `Veterinaria ${nombre}`;
                             imgElement.classList.add('object-cover', 'pet-thumbnail', 'd-block');
                             imgElement.style.justifyItems = 'center';
 
                             // Añadir evento de clic para abrir el modal con la información de la veterinaria
                             imgElement.addEventListener('click', () => {
-                                openVetModal(imgElement.src, name, encargado, direccion, municipio, estado, telefono, email);
+                                openVetModal(imgElement.src, nombre, encargado, direccion, municipio, estado, telefono, email);
                             });
 
                             // Crear nombre de la veterinaria
                             const vetNameElement = document.createElement('p');
-                            vetNameElement.textContent = name;
+                            vetNameElement.textContent = nombre;
                             vetNameElement.classList.add('text-center', 'font-weight-bold', 'mt-2');
 
                             // Añadir los elementos dentro del item
@@ -1151,16 +1185,29 @@
                             // Añadir el item al contenedor del carrusel
                             vetContainer.appendChild(carouselItem);
 
+                            // Depurar si el item se añadió correctamente
+                            console.log(`Item de la veterinaria ${nombre} añadido al carrusel.`);
+
                             // Cargar la foto de la veterinaria
                             cargarFotoPerfilCarrusel(email, imgElement);
                         });
+
+                        // Verificar que se están añadiendo varios elementos al contenedor
+                        console.log('Elementos en el contenedor del carrusel:', vetContainer.children);
+
+                        // Inicializar el carrusel de Bootstrap después de cargar dinámicamente
+                        $('#vetCarousel').carousel({
+                            interval: 5000
+                        });
+
+                        // Verificar si Bootstrap está funcionando bien
+                        console.log('Carrusel inicializado');
                     })
                     .catch(error => {
                         console.error('Error al cargar las veterinarias:', error);
                     });
             }
 
-            // Función para cargar la foto de la veterinaria en el carrusel
             function cargarFotoPerfilCarrusel(email, imgElement) {
                 fetch(`/vet/profile/images/${email}`)
                     .then(response => {
@@ -1185,7 +1232,6 @@
                     });
             }
 
-            // Función para abrir el modal con la imagen y la información de la veterinaria
             function openVetModal(imageUrl, name, encargado, direccion, municipio, estado, telefono, email) {
                 // Mostrar el modal
                 const modal = document.getElementById('vetModal');
@@ -1197,6 +1243,8 @@
                 const vetEstado = document.getElementById('vetEstado');
                 const vetTelefono = document.getElementById('vetTelefono');
                 const vetEmail = document.getElementById('vetEmail');
+                const showLocationBtn = document.getElementById('showLocationBtn');
+                const mapContainer = document.getElementById('map');
 
                 // Asignar los valores a los elementos del modal
                 modalImg.src = imageUrl;
@@ -1215,15 +1263,58 @@
                 const closeModal = document.getElementById('closeModal');
                 closeModal.addEventListener('click', () => {
                     modal.style.display = 'none';
+                    mapContainer.style.display = 'none';
                 });
 
                 // Cerrar el modal si se hace clic fuera del contenido del modal
                 window.addEventListener('click', (event) => {
                     if (event.target === modal) {
                         modal.style.display = 'none';
+                        mapContainer.style.display = 'none';
                     }
                 });
+
+                // Cargar el mapa solo cuando se hace clic en "Mostrar ubicación"
+                showLocationBtn.addEventListener('click', () => {
+                    mapContainer.style.display = 'block'; // Mostrar el mapa
+                    loadGoogleMapsAPI(direccion, municipio, estado); // Cargar el mapa con la ubicación
+                });
             }
+
+            function loadGoogleMapsAPI(direccion, municipio, estado) {
+                const script = document.createElement('script');
+                script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyC-vvstGxG784CskR8XPprRKxGddq-hEbc&callback=initMap&libraries=places`;
+                script.async = true;
+                script.defer = true;
+                document.body.appendChild(script);
+
+                window.initMap = function () {
+                    // Combinamos la dirección, municipio y estado
+                    const fullAddress = `${direccion}, ${municipio}, ${estado}`;
+
+                    // Geocodificación de la dirección
+                    const geocoder = new google.maps.Geocoder();
+                    geocoder.geocode({ 'address': fullAddress }, function (results, status) {
+                        if (status === 'OK') {
+                            // Crear el mapa centrado en la ubicación
+                            map = new google.maps.Map(document.getElementById('map'), {
+                                center: results[0].geometry.location,
+                                zoom: 15
+                            });
+
+                            // Colocar un marcador en la ubicación
+                            const marker = new google.maps.Marker({
+                                position: results[0].geometry.location,
+                                map: map
+                            });
+                        } else {
+                            alert('No se pudo encontrar la dirección: ' + status);
+                        }
+                    });
+                };
+            }
+
+            document.addEventListener('DOMContentLoaded', cargarVets);
 
         </script>
 </body>
