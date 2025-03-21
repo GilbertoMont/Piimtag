@@ -38,7 +38,7 @@ func HandleCheckoutPrueba(c *gin.Context) {
 	// Imprimir los datos recibidos
 	fmt.Printf("Received data: Nombre=%s, Email=%s\n", inputData.Nombre, inputData.Email)
 
-	var priceID = "price_1QsV8MBe4BJQG7LlRrlC38xq" // Reemplaza con tu precio real
+	var priceID = "price_1Qv2X6Be4BJQG7Ll1WgSj0Fm" // Reemplaza con tu precio real
 	fmt.Printf("Using priceID: %s\n", priceID)     // Debugging: Imprime el priceID
 
 	randomCode, err := generateRandomCode(32)
@@ -108,7 +108,7 @@ func HandleCheckoutReposicion(c *gin.Context) {
 	// Imprimir los datos recibidos
 	fmt.Printf("Received data: Nombre=%s, Email=%s\n", inputData.Nombre, inputData.Email)
 
-	var priceID = "price_1PtCANBe4BJQG7LlhZOJ32WP" // Reemplaza con tu precio real
+	var priceID = "price_1Qv2ZoBe4BJQG7LlRG2LxQNo" // Reemplaza con tu precio real
 	fmt.Printf("Using priceID: %s\n", priceID)     // Debugging: Imprime el priceID
 
 	// Aquí usas metadata para identificar qué tipo de pago es
@@ -171,7 +171,7 @@ func HandleCheckoutSuscripcion3(c *gin.Context) {
 	// Imprimir los datos recibidos
 	fmt.Printf("Received data: Nombre=%s, Email=%s\n", inputData.Nombre, inputData.Email)
 
-	var priceID = "price_1R2KuqBe4BJQG7Ll4sdyC2Ol" // Reemplaza con tu precio real
+	var priceID = "price_1R5D9hBe4BJQG7LlVPUYT7ga" // Reemplaza con tu precio real
 	fmt.Printf("Using priceID: %s\n", priceID)     // Debugging: Imprime el priceID
 
 	// Generar un código aleatorio de 32 caracteres
