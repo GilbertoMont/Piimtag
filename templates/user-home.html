@@ -1467,12 +1467,12 @@
                             imgElement.src = imageUrl;  // Asignar la URL de la imagen al `src` del imgElement
                         } else {
                             console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
-                            imgElement.src = '';  // Si no hay foto, se deja en blanco o se asigna una imagen predeterminada
+                            imgElement.src = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg';  // Si no hay foto, se deja en blanco o se asigna una imagen predeterminada
                         }
                     })
                     .catch(error => {
                         console.error(`Error al cargar la foto de perfil para ${email}:`, error);
-                        imgElement.src = '';  // Si ocurre un error, se deja en blanco o se asigna una imagen predeterminada
+                        imgElement.src = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg';  // Si ocurre un error, se deja en blanco o se asigna una imagen predeterminada
                     });
             }
 

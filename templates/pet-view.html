@@ -1161,30 +1161,32 @@
     }
 
     function cargarFotoPerfilCarrusel(email) {
-      return new Promise((resolve, reject) => {
-        fetch(`/vet/profile/images/${email}`)
-          .then(response => {
-            if (!response.ok) {
-              console.error(`Error al obtener la foto de perfil para ${email}: ${response.status}`);
-              reject(new Error(`Error HTTP: ${response.status}`));
-            }
-            return response.json();
-          })
-          .then(data => {
-            if (data.files && data.files.length > 0) {
-              const imageUrl = data.files[0];
-              resolve(imageUrl); // Devolvemos la URL de la imagen
-            } else {
-              console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
-              resolve(''); // Devolvemos una cadena vacía si no se encuentra foto
-            }
-          })
-          .catch(error => {
-            console.error(`Error al cargar la foto de perfil para ${email}:`, error);
-            reject(error); // Rechazamos la promesa en caso de error
-          });
+  return new Promise((resolve, reject) => {
+    fetch(`/vet/profile/images/${email}`)
+      .then(response => {
+        if (!response.ok) {
+          console.error(`Error al obtener la foto de perfil para ${email}: ${response.status}`);
+          reject(new Error(`Error HTTP: ${response.status}`));
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.files && data.files.length > 0) {
+          const imageUrl = data.files[0];
+          resolve(imageUrl); // Devolvemos la URL de la imagen
+        } else {
+          console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
+          const defaultImageUrl = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg'; // Ruta a la imagen por defecto
+          resolve(defaultImageUrl); // Devolvemos la imagen por defecto
+        }
+      })
+      .catch(error => {
+        console.error(`Error al cargar la foto de perfil para ${email}:`, error);
+        const defaultImageUrl = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg'; // Ruta a la imagen por defecto
+        resolve(defaultImageUrl); // Devolvemos la imagen por defecto en caso de error
       });
-    }
+  });
+}
 
     // Función para abrir el modal con la imagen y la información de la veterinaria
     function openVetModal(email, name, encargado, direccion, municipio, estado, telefono, vetEmail) {
