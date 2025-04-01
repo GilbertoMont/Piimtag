@@ -372,7 +372,7 @@ func EnviarPeticionHistorial(to, nombre, UID string) error {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &to,
+		Email:     to,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -498,13 +498,13 @@ func procesarAcceso(token string, uid string, accesoAprobado bool) error {
 	// Enviar los correos correspondientes
 	if accesoAprobado {
 		// Enviar correo al dueño confirmando acceso
-		if err := enviarCorreoConfirmacionAcceso(*t.Email, mascota.Email); err != nil {
+		if err := enviarCorreoConfirmacionAcceso(t.Email, mascota.Email); err != nil {
 			log.Println("Error al enviar correo al dueño:", err)
 			return err
 		}
 	} else {
 		// Enviar correo al dueño notificando la denegación
-		if err := enviarCorreoDenegacionAcceso(*t.Email, mascota.Email); err != nil {
+		if err := enviarCorreoDenegacionAcceso(t.Email, mascota.Email); err != nil {
 			log.Println("Error al enviar correo al dueño:", err)
 			return err
 		}
@@ -528,7 +528,7 @@ func enviarCorreoConfirmacionAcceso(to string, mascotaEmail string) error {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &mascotaEmail,
+		Email:     mascotaEmail,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -685,7 +685,7 @@ func EnviarCodigoReset(to string) error {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &to,
+		Email:     to,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -816,7 +816,7 @@ func enviarCorreo(nombre, to string) error {
 	return nil
 }
 
-func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre, to string, imageUrls []string) error {
+func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to string, imageUrls []string) error {
 	log.Printf("Iniciando el envío de correo a: %s", to)
 
 	// Cargar la plantilla HTML para el correo

@@ -34,10 +34,10 @@ func ActualizarUsuario(c *gin.Context) {
 		usuario.Nombre = req.Nombre
 	}
 	if req.Direccion != "" {
-		usuario.Direccion = &req.Direccion
+		usuario.Direccion = req.Direccion
 	}
 	if req.Telefono != "" {
-		usuario.Telefono = &req.Telefono
+		usuario.Telefono = req.Telefono
 	}
 	if req.Municipio != "" {
 		usuario.Municipio = &req.Municipio

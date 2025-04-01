@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 // GetColumn obtiene los emails de los usuarios que son Veterinario y SuperUsuario
@@ -118,13 +119,31 @@ func BuscarUsuarioHandler(c *gin.Context) {
 	}
 
 	var usuario models.Usuario
-	// Busca al usuario por su correo electrónico
+	// Primero buscar al usuario en la tabla 'usuarios'
 	if err := setup.DB.Where("email = ?", request.Email).First(&usuario).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+		if err == gorm.ErrRecordNotFound {
+			// Si no lo encuentra en 'usuarios', buscar en 'UsuariosSinPiimtag'
+			var usuarioSinPiimtag models.UsuariosNoPiimtag
+			if err := setup.DB.Where("email = ?", request.Email).First(&usuarioSinPiimtag).Error; err != nil {
+				// Si tampoco se encuentra en 'UsuariosSinPiimtag'
+				c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+				return
+			}
+
+			// Si lo encuentra en 'UsuariosSinPiimtag'
+			response := models.UsuarioResponse{
+				Nombre: usuarioSinPiimtag.Nombre,
+			}
+
+			c.JSON(http.StatusOK, response)
+			return
+		}
+		// Si ocurre un error diferente al no encontrar el usuario en 'usuarios'
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al buscar usuario"})
 		return
 	}
 
-	// Crear una respuesta con solo el nombre del usuario
+	// Si lo encuentra en 'usuarios'
 	response := models.UsuarioResponse{
 		Nombre: usuario.Nombre,
 	}

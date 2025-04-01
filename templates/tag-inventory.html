@@ -208,7 +208,12 @@
 
                 <div class="container-fluid">
                     <div id="alertContainer"></div>
-                    <h1 class="h3 mb-4" style="color:#4e73df !important;">Inventario de Tags</h1>
+                    <h1 class="h3 mb-4 d-flex justify-content-between align-items-center"
+                        style="color:#4e73df !important;">
+                        Inventario de Tags
+                        <button class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#distribuidorModal">Agregar Distribuidor</button>
+                    </h1>
 
                     <div class="card shadow mb-4">
                         <div class="card-header py-3 d-flex justify-content-between align-items-center">
@@ -269,8 +274,6 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Cancelar</button>
                                     <button type="button" class="btn btn-primary" id="addStockButton">Agregar</button>
                                 </div>
                             </div>
@@ -306,6 +309,36 @@
                                         </div>
                                         <button type="submit" class="btn btn-primary">Agregar Stock</button>
                                     </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="distribuidorModal" tabindex="-1"
+                        aria-labelledby="distribuidorModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="distribuidorModalLabel">Agregar Distribuidor</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="formDistribuidor">
+                                        <div class="mb-3">
+                                            <label for="nombreDistribuidor" class="form-label">Nombre del
+                                                Distribuidor</label>
+                                            <input type="text" class="form-control" id="nombreDistribuidor" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="stockDistribuidor" class="form-label">Stock Inicial</label>
+                                            <input type="number" class="form-control" id="stockDistribuidor" required>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" form="formDistribuidor" class="btn btn-primary"
+                                        id="guardarDistribuidorBtn">Guardar Distribuidor</button>
                                 </div>
                             </div>
                         </div>
@@ -350,6 +383,12 @@
 
             const addStockModal = new bootstrap.Modal(document.getElementById('addStockModal'));
             const addStockModalSucursal = new bootstrap.Modal(document.getElementById('addStockModalSucursal'));
+            const distribuidorModal = new bootstrap.Modal(document.getElementById('distribuidorModal'));
+
+            // Función para cerrar el modal
+            function closeDistributorModal() {
+                distribuidorModal.hide();  // Cierra el modal
+            }
 
             // Evento para abrir el modal
             document.querySelector('[data-bs-target-header="#addStockModal"]').addEventListener('click', function () {
@@ -364,6 +403,9 @@
             });
             document.querySelector('[data-bs-target-bodys="#addStockModalSucursal"]').addEventListener('click', function () {
                 addStockModalSucursal.show();
+            });
+            document.querySelector('[data-bs-target="#distribuidorModal"]').addEventListener('click', function () {
+                distribuidorModal.show();
             });
 
             // Función para obtener los datos del inventario y llenar la tabla
@@ -497,6 +539,48 @@
                     .catch(error => {
                         // Mostrar un mensaje de error si ocurre algún problema
                         showAlert(error.message, 'danger');
+                    });
+            });
+
+            document.getElementById('guardarDistribuidorBtn').addEventListener('click', function (event) {
+                event.preventDefault();
+
+                const nombre = document.getElementById('nombreDistribuidor').value;
+                const stock = document.getElementById('stockDistribuidor').value;
+
+                // Verificar que los campos no estén vacíos
+                if (!nombre || !stock) {
+                    alert("Por favor, completa todos los campos.");
+                    return;
+                }
+
+                // Crear el objeto de datos para enviar al backend
+                const data = {
+                    Sucursal: nombre,  // Usar el nombre del distribuidor como "Sucursal"
+                    Stock: parseInt(stock)  // Convertir el stock a número
+                };
+
+                // Realizar el fetch
+                fetch('/Tag/Inventory/Stock/Distributor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            showAlert(data.error, 'danger');
+                        } else {
+                            cargarInventario();  // Aquí recargamos los datos de la tabla
+                            closeDistributorModal();
+                            showAlert(data.message + "\nNuevo Stock: " + data.nuevo_stock, 'success');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al agregar el distribuidor:', error);
+                        showAlert('Hubo un error al agregar el distribuidor. Intenta nuevamente.', 'danger');
                     });
             });
 

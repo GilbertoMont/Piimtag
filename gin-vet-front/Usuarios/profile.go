@@ -101,12 +101,28 @@ func ShowUserAndPetList(c *gin.Context) {
 		return
 	}
 
-	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
+	// Filtrar las mascotas que existen en la tabla tags
+	var filteredPets []Pet
+	for _, pet := range pets {
+		var tag models.Tag
+		err := setup.DB.Where("uid = ?", pet.UID).First(&tag).Error
+		if err != nil {
+			// Si no se encuentra en la tabla tags, omitir este pet
+			fmt.Printf("Mascota con UID %s no encontrada en la tabla tags, eliminando de la lista.\n", pet.UID)
+			continue
+		}
 
-	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
+		// Si se encuentra, agregarlo al array filtrado
+		filteredPets = append(filteredPets, pet)
+	}
+
+	// Log para verificar que las mascotas han sido filtradas
+	fmt.Println("Mascotas filtradas:", filteredPets)
+
+	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas filtradas
 	c.HTML(http.StatusOK, "user-home.html", gin.H{
 		"usuario": userInfo,
-		"pets":    pets,
+		"pets":    filteredPets, // Usamos las mascotas filtradas
 	})
 }
 
@@ -242,10 +258,24 @@ func ShowClientDetails(c *gin.Context) {
 	if err != nil {
 		// Log en caso de error al obtener la información del usuario
 		fmt.Println("Error al obtener la información del usuario:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{
-			"error": "Error al obtener la información del usuario.",
-		})
-		return
+
+		// Intentar obtener la información del usuario desde la tabla UsuariosNoPiimtag
+		var userNoPiimtag models.UsuariosNoPiimtag
+		err := setup.DB.Where("email = ?", userEmail).First(&userNoPiimtag).Error
+		if err != nil {
+			// Si no se encuentra el usuario en ninguna de las dos tablas
+			fmt.Println("Usuario no encontrado en ninguna de las tablas.")
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "Usuario no encontrado.",
+			})
+			return
+		}
+
+		// Si encontramos el usuario en UsuariosNoPiimtag, se lo asignamos a userInfo
+		userInfo = mapToUserInfo(userNoPiimtag)
+
+		// Log para confirmar que el usuario fue encontrado en UsuariosNoPiimtag
+		fmt.Println("Usuario encontrado en UsuariosNoPiimtag:", userInfo)
 	}
 
 	// Log para verificar que la información del usuario ha sido obtenida correctamente
@@ -274,13 +304,30 @@ func ShowClientDetails(c *gin.Context) {
 	}
 
 	session := sessions.Default(c)
+
+	// Guardar los valores en la sesión
+	session.Set("clientEmail", userInfo.Email)
+	session.Set("clientName", userInfo.Nombre)
+
+	// Asegúrate de guardar la sesión después de haber configurado los valores
+	session.Save()
+
+	// Recuperar los valores correctamente
+	clientEmail := session.Get("clientEmail") // Usamos "clientEmail" y "clientName"
+	clientName := session.Get("clientName")
+
+	// Verificar si los valores están almacenados correctamente
+	fmt.Println("Client Email:", clientEmail)
+	fmt.Println("Client Name:", clientName)
 	username := session.Get("nombre")
 	email := session.Get("email")
+
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
 	lastActivity := session.Get("last_activity")
+
+	// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
 	if lastActivity != nil {
-		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
 		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
 			session.Clear()                        // Limpiar la sesión
 			session.Save()                         // Guardar los cambios
@@ -305,9 +352,28 @@ func ShowClientDetails(c *gin.Context) {
 	})
 }
 
+// mapToUserInfo mapea la estructura UsuariosNoPiimtag a la estructura Usuario
+func mapToUserInfo(u models.UsuariosNoPiimtag) Usuario {
+	// Mapeo directo de los campos de UsuariosNoPiimtag a Usuario
+	return Usuario{
+		Email:     u.Email,
+		Nombre:    u.Nombre,
+		Direccion: u.Direccion,
+		Telefono:  u.Telefono,
+		// Asignar valores vacíos o predeterminados para los campos que no están en UsuariosNoPiimtag
+		Municipio:       "",    // Puedes llenarlo con un valor predeterminado si lo tienes
+		Estado:          "",    // Lo mismo para este campo
+		UserType:        "",    // Lo mismo para este campo
+		StatusEmail:     false, // Asignar un valor predeterminado (si no tienes esta información)
+		StatusTelefono:  false, // Lo mismo para este campo
+		StatusDireccion: false, // Lo mismo para este campo
+		FotoPerfil:      "",    // Lo mismo para este campo
+	}
+}
+
 // FetchUserInfo obtiene la información del usuario a partir de su email
 func FetchUserInfo(email string) (Usuario, error) {
-	url := "https://piimtag.com/getUser"
+	url := "http://127.0.0.1:8080/getUser"
 
 	requestBody, err := json.Marshal(map[string]string{"email": email})
 	if err != nil {
@@ -343,7 +409,7 @@ func FetchUserInfo(email string) (Usuario, error) {
 
 // FetchPetsByEmail obtiene la lista de mascotas asociadas a un email
 func FetchPetList(email string) ([]Pet, error) {
-	url := "https://piimtag.com/MascotaList"
+	url := "http://127.0.0.1:8080/MascotaList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	requestBody, err := json.Marshal(map[string]string{"email": email})

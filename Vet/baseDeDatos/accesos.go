@@ -83,7 +83,7 @@ func InsertarAcceso(c *gin.Context) {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &req.Cliente,
+		Email:     req.Cliente,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -110,6 +110,78 @@ func InsertarAcceso(c *gin.Context) {
 
 	// Responder con el acceso insertado
 	c.JSON(http.StatusOK, gin.H{"acceso": acceso})
+}
+
+func InsertarClienteSinPiimtag(c *gin.Context) {
+	var req struct {
+		Cliente   string `form:"cliente" binding:"required"`
+		Nombre    string `form:"nombre" binding:"required"`
+		Direccion string `form:"direccion" binding:"required"`
+		Telefono  string `form:"telefono" binding:"required"`
+		UIDVets   string `form:"UIDVets" binding:"required"`
+	}
+
+	// Usar ShouldBind para manejar datos del formulario tradicional
+	if err := c.ShouldBind(&req); err != nil {
+		log.Println("Error al recibir datos:", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Verificar si el cliente existe en la tabla 'usuarios'
+	var usuario models.Usuario
+	if err := setup.DB.Where("email = ?", req.Cliente).First(&usuario).Error; err == nil {
+		// Si el cliente ya existe en la tabla 'usuarios', devolver un error
+		log.Println("Cliente ya encontrado en la tabla 'usuarios'")
+		c.JSON(http.StatusConflict, gin.H{"error": "El cliente ya existe en la base de datos."})
+		return
+	}
+
+	// Verificar si ya existe un acceso para este cliente y UIDVets
+	var accesoExistente models.Accesos
+	if err := setup.DB.Where("cliente = ? AND UIDVets = ?", req.Cliente, req.UIDVets).First(&accesoExistente).Error; err == nil {
+		// Si ya existe un acceso, devolver un mensaje indicando que el acceso ya existe
+		log.Println("El acceso ya existe para este cliente y veterinario.")
+		c.JSON(http.StatusConflict, gin.H{"error": "Ya existe un acceso para este cliente y veterinario."})
+		return
+	}
+
+	// Generar un ID de 6 dígitos para el acceso
+	accesoID := utils.GenerarContraseña(6)
+	log.Printf("Generando ID de acceso: %s", accesoID)
+
+	// Crear una nueva instancia de Accesos
+	acceso := models.Accesos{
+		ID:           accesoID,    // ID generado
+		Cliente:      req.Cliente, // Cliente recibido
+		UIDVets:      req.UIDVets, // UIDVets recibido
+		Fecha:        time.Now(),  // Fecha actual
+		Autorizacion: true,
+	}
+
+	// Insertar el acceso en la base de datos
+	if err := setup.DB.Create(&acceso).Error; err != nil {
+		log.Println("Error al insertar acceso:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar el acceso"})
+		return
+	}
+
+	// Insertar el cliente en la tabla 'UsuariosNoPiimtag'
+	nuevoUsuario := models.UsuariosNoPiimtag{
+		Email:     req.Cliente,
+		Nombre:    req.Nombre,
+		Direccion: req.Direccion,
+		Telefono:  req.Telefono,
+	}
+
+	if err := setup.DB.Create(&nuevoUsuario).Error; err != nil {
+		log.Println("Error al insertar el usuario en UsuariosNoPiimtag:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al registrar el cliente en UsuariosNoPiimtag"})
+		return
+	}
+
+	// Responder con el acceso insertado
+	c.JSON(http.StatusOK, gin.H{"acceso": acceso, "usuario": nuevoUsuario})
 }
 
 func ObtenerAccesosPorUIDVets(c *gin.Context) {

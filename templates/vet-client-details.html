@@ -216,7 +216,7 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .usuario.Nombre }}</span>
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
                                 <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -226,7 +226,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -262,7 +263,11 @@
 
                     <!-- Pet Thumbnails Section -->
                     <div class="pet-info">
-                        <h5>Mascotas ({{ len .pets }})</h5>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5>Mascotas ({{ len .pets }})</h5>
+                            <!-- Botón para agregar mascotas -->
+                            <a href="/add-form-petVet" class="btn btn-primary">Agregar Mascota</a>
+                        </div>
                         <div class="d-flex flex-wrap justify-content-center">
                             {{ range .pets }}
                             <div class="mr-3 text-center" id="pet-{{ .UID }}">
@@ -305,31 +310,28 @@
                 const petDivs = document.querySelectorAll('.mr-3.text-center');
                 console.log(`Se encontraron ${petDivs.length} divs de mascotas.`);  // Debug: muestra cuántos divs de mascotas se encontraron
 
-                petDivs.forEach((div, index) => {
+                petDivs.forEach(div => {
                     const uid = div.id.split('-')[1]; // Extraer el UID del id del div
-                    console.log(`Procesando mascota con UID: ${uid}`);  // Debug: muestra el UID de la mascota que se está procesando
 
-                    // Realizar el fetch para obtener la imagen
                     fetch(`/imgs/${uid}`)
                         .then(response => {
-                            console.log(`Respuesta del servidor para /imgs/${uid}:`, response);  // Debug: mostrar la respuesta del fetch
                             if (!response.ok) {
-                                throw new Error(`Error al obtener la imagen para UID: ${uid}`);
+                                throw new Error('Error al obtener la imagen');
                             }
                             return response.json();
                         })
                         .then(data => {
-                            console.log(`Datos recibidos para el UID ${uid}:`, data);  // Debug: muestra los datos recibidos
-
                             if (data.files.length > 0) {
-                                console.log(`Imagen encontrada para el UID ${uid}: ${data.files[0]}`);  // Debug: muestra la URL de la imagen
                                 div.querySelector('img').src = data.files[0]; // Asignar la primera imagen
                             } else {
-                                console.log(`No se encontraron imágenes para el UID ${uid}.`);  // Debug: si no se encuentran imágenes
+                                // Si no hay imágenes en la respuesta, asigna la imagen predeterminada
+                                div.querySelector('img').src = 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg';
                             }
                         })
                         .catch(error => {
-                            console.error('Error en fetch para UID ' + uid + ':', error);  // Debug: muestra el error en caso de fallo en el fetch
+                            console.error('Error:', error);
+                            // En caso de error, asigna la imagen predeterminada
+                            div.querySelector('img').src = 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg';
                         });
                 });
             });

@@ -470,14 +470,17 @@
                                 .then(response => response.json())
                                 .then(data => {
                                     const clienteNombre = data.nombre || acceso.Cliente;
-
                                     // Crear la fila con las clases y estilos de acuerdo al status
                                     const citaRow = `
                                         <tr class="border ${trClass}">
                                             <td class="px-4 py-2">
-                                                <a href="/vet-client-details?email=${acceso.Cliente}" class="text-blue-500 hover:underline">
-                                                    ${clienteNombre}
-                                                </a>
+                                                ${acceso.Autorizacion ? 
+                                                    `<a href="/vet-client-details?email=${acceso.Cliente}" class="text-blue-500 hover:underline">
+                                                        ${clienteNombre}
+                                                    </a>` 
+                                                    : 
+                                                    `${clienteNombre}`
+                                                }
                                             </td>
                                             <td class="px-4 py-2">${acceso.Cliente}</td>
                                             <td class="px-4 py-2">${formattedDate}</td>

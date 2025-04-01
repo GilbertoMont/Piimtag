@@ -44,13 +44,13 @@ func ShowPetView(c *gin.Context) {
 	// Crear variables para email, teléfono y dirección si son válidos
 	var email, telefono, direccion string
 	if emailValido {
-		email = *user.Email // Asegúrate de que `Email` no sea nil antes de dereferenciar
+		email = user.Email // Asegúrate de que `Email` no sea nil antes de dereferenciar
 	}
 	if telefonoValido {
-		telefono = *user.Telefono // Asegúrate de que `Telefono` no sea nil
+		telefono = user.Telefono // Asegúrate de que `Telefono` no sea nil
 	}
 	if direccionValida {
-		direccion = *user.Direccion // Asegúrate de que `Direccion` no sea nil
+		direccion = user.Direccion // Asegúrate de que `Direccion` no sea nil
 	}
 
 	var acceso mo.Accesos

@@ -46,6 +46,27 @@
                 max-width: 100%;
             }
         }
+
+        #cliente {
+            padding: 0.45rem 0.75rem;
+            line-height: 1.5;
+            height: auto;
+        }
+
+        #cliente option {
+            padding: 0.45rem 0.75rem;
+            line-height: 1.5;
+        }
+        #mascota {
+            padding: 0.45rem 0.75rem;
+            line-height: 1.5;
+            height: auto;
+        }
+
+        #mascota option {
+            padding: 0.45rem 0.75rem;
+            line-height: 1.5;
+        }
     </style>
 </head>
 
@@ -139,7 +160,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -169,22 +191,29 @@
                                         <input type="hidden" id="UIDVets" name="UIDVets" value="{{.UIDVets}}">
                                         <!-- Campo oculto para UIDVets que se obtiene de la sesión -->
 
+                                        <!-- Campo de selección de cliente -->
                                         <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" id="cliente"
-                                                name="cliente" placeholder="Nombre del cliente" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                            <select class="form-control form-control-user" id="cliente" name="cliente"
+                                                required style="font-size: 1.1rem;">
+                                                <option value="">Selecciona un cliente</option>
+                                                <!-- Opción por defecto -->
+                                            </select>
                                         </div>
 
+                                        <!-- Campo para el correo electrónico (se llena automáticamente al seleccionar un cliente) -->
                                         <div class="form-group">
                                             <input type="email" class="form-control form-control-user" id="emailCliente"
                                                 name="emailCliente" placeholder="Correo electrónico del cliente"
-                                                required style="font-size: 1.1rem; padding: 0.75rem;">
+                                                required style="font-size: 1.1rem; padding: 0.75rem;" readonly>
                                         </div>
 
+                                        <!-- Campo para la mascota (se llena con los nombres de las mascotas del cliente seleccionado) -->
                                         <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" id="mascota"
-                                                name="mascota" placeholder="Nombre de la mascota" required
-                                                style="font-size: 1.1rem; padding: 0.75rem;">
+                                            <select class="form-control form-control-user" id="mascota" name="mascota"
+                                                required style="font-size: 1.1rem;">
+                                                <option value="">Selecciona una mascota</option>
+                                                <!-- Opción por defecto -->
+                                            </select>
                                         </div>
 
                                         <div class="form-group">
@@ -362,6 +391,108 @@
                         console.log(xhr.responseText);  // Mostrar el error del servidor en consola
                     }
                 });
+            });
+
+            // Llenar el select de clientes
+            $.ajax({
+                url: '/accesos/obtain',  // URL para obtener los accesos
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                    Limit: 5                  // Limitamos a 5 accesos
+                }),
+                success: function (response) {
+                    console.log("Respuesta del servidor:", response);
+
+                    const accesos = response.accesos;  // Suponemos que es un array de accesos
+                    console.log("Accesos:", accesos);
+
+                    // Limpiar el select de clientes
+                    $('#cliente').empty();
+                    $('#cliente').append('<option value="">Selecciona un cliente</option>'); // Opción por defecto
+
+                    if (accesos && accesos.length > 0) {
+                        accesos.forEach(function (acceso) {
+                            // Fetch para obtener el nombre del cliente
+                            fetch('/clientes/obtainName', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    email: acceso.Cliente  // Usamos el correo del cliente
+                                })
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    const clienteNombre = data.nombre || acceso.Cliente;  // Usar el nombre si se obtiene, o el correo
+
+                                    // Crear una opción para el select de clientes
+                                    const option = new Option(clienteNombre, acceso.Cliente);
+                                    $('#cliente').append(option);
+                                })
+                                .catch(error => {
+                                    console.error('Error al obtener el nombre del cliente:', error);
+                                    // Si no se obtiene el nombre, usar el correo
+                                    const option = new Option(acceso.Cliente, acceso.Cliente);
+                                    $('#cliente').append(option);
+                                });
+                        });
+                    } else {
+                        $('#cliente').append('<option value="">No hay clientes disponibles</option>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error al obtener los accesos:', error);
+                    $('#cliente').append('<option value="">Hubo un error al obtener los accesos</option>');
+                }
+            });
+
+            // Evento para manejar la selección de un cliente
+            $('#cliente').change(function () {
+                const emailCliente = $(this).val();  // Obtener el email del cliente seleccionado
+
+                if (emailCliente) {
+                    // Llenar el campo de email con el correo del cliente seleccionado
+                    $('#emailCliente').val(emailCliente);
+
+                    // Hacer un fetch para obtener las mascotas de este cliente
+                    fetch('/MascotaList', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: emailCliente })  // Enviar el correo como parámetro
+                    })
+                        .then(response => response.json())
+                        .then(mascotas => {
+                            console.log("Mascotas:", mascotas);  // Verificar las mascotas obtenidas
+
+                            // Limpiar el select de mascotas
+                            $('#mascota').empty();
+                            $('#mascota').append('<option value="">Selecciona una mascota</option>');  // Opción por defecto
+
+                            // Agregar las opciones de mascotas al select
+                            if (mascotas && mascotas.length > 0) {
+                                mascotas.forEach(mascota => {
+                                    const option = new Option(mascota.nombre, mascota.uid);  // Usamos el nombre de la mascota y su UID como valor
+                                    $('#mascota').append(option);
+                                });
+                            } else {
+                                $('#mascota').append('<option value="">No tienes mascotas registradas</option>');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al obtener las mascotas:', error);
+                            $('#mascota').append('<option value="">Hubo un error al obtener las mascotas</option>');
+                        });
+                } else {
+                    // Si no se selecciona un cliente, limpiar el select de mascotas
+                    $('#emailCliente').val('');
+                    $('#mascota').empty();
+                    $('#mascota').append('<option value="">Selecciona una mascota</option>');
+                }
             });
         });
     </script>

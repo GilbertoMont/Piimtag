@@ -782,25 +782,31 @@
         let firstImageUrl;
         // Función para cargar las imágenes de la mascota
         function loadImages(uid) {
-          $.get(`/imgs/${uid}`)
-            .done(function (data) {
-              if (data.files.length > 0) {
-                // Asignar la primera imagen como imagen grande
-                $("#large-image").attr("src", data.files[0]);
+            $.get(`/imgs/${uid}`)
+                .done(function (data) {
+                    // Comprobar si hay imágenes disponibles
+                    if (data.files.length > 0) {
+                        // Asignar la primera imagen como imagen grande
+                        $("#large-image").attr("src", data.files[0]);
 
-                // Guardar la URL de la primera imagen en una variable
-                firstImageUrl = data.files[0];
+                        // Guardar la URL de la primera imagen en una variable
+                        firstImageUrl = data.files[0];
 
-                // Cargar miniaturas
-                data.files.forEach((imgUrl) => {
-                  const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
-                  $("#thumbnails-wrapper").append(thumbnail);
+                        // Cargar miniaturas
+                        data.files.forEach((imgUrl) => {
+                            const thumbnail = `<img src="${imgUrl}" class="thumbnail" onclick="changeMainImage('${imgUrl}')" />`;
+                            $("#thumbnails-wrapper").append(thumbnail);
+                        });
+                    } else {
+                        // Si no hay imágenes, asignar la imagen predeterminada
+                        $("#large-image").attr("src", 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg');
+                    }
+                })
+                .fail(function (error) {
+                    console.error('Error fetching images:', error);
+                    // En caso de error en la solicitud, asignar la imagen predeterminada
+                    $("#large-image").attr("src", 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg');
                 });
-              }
-            })
-            .fail(function (error) {
-              console.error('Error fetching images:', error);
-            });
         }
 
         // Llamar a la función de solicitud de ubicación

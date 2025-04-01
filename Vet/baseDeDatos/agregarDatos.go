@@ -49,11 +49,21 @@ func InsertarUsuario(c *gin.Context) {
 		DeletedAt: gorm.DeletedAt{},
 	}
 
-	// Verificar si el email ya existe
+	// Verificar si el email ya existe en la tabla usuarios
 	var usuario models.Usuario
 	if err := setup.DB.Where("email = ?", newUsuario.Email).First(&usuario).Error; err == nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "El email ya está en uso"})
 		return
+	}
+
+	// Verificar si el usuario existe en la tabla usuariosNoPiimtag
+	var usuarioNoPiimtag models.UsuariosNoPiimtag
+	if err := setup.DB.Where("email = ?", newUsuario.Email).First(&usuarioNoPiimtag).Error; err == nil {
+		// Si el usuario existe en usuariosNoPiimtag, eliminarlo
+		if err := setup.DB.Where("email = ?", newUsuario.Email).Delete(&usuarioNoPiimtag).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al eliminar usuario de usuariosNoPiimtag"})
+			return
+		}
 	}
 
 	// Insertar el nuevo usuario en la base de datos
@@ -103,7 +113,7 @@ func InsertarUsuario(c *gin.Context) {
 	}
 
 	// Enviar el correo electrónico con el enlace único
-	err = email.EnviarCorreoActivacion(*newUsuario.Email, newUsuario.Nombre, token)
+	err = email.EnviarCorreoActivacion(newUsuario.Email, newUsuario.Nombre, token)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo de activación"})
 		return
@@ -200,7 +210,7 @@ func InsertarUsuarioSuperUser(c *gin.Context) {
 	}
 
 	// Enviar el correo electrónico con el enlace único
-	err = email.EnviarCorreoActivacionSuperuser(*newUsuario.Email, newUsuario.Nombre, token)
+	err = email.EnviarCorreoActivacionSuperuser(newUsuario.Email, newUsuario.Nombre, token)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo de activación"})
 		return
@@ -358,7 +368,7 @@ func InsertarVeterinario(c *gin.Context) {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &newVeterinario.Email,
+		Email:     newVeterinario.Email,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -378,6 +388,24 @@ func InsertarVeterinario(c *gin.Context) {
 
 	// Responder con el usuario insertado
 	c.JSON(http.StatusOK, gin.H{"usuario": newVeterinario, "message": "Usuario creado y correo enviado"})
+}
+
+// Función para verificar si el UIDVets existe en las tablas Inventario y Veterinarias
+func verificarUIDExistente(uidvets string) bool {
+	// Verificar en la tabla Inventario
+	var inventarioExistente models.Inventario
+	if err := setup.DB.Where("UIDVets = ?", uidvets).First(&inventarioExistente).Error; err == nil {
+		return true
+	}
+
+	// Verificar en la tabla Veterinarias
+	var veterinariaExistente models.Veterinarias
+	if err := setup.DB.Where("UIDVets = ?", uidvets).First(&veterinariaExistente).Error; err == nil {
+		return true
+	}
+
+	// Si no existe en ninguna de las dos tablas
+	return false
 }
 
 func RegistrarVeterinaria(c *gin.Context) {
@@ -401,6 +429,12 @@ func RegistrarVeterinaria(c *gin.Context) {
 
 	// Generar UIDVets con la función de utils
 	uidvets := utils.GenerarContraseña(6)
+
+	// Generar un UIDVets único
+	for verificarUIDExistente(uidvets) {
+		// Si existe, generar un nuevo UIDVets
+		uidvets = utils.GenerarContraseña(6)
+	}
 
 	// Encriptar la contraseña usando bcrypt
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(request.Password), bcrypt.DefaultCost)
@@ -464,7 +498,7 @@ func RegistrarVeterinaria(c *gin.Context) {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &veterinaria.Email,
+		Email:     veterinaria.Email,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,
@@ -1004,7 +1038,7 @@ func ReactivarCuenta(c *gin.Context) {
 	// Almacenar el token en la base de datos
 	newToken := models.Token{
 		ID:        id,
-		Email:     &req.Email,
+		Email:     req.Email,
 		Token:     token,
 		ExpiresAt: expiration,
 		Used:      false,

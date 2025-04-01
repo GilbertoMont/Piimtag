@@ -80,13 +80,13 @@ type RequestPayload struct {
 
 // Usuario representa la estructura de la tabla en la base de datos
 type Usuario struct {
-	Email           *string        `gorm:"type:varchar(255);primaryKey;index;column:Email" json:"email,omitempty"`
+	Email           string         `gorm:"type:varchar(255);primaryKey;index;column:Email" json:"email,omitempty"`
 	Password        string         `gorm:"type:varchar(128);not null;column:Password" json:"password"`
 	Nombre          string         `gorm:"type:varchar(64);not null;column:Nombre" json:"nombre"`
-	Direccion       *string        `gorm:"type:varchar(128);column:Direccion" json:"direccion,omitempty"`
+	Direccion       string         `gorm:"type:varchar(128);column:Direccion" json:"direccion,omitempty"`
 	Municipio       *string        `gorm:"type:varchar(64);column:Municipio" json:"municipio,omitempty"`
 	Estado          *string        `gorm:"type:varchar(64);column:Estado" json:"estado,omitempty"`
-	Telefono        *string        `gorm:"type:varchar(16);column:Telefono" json:"telefono,omitempty"`
+	Telefono        string         `gorm:"type:varchar(16);column:Telefono" json:"telefono,omitempty"`
 	UserType        string         `gorm:"type:varchar(16);not null;default:'Cliente';column:Usertype" json:"usertype"`
 	Status          int            `gorm:"default:0;column:Status" json:"status"`
 	StatusEmail     bool           `gorm:"default:0;column:StatusEmail" json:"status_email"`
@@ -145,14 +145,33 @@ type MascotaRequest struct {
 	Files             []*multipart.FileHeader `form:"files"`
 }
 
+type MascotaNoPiimtagRequest struct {
+	NombreM           string                  `json:"nombre_m" form:"nombre_m" binding:"required"`
+	Nombre            string                  `json:"nombre" form:"nombre" binding:"required"`
+	Email             string                  `json:"email" form:"email" binding:"required,email"`
+	Especie           string                  `json:"especie" form:"especie" binding:"required"`
+	Raza              string                  `json:"raza" form:"raza" binding:"required"`
+	Sexo              string                  `json:"sexo" form:"sexo" binding:"required"`
+	Talla             string                  `json:"talla" form:"talla" binding:"required"`
+	Pedigree          string                  `json:"pedigree" form:"pedigree"`
+	RasgosEspecificos string                  `json:"rasgosespecificos" form:"rasgosespecificos"`
+	FechaNacimiento   string                  `json:"fechanacimiento" form:"fechanacimiento" binding:"required"`
+	Vacunacion        string                  `json:"vacunacion" form:"vacunacion" binding:"required"`
+	Caracteristicas   string                  `json:"caracteristicas" form:"caracteristicas"`
+	Recomendaciones   string                  `json:"recomendaciones" form:"recomendaciones"`
+	CondicionMedica   string                  `json:"condicionmedica" form:"condicionmedica"`
+	UltimaVezVisto    string                  `json:"ultimavezvisto" form:"ultimavezvisto"`
+	Files             []*multipart.FileHeader `form:"files"`
+}
+
 type UsuarioAddRequest struct {
-	Email       *string                 `json:"email" binding:"required,email"`
+	Email       string                  `json:"email" binding:"required,email"`
 	Password    string                  `json:"password" binding:"required"`
 	Nombre      string                  `json:"nombre" binding:"required"`
-	Direccion   *string                 `json:"direccion,omitempty"`
+	Direccion   string                  `json:"direccion,omitempty"`
 	Municipio   *string                 `json:"municipio,omitempty"`
 	Estado      *string                 `json:"estado,omitempty"`
-	Telefono    *string                 `json:"telefono,omitempty"`
+	Telefono    string                  `json:"telefono,omitempty"`
 	TipoUsuario string                  `json:"tipoUsuario,omitempty"`
 	Files       []*multipart.FileHeader `form:"files,omitempty"`
 }
@@ -287,7 +306,7 @@ type EmailData struct {
 
 type Token struct {
 	ID        string    `gorm:"primarykey" json:"id" gorm:"primaryKey"`
-	Email     *string   `gorm:"type:varchar(255);index;column:Email" json:"email"`
+	Email     string    `gorm:"type:varchar(255);index;column:Email" json:"email"`
 	Token     string    `gorm:"type:varchar(255)" json:"token"`
 	ExpiresAt time.Time `gorm:"column:ExpiresAt" json:"expires_at"`
 	Used      bool      `gorm:"column:Used" json:"used"`
@@ -362,4 +381,15 @@ type Suscripciones struct {
 	FechaSuscripcion time.Time `gorm:"column:FechaSuscripcion;not null"`                  // Fecha de la suscripción
 	FechaVencimiento time.Time `gorm:"column:FechaVencimiento;not null"`                  // Fecha de vencimiento (3 meses después)
 	Tipo             string    `gorm:"column:Tipo;type:varchar(16);not null"`             // Tipo de suscripción (Ej. trimestral)
+}
+
+type UsuariosNoPiimtag struct {
+	Email     string `gorm:"type:varchar(128);unique;not null;column:Email" json:"email"`
+	Nombre    string `gorm:"type:varchar(128);not null;column:Nombre" json:"nombre"`
+	Direccion string `gorm:"type:varchar(128);not null;column:Direccion" json:"direccion"`
+	Telefono  string `gorm:"type:varchar(10);not null;column:Telefono" json:"telefono"`
+}
+
+func (UsuariosNoPiimtag) TableName() string {
+	return "UsuariosNoPiimtag" // Especifica el nombre exacto de la tabla
 }

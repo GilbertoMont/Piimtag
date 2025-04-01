@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 
@@ -246,6 +245,7 @@ func main() {
 	router.GET("/vet-client-details", AuthRequired(), user.ShowClientDetails)
 	router.GET("/pet-edit", mas.HandleEditPet)
 	router.GET("/add-form-pet", showAddPetPage)
+	router.GET("/add-form-petVet", showAddPetVetPage)
 	router.POST("/add-pet", bdf.HandleAddPet)
 	router.GET("/pet-list", AuthRequired(), bdf.ShowPetList)
 	//r.GET("/test", testFetchPetInfo)
@@ -255,6 +255,7 @@ func main() {
 	router.POST("/webhook", stripe.HandleStripeWebhook)
 
 	router.POST("/mascotas", bd.InsertarMascota)
+	router.POST("/mascotasSinPiimtag", bd.InsertarMascotaSinPiimtag)
 	router.POST("/usuarios", bd.InsertarUsuario)
 	router.POST("/usuariosSuperUser", bd.InsertarUsuarioSuperUser)
 	router.POST("/usuariosVet", AuthRequired(), bd.InsertarVeterinario)
@@ -267,6 +268,8 @@ func main() {
 	router.GET("/SuperuserVetsList", bd.GetVetsList)
 	router.POST("/VetList", bd.GetUsersVet)
 	router.POST("/MascotaList", bd.BuscarMascotasHandler)
+	router.POST("/MascotaPiimtagList", bd.BuscarMascotasPiimtagHandler)
+	router.POST("/MascotaNoPiimtagList", bd.BuscarMascotasSinPiimtagHandler)
 	router.GET("/GetCompras", bd.GetVentas)
 	router.POST("/GetCompra", bd.GetCompra)
 	router.POST("/Login", bd.Login)
@@ -287,6 +290,7 @@ func main() {
 	router.GET("/Tag/Inventory", bd.GetInventario)
 	router.POST("/Tag/Inventory/Stock/Winery", bd.AgregarStock)
 	router.POST("/Tag/Invetory/Stock/Branch", bd.AgregarStockSucursal)
+	router.POST("/Tag/Inventory/Stock/Distributor", bd.AgregarDistribuidor)
 	router.PUT("/Usuarios/Status", bd.UpdateUserStatus)
 	router.PUT("/Account/Status", bd.UpdateAccountStatus)
 	router.GET("/verificaciones/email", bd.VerificarEmail)
@@ -302,6 +306,7 @@ func main() {
 	router.POST("/accesos/register", bd.InsertarAcceso)
 	router.PUT("/accesos/update", bd.ModificarAutorizacion)
 	router.POST("/accesos/obtain", bd.ObtenerAccesosPorUIDVets)
+	router.POST("/clientes/sinPiimtag", bd.InsertarClienteSinPiimtag)
 	router.POST("/citas/recordatorios", bd.ObtenerCitasFecha)
 	router.POST("/clientes/obtainName", bd.BuscarUsuarioHandler)
 	router.POST("/clientes/obtainAccess", bd.ObtenerAccesosPorEmail)
@@ -350,22 +355,7 @@ func main() {
 	router.POST("/solicitud-reprogramcion", email.EnviarCorreoReprogramacion)
 	router.GET("/getVets", bd.BuscarVetsHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func cancelHandler(c *gin.Context) {
@@ -631,6 +621,45 @@ func showAddPetPage(c *gin.Context) {
 	c.HTML(http.StatusOK, "add_pet.html", gin.H{
 		"email":          user_email,
 		"nombre_usuario": nombre,
+	})
+}
+
+func showAddPetVetPage(c *gin.Context) {
+	session := sessions.Default(c)
+	username := session.Get("nombre")
+	email := session.Get("email")
+	UIDVets := session.Get("UIDVets")
+	UserType := session.Get("user_type")
+	clientEmail := session.Get("clientEmail")
+	clientName := session.Get("clientName")
+	lastActivity := session.Get("last_activity")
+	if lastActivity != nil {
+		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
+			session.Clear()                        // Limpiar la sesión
+			session.Save()                         // Guardar los cambios
+			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
+			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+			return
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
+
+	if email == nil {
+		c.Redirect(http.StatusFound, "/login")
+		return
+	}
+
+	c.HTML(http.StatusOK, "add_pet_vet.html", gin.H{
+		"email":          email,
+		"nombre_usuario": username,
+		"UIDVets":        UIDVets,
+		"user_type":      UserType,
+		"clientEmail":    clientEmail,
+		"clientName":     clientName,
 	})
 }
 

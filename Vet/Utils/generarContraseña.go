@@ -45,7 +45,7 @@ func GenerarToken128() (string, time.Time, error) {
 
 func GenerateUniqueLink(c *gin.Context) {
 	var input struct {
-		Email *string `json:"email" binding:"required"`
+		Email string `json:"email" binding:"required"`
 	}
 
 	// Leer el cuerpo de la solicitud
@@ -310,7 +310,7 @@ func DesactivateAccount(c *gin.Context) {
 
 func GenerateAccessLink(c *gin.Context) {
 	var input struct {
-		Email   *string `json:"email" binding:"required"`
+		Email   string  `json:"email" binding:"required"`
 		UIDVets *string `json:"uidVets" binding:"required"` // Campo para UIDVets
 	}
 

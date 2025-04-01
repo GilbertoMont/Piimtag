@@ -405,3 +405,82 @@ func crearMovimientoInventario(uidVets, sucursal, tipo string, cantidad int) {
 		fmt.Printf("Error al registrar movimiento de inventario: %v\n", err)
 	}
 }
+
+func AgregarDistribuidor(c *gin.Context) {
+	// Estructura para recibir el JSON con la cantidad, Sucursal y Stock
+	var input struct {
+		Sucursal string `json:"Sucursal"`
+		Stock    int    `json:"stock"`
+	}
+
+	// Leer el JSON
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos"})
+		return
+	}
+
+	// Generar un UIDVets de 6 dígitos
+	UIDVets := utils.GenerarContraseña(6)
+
+	// Generar un UIDVets único
+	for verificarUIDExistente(UIDVets) {
+		// Si existe, generar un nuevo UIDVets
+		UIDVets = utils.GenerarContraseña(6)
+	}
+
+	// Buscar el registro de la Bodega con el UIDVets '000000' y Sucursal 'Bodega'
+	var bodega mo.Inventario
+	if err := setup.DB.Where("UIDVets = ? AND Sucursal = ?", "000000", "Bodega").First(&bodega).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Registro de Bodega no encontrado"})
+		return
+	}
+
+	// Verificar que haya suficiente stock en la Bodega para descontar
+	if bodega.Stock < input.Stock {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "No hay suficiente stock en la Bodega"})
+		return
+	}
+
+	// Buscar el registro de la Sucursal con el UIDVets y Sucursal proporcionados
+	var sucursal mo.Inventario
+	if err := setup.DB.Create(&mo.Inventario{
+		UIDVets:  UIDVets,
+		Sucursal: input.Sucursal,
+		Stock:    input.Stock, // Asignamos el stock directamente
+	}).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "No se pudo crear el registro de la sucursal"})
+		return
+	}
+
+	// Sumar el stock a la sucursal
+	sucursal.UIDVets = UIDVets
+	sucursal.Sucursal = input.Sucursal
+	sucursal.Stock += input.Stock
+
+	// Descontar el stock de la Bodega
+	bodega.Stock -= input.Stock
+
+	// Guardar los registros actualizados
+	if err := setup.DB.Save(&sucursal).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "No se pudo actualizar el stock de la sucursal"})
+		return
+	}
+
+	if err := setup.DB.Save(&bodega).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "No se pudo actualizar el stock de la Bodega"})
+		return
+	}
+
+	// Crear el movimiento de inventario de entrada
+	crearMovimientoInventario(UIDVets, input.Sucursal, "Entrada", input.Stock)
+
+	// Crear el movimiento de inventario de salida (descuento en la bodega)
+	crearMovimientoInventario("000000", "Bodega", "Salida", input.Stock)
+
+	// Responder con el nuevo stock actualizado
+	c.JSON(http.StatusOK, gin.H{
+		"message":      "Stock actualizado",
+		"nuevo_stock":  sucursal.Stock,
+		"stock_bodega": bodega.Stock,
+	})
+}

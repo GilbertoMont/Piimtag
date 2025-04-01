@@ -162,6 +162,183 @@ func InsertarMascota(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"mascota": mascota})
 }
 
+func InsertarMascotaSinPiimtag(c *gin.Context) {
+	var req models.MascotaNoPiimtagRequest
+
+	if err := c.ShouldBind(&req); err != nil {
+		handleError(c, err, http.StatusBadRequest)
+		return
+	}
+
+	log.Printf("Número de archivos recibidos: %d", len(req.Files))
+	for _, file := range req.Files {
+		log.Printf("Archivo recibido: %s", file.Filename)
+	}
+
+	// Validar formato de la fecha de nacimiento
+	if _, err := time.Parse(dateLayout, req.FechaNacimiento); err != nil {
+		handleError(c, errors.New("Formato de fecha de nacimiento no válido"), http.StatusBadRequest)
+		return
+	}
+
+	// Procesar la fecha de última vez visto
+	var ultimaVezVisto *time.Time
+	if req.UltimaVezVisto != "" {
+		parsedTime, err := time.Parse(dateLayout, req.UltimaVezVisto)
+		if err != nil {
+			handleError(c, errors.New("Formato de fecha de última vez visto no válido"), http.StatusBadRequest)
+			return
+		}
+		ultimaVezVisto = &parsedTime
+	}
+
+	// Validar vacunación
+	var vacunacionInt int
+	if req.Vacunacion != "" {
+		var err error
+		vacunacionInt, err = strconv.Atoi(req.Vacunacion)
+		if err != nil {
+			handleError(c, errors.New("Error al convertir vacunación a int: "+err.Error()), http.StatusBadRequest)
+			return
+		}
+	}
+
+	// Verificar si el usuario existe en la tabla `Usuario`
+	var usuario models.Usuario
+	if err := setup.DB.Where("email = ?", req.Email).First(&usuario).Error; err != nil {
+		// Si no se encuentra el usuario en `Usuario`, buscar en `UsuariosNoPiimtag`
+		var usuarioNoPiimtag models.UsuariosNoPiimtag
+		if err := setup.DB.Where("email = ?", req.Email).First(&usuarioNoPiimtag).Error; err != nil {
+			// Si tampoco se encuentra en `UsuariosNoPiimtag`, retornar un error
+			handleError(c, errors.New("El usuario no existe"), http.StatusBadRequest)
+			return
+		}
+
+		// Si encontramos el usuario en `UsuariosNoPiimtag`, mapeamos la información a la estructura `Usuario`
+		usuario = models.Usuario{
+			Email:     usuarioNoPiimtag.Email,
+			Nombre:    usuarioNoPiimtag.Nombre,
+			Direccion: usuarioNoPiimtag.Direccion,
+			Telefono:  usuarioNoPiimtag.Telefono,
+			// Asignar valores por defecto o vacíos para los campos que no existen en `UsuariosNoPiimtag`
+			Municipio:       new(string),
+			Estado:          new(string),
+			UserType:        "",
+			StatusEmail:     false,
+			StatusTelefono:  false,
+			StatusDireccion: false,
+			FotoPerfil:      "",
+		}
+	}
+
+	// Generar un UID inicial
+	var UID = utils.GenerarContraseña(6)
+
+	// Asegurarse de que el UID sea único
+	for {
+		if verificarUIDUnico(UID) {
+			// Si el UID es único, salir del bucle
+			break
+		}
+		// Si el UID ya existe, generar uno nuevo
+		UID = utils.GenerarContraseña(6)
+	}
+
+	// Ahora tienes un UID único que no existe en `tags` ni en `mascotas`
+	fmt.Println("UID único generado:", UID)
+
+	// Crear un directorio específico para la mascota
+	mascotaDir := filepath.Join(uploadBaseDir, UID)
+	if err := os.MkdirAll(mascotaDir, os.ModePerm); err != nil {
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	// Verificar el número de archivos
+	if len(req.Files) > maxFiles {
+		handleError(c, errors.New("Se permite un máximo de 5 archivos"), http.StatusBadRequest)
+		return
+	}
+
+	// Guardar múltiples imágenes
+	for _, fileHeader := range req.Files {
+		// Debugging: imprimir la cantidad de archivos recibidos
+		log.Printf("Recibiendo archivo: %s (tamaño: %d bytes)", fileHeader.Filename, fileHeader.Size)
+
+		if fileHeader.Size > maxFileSize {
+			handleError(c, errors.New("El archivo "+fileHeader.Filename+" es demasiado grande. El tamaño máximo permitido es de 5 MB."), http.StatusBadRequest)
+			return
+		}
+
+		// Crear un nombre de archivo único
+		extension := filepath.Ext(fileHeader.Filename)
+		nombreArchivo := strings.ToLower(UID + "-" + req.Email + "-" + utils.GenerarContraseña(12) + extension)
+		filePath := filepath.Join(mascotaDir, nombreArchivo)
+
+		// Guardar el archivo en el directorio de la mascota
+		if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
+			handleError(c, err, http.StatusInternalServerError)
+			return
+		}
+		log.Println("Imagen guardada en:", filePath)
+	}
+
+	// Crear la mascota
+	mascota := models.Mascotas{
+		UID:               UID,
+		NombreM:           req.NombreM,
+		Nombre:            req.Nombre,
+		Email:             req.Email,
+		Especie:           req.Especie,
+		Raza:              req.Raza,
+		Sexo:              req.Sexo,
+		Talla:             req.Talla,
+		Pedigree:          req.Pedigree,
+		RasgosEspecificos: req.RasgosEspecificos,
+		FechaNacimiento:   req.FechaNacimiento,
+		Vacunacion:        vacunacionInt,
+		UltimaVezVisto:    ultimaVezVisto,
+		Caracteristicas:   req.Caracteristicas,
+		Recomendaciones:   req.Recomendaciones,
+		CondicionMedica:   req.CondicionMedica,
+		Extraviado:        false,
+		RutaImagen:        mascotaDir,
+		DeletedAt:         gorm.DeletedAt{},
+	}
+
+	// Insertar la nueva mascota en la base de datos
+	if err := setup.DB.Create(&mascota).Error; err != nil {
+		log.Println("Error al insertar la mascota en la base de datos:", err)
+		// Limpiar los archivos en caso de error
+		os.RemoveAll(mascotaDir)
+		handleError(c, err, http.StatusInternalServerError)
+		return
+	}
+
+	log.Println("Mascota insertada con éxito:", mascota)
+	c.JSON(http.StatusOK, gin.H{"mascota": mascota})
+}
+
+// Función que verifica si el UID existe en las tablas `tags` y `mascotas`
+func verificarUIDUnico(UID string) bool {
+	// Verificar si el UID existe en la tabla `tags`
+	var tagExistente models.Tag
+	if err := setup.DB.Where("UID = ?", UID).First(&tagExistente).Error; err == nil {
+		// Si el UID existe en la tabla `tags`, devolver false
+		return false
+	}
+
+	// Verificar si el UID existe en la tabla `mascotas`
+	var mascotaExistente models.Mascotas
+	if err := setup.DB.Where("UID = ?", UID).First(&mascotaExistente).Error; err == nil {
+		// Si el UID existe en la tabla `mascotas`, devolver false
+		return false
+	}
+
+	// Si el UID no existe en ninguna de las dos tablas, devolver true
+	return true
+}
+
 func AgregarImagen(c *gin.Context) {
 	var req models.ImagenRequest
 

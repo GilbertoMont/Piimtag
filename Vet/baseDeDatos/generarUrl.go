@@ -14,6 +14,16 @@ import (
 func GenerateAndSaveURL(c *gin.Context) {
 	uid := utils.GenerarContraseña(6) // Generar UID de longitud 10
 
+	// Asegurarse de que el UID sea único
+	for {
+		if verificarUIDUnico(uid) {
+			// Si el UID es único, salir del bucle
+			break
+		}
+		// Si el UID ya existe, generar uno nuevo
+		uid = utils.GenerarContraseña(6)
+	}
+
 	// Generar un timestamp y un token de acceso ficticio
 	timestamp := time.Now().Unix()
 	token := utils.GenerarContraseña(15)

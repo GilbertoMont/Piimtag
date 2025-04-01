@@ -89,6 +89,11 @@
             background-color: darkred;
         }
 
+        .break-word {
+    word-wrap: break-word; /* Permite que el texto se divida si es necesario */
+    word-break: break-word; /* Opcional, fuerza la ruptura de las palabras largas */
+}
+
         @media (max-width: 768px) {
 
             /* Estilos para pantallas pequeñas */
@@ -196,7 +201,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -219,8 +225,11 @@
                     <div class="row">
                         <div class="col-xl-12 col-lg-12">
                             <div class="card shadow mb-4">
-                                <div class="card-header py-3">
+                                <div class="card-header py-3 d-flex justify-content-between align-items-center">
                                     <h6 class="m-0 font-weight-bold text-primary">Nuevo Cliente</h6>
+                                    <!-- Botón para abrir el modal -->
+                                    <button class="btn btn-primary" data-toggle="modal"
+                                        data-target="#clientModal">Cliente sin Piimtag</button>
                                 </div>
                                 <div class="card-body">
                                     <form id="newClientForm" method="POST" action="/accesos/register">
@@ -233,6 +242,48 @@
                                                     disabled>Registrar</button>
                                             </div>
                                         </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal para agregar nuevo cliente -->
+                    <div class="modal fade" id="clientModal" tabindex="-1" role="dialog"
+                        aria-labelledby="clientModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="clientModalLabel">Agregar Nuevo Cliente</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- Formulario dentro del modal -->
+                                    <form id="clientModalForm" method="POST" action="/clientes/sinPiimtag">
+                                        <div class="form-group">
+                                            <label for="clientName">Nombre</label>
+                                            <input type="text" class="form-control" id="clientName" name="nombre"
+                                                placeholder="Ingresa el nombre" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="clientEmailModal">Correo Electrónico</label>
+                                            <input type="email" class="form-control" id="clientEmailModal"
+                                                name="cliente" placeholder="Ingresa el correo" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="clientAddress">Dirección</label>
+                                            <input type="text" class="form-control" id="clientAddress" name="direccion"
+                                                placeholder="Ingresa la dirección" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="clientPhone">Teléfono</label>
+                                            <input type="text" class="form-control" id="clientPhone" name="telefono"
+                                                placeholder="Ingresa el teléfono" required>
+                                        </div>
+                                        <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
+                                        <button type="submit" class="btn btn-primary">Registrar Cliente</button>
                                     </form>
                                 </div>
                             </div>
@@ -1043,26 +1094,27 @@
 
                                     // Crear el elemento HTML con el nombre y el correo en líneas separadas
                                     const accesoElement = `
-                            <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
-                                <div>
-                                    ${acceso.Autorizacion ?
-                                            // Si está autorizado, el nombre es un enlace
-                                            `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800">
-                                            ${clienteNombre}
-                                        </a>` :
-                                            // Si no está autorizado, solo el nombre como texto
-                                            `<strong class="${claseAutorizacion} text-lg font-semibold">${clienteNombre}</strong>`}
-                                    
-                                    <br>
-                                    <span class="text-base text-gray-800">${acceso.Cliente}</span><br> <!-- Correo en línea separada -->
-                                    <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
-                                </div>
-                                
-                                <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
-                                    ${autorizacion}
-                                </span> <!-- Badge que ocupa toda la fila -->
-                            </li>
-                        `;
+                                        <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
+                                            <div>
+                                                ${acceso.Autorizacion ?
+                                                    // Si está autorizado, el nombre es un enlace
+                                                    `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800 break-word">
+                                                        ${clienteNombre}
+                                                    </a>` :
+                                                    // Si no está autorizado, solo el nombre como texto
+                                                    `<strong class="${claseAutorizacion} text-lg font-semibold break-word">${clienteNombre}</strong>`
+                                                }
+                                                
+                                                <br>
+                                                <span class="text-base text-gray-800 break-word">${acceso.Cliente}</span><br> <!-- Correo en línea separada -->
+                                                <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
+                                            </div>
+                                            
+                                            <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
+                                                ${autorizacion}
+                                            </span> <!-- Badge que ocupa toda la fila -->
+                                        </li>
+                                    `;
 
                                     $('#accesosList').append(accesoElement);  // Agregar cada acceso a la lista
                                 })
@@ -1102,6 +1154,151 @@
                 showAlert("Este acceso no está autorizado. Contacte al administrador.", 'danger');
             }
             cargarPromociones();
+
+            $('#clientModalForm').on('submit', function (event) {
+                event.preventDefault();  // Evitar el envío por defecto del formulario
+
+                // Obtener los datos del formulario
+                var formData = {
+                    nombre: $('#clientName').val(),
+                    cliente: $('#clientEmailModal').val(),
+                    direccion: $('#clientAddress').val(),
+                    telefono: $('#clientPhone').val(),
+                    UIDVets: $('#UIDVets').val()
+                };
+
+                // Enviar los datos mediante AJAX
+                $.ajax({
+                    url: '/clientes/sinPiimtag',  // URL del endpoint
+                    method: 'POST',
+                    data: formData,  // Enviar los datos del formulario
+                    success: function (response) {
+                        console.log("Respuesta del servidor:", response);
+
+                        // Mostrar un alert con la respuesta
+                        if (response.acceso && response.usuario) {
+                            $('#clientModal').modal('hide');  // Esto asume que usas Bootstrap para el modal
+
+                            // Limpiar los campos del formulario
+                            $('#clientName').val('');
+                            $('#clientEmailModal').val('');
+                            $('#clientAddress').val('');
+                            $('#clientPhone').val('');
+                            $('#UIDVets').val('');
+                            showAlert("Cliente registrado exitosamente.", 'success');
+
+                            // Realizar la segunda solicitud para obtener los accesos
+                            $.ajax({
+                                url: '/accesos/obtain',
+                                method: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify({
+                                    UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                                    Limit: 5  // Limitamos a 5 accesos
+                                }),
+                                success: function (response) {
+                                    console.log("Respuesta de accesos:", response);  // Depuración para verificar la respuesta
+
+                                    const accesos = response.accesos;
+                                    console.log("Accesos:", accesos);  // Verificar que el array de accesos se recibe correctamente
+
+                                    // Limpiar la lista antes de agregar nuevos accesos
+                                    $('#accesosList').empty();
+
+                                    if (accesos && accesos.length > 0) {
+                                        accesos.forEach(function (acceso) {
+                                            console.log("Acceso:", acceso);
+
+                                            // Hacer el fetch para obtener el nombre del cliente
+                                            fetch('/clientes/obtainName', {
+                                                method: 'POST',
+                                                headers: {
+                                                    'Content-Type': 'application/json'
+                                                },
+                                                body: JSON.stringify({
+                                                    email: acceso.Cliente  // Enviar el correo del cliente como email
+                                                })
+                                            })
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    const clienteNombre = data.nombre || acceso.Cliente; // Si no se obtiene nombre, usar el correo
+
+                                                    // Convertir la fecha en formato "dd-mm-aaaa"
+                                                    const fecha = new Date(acceso.Fecha);
+                                                    const day = String(fecha.getDate()).padStart(2, '0');
+                                                    const month = String(fecha.getMonth() + 1).padStart(2, '0');
+                                                    const year = fecha.getFullYear();
+                                                    const formattedDate = `${day}-${month}-${year}`;
+
+                                                    // Cambiar valor de Autorizacion: true -> "Completa", false -> "Pendiente"
+                                                    const autorizacion = acceso.Autorizacion ? "Completa" : "Pendiente";
+
+                                                    // Determinar las clases para el fondo de la fila según el estado de autorización
+                                                    const autorizacionClase = acceso.Autorizacion ? "bg-green-100 text-green-800 border-green-400" : "bg-red-100 text-red-800 border-red-400";
+                                                    const claseAutorizacion = acceso.Autorizacion ? "" : "text-red";
+
+                                                    const accesoElement = `
+                                                <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
+                                                    <div>
+                                                        ${acceso.Autorizacion ?
+                                                            `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800">
+                                                            ${clienteNombre}
+                                                        </a>` :
+                                                            `<strong class="${claseAutorizacion} text-lg font-semibold">${clienteNombre}</strong>`
+                                                        }
+                                                        <br>
+                                                        <span class="text-base text-gray-800">${acceso.Cliente}</span><br>
+                                                        <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
+                                                    </div>
+                                                    
+                                                    <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
+                                                        ${autorizacion}
+                                                    </span>
+                                                </li>
+                                            `;
+
+                                                    $('#accesosList').append(accesoElement);
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error al obtener el nombre del cliente:', error);
+
+                                                    const accesoElement = `
+                                                <li class="flex justify-between items-center p-4 mb-2 border rounded-lg bg-red-100 text-red-800 border-red-400">
+                                                    <div>
+                                                        <a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-red-600">
+                                                            <strong>${acceso.Cliente}</strong>
+                                                        </a><br>
+                                                        <span class="text-s text-gray-500">Fecha: ${formattedDate}</span><br>
+                                                    </div>
+                                                    
+                                                    <span class="text-xs font-medium py-1 px-3 rounded-full border bg-red-100 text-red-800 border-red-400">
+                                                        Pendiente
+                                                    </span>
+                                                </li>
+                                            `;
+                                                    $('#accesosList').append(accesoElement);
+                                                });
+                                        });
+                                    } else {
+                                        $('#accesosList').append('<li class="p-4 text-center text-gray-500">No hay accesos registrados.</li>');
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    console.log('Error al obtener los accesos:', error);
+                                    $('#accesosList').append('<li class="p-4 text-center text-gray-500">Hubo un error al obtener los accesos.</li>');
+                                }
+                            });
+                        } else {
+                            showAlert("Hubo un problema al registrar el cliente.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log('Error al registrar el cliente:', error);
+                        showAlert("Error al registrar el cliente.");
+                    }
+                });
+            });
+
         });
     </script>
 

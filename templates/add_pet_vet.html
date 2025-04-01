@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Agregar Nueva Mascota - Piimtag</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <!-- Cargar Normalize para estilos base -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+    <!-- Cargar FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Cargar fuentes -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos personalizados -->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <link href="css/alerts.css" rel="stylesheet">
+
+    <!-- Cargar Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Cargar jQuery (asegúrate de que es la versión completa) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <!-- Cargar Select2 desde cdnjs -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <style>
+        @media (max-width: 768px) {
+            .container-fluid {
+                padding-left: 0;
+                padding-right: 0
+            }
+        }
+
+        .card {
+            border-radius: 0.625rem;
+            /* 10px */
+            box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            margin: auto;
+            padding: 1.25rem;
+            /* 20px */
+        }
+
+        #petForm {
+            font-size: 1.125rem;
+            /* 18px */
+            line-height: 1.5;
+        }
+
+        #petForm input,
+        #petForm select,
+        #petForm textarea {
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        #petForm input:focus,
+        #petForm select:focus,
+        #petForm textarea:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 0.3125rem rgba(28, 200, 170, 0.5);
+            /* 5px */
+        }
+
+        .form-control {
+            appearance: none;
+            /* Eliminar el estilo predeterminado del navegador */
+            -webkit-appearance: none;
+            /* Para Safari */
+            -moz-appearance: none;
+            /* Para Firefox */
+            border-radius: 0.3125rem;
+            /* Ajustar según tu diseño */
+            border: 1px solid #ddd;
+            padding: 0.625rem;
+            /* Espaciado interno */
+            font-size: inherit;
+            /* Hereda el tamaño de fuente */
+            background-color: white;
+            /* Fondo blanco */
+            background-image: url('data:image/png;base64,...');
+            /* Puedes agregar una flecha aquí */
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            /* Ajusta la posición de la flecha */
+            background-size: 1rem;
+            /* Tamaño de la flecha */
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #1cc88a;
+            box-shadow: 0 0 0.3125rem rgba(28, 200, 170, 0.5);
+            /* 5px */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            /* Asegura que los hijos se apilen verticalmente */
+        }
+
+        .btn-primary {
+            background-color: #1cc88a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #17a673;
+        }
+
+        .status,
+        .error {
+            margin-top: 0.625rem;
+            /* 10px */
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .status,
+        .available {
+            color: green;
+        }
+
+        .unavailable,
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .border-red {
+            border-color: red !important;
+        }
+
+        .border-green {
+            border-color: green !important;
+        }
+
+        #imagePreviewContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #previewImagenMascota {
+            max-width: 18.75rem;
+            /* 300px */
+            max-height: 14rem;
+            border-radius: 0.3125rem;
+            /* 5px */
+            display: none;
+            margin-top: 0.625rem;
+            /* 10px */
+        }
+
+        #petForm label {
+            color: salmon;
+        }
+
+        .img-thumbnail {
+            padding: 0.3125rem;
+            /* 5px */
+            background-color: rgba(255, 255, 255, 0);
+            border: 0.3125rem solid transparent;
+            /* Cambia a un borde transparente */
+            border-radius: 1.25rem;
+            /* 20px */
+        }
+
+        .carousel-item img {
+            max-width: 18.75rem;
+            /* 300px */
+            max-height: 14rem;
+            /* 350px */
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .col-4 {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group textarea.form-control {
+            padding-top: 0.3125rem;
+            /* 5px */
+            resize: none;
+            border-radius: 1.5625rem;
+            /* 25px */
+            height: 7rem;
+        }
+
+        .flatpickr-calendar {
+            font-size: 1.25rem;
+        }
+
+        .container-fluid label {
+            font-weight: bold;
+        }
+
+        .select2-container--default .select2-selection--single {
+            border: 1px solid #ddd;
+            /* Color del borde */
+            border-radius: 20rem;
+            /* Bordes redondeados */
+            padding: .5rem;
+            /* Quita el padding para que se ajuste mejor */
+            height: auto;
+            /* Permite que la altura se ajuste automáticamente */
+            min-height: 3rem;
+            width: 100%;
+            font-size: 1.2rem;
+            box-sizing: border-box;
+            /* Altura específica */
+            background-color: white;
+            /* Fondo blanco */
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 3rem;
+            /* Altura de línea igual a la altura del select */
+            font-size: 1.2rem;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 3rem;
+            /* Altura de la flecha */
+        }
+
+        /* Estilo del placeholder */
+        .select2-container--default .select2-selection--single .select2-selection__placeholder {
+            color: #999;
+            /* Color del placeholder */
+        }
+
+        /* Para el dropdown */
+        .select2-container--default .select2-results__option {
+            font-size: 1.2rem;
+            /* Tamaño de letra en el dropdown */
+        }
+    </style>
+
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center" href="/Vet-home" style="width: 100%">
+                <div class="sidebar-brand-icon" style="flex: 1; max-width: 90%; max-heigth: 90%; align-items:center;">
+                    <img src="assets-pets/images/logo_2.png" alt="Logo" style="width: 90%; height: auto;">
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Gestionar Usuarios (Visible solo para Veterinarios y Veterinarias) -->
+            {{ if (eq .user_type "Veterinaria") }}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVets"
+                    aria-expanded="true" aria-controls="collapseVets">
+                    <i class="fas fa-fw fa-stethoscope"></i> <!-- Estetoscopio -->
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseVets" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <!-- Opción 'Registrar Veterinario' visible solo para Veterinarios o Veterinarias -->
+                        <a class="collapse-item" href="/register-Veterinario">Registrar Médico <br>Veterinario</a>
+                        <a class="collapse-item" href="/Vets-list">Lista Médicos <br>Veterinarios</a>
+                    </div>
+                </div>
+            </li>
+            {{ end }}
+
+            <!-- Gestionar Clientes (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="true" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/Client-List">Lista de Clientes</a>
+                        <a class="collapse-item" href="/Tag-Sell">Venta de Tags</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestionar Citas (Visible para todos los usuarios) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCitas"
+                    aria-expanded="true" aria-controls="collapseCitas">
+                    <i class="fas fa-fw fa-calendar-alt"></i> <!-- Calendario -->
+                    <span>Citas</span>
+                </a>
+                <div id="collapseCitas" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/register-Date">Agendar una Cita</a>
+                        <a class="collapse-item" href="/Date-List">Lista de Citas</a>
+                        <!-- Puedes agregar más opciones aquí para Gestión de Citas -->
+                    </div>
+                </div>
+            </li>
+
+            <hr class="sidebar-divider">
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ .nombre_usuario }}</span>
+                                <img class="img-profile rounded-circle" id="fototopbar" src="img/undraw_profile.svg">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Vet-Profile">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                    <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Reportar un problema
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesión
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    <div id="alertContainer"></div>
+                    <div class="card o-hidden border-0 shadow-lg my-5">
+                        <div class="card-body p-0">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-12 p-5">
+
+                                    <div class="text-center">
+                                        <h1 class="h4 text-gray-900 mb-4"
+                                            style="font-size: 30px; color:#4e73df !important;">Agregar
+                                            Mascota a {{ .clientName }}</h1>
+                                    </div>
+                                    <form class="user" id="petForm" enctype="multipart/form-data">
+                                        <div class="form-row">
+                                            <div class="col-md-4 col-sm-12 mb-3">
+                                                <div class="form-row" style="margin-bottom: .5rem;">
+                                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                                        <label for="NombreM">Nombre</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="NombreM" name="NombreM" placeholder="Nombre (Mascota)"
+                                                            required>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label for="NombreMConfirm">Confirmar Nombre</label>
+                                                        <input type="text" class="form-control form-control-user"
+                                                            id="NombreMConfirm" name="NombreMConfirm"
+                                                            placeholder="Confirmar Nombre (Mascota)" required>
+                                                    </div>
+                                                    <small class="form-text text-muted" style="text-align: center">La
+                                                        confirmación del nombre se requiere por que no se podrá cambiar
+                                                        en el futuro.</small>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Especie">Especie</label>
+                                                    <select class="form-control form-control-user" id="Especie"
+                                                        name="Especie" style="width:100%" required>
+                                                        <option value="" disabled selected>Especie</option>
+                                                        <option value="Perro">Perro</option>
+                                                        <option value="Gato">Gato</option>
+                                                        <option value="Otro">Otro</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Raza">Raza</label>
+                                                    <input type="text" class="form-control form-control-user" id="Raza"
+                                                        name="Raza" placeholder="Raza" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Talla">Talla</label>
+                                                    <select class="form-control form-control-user" id="Talla"
+                                                        name="Talla" style="width:100%" required>
+                                                        <option value="" disabled selected>Especie</option>
+                                                        <option value="Extra Chica">Extra Chica</option>
+                                                        <option value="Chica">Chica</option>
+                                                        <option value="Mediana">Mediana</option>
+                                                        <option value="Grande">Grande</option>
+                                                        <option value="Extra Grande">Extra Grande</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="FechaNacimiento">Fecha de nacimiento</label>
+                                                    <input type="date" class="form-control form-control-user"
+                                                        id="FechaNacimiento" name="FechaNacimiento" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4 col-sm-12 mb-3">
+                                                <div class="form-group">
+                                                    <label for="Sexo">Sexo</label>
+                                                    <select class="form-control form-control-user" id="Sexo" name="Sexo"
+                                                        style="width:100%" required>
+                                                        <option value="" disabled selected>Sexo</option>
+                                                        <option value="Macho">Macho</option>
+                                                        <option value="Hembra">Hembra</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="RasgosEspecificos">Rasgos Fisicos</label>
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="RasgosEspecificos" name="RasgosEspecificos"
+                                                        placeholder="Rasgos Fisicos">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Vacunacion">Vigencia de vacunación (año)</label>
+                                                    <select class="form-control form-control-user" id="Vacunacion"
+                                                        name="Vacunacion" style="width:100%" required></select>
+
+                                                    <script>
+                                                        const select = document.getElementById('Vacunacion');
+                                                        const currentYear = new Date().getFullYear();
+
+                                                        for (let i = 0; i <= 6; i++) {
+                                                            const year = currentYear + i;
+                                                            const option = document.createElement('option');
+                                                            option.value = year;
+                                                            option.textContent = year;
+                                                            select.appendChild(option);
+                                                        }
+                                                    </script>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Caracteristicas">Personalidad</label>
+                                                    <textarea class="form-control form-control-user"
+                                                        id="Caracteristicas" name="Caracteristicas"
+                                                        placeholder="Personalidad" required></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Recomendaciones">Recomendaciones</label>
+                                                    <textarea class="form-control form-control-user"
+                                                        id="Recomendaciones" name="Recomendaciones"
+                                                        placeholder="Recomendaciones en caso de Extravio o dejar al cuidado de alguien"
+                                                        required></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 col-sm-12 mb-3">
+                                                <div class="form-group">
+                                                    <label for="CondicionMedica">Condición médica</label>
+                                                    <textarea class="form-control form-control-user"
+                                                        id="CondicionMedica" name="CondicionMedica"
+                                                        placeholder="Condición médica" required></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Pedigree" class="d-flex align-items-center">
+                                                        Pedigrí
+                                                        <input type="checkbox" class="ml-2" id="enablePedigree">
+                                                    </label>
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="Pedigree" name="Pedigree" placeholder="Pedigrí" required
+                                                        disabled>
+                                                </div>
+                                                <div class="form-group" id="imagePreviewContainer">
+                                                    <label for="foto">Foto de la mascota</label>
+                                                    <input type="file" class="form-control" name="files"
+                                                        accept="image/*" id="imagenMascotaInput" multiple
+                                                        style="border: 0; align-items: center; padding: 0%;">
+                                                    <small class="form-text text-muted"
+                                                        style="text-align: center">Formato: JPG, PNG. Tamaño
+                                                        máximo: 5MB.</small>
+                                                    <small class="form-text text-muted">Maximo 5 archivos.</small>
+
+                                                    <!-- Contenedor para el slider -->
+                                                    <div id="imageSlider" class="carousel slide mt-3"
+                                                        data-ride="carousel" style="display: none;">
+                                                        <div class="carousel-inner" id="carouselImages"></div>
+                                                        <a class="carousel-control-prev" href="#imageSlider"
+                                                            role="button" data-slide="prev">
+                                                            <span class="carousel-control-prev-icon"
+                                                                aria-hidden="true"></span>
+                                                            <span class="sr-only">Previous</span>
+                                                        </a>
+                                                        <a class="carousel-control-next" href="#imageSlider"
+                                                            role="button" data-slide="next">
+                                                            <span class="carousel-control-next-icon"
+                                                                aria-hidden="true"></span>
+                                                            <span class="sr-only">Next</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" id="Nombre" name="Nombre" value="{{.clientName}}">
+                                        <input type="hidden" id="Email" name="Email" value="{{.clientEmail}}">
+
+                                        <!-- Tu formulario existente aquí -->
+                                        <button type="submit" class="btn btn-primary btn-user btn-block"
+                                            style="font-size: 18px;">Agregar Mascota</button>
+                                        <a href="/home" class="btn btn-danger btn-user btn-block mt-3"
+                                            style="font-size: 18px;">Regresar</a>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <div style="margin-bottom: 5px;">
+                                <a href="mailto:contacto@piimtag.com">Contacto: contacto@piimtag.com</a>
+                            </div>
+                            <div>
+                                <span>Copyright &copy; Piimtag - Tecnología NFC 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        function cargarFotoPerfil() {
+            const email = "{{ .email }}";
+
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+                        document.getElementById("fototopbar").src = imageUrl;
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        $(document).ready(function () {
+            cargarFotoPerfil();
+
+            console.log(jQuery);
+            console.log($.fn.select2);
+            $('select').select2({
+                placeholder: "Selecciona una opción",
+                allowClear: true,
+                minimumResultsForSearch: Infinity // Desactiva el campo de búsqueda si no es necesario
+            });
+
+            $('#enablePedigree').on('change', function () {
+                const isChecked = $(this).is(':checked');
+                const pedigreeField = $('#Pedigree');
+
+                if (isChecked) {
+                    pedigreeField.prop('disabled', false); // Habilitar el campo Pedigree
+                    pedigreeField.attr('required', true);  // Requerir el campo cuando esté habilitado
+                } else {
+                    pedigreeField.prop('disabled', true); // Deshabilitar el campo Pedigree
+                    pedigreeField.removeAttr('required');  // Eliminar el requisito cuando esté deshabilitado
+                }
+
+                enableSubmitButton(); // Verificar si habilitar el botón de envío
+            });
+
+            // Validate name confirmation
+            $('#NombreM, #NombreMConfirm').on('input', function () {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                if (name === confirmName && name !== "") {
+                    $('#NombreM, #NombreMConfirm').addClass('border-green').removeClass('border-red');
+                } else {
+                    $('#NombreM, #NombreMConfirm').addClass('border-red').removeClass('border-green');
+                }
+                enableSubmitButton(); // Verificar si se debe habilitar el botón de envío
+            });
+
+            function enableSubmitButton() {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                const isPedigreeEnabled = !$('#Pedigree').prop('disabled'); // Verificar si Pedigree está habilitado
+                const isPedigreeValid = isPedigreeEnabled ? $('#Pedigree').val() !== "" : true; // Verificar si Pedigree tiene valor solo si está habilitado
+
+                // Habilita el botón solo si ambos campos coinciden y el UID está disponible
+                if (name === confirmName) {
+                    $('button[type="submit"]').prop('disabled', false);
+                } else {
+                    $('button[type="submit"]').prop('disabled', true);
+                }
+            }
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            $('#petForm').on('submit', function (event) {
+                event.preventDefault();  // Prevenir el envío para depuración
+
+                const nombre = $('#Nombre').val();
+                const email = $('#Email').val();
+                console.log('Nombre:', nombre);
+                console.log('Email:', email);
+
+                // Asignar valores a los campos
+                $('#Nombre').val('{{.nombre_usuario}}');
+                $('#Email').val('{{.email}}');
+
+                // Si todo es correcto, puedes permitir el envío aquí
+                this.submit();  // Esto se enviará solo después de que se haya procesado el código.
+            });
+
+            // Carga de imágenes
+            document.getElementById('imagenMascotaInput').addEventListener('change', function (event) {
+                const files = event.target.files;
+                const carouselImages = document.getElementById('carouselImages');
+                carouselImages.innerHTML = ''; // Limpiar las imágenes anteriores
+
+                if (files.length > 0) {
+                    document.getElementById('imageSlider').style.display = 'block'; // Mostrar el slider
+
+                    for (let i = 0; i < files.length; i++) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            const activeClass = i === 0 ? 'active' : ''; // Clase activa para el primer elemento
+                            carouselImages.innerHTML += `
+                            <div class="carousel-item ${activeClass}">
+                                <img src="${e.target.result}" class="img-thumbnail" alt="Imagen ${i + 1}">
+                            </div>
+                        `;
+                        }
+                        reader.readAsDataURL(files[i]);
+                    }
+                } else {
+                    document.getElementById('imageSlider').style.display = 'none'; // Ocultar el slider si no hay imágenes
+                }
+            });
+        });
+
+        document.getElementById("petForm").addEventListener("submit", function (event) {
+    event.preventDefault();  // Prevenir el comportamiento predeterminado del formulario (enviar página)
+
+    // Obtener los valores del formulario
+    const nombreM = document.getElementById("NombreM").value;
+    const nombre = document.getElementById("Nombre").value;  // Este lo pasas desde el servidor
+    const email = document.getElementById("Email").value;    // Este también es pasado desde el servidor
+    const especie = document.getElementById("Especie").value;
+    const raza = document.getElementById("Raza").value;
+    const sexo = document.getElementById("Sexo").value;
+    const talla = document.getElementById("Talla").value;
+    const pedigree = document.getElementById("Pedigree").value;
+    const rasgosEspecificos = document.getElementById("RasgosEspecificos").value;
+    const fechaNacimiento = document.getElementById("FechaNacimiento").value;
+    const vacunacion = document.getElementById("Vacunacion").value;
+    const caracteristicas = document.getElementById("Caracteristicas").value;
+    const recomendaciones = document.getElementById("Recomendaciones").value;
+    const condicionMedica = document.getElementById("CondicionMedica").value;
+
+    // Crear el objeto FormData para enviar los datos
+    const data = new FormData();
+
+    // Verificar si los valores del formulario son correctos antes de agregarlos a FormData
+    console.log("Formulario: ");
+    console.log("nombre_m:", nombreM);
+    console.log("nombre:", nombre);
+    console.log("email:", email);
+    console.log("especie:", especie);
+    console.log("raza:", raza);
+    console.log("sexo:", sexo);
+    console.log("talla:", talla);
+    console.log("pedigree:", pedigree);
+    console.log("rasgosespecificos:", rasgosEspecificos);
+    console.log("fechanacimiento:", fechaNacimiento);
+    console.log("vacunacion:", vacunacion);
+    console.log("caracteristicas:", caracteristicas);
+    console.log("recomendaciones:", recomendaciones);
+    console.log("condicionmedica:", condicionMedica);
+
+    // Añadir los datos del formulario al FormData
+    data.append("nombre_m", nombreM);
+    data.append("nombre", nombre);
+    data.append("email", email);
+    data.append("especie", especie);
+    data.append("raza", raza);
+    data.append("sexo", sexo);
+    data.append("talla", talla);
+    data.append("pedigree", pedigree);
+    data.append("rasgosespecificos", rasgosEspecificos);
+    data.append("fechanacimiento", fechaNacimiento);
+    data.append("vacunacion", vacunacion);
+    data.append("caracteristicas", caracteristicas);
+    data.append("recomendaciones", recomendaciones);
+    data.append("condicionmedica", condicionMedica);
+
+    // Obtener los archivos de la imagen (si hay)
+    const filesInput = document.getElementById("imagenMascotaInput");
+    const files = filesInput.files;
+
+    console.log("Archivos seleccionados:", files);
+
+    // Añadir los archivos al FormData si existen
+    for (let i = 0; i < files.length; i++) {
+        data.append("files", files[i]);
+    }
+
+    // Verificar los datos antes de enviarlos
+    for (const [key, value] of data.entries()) {
+        console.log(`${key}: ${value}`);
+    }
+
+    // Hacer la solicitud POST usando fetch
+    fetch("/mascotasSinPiimtag", {
+        method: "POST",
+        body: data  // Enviar como FormData
+    })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Éxito:", data);
+            // Puedes redirigir o hacer algo en base a la respuesta
+            alert("Mascota agregada con éxito");
+        })
+        .catch((error) => {
+            console.error("Error:", error);
+            alert("Hubo un error al agregar la mascota.");
+        });
+});
+
+    </script>
+
+    </div>
+</body>
+
+</html>

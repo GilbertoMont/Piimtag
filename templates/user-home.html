@@ -56,7 +56,6 @@
         }
 
         .user-info,
-        .pet-info,
         .consent-info,
         .citas-info,
         .vet-info,
@@ -73,6 +72,20 @@
             /* 20px */
             flex-direction: column;
             flex-wrap: wrap;
+            word-wrap: break-word;
+            /* Versión más antigua */
+            overflow-wrap: break-word;
+        }
+
+        .pet-info {
+            background-color: #f8f9fc !important;
+            padding: 1.25rem !important;
+            /* 20px */
+            border-radius: 0.625rem !important;
+            /* 10px */
+            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1) !important;
+            /* 0 4px 10px */
+            margin-bottom: 1.25rem !important;
             word-wrap: break-word;
             /* Versión más antigua */
             overflow-wrap: break-word;
@@ -215,7 +228,7 @@
         .modal {
             display: none;
             position: fixed;
-            z-index: 1;
+            z-index: 1050;
             left: 0;
             top: 0;
             width: 100%;
@@ -318,6 +331,42 @@
         #showLocationBtn:hover {
             background-color: #0056b3;
             /* Cambiar color al pasar el mouse */
+        }
+
+        .salmón-text {
+            color: #fa8072;
+            /* Color salmón */
+            font-size: 0.8rem;
+            /* Hacer el texto más pequeño */
+            margin: 0;
+            /* Eliminar cualquier margen alrededor del texto */
+            padding: 0;
+            /* Eliminar cualquier padding alrededor del texto */
+            display: flex;
+            flex-wrap: wrap;
+            /* Hace que el contenido se apile si no cabe */
+            flex-direction: column;
+            /* Dirección en fila por defecto */
+            justify-content: center;
+        }
+
+        /* Fondo transparente para el modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Aquí puedes ajustar la opacidad del fondo */
+            z-index: 1040;
+            /* Asegúrate de que esté debajo del modal */
+        }
+
+        /* Si deseas un fondo completamente transparente */
+        .modal-backdrop.transparent {
+            background-color: transparent;
+            z-index: 1040;
         }
     </style>
 </head>
@@ -441,7 +490,35 @@
                         <!-- Pet Thumbnails Section -->
                         <div class="col-md-4">
                             <div class="pet-info">
-                                <h5>Mascotas ({{ len .pets }})</h5>
+                                <h5>
+                                    <div class="row">
+                                        <!-- Columna para Mascotas -->
+                                        <div class="col-md-6">
+                                            Mascotas
+                                            {{if .pets}}
+                                            {{if gt (len .pets) 0}}
+                                            ({{len .pets}})
+                                            {{else}}
+                                            (0)
+                                            {{end}}
+                                            {{else}}
+                                            (0)
+                                            {{end}}
+                                        </div>
+
+                                        <!-- Columna para la pregunta adicional -->
+                                        <div class="col-md-6 text-end"
+                                            style="justify-content: center; text-align: justify;">
+                                            <!-- Texto adicional con estilo personalizado en una sola línea -->
+                                            <span class="salmón-text">¿Tienes tu mascota en una Veterinaria con
+                                                Piimtag?</span>
+                                        </div>
+                                    </div>
+                                </h5>
+
+                                <!-- Verificar si hay mascotas para mostrar el carrusel -->
+                                {{if .pets}}
+                                {{if gt (len .pets) 0}}
                                 <div class="d-flex flex-wrap justify-content-center">
                                     <!-- Carousel Wrapper -->
                                     <div id="pet-carousel" class="carousel slide" data-ride="carousel">
@@ -451,7 +528,8 @@
                                             <div class="carousel-item{{ if $first }} active{{ $first = false }}{{ end }}"
                                                 id="pet-{{ .UID }}">
                                                 <a href="/pet-details?token={{ .UID }}">
-                                                    <img src="" alt="{{ .Nombre }}" class="pet-thumbnail d-block w-100">
+                                                    <img src="{{ .RutaImagen }}" alt="{{ .Nombre }}"
+                                                        class="pet-thumbnail d-block w-100">
                                                 </a>
                                                 <p class="mt-2"><strong>{{ .Nombre }}</strong></p>
                                             </div>
@@ -470,6 +548,12 @@
                                         </a>
                                     </div>
                                 </div>
+                                {{else}}
+                                <p>No tienes mascotas.</p>
+                                {{end}}
+                                {{else}}
+                                <p>No se encontraron mascotas.</p>
+                                {{end}}
                             </div>
                         </div>
 
@@ -575,6 +659,41 @@
                         </div>
                     </div>
 
+                    <!-- Modal -->
+                    <div id="mascotaModal" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="mascotaModalLabel">Selecciona tu mascota</h5>
+                                <button type="button" class="btn-close" id="closeModal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <!-- Mensaje si no hay mascotas registradas -->
+                                <div id="mensajeNoMascotas" class="d-none">
+                                    <p>No tienes mascotas registradas sin Piimtag.</p>
+                                </div>
+
+                                <!-- Contenedor para el select de mascotas -->
+                                <div id="contenedorSelectMascotas">
+                                    <select id="mascota" class="form-select">
+                                        <option value="">Selecciona una mascota</option>
+                                    </select>
+                                </div>
+
+                                <!-- Input para el UID de Piimtag -->
+                                <div id="inputUidContainer" class="mt-3">
+                                    <label for="uidPiimtag" class="form-label">UID de Piimtag:</label>
+                                    <input type="text" id="uidPiimtag" class="form-control"
+                                        placeholder="Ingresa el UID de Piimtag">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <!-- Botón para asignar mascota -->
+                                <button type="button" class="btn btn-primary" id="assignMascotaButton">Asignar
+                                    Mascota</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <footer class="sticky-footer bg-white">
                         <div class="container my-auto">
                             <div class="copyright text-center my-auto">
@@ -620,6 +739,7 @@
 
 
         <script>
+
             document.addEventListener("DOMContentLoaded", function () {
                 const email = "{{ .usuario.Email }}";
                 cargarFotoPerfil(email);
@@ -643,12 +763,136 @@
                         .then(data => {
                             if (data.files.length > 0) {
                                 div.querySelector('img').src = data.files[0]; // Asignar la primera imagen
+                            } else {
+                                // Si no hay imágenes en la respuesta, asigna la imagen predeterminada
+                                div.querySelector('img').src = 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg';
                             }
                         })
                         .catch(error => {
                             console.error('Error:', error);
+                            // En caso de error, asigna la imagen predeterminada
+                            div.querySelector('img').src = 'https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg';
                         });
                 });
+
+
+                document.querySelector('.salmón-text').addEventListener('click', function () {
+                    // Mostrar el modal y el backdrop
+                    openModal();
+
+                    // Obtener las mascotas usando fetch
+                    fetch('/MascotaNoPiimtagList', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: email })  // Asegúrate de tener la variable emailCliente definida
+                    })
+                        .then(response => response.json())
+                        .then(mascotas => {
+                            console.log("Mascotas:", mascotas);  // Verifica las mascotas obtenidas
+
+                            // Limpiar el select de mascotas
+                            $('#mascota').empty();
+                            $('#mascota').append('<option value="">Selecciona una mascota</option>');  // Opción por defecto
+
+                            // Si hay mascotas, llenar el select
+                            if (mascotas && mascotas.length > 0) {
+                                mascotas.forEach(mascota => {
+                                    const option = new Option(mascota.nombre, mascota.uid);  // Usamos el nombre de la mascota y su UID como valor
+                                    $('#mascota').append(option);
+                                });
+
+                                // Mostrar el select y ocultar el mensaje de "No tienes mascotas"
+                                $('#mensajeNoMascotas').addClass('d-none');
+                                $('#contenedorSelectMascotas').removeClass('d-none');
+                            } else {
+                                // Si no hay mascotas, mostrar el mensaje
+                                $('#contenedorSelectMascotas').addClass('d-none');
+                                $('#mensajeNoMascotas').removeClass('d-none');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al obtener las mascotas:', error);
+                            // En caso de error, ocultar el select y mostrar el mensaje
+                            $('#contenedorSelectMascotas').addClass('d-none');
+                            $('#mensajeNoMascotas').removeClass('d-none').text('Hubo un error al obtener las mascotas');
+                        });
+                });
+            });
+
+            // Función para abrir el modal
+            function openModal() {
+                const modal = document.getElementById('mascotaModal');
+
+                // Mostrar el modal y el backdrop
+                modal.style.display = 'block';
+                backdrop.style.display = 'block';
+
+                // Añadir eventos para cerrar el modal (solo una vez)
+                if (!modal.hasAttribute('data-listeners-added')) {
+                    document.getElementById('closeModal').addEventListener('click', closeModal);
+                    modal.setAttribute('data-listeners-added', 'true'); // Evita agregar múltiples oyentes
+                }
+            }
+
+            // Obtener el modal y el botón de cerrar
+            const modal = document.getElementById('mascotaModal');
+            const closeModalButton = document.getElementById('closeModal');
+
+            // Función para cerrar el modal
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            // Cerrar el modal cuando el usuario haga clic fuera de la ventana del modal
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {  // Verifica si el clic fue fuera de la ventana del modal
+                    closeModal();
+                }
+            });
+
+            // Cerrar el modal cuando el usuario haga clic en el botón de cerrar
+            closeModalButton.addEventListener('click', closeModal);
+
+            // Asignación del evento de asignar mascota
+            document.getElementById('assignMascotaButton').addEventListener('click', function () {
+                const selectedMascotaUid = document.getElementById('mascota').value;
+                const uidPiimtag = document.getElementById('uidPiimtag').value;
+
+                if (selectedMascotaUid && uidPiimtag) {
+                    // Realizar el fetch para cambiar el UID de la mascota
+                    fetch('/mascotas/cambio-uid', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            OldUID: selectedMascotaUid,
+                            NewUID: uidPiimtag
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.message) {
+                                // Si la respuesta es exitosa, mostrar el mensaje y cerrar el modal
+                                showAlert(data.message);
+                                closeModal();  // Cerrar el modal al asignar la mascota
+                                setTimeout(() => {
+                                    window.location.reload();  // Recargar la página
+                                }, 500);
+                            } else {
+                                // Si no hay mensaje, informar de un error
+                                showAlert('Hubo un error al asignar la mascota');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al asignar mascota:', error);
+                            showAlert('Hubo un error al asignar la mascota');
+                        });
+                } else {
+                    showAlert('Por favor, selecciona una mascota y proporciona el UID de Piimtag');
+                }
             });
 
             function toggleInfoBox(uid) {

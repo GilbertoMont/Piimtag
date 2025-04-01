@@ -86,7 +86,7 @@ func HandleAddPet(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("https://piimtag.com/mascotas", writer.FormDataContentType(), &buf)
+	resp, err := http.Post("http://127.0.0.1:8080/mascotas", writer.FormDataContentType(), &buf)
 	if err != nil {
 		log.Printf("Error al hacer la solicitud POST: %v", err)
 		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
@@ -203,5 +203,142 @@ func handleFilesUpload(c *gin.Context, writer *multipart.Writer) error {
 		}
 	}
 
+	return nil
+}
+
+func HandleAddPetVet(c *gin.Context) {
+	// Captura los campos del formulario en una estructura
+	pet := AddPet{
+		NombreM:           c.PostForm("NombreM"),
+		Nombre:            c.PostForm("Nombre"),
+		Email:             c.PostForm("Email"),
+		Especie:           c.PostForm("Especie"),
+		Raza:              c.PostForm("Raza"),
+		Sexo:              c.PostForm("Sexo"),
+		Talla:             c.PostForm("Talla"),
+		Pedigree:          c.PostForm("Pedigree"),
+		RasgosEspecificos: c.PostForm("RasgosEspecificos"),
+		FechaNacimiento:   c.PostForm("FechaNacimiento"),
+		Vacunacion:        c.PostForm("Vacunacion"),
+		Caracteristicas:   c.PostForm("Caracteristicas"),
+		Recomendaciones:   c.PostForm("Recomendaciones"),
+		CondicionMedica:   c.PostForm("CondicionMedica"),
+	}
+
+	// Log de los campos capturados
+	log.Printf("Datos del formulario: %+v", pet)
+
+	// Validación de campos requeridos
+	if err := validatePetVetFields(pet); err != nil {
+		log.Println("Error de validación:", err)
+		c.HTML(http.StatusBadRequest, "add_pet.html", gin.H{"error": err.Error()})
+		return
+	}
+
+	// Crear un buffer para el multipart
+	var buf bytes.Buffer
+	writer := multipart.NewWriter(&buf)
+
+	// Agregar campos al multipart
+	if err := addFieldsToWriterVet(writer, pet); err != nil {
+		log.Println(err)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		return
+	}
+
+	// Manejo de archivos
+	if err := handleFilesUpload(c, writer); err != nil {
+		log.Println(err)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		return
+	}
+
+	// Finalizar el writer
+	if err := writer.Close(); err != nil {
+		log.Printf("Error al cerrar el writer: %v", err)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al procesar la solicitud"})
+		return
+	}
+
+	// Hacer la solicitud POST
+	resp, err := http.Post("http://127.0.0.1:8080/mascotas", writer.FormDataContentType(), &buf)
+	if err != nil {
+		log.Printf("Error al hacer la solicitud POST: %v", err)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		return
+	}
+	defer resp.Body.Close()
+
+	// Verificar la respuesta
+	if resp.StatusCode != http.StatusOK {
+		log.Printf("Error al agregar la mascota: respuesta del servidor %d", resp.StatusCode)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		return
+	}
+
+	// Leer la respuesta
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Printf("Error al leer la respuesta del servidor: %v", err)
+		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al leer la respuesta del servidor"})
+		return
+	}
+
+	// Imprimir la respuesta en consola
+	log.Println("Respuesta del servidor:", string(body))
+
+	// Redirigir o mostrar confirmación
+	c.Redirect(http.StatusFound, "/pet-list")
+}
+
+// Función para validar campos requeridos
+func validatePetVetFields(pet AddPet) error {
+	requiredFields := map[string]string{
+		"NombreM":           pet.NombreM,
+		"Nombre":            pet.Nombre,
+		"Email":             pet.Email,
+		"Especie":           pet.Especie,
+		"Raza":              pet.Raza,
+		"Sexo":              pet.Sexo,
+		"Talla":             pet.Talla,
+		"RasgosEspecificos": pet.RasgosEspecificos,
+		"FechaNacimiento":   pet.FechaNacimiento,
+		"Vacunacion":        pet.Vacunacion,
+		"Caracteristicas":   pet.Caracteristicas,
+		"Recomendaciones":   pet.Recomendaciones,
+		"CondicionMedica":   pet.CondicionMedica,
+	}
+	for fieldName, fieldValue := range requiredFields {
+		if fieldValue == "" {
+			return fmt.Errorf("%s es requerido", fieldName)
+		}
+	}
+	return nil
+}
+
+// Función para agregar campos al writer
+func addFieldsToWriterVet(writer *multipart.Writer, pet AddPet) error {
+	fields := map[string]string{
+		"NombreM":           pet.NombreM,
+		"Nombre":            pet.Nombre,
+		"Email":             pet.Email,
+		"Especie":           pet.Especie,
+		"Raza":              pet.Raza,
+		"Sexo":              pet.Sexo,
+		"Talla":             pet.Talla,
+		"Pedigree":          pet.Pedigree,
+		"RasgosEspecificos": pet.RasgosEspecificos,
+		"FechaNacimiento":   pet.FechaNacimiento,
+		"Vacunacion":        pet.Vacunacion,
+		"Caracteristicas":   pet.Caracteristicas,
+		"Recomendaciones":   pet.Recomendaciones,
+		"CondicionMedica":   pet.CondicionMedica,
+	}
+
+	for key, value := range fields {
+		if err := writer.WriteField(key, value); err != nil {
+			return fmt.Errorf("Error al procesar el campo %s: %v", key, err)
+		}
+	}
 	return nil
 }
