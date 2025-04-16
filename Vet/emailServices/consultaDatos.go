@@ -124,11 +124,12 @@ func EnviarCorreoActivacion(to, nombre, token string) error {
 
 	// Configuración del servidor SMTP
 	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
+	    "smtp.titan.email",
+	    465,
+	    "noreply@piimtag.com",
+	    "P1mtag2025",
 	)
+	dialer.SSL = true
 	log.Println("[DEBUG] Dialer SMTP configurado")
 
 	// Intentar enviar el correo
