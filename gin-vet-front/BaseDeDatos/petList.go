@@ -68,7 +68,7 @@ func ShowPetList(c *gin.Context) {
 	}
 
 	// Crear el URL del endpoint
-	endpoint := "https://piimtag.com/MascotaPiimtagList"
+	endpoint := "http://127.0.0.1:8080/MascotaPiimtagList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	petListParams := map[string]string{

@@ -2,13 +2,18 @@ package emailservices
 
 import (
 	"bytes"
+	"encoding/base64"
 	"fmt"
 	"html/template"
 	"log"
 	"net/http"
 	"net/url"
+	"os"
+	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/sendgrid/sendgrid-go"
+	"github.com/sendgrid/sendgrid-go/helpers/mail"
 	"gopkg.in/gomail.v2"
 
 	models "Vet-Unificado/Vet/Models"
@@ -83,7 +88,53 @@ func SendEmail(to string, subject string, body string) error {
 	return nil
 }
 
-func EnviarCorreoActivacion(to, nombre, token string) error {
+func EnviarCorreoActivacion(toEmail, nombre, token string) error {
+	// Cargar la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/activate-Account.html")
+	if err != nil {
+		log.Printf("Error al cargar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear los datos para la plantilla
+	data := struct {
+		Nombre string
+		Link   string
+	}{
+		Nombre: nombre,
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token),
+	}
+
+	// Renderizar la plantilla
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, data)
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		return err
+	}
+
+	// Crear el correo
+	from := mail.NewEmail("Piimtag", "noreply@piimtag.com")
+	subject := "Activación de cuenta"
+	to := mail.NewEmail(nombre, toEmail)
+	message := mail.NewSingleEmail(from, subject, to, "", body.String())
+
+	// Obtener API Key desde variable de entorno (mejor práctica)
+	apiKey := os.Getenv("SENDGRID_API_KEY")
+	client := sendgrid.NewSendClient(apiKey)
+
+	// Enviar el correo
+	response, err := client.Send(message)
+	if err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Printf("Correo enviado. Status: %d", response.StatusCode)
+	return nil
+}
+
+func EnviarCorreoActivacionFail(to, nombre, token string) error {
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/activate-Account.html") // Ajusta el nombre de la plantilla
 	if err != nil {
@@ -1161,4 +1212,68 @@ func EnviarCodigoVenta(to, codigo, nombre string) error {
 
 	log.Println("Correo de compra de placa enviado exitosamente.")
 	return nil
+}
+
+func EnviarQRHandler(c *gin.Context) {
+	var req struct {
+		Email   string `json:"email"`
+		QRImage string `json:"qrImage"`
+		Nombre  string `json:"nombre"`
+	}
+
+	if err := c.BindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Error al leer el cuerpo"})
+		return
+	}
+
+	// Procesar imagen base64
+	base64Data := strings.Split(req.QRImage, ",")[1]
+	imageData, err := base64.StdEncoding.DecodeString(base64Data)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al decodificar la imagen"})
+		return
+	}
+
+	// Crear correo
+	m := gomail.NewMessage()
+	m.SetHeader("From", "noreply@piimtag.com")
+	m.SetHeader("To", req.Email)
+	m.SetHeader("Subject", "Código QR de tu mascota")
+
+	html := fmt.Sprintf(`
+        <h2>Hola %s 👋</h2>
+        <p>Adjunto te dejamos el código QR de tu mascota:</p>
+        <img src="cid:qrImage" style="width:250px;height:auto;margin-top:10px;border:1px solid #ccc;"/>
+        <p style="margin-top:20px;">¡Gracias por confiar en nosotros!</p>
+    `, req.Nombre)
+
+	m.SetBody("text/html", html)
+
+	// Guardar la imagen base64 como archivo temporal
+	tempFileName := "qr_temp_" + req.Nombre + ".png"
+	if err := os.WriteFile(tempFileName, imageData, 0644); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la imagen temporal"})
+		return
+	}
+	defer os.Remove(tempFileName) // Eliminar el archivo después del envío
+
+	// Incrustar la imagen en el correo
+	m.Embed(tempFileName, gomail.SetHeader(map[string][]string{
+		"Content-ID": {"<qrImage>"},
+	}))
+
+	dialer := gomail.NewDialer(
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
+	)
+
+	if err := dialer.DialAndSend(m); err != nil {
+		log.Printf("Error al enviar correo: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Correo enviado exitosamente"})
 }

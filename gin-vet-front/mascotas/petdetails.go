@@ -28,7 +28,7 @@ func HandlePetDetails(c *gin.Context) {
 	}
 
 	// Intentar obtener la información de la mascota
-	pet, err := bd.FetchPetInfo(token)
+	pet, url, email, err := bd.FetchPetInfo(token)
 	if err != nil {
 		// Loguear el error para diagnóstico
 		// Utiliza un paquete de logging aquí si es posible
@@ -42,6 +42,7 @@ func HandlePetDetails(c *gin.Context) {
 	c.HTML(http.StatusOK, "pet-details.html", gin.H{
 		"nombre_usuario": name,
 		"mascota":        pet,
+		"url":            url,
 		"email":          email,
 	})
 }
@@ -79,7 +80,7 @@ func HandleVetPetDetails(c *gin.Context) {
 	}
 
 	// Intentar obtener la información de la mascota
-	pet, err := bd.FetchPetInfo(token)
+	pet, url, emaild, err := bd.FetchPetInfo(token)
 	if err != nil {
 		// Loguear el error para diagnóstico
 		// Utiliza un paquete de logging aquí si es posible
@@ -93,6 +94,8 @@ func HandleVetPetDetails(c *gin.Context) {
 	c.HTML(http.StatusOK, "vet-pet-details.html", gin.H{
 		"nombre_usuario": name,
 		"mascota":        pet,
+		"url":            url,
+		"emaild":         emaild,
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,

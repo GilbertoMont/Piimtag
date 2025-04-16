@@ -31,7 +31,7 @@ func PerformLogin(c *gin.Context) {
 	}
 
 	// Enviar la solicitud al backend
-	resp, err := http.Post("https://piimtag.com/Login", "application/json", bytes.NewBuffer(requestBody))
+	resp, err := http.Post("http://127.0.0.1:8080/Login", "application/json", bytes.NewBuffer(requestBody))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al realizar la solicitud"})
 		return

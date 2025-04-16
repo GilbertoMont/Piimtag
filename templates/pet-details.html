@@ -194,6 +194,15 @@
             /* Mantiene los saltos de línea */
             overflow-wrap: break-word;
         }
+
+        .qr-button {
+            width: 100px;
+            /* puedes ajustar según tu preferencia */
+            height: 40px;
+            font-size: 1.5rem;
+            padding: 0;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -250,7 +259,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -271,10 +281,18 @@
                     <h1 class="h3 mb-4 text-gray-800">Detalles de la Mascota</h1>
 
                     <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary" style="font-size: 2rem; color: #4e73df;">{{
-                                .mascota.NombreM }}</h6>
-                        </div>
+                        <div class="card-header py-3 d-flex flex-wrap justify-content-between align-items-center">
+                            <!-- Nombre de la mascota -->
+                            <h6 class="m-0 font-weight-bold text-primary flex-grow-1" style="font-size: 2rem; color: #4e73df;">
+                                {{ .mascota.NombreM }}
+                            </h6>
+                        
+                            <!-- Botón QR con tamaño fijo -->
+                            <button class="btn btn-sm btn-outline-primary qr-button mt-2 mt-sm-0" data-toggle="modal" data-target="#qrModal">
+                                <i class="fas fa-qrcode"></i> QR
+                            </button>
+                        </div>                        
+
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-6">
@@ -526,6 +544,19 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="modal fade" id="qrModal" tabindex="-1" role="dialog"
+                                aria-labelledby="qrModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered" role="document">
+                                    <div class="modal-content text-center p-4">
+                                        <h5 class="modal-title mb-3" id="qrModalLabel">Código QR de {{ .mascota.NombreM
+                                            }}</h5>
+                                        <canvas id="qrCanvas" width="250" height="320"
+                                            style="margin-bottom: 15px;"></canvas>
+                                        <button class="btn btn-primary" onclick="descargarQR()">Descargar QR</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -553,8 +584,71 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
         <script src="js/sb-admin-2.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/qr-code-styling/lib/qr-code-styling.js"></script>
+
 
         <script>
+            const qrCode = new QRCodeStyling({
+                width: 200,
+                height: 200,
+                data: "{{ .url }}", // Reemplaza con tu ruta
+                image: "/assets-pets/images/qr-salmon.png",
+                dotsOptions: {
+                    color: "#000",
+                    type: "rounded"
+                },
+                backgroundOptions: {
+                    color: "#ffffff"
+                },
+                imageOptions: {
+                    crossOrigin: "anonymous",
+                    margin: 4
+                }
+            });
+
+            const canvas = document.getElementById("qrCanvas");
+            const ctx = canvas.getContext("2d");
+
+            const topLogo = new Image();
+            topLogo.crossOrigin = "anonymous";
+            topLogo.src = "/assets-pets/images/logo_2.png";
+
+            $('#qrModal').on('shown.bs.modal', () => {
+                qrCode.getRawData("png").then(blob => {
+                    const qrImg = new Image();
+                    qrImg.src = URL.createObjectURL(blob);
+                    qrImg.onload = () => {
+                        ctx.fillStyle = "#FA8072"; // Marco salmón
+                        roundRect(ctx, 0, 0, canvas.width, canvas.height, 20);
+
+                        ctx.drawImage(topLogo, (canvas.width - 140) / 2, 15, 140, 60); // Logo arriba
+                        ctx.drawImage(qrImg, 25, 95, 200, 200); // QR
+                    };
+                });
+            });
+
+            function roundRect(ctx, x, y, width, height, radius) {
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.lineTo(x + width - radius, y);
+                ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+                ctx.lineTo(x + width, y + height - radius);
+                ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                ctx.lineTo(x + radius, y + height);
+                ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+                ctx.lineTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function descargarQR() {
+                const link = document.createElement("a");
+                link.download = "qr_{{ .mascota.NombreM }}.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            }
+
             // Función para habilitar la edición
             function enableEdit() {
                 const views = document.querySelectorAll('.view');

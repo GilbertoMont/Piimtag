@@ -373,7 +373,7 @@ func mapToUserInfo(u models.UsuariosNoPiimtag) Usuario {
 
 // FetchUserInfo obtiene la información del usuario a partir de su email
 func FetchUserInfo(email string) (Usuario, error) {
-	url := "https://piimtag.com/getUser"
+	url := "http://127.0.0.1:8080/getUser"
 
 	requestBody, err := json.Marshal(map[string]string{"email": email})
 	if err != nil {
@@ -409,7 +409,7 @@ func FetchUserInfo(email string) (Usuario, error) {
 
 // FetchPetsByEmail obtiene la lista de mascotas asociadas a un email
 func FetchPetList(email string) ([]Pet, error) {
-	url := "https://piimtag.com/MascotaList"
+	url := "http://127.0.0.1:8080/MascotaList"
 
 	// Crear el cuerpo de la solicitud en JSON
 	requestBody, err := json.Marshal(map[string]string{"email": email})

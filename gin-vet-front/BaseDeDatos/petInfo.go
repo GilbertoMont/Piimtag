@@ -19,70 +19,78 @@ type UserMascotaResponse struct {
 }
 
 // FetchPetInfo retrieves pet information from the backend based on the given UID.
-func FetchPetInfo(uid string) (models.Pet, error) {
-	url := "https://piimtag.com/getMascota"
+func FetchPetInfo(uid string) (pet models.Pet, url string, emaild string, err error) {
+	apiURL := "http://127.0.0.1:8080/getMascota"
 
-	// Create the request body as JSON
+	// Armar el body JSON de la petición
 	requestBody, err := json.Marshal(map[string]string{"uid": uid})
 	if err != nil {
-		return models.Pet{}, fmt.Errorf("error creating request body: %v", err)
+		err = fmt.Errorf("error creando el cuerpo de la solicitud: %v", err)
+		return
 	}
 
-	// Create the request
-	req, err := http.NewRequest("POST", url, bytes.NewBuffer(requestBody))
+	// Crear la solicitud HTTP
+	req, err := http.NewRequest("POST", apiURL, bytes.NewBuffer(requestBody))
 	if err != nil {
-		return models.Pet{}, fmt.Errorf("error creating request: %v", err)
+		err = fmt.Errorf("error creando la solicitud: %v", err)
+		return
 	}
 	req.Header.Set("Content-Type", "application/json")
 
-	// Send the request
+	// Enviar la solicitud
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
-		return models.Pet{}, fmt.Errorf("error sending request: %v", err)
+		err = fmt.Errorf("error enviando la solicitud: %v", err)
+		return
 	}
 	defer resp.Body.Close()
 
-	// Check the response status code
+	// Verificar código de respuesta
 	if resp.StatusCode != http.StatusOK {
-		return models.Pet{}, fmt.Errorf("error: received status code %d", resp.StatusCode)
+		err = fmt.Errorf("error: código de estado recibido %d", resp.StatusCode)
+		return
 	}
 
-	// Read the response body
+	// Leer y deserializar la respuesta
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return models.Pet{}, fmt.Errorf("error reading response: %v", err)
+		err = fmt.Errorf("error leyendo la respuesta: %v", err)
+		return
 	}
 
-	// Deserialize the response into the PetResponse model
+	// Estructura temporal para parsear la respuesta
 	var petResponse struct {
 		Mascota models.Pet `json:"mascota"`
-	}
-	if err := json.Unmarshal(body, &petResponse); err != nil {
-		return models.Pet{}, fmt.Errorf("error unmarshalling response: %v", err)
+		URL     string     `json:"url"`
+		Email   string     `json:"emaild"`
 	}
 
-	// Convert string dates to the desired format
+	if err = json.Unmarshal(body, &petResponse); err != nil {
+		err = fmt.Errorf("error al deserializar la respuesta: %v", err)
+		return
+	}
+
+	// Parsear fechas si vienen con formato RFC3339
 	if petResponse.Mascota.FechaNacimiento != "" {
-		fechaNacimiento, err := time.Parse(time.RFC3339, petResponse.Mascota.FechaNacimiento)
-		if err == nil {
+		if fechaNacimiento, parseErr := time.Parse(time.RFC3339, petResponse.Mascota.FechaNacimiento); parseErr == nil {
 			petResponse.Mascota.FechaNacimiento = fechaNacimiento.Format("2006-01-02")
 		}
 	}
 	if petResponse.Mascota.UltimaVezVisto != "" {
-		ultimaVezVisto, err := time.Parse(time.RFC3339, petResponse.Mascota.UltimaVezVisto)
-		if err == nil {
-			petResponse.Mascota.UltimaVezVisto = ultimaVezVisto.Format("2006-01-02")
+		if ultimaVez, parseErr := time.Parse(time.RFC3339, petResponse.Mascota.UltimaVezVisto); parseErr == nil {
+			petResponse.Mascota.UltimaVezVisto = ultimaVez.Format("2006-01-02")
 		}
 	}
 
-	// Return the pet information
-	return petResponse.Mascota, nil
+	fmt.Println(petResponse.URL)
+	// Retornar resultados
+	return petResponse.Mascota, petResponse.URL, petResponse.Email, nil
 }
 
 // FetchUserAndPetInfo retrieves user and pet information from the backend based on the given UID.
 func FetchUserAndPetInfo(uid string) (UserMascotaResponse, error) {
-	url := "https://piimtag.com/petView"
+	url := "http://127.0.0.1:8080/petView"
 
 	// Create the request body as JSON
 	requestBody, err := json.Marshal(map[string]string{"uid": uid})

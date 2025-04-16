@@ -14,7 +14,7 @@ func HandleEditPet(c *gin.Context) {
 	token := c.Param("token") // Suponiendo que el token se pasa como un parámetro de la URL
 
 	// Intentar obtener la información de la mascota
-	pet, err := bd.FetchPetInfo(token)
+	pet, url, emaild, err := bd.FetchPetInfo(token)
 	if err != nil {
 		// Loguear el error para diagnóstico
 		fmt.Printf("Error fetching pet info: %v\n", err)
@@ -29,5 +29,7 @@ func HandleEditPet(c *gin.Context) {
 	// Renderizar la página de edición de la mascota
 	c.HTML(http.StatusOK, "pet-update.html", gin.H{
 		"mascota": pet, // Aquí debe ser el objeto Pet
+		"url":     url,
+		"emaild":  emaild,
 	})
 }
