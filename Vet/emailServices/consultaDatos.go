@@ -84,16 +84,12 @@ func SendEmail(to string, subject string, body string) error {
 }
 
 func EnviarCorreoActivacion(to, nombre, token string) error {
-	log.Println("[DEBUG] Iniciando EnviarCorreoActivacion")
-	log.Printf("[DEBUG] Parámetros recibidos - to: %s, nombre: %s, token: %s", to, nombre, token)
-
 	// Cargar la plantilla HTML
-	tmpl, err := template.ParseFiles("templates/activate-Account.html")
+	tmpl, err := template.ParseFiles("templates/activate-Account.html") // Ajusta el nombre de la plantilla
 	if err != nil {
-		log.Printf("[ERROR] Error al cargar la plantilla: %v", err)
+		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
-	log.Println("[DEBUG] Plantilla HTML cargada exitosamente")
 
 	// Crear los datos para la plantilla
 	data := struct {
@@ -101,44 +97,39 @@ func EnviarCorreoActivacion(to, nombre, token string) error {
 		Link   string
 	}{
 		Nombre: nombre,
-		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token),
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
 	}
-	log.Printf("[DEBUG] Datos para la plantilla - Nombre: %s, Link: %s", data.Nombre, data.Link)
 
 	// Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
-		log.Printf("[ERROR] Error al ejecutar la plantilla: %v", err)
+		log.Printf("Error al ejecutar la plantilla: %v", err)
 		return err
 	}
-	log.Println("[DEBUG] Plantilla ejecutada correctamente")
 
 	// Crear un nuevo mensaje de correo
 	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Activación de cuenta")
-	m.SetBody("text/html", body.String())
-	log.Println("[DEBUG] Mensaje de correo creado con éxito")
+	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
+	m.SetHeader("To", to)                          // Dirección del destinatario
+	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
+	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
 
 	// Configuración del servidor SMTP
 	dialer := gomail.NewDialer(
-	    "smtp.titan.email",
-	    2525,
-	    "noreply@piimtag.com",
-	    "P1mtag2025",
+		"smtp.titan.email",
+		587,
+		"noreply@piimtag.com",
+		"P1mtag2025",
 	)
-	dialer.SSL = false
-	log.Println("[DEBUG] Dialer SMTP configurado")
 
 	// Intentar enviar el correo
 	if err := dialer.DialAndSend(m); err != nil {
-		log.Printf("[ERROR] Error al enviar el correo: %v", err)
+		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
 
-	log.Println("[INFO] Correo de activación enviado exitosamente.")
+	log.Println("Correo de activación enviado exitosamente.")
 	return nil
 }
 func EnviarCorreoActivacionVet(to, nombre, token string) error {
