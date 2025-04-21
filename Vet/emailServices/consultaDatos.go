@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"html/template"
 	"log"
+	"mime"
 	"mime/multipart"
 	"net/http"
 	"net/textproto"
@@ -1308,7 +1309,9 @@ func EnviarQRHandler(c *gin.Context) {
 	headers["Content-Type"] = fmt.Sprintf(`multipart/related; boundary="%s"`, boundary)
 	headers["To"] = req.Email
 	headers["From"] = "noreply@piimtag.com"
-	headers["Subject"] = "Código QR de tu mascota"
+	subject := "Código QR de tu mascota"
+	encodedSubject := mime.QEncoding.Encode("utf-8", subject)
+	headers["Subject"] = fmt.Sprintf("=?utf-8?Q?%s?=", encodedSubject)
 
 	for k, v := range headers {
 		fmt.Fprintf(&email, "%s: %s\r\n", k, v)

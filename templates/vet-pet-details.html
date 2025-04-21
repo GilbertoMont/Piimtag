@@ -587,14 +587,14 @@
                     .then(res => res.json())
                     .then(res => {
                         if (res.message) {
-                            alert("Correo enviado exitosamente 🎉");
+                            showAlert("Correo enviado exitosamente", 'success');
                         } else {
-                            alert("Hubo un error al enviar el correo 😢");
+                            showAlert("Hubo un error al enviar el correo", 'danger');
                         }
                     })
                     .catch(err => {
                         console.error("Error:", err);
-                        alert("No se pudo enviar el correo. Intenta más tarde.");
+                        showAlert("No se pudo enviar el correo. Intenta más tarde.", 'danger');
                     });
             }
 
