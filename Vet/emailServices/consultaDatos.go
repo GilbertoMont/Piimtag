@@ -7,7 +7,9 @@ import (
 	"fmt"
 	"html/template"
 	"log"
+	"mime/multipart"
 	"net/http"
+	"net/textproto"
 	"net/url"
 	"os"
 	"strings"
@@ -99,7 +101,6 @@ func getServiceWithImpersonation(userToImpersonate string) (*gmail.Service, erro
 	return gmail.NewService(ctx, option.WithHTTPClient(client))
 }
 
-// SendEmail envía un correo electrónico utilizando gomail
 func SendEmail(to string, subject string, body string) error {
 	// Crear un nuevo mensaje de correo
 	m := gomail.NewMessage()
@@ -125,7 +126,7 @@ func SendEmail(to string, subject string, body string) error {
 	return nil
 }
 
-func EnviarCorreoActivacion(toEmail, nombre, token string) error {
+func EnviarCorreoActivacionSendgrid(toEmail, nombre, token string) error {
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/activate-Account.html")
 	if err != nil {
@@ -171,15 +172,15 @@ func EnviarCorreoActivacion(toEmail, nombre, token string) error {
 	return nil
 }
 
-func EnviarCorreoActivacionFail(to, nombre, token string) error {
-	// Cargar la plantilla HTML
+func EnviarCorreoActivacion(to, nombre, token string) error {
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/activate-Account.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre string
 		Link   string
@@ -188,7 +189,7 @@ func EnviarCorreoActivacionFail(to, nombre, token string) error {
 		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -196,23 +197,22 @@ func EnviarCorreoActivacionFail(to, nombre, token string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
-	m.SetHeader("To", to)                          // Dirección del destinatario
-	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
-	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 5. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Activación de cuenta", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
@@ -220,15 +220,16 @@ func EnviarCorreoActivacionFail(to, nombre, token string) error {
 	log.Println("Correo de activación enviado exitosamente.")
 	return nil
 }
+
 func EnviarCorreoActivacionVet(to, nombre, token string) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/activate-AccountVet.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre string
 		Link   string
@@ -237,7 +238,7 @@ func EnviarCorreoActivacionVet(to, nombre, token string) error {
 		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -245,23 +246,22 @@ func EnviarCorreoActivacionVet(to, nombre, token string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
-	m.SetHeader("To", to)                          // Dirección del destinatario
-	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
-	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 5. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Activación de cuenta", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
@@ -271,14 +271,14 @@ func EnviarCorreoActivacionVet(to, nombre, token string) error {
 }
 
 func EnviarCorreoActivacionSuperuser(to, nombre, token string) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/activate-AccountSuperuser.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre string
 		Link   string
@@ -287,7 +287,7 @@ func EnviarCorreoActivacionSuperuser(to, nombre, token string) error {
 		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -295,23 +295,22 @@ func EnviarCorreoActivacionSuperuser(to, nombre, token string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")     // Dirección del remitente
-	m.SetHeader("To", to)                          // Dirección del destinatario
-	m.SetHeader("Subject", "Activación de cuenta") // Asunto del correo
-	m.SetBody("text/html", body.String())          // Usamos el contenido HTML generado por la plantilla
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 5. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Activación de cuenta", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
@@ -321,23 +320,23 @@ func EnviarCorreoActivacionSuperuser(to, nombre, token string) error {
 }
 
 func EnviarCorreoReactivacion(to, nombre, token string) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/reactivate-Account.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre string
 		Link   string
 	}{
 		Nombre: nombre,
-		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de activación
+		Link:   fmt.Sprintf("https://piimtag.com/activate/%s", token), // Generar el enlace de reactivación
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -345,40 +344,39 @@ func EnviarCorreoReactivacion(to, nombre, token string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")       // Dirección del remitente
-	m.SetHeader("To", to)                            // Dirección del destinatario
-	m.SetHeader("Subject", "Reactivación de cuenta") // Asunto del correo
-	m.SetBody("text/html", body.String())            // Usamos el contenido HTML generado por la plantilla
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 5. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Reactivación de cuenta", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
 
-	log.Println("Correo de activación enviado exitosamente.")
+	log.Println("Correo de reactivación enviado exitosamente.")
 	return nil
 }
 
 func EnviarAccesoPeticion(to, nombre, token, UIDVets, VetName string) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/access-Petition.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		VetName string
 		Nombre  string
@@ -389,7 +387,7 @@ func EnviarAccesoPeticion(to, nombre, token, UIDVets, VetName string) error {
 		Link:    fmt.Sprintf("https://piimtag.com/acceso/%s/%s", token, UIDVets),
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -397,28 +395,27 @@ func EnviarAccesoPeticion(to, nombre, token, UIDVets, VetName string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")                // Dirección del remitente
-	m.SetHeader("To", to)                                     // Dirección del destinatario
-	m.SetHeader("Subject", "Solicitud de acceso Veterinaria") // Asunto del correo
-	m.SetBody("text/html", body.String())                     // Usamos el contenido HTML generado por la plantilla
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 5. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Solicitud de acceso Veterinaria", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
 
-	log.Println("Correo de peticion de acceso enviado exitosamente.")
+	log.Println("Correo de solicitud de acceso enviado exitosamente.")
 	return nil
 }
 
@@ -498,28 +495,27 @@ func EnviarPeticionHistorial(to, nombre, UID string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")                         // Dirección del remitente
-	m.SetHeader("To", mascota.Email)                                   // Dirección del destinatario
-	m.SetHeader("Subject", "Solicitud de acceso al Historial Clinico") // Asunto del correo
-	m.SetBody("text/html", body.String())                              // Usamos el contenido HTML generado por la plantilla
+	// 1. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 2. Crear el mensaje en formato raw
+	rawMessage := encodeWeb64String(body.String(), "Solicitud de acceso al Historial Clinico", mascota.Email)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 3. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
 
-	log.Println("Correo de peticion enviado exitosamente.")
+	log.Println("Correo de petición enviado exitosamente.")
 	return nil
 }
 
@@ -640,23 +636,22 @@ func enviarCorreoConfirmacionAcceso(to string, mascotaEmail string) error {
 		return err
 	}
 
-	// Crear el mensaje para el dueño
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Acceso aprobado al historial de tu mascota")
-	m.SetBody("text/html", bodyDueño.String()) // Usar el contenido renderizado de la plantilla
+	// 1. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Crear el dialer SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 2. Codificar y crear el mensaje para el dueño
+	rawMessageDueño := encodeWeb64String(bodyDueño.String(), "Acceso aprobado al historial de tu mascota", to)
+	msgDueño := &gmail.Message{
+		Raw: rawMessageDueño,
+	}
 
-	// Enviar el correo al dueño
-	if err := dialer.DialAndSend(m); err != nil {
+	// 3. Enviar el correo al dueño
+	_, err = srv.Users.Messages.Send("me", msgDueño).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo al dueño: %v", err)
 		return err
 	}
@@ -675,13 +670,15 @@ func enviarCorreoConfirmacionAcceso(to string, mascotaEmail string) error {
 		return err
 	}
 
-	// Crear el mensaje para la mascota
-	m.SetHeader("To", mascotaEmail)
-	m.SetHeader("Subject", "Acceso concedido al historial de tu mascota")
-	m.SetBody("text/html", bodyMascota.String()) // Usar el contenido renderizado de la plantilla
+	// 4. Codificar y crear el mensaje para la mascota
+	rawMessageMascota := encodeWeb64String(bodyMascota.String(), "Acceso concedido al historial de tu mascota", mascotaEmail)
+	msgMascota := &gmail.Message{
+		Raw: rawMessageMascota,
+	}
 
-	// Enviar el correo a la mascota
-	if err := dialer.DialAndSend(m); err != nil {
+	// 5. Enviar el correo a la mascota
+	_, err = srv.Users.Messages.Send("me", msgMascota).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a la mascota: %v", err)
 		return err
 	}
@@ -705,23 +702,22 @@ func enviarCorreoDenegacionAcceso(to string, mascotaEmail string) error {
 		return err
 	}
 
-	// Crear el mensaje para el dueño
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Acceso denegado al historial de la mascota")
-	m.SetBody("text/html", bodyDueño.String()) // Usar el contenido renderizado de la plantilla
+	// 1. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Crear el dialer SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 2. Codificar y crear el mensaje para el dueño
+	rawMessageDueño := encodeWeb64String(bodyDueño.String(), "Acceso denegado al historial de la mascota", to)
+	msgDueño := &gmail.Message{
+		Raw: rawMessageDueño,
+	}
 
-	// Enviar el correo al dueño
-	if err := dialer.DialAndSend(m); err != nil {
+	// 3. Enviar el correo al dueño
+	_, err = srv.Users.Messages.Send("me", msgDueño).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo al dueño: %v", err)
 		return err
 	}
@@ -740,13 +736,15 @@ func enviarCorreoDenegacionAcceso(to string, mascotaEmail string) error {
 		return err
 	}
 
-	// Crear el mensaje para la mascota
-	m.SetHeader("To", mascotaEmail)
-	m.SetHeader("Subject", "Acceso denegado al historial de tu mascota")
-	m.SetBody("text/html", bodyMascota.String()) // Usar el contenido renderizado de la plantilla
+	// 4. Codificar y crear el mensaje para la mascota
+	rawMessageMascota := encodeWeb64String(bodyMascota.String(), "Acceso denegado al historial de tu mascota", mascotaEmail)
+	msgMascota := &gmail.Message{
+		Raw: rawMessageMascota,
+	}
 
-	// Enviar el correo a la mascota
-	if err := dialer.DialAndSend(m); err != nil {
+	// 5. Enviar el correo a la mascota
+	_, err = srv.Users.Messages.Send("me", msgMascota).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a la mascota: %v", err)
 		return err
 	}
@@ -756,15 +754,17 @@ func enviarCorreoDenegacionAcceso(to string, mascotaEmail string) error {
 
 func EnviarCodigoReset(to string) error {
 	var usuario models.Usuario
-	// Buscar la mascota por UID
+	// Buscar el usuario por email
 	if err := setup.DB.Where("Email = ?", to).First(&usuario).Error; err != nil {
-		log.Println("Error al buscar el email del dueño:", err)
+		log.Println("Error al buscar el email del usuario:", err)
+		return err
 	}
 
 	// Generar el enlace único para la activación de la cuenta
 	token, expiration, err := utils.GenerarToken128()
 	if err != nil {
 		log.Println("Error al generar el token:", err)
+		return err
 	}
 
 	var id = utils.GenerarContraseña(6)
@@ -780,7 +780,9 @@ func EnviarCodigoReset(to string) error {
 
 	if err := setup.DB.Create(&newToken).Error; err != nil {
 		log.Println("Error al crear el token:", err)
+		return err
 	}
+
 	// Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/codigo-resetpassword.html") // Ajusta el nombre de la plantilla
 	if err != nil {
@@ -805,23 +807,22 @@ func EnviarCodigoReset(to string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")                  // Dirección del remitente
-	m.SetHeader("To", to)                                       // Dirección del destinatario
-	m.SetHeader("Subject", "Solicitud de cambio de contraseña") // Asunto del correo
-	m.SetBody("text/html", body.String())                       // Usamos el contenido HTML generado por la plantilla
+	// 1. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 2. Codificar y crear el mensaje
+	rawMessage := encodeWeb64String(body.String(), "Solicitud de cambio de contraseña", to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 3. Enviar el correo
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
@@ -860,21 +861,21 @@ func EnviarCorreoConfirmacionPassword(to string) error {
 
 // Función auxiliar para enviar el correo
 func enviarCorreo(nombre, to string) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/confirmacion-password.html") // Ajusta el nombre de la plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre string
 	}{
 		Nombre: nombre,
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -882,31 +883,35 @@ func enviarCorreo(nombre, to string) error {
 		return err
 	}
 
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Confirmación de cambio de contraseña")
-	m.SetBody("text/html", body.String())
-
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
-
-	if err := dialer.DialAndSend(m); err != nil {
-		log.Printf("Error al enviar el correo al dueño: %v", err)
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
 		return err
 	}
 
+	// 5. Codificar el mensaje en Base64
+	subject := "Confirmación de cambio de contraseña"
+	rawMessage := encodeWeb64String(body.String(), subject, to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
+
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
+		log.Printf("Error al enviar el correo: %v", err)
+		return err
+	}
+
+	log.Println("Correo enviado exitosamente.")
 	return nil
 }
 
 func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to string, imageUrls []string) error {
 	log.Printf("Iniciando el envío de correo a: %s", to)
 
-	// Cargar la plantilla HTML para el correo
+	// 1. Cargar la plantilla HTML para el correo
 	tmpl, err := template.ParseFiles("templates/promotion-message.html") // Ajusta la ruta del archivo de plantilla
 	if err != nil {
 		log.Printf("Error al cargar la plantilla HTML: %v", err)
@@ -914,7 +919,7 @@ func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to st
 	}
 	log.Printf("Plantilla HTML cargada exitosamente")
 
-	// Crear los datos para la plantilla
+	// 2. Crear los datos para la plantilla
 	data := struct {
 		Nombre      string
 		Veterinaria models.Veterinarias
@@ -926,7 +931,7 @@ func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to st
 	}
 	log.Printf("Datos de la plantilla preparados: Nombre=%s, Veterinaria=%s", nombre, veterinaria.Nombre)
 
-	// Renderizar la plantilla con los datos proporcionados
+	// 3. Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -935,27 +940,23 @@ func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to st
 	}
 	log.Printf("Plantilla renderizada correctamente")
 
-	// Crear el mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", "Promoción Nueva") // Cambia el asunto según sea necesario
-	m.SetBody("text/html", body.String())
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", to, "Confirmación de cambio de contraseña")
+	// 5. Codificar el mensaje en Base64
+	subject := "Promoción Nueva"
+	rawMessage := encodeWeb64String(body.String(), subject, to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Configurar el servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",    // Dirección SMTP
-		587,                   // Puerto SMTP
-		"noreply@piimtag.com", // Correo de remitente
-		"P1mtag2025",          // Contraseña del correo
-	)
-
-	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
-
-	// Enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a %s: %v", to, err)
 		return err
 	}
@@ -1021,27 +1022,24 @@ func EnviarCorreoReprogramacion(c *gin.Context) {
 	}
 	log.Printf("Plantilla renderizada correctamente")
 
-	// Crear el mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", veterinaria.Email)
-	m.SetHeader("Subject", "Solicitud de Reprogramación de Cita") // Cambia el asunto según sea necesario
-	m.SetBody("text/html", body.String())
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al crear servicio de Gmail"})
+		return
+	}
 
-	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", veterinaria.Email, "Solicitud de Reprogramación de Cita")
+	// 5. Codificar el mensaje en Base64
+	subject := "Solicitud de Reprogramación de Cita"
+	rawMessage := encodeWeb64String(body.String(), subject, veterinaria.Email)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Configurar el servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",    // Dirección SMTP
-		587,                   // Puerto SMTP
-		"noreply@piimtag.com", // Correo de remitente
-		"P1mtag2025",          // Contraseña del correo
-	)
-
-	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
-
-	// Enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a %s: %v", veterinaria.Email, err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo"})
 		return
@@ -1098,27 +1096,23 @@ func EnviarCorreoRecordatorio(Cita models.Citas) {
 	}
 	log.Printf("Plantilla renderizada correctamente")
 
-	// Crear el mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", Cita.EmailCliente)
-	m.SetHeader("Subject", "Recordatorio de Cita") // Cambia el asunto según sea necesario
-	m.SetBody("text/html", body.String())
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return
+	}
 
-	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", Cita.EmailCliente, "Solicitud de Reprogramación de Cita")
+	// 5. Codificar el mensaje en Base64
+	subject := "Recordatorio de Cita"
+	rawMessage := encodeWeb64String(body.String(), subject, Cita.EmailCliente)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Configurar el servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",    // Dirección SMTP
-		587,                   // Puerto SMTP
-		"noreply@piimtag.com", // Correo de remitente
-		"P1mtag2025",          // Contraseña del correo
-	)
-
-	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
-
-	// Enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a %s: %v", Cita.EmailCliente, err)
 		return
 	}
@@ -1173,27 +1167,23 @@ func EnviarCorreoProgramacion(Cita models.Citas) {
 	}
 	log.Printf("Plantilla renderizada correctamente")
 
-	// Crear el mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", Cita.EmailCliente)
-	m.SetHeader("Subject", "Cita Programada") // Cambia el asunto según sea necesario
-	m.SetBody("text/html", body.String())
+	// 4. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return
+	}
 
-	log.Printf("Correo configurado: From=noreply@piimtag.com, To=%s, Subject=%s", Cita.EmailCliente, "Solicitud de Reprogramación de Cita")
+	// 5. Codificar el mensaje en Base64
+	subject := "Cita Programada"
+	rawMessage := encodeWeb64String(body.String(), subject, Cita.EmailCliente)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Configurar el servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",    // Dirección SMTP
-		587,                   // Puerto SMTP
-		"noreply@piimtag.com", // Correo de remitente
-		"P1mtag2025",          // Contraseña del correo
-	)
-
-	log.Printf("Configurando servidor SMTP: smtp.titan.email:587")
-
-	// Enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 6. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo a %s: %v", Cita.EmailCliente, err)
 		return
 	}
@@ -1226,24 +1216,24 @@ func EnviarCodigoVenta(to, codigo, nombre string) error {
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")      // Dirección del remitente
-	m.SetHeader("To", to)                           // Dirección del destinatario
-	m.SetHeader("Subject", "Gracias por tu compra") // Asunto del correo
-	m.SetBody("text/html", body.String())           // Usamos el contenido HTML generado por la plantilla
+	// Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	// Configuración del servidor SMTP
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// Codificar el mensaje en Base64
+	subject := "Gracias por tu compra"
+	rawMessage := encodeWeb64String(body.String(), subject, to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
-		log.Printf("Error al enviar el correo: %v", err)
+	// Enviar el correo utilizando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", to, err)
 		return err
 	}
 
@@ -1263,7 +1253,7 @@ func EnviarQRHandler(c *gin.Context) {
 		return
 	}
 
-	// Procesar imagen base64
+	// Decodificar imagen base64
 	base64Data := strings.Split(req.QRImage, ",")[1]
 	imageData, err := base64.StdEncoding.DecodeString(base64Data)
 	if err != nil {
@@ -1271,43 +1261,95 @@ func EnviarQRHandler(c *gin.Context) {
 		return
 	}
 
-	// Crear correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", req.Email)
-	m.SetHeader("Subject", "Código QR de tu mascota")
-
-	html := fmt.Sprintf(`
-        <h2>Hola %s 👋</h2>
-        <p>Adjunto te dejamos el código QR de tu mascota:</p>
-        <img src="cid:qrImage" style="width:250px;height:auto;margin-top:10px;border:1px solid #ccc;"/>
-        <p style="margin-top:20px;">¡Gracias por confiar en nosotros!</p>
-    `, req.Nombre)
-
-	m.SetBody("text/html", html)
-
-	// Guardar la imagen base64 como archivo temporal
-	tempFileName := "qr_temp_" + req.Nombre + ".png"
+	// Crear archivo temporal de la imagen
+	tempFileName := fmt.Sprintf("qr_temp_%s.png", req.Nombre)
 	if err := os.WriteFile(tempFileName, imageData, 0644); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar la imagen temporal"})
 		return
 	}
-	defer os.Remove(tempFileName) // Eliminar el archivo después del envío
+	defer os.Remove(tempFileName)
 
-	// Incrustar la imagen en el correo
-	m.Embed(tempFileName, gomail.SetHeader(map[string][]string{
-		"Content-ID": {"<qrImage>"},
-	}))
+	// Leer la plantilla HTML
+	tmpl, err := template.ParseFiles("templates/qr-email.html")
+	if err != nil {
+		log.Printf("Error al cargar la plantilla HTML: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al procesar plantilla"})
+		return
+	}
 
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// Renderizar la plantilla
+	var body bytes.Buffer
+	err = tmpl.Execute(&body, struct {
+		Nombre string
+	}{
+		Nombre: req.Nombre,
+	})
+	if err != nil {
+		log.Printf("Error al ejecutar la plantilla: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al renderizar plantilla"})
+		return
+	}
 
-	if err := dialer.DialAndSend(m); err != nil {
-		log.Printf("Error al enviar correo: %v", err)
+	// Leer el archivo temporal de imagen para adjuntarlo
+	imageBytes, err := os.ReadFile(tempFileName)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al leer imagen temporal"})
+		return
+	}
+
+	// Crear mensaje MIME con imagen embebida
+	var email bytes.Buffer
+	writer := multipart.NewWriter(&email)
+
+	// Encabezados MIME
+	boundary := writer.Boundary()
+	headers := make(map[string]string)
+	headers["MIME-Version"] = "1.0"
+	headers["Content-Type"] = fmt.Sprintf(`multipart/related; boundary="%s"`, boundary)
+	headers["To"] = req.Email
+	headers["From"] = "noreply@piimtag.com"
+	headers["Subject"] = "Código QR de tu mascota"
+
+	for k, v := range headers {
+		fmt.Fprintf(&email, "%s: %s\r\n", k, v)
+	}
+	email.WriteString("\r\n")
+
+	// Parte HTML
+	htmlPart, _ := writer.CreatePart(textproto.MIMEHeader{
+		"Content-Type": {"text/html; charset=UTF-8"},
+	})
+	htmlContent := strings.ReplaceAll(body.String(), "{{QRImageCID}}", "cid:qrImage")
+	htmlPart.Write([]byte(htmlContent))
+
+	// Parte imagen embebida
+	imagePart, _ := writer.CreatePart(textproto.MIMEHeader{
+		"Content-Type":              {"image/png"},
+		"Content-Transfer-Encoding": {"base64"},
+		"Content-ID":                {"<qrImage>"},
+		"Content-Disposition":       {"inline; filename=\"qr.png\""},
+	})
+	encoded := make([]byte, base64.StdEncoding.EncodedLen(len(imageBytes)))
+	base64.StdEncoding.Encode(encoded, imageBytes)
+	imagePart.Write(encoded)
+
+	writer.Close()
+
+	// Autenticarse con la API de Gmail
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al autenticar"})
+		return
+	}
+
+	// Enviar correo
+	msg := &gmail.Message{
+		Raw: base64.URLEncoding.EncodeToString(email.Bytes()),
+	}
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
+		log.Printf("Error al enviar el correo a %s: %v", req.Email, err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al enviar el correo"})
 		return
 	}
