@@ -340,7 +340,7 @@ func main() {
 
 		c.JSON(200, gin.H{"message": "Correo enviado exitosamente"})
 	})
-	router.POST("send-notification", ha.SendEmailHandler)
+	router.POST("/send-notification", ha.SendEmailHandler)
 	router.GET("/activate/:token", utils.ActivateAccount)
 	router.GET("/acceso/:token/:uidvets", utils.AccesoEnlace)
 	router.POST("/solicitar-acceso", ha.SolicitarAccesoHistorial)

@@ -2,6 +2,7 @@ package emailservices
 
 import (
 	"bytes"
+	"context"
 	"encoding/base64"
 	"fmt"
 	"html/template"
@@ -14,6 +15,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sendgrid/sendgrid-go"
 	"github.com/sendgrid/sendgrid-go/helpers/mail"
+	"golang.org/x/oauth2/google"
+	"google.golang.org/api/gmail/v1"
+	"google.golang.org/api/option"
 	"gopkg.in/gomail.v2"
 
 	models "Vet-Unificado/Vet/Models"
@@ -21,16 +25,14 @@ import (
 	utils "Vet-Unificado/Vet/Utils"
 )
 
-// SendEmailWithTemplate envía un correo usando una plantilla HTML
 func SendEmailWithTemplate(to string, subject string, data models.EmailData) error {
-	// Cargar la plantilla HTML
+	// 1. Cargar la plantilla HTML
 	tmpl, err := template.ParseFiles("templates/support_message.html")
 	if err != nil {
 		log.Printf("Error al cargar la plantilla: %v", err)
 		return err
 	}
 
-	// Renderizar la plantilla con los datos proporcionados
 	var body bytes.Buffer
 	err = tmpl.Execute(&body, data)
 	if err != nil {
@@ -38,28 +40,63 @@ func SendEmailWithTemplate(to string, subject string, data models.EmailData) err
 		return err
 	}
 
-	// Crear un nuevo mensaje de correo
-	m := gomail.NewMessage()
-	m.SetHeader("From", "noreply@piimtag.com")
-	m.SetHeader("To", to)
-	m.SetHeader("Subject", subject)
-	m.SetBody("text/html", body.String()) // Usamos el contenido HTML
+	// 2. Autenticarse usando cuenta de servicio + impersonar noreply@piimtag.com
+	srv, err := getServiceWithImpersonation("noreply@piimtag.com")
+	if err != nil {
+		log.Printf("Error al crear servicio de Gmail: %v", err)
+		return err
+	}
 
-	dialer := gomail.NewDialer(
-		"smtp.titan.email",
-		587,
-		"noreply@piimtag.com",
-		"P1mtag2025",
-	)
+	// 3. Crear mensaje codificado en base64
+	rawMessage := encodeWeb64String(body.String(), subject, to)
+	msg := &gmail.Message{
+		Raw: rawMessage,
+	}
 
-	// Intentar enviar el correo
-	if err := dialer.DialAndSend(m); err != nil {
+	// 4. Enviar el correo usando "me" como el usuario impersonado
+	_, err = srv.Users.Messages.Send("me", msg).Do()
+	if err != nil {
 		log.Printf("Error al enviar el correo: %v", err)
 		return err
 	}
 
 	log.Println("Correo enviado exitosamente.")
 	return nil
+}
+
+func encodeWeb64String(messageBody, subject, to string) string {
+	// Codificar el asunto en Base64
+	encodedSubject := base64.StdEncoding.EncodeToString([]byte(subject))
+
+	raw := fmt.Sprintf(
+		"From: noreply@piimtag.com\r\n"+
+			"To: %s\r\n"+
+			"Subject: =?UTF-8?B?%s?=\r\n"+
+			"Content-Type: text/html; charset=UTF-8\r\n\r\n%s",
+		to, encodedSubject, messageBody,
+	)
+
+	return base64.URLEncoding.EncodeToString([]byte(raw))
+}
+
+func getServiceWithImpersonation(userToImpersonate string) (*gmail.Service, error) {
+	credentialsFile := os.Getenv("GOOGLE_CREDENTIALS_JSON")
+	data, err := os.ReadFile(credentialsFile)
+	if err != nil {
+		return nil, fmt.Errorf("error leyendo credenciales: %w", err)
+	}
+
+	config, err := google.JWTConfigFromJSON(data, gmail.GmailSendScope)
+	if err != nil {
+		return nil, fmt.Errorf("error creando JWT config: %w", err)
+	}
+
+	config.Subject = userToImpersonate
+
+	ctx := context.Background()
+	client := config.Client(ctx)
+
+	return gmail.NewService(ctx, option.WithHTTPClient(client))
 }
 
 // SendEmail envía un correo electrónico utilizando gomail
