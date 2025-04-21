@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"path/filepath"
 	"time"
 
 	ha "Vet-Unificado/Vet/Handlers"
@@ -61,6 +62,12 @@ func main() {
 	router.Static("/Local", "./Local")
 
 	router.Static("/assets-pets", "./assets-pets")
+	files, err := filepath.Glob("templates/*.html")
+	if err != nil || len(files) == 0 {
+		log.Fatalf("No se encontraron plantillas HTML: %v", err)
+	}
+	log.Println("Plantillas HTML detectadas:", files)
+
 	router.LoadHTMLGlob("templates/*.html")
 
 	// Manejar errores 404
