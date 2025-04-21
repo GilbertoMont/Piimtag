@@ -44,7 +44,7 @@ func Setup() error {
 // ConectarBD conecta a la base de datos MySQL y migra la estructura del modelo Producto
 func ConectarBD() {
 	// Define el DSN (nombre de fuente de datos) para la conexión a la base de datos
-	dsn := "root:@tcp(127.0.0.1:3306)/vet?charset=utf8mb4&parseTime=True&loc=Local"
+	dsn := "root:ww!mRNFd4d9%*DM@tcp(127.0.0.1:3306)/piimtag?charset=utf8mb4&parseTime=True&loc=Local"
 	var err error
 
 	// Intentar abrir la conexión con la base de datos

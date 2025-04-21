@@ -59,7 +59,7 @@ func HandleRegister(c *gin.Context) {
 	}
 
 	// Hacer la solicitud POST
-	resp, err := http.Post("http://127.0.0.1:8080/usuarios", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("https://piimtag.com/usuarios", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
 			"error": "Error al registrar el usuario",
@@ -119,7 +119,7 @@ func HandleSuperUserRegister(c *gin.Context) {
 		return
 	}
 
-	resp, err := http.Post("http://127.0.0.1:8080/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
+	resp, err := http.Post("https://piimtag.com/usuariosSuperUser", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		log.Println("Error al registrar el superusuario:", err)
 		c.HTML(http.StatusInternalServerError, "register-superU.html", gin.H{
