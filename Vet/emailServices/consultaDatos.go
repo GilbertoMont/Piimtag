@@ -1311,7 +1311,8 @@ func EnviarQRHandler(c *gin.Context) {
 	headers["From"] = "noreply@piimtag.com"
 	subject := "Código QR de tu mascota"
 	encodedSubject := mime.QEncoding.Encode("utf-8", subject)
-	headers["Subject"] = fmt.Sprintf("=?utf-8?Q?%s?=", encodedSubject)
+	encodedSubject = fmt.Sprintf("=?utf-8?Q?%s?=", encodedSubject)
+	headers["Subject"] = encodedSubject
 
 	for k, v := range headers {
 		fmt.Fprintf(&email, "%s: %s\r\n", k, v)
