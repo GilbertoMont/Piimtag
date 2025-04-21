@@ -61,7 +61,7 @@ func main() {
 	router.Static("/Local", "./Local")
 
 	router.Static("/assets-pets", "./assets-pets")
-	router.LoadHTMLGlob("templates/*")
+	router.LoadHTMLGlob("templates/*.html")
 
 	// Manejar errores 404
 	router.NoRoute(HandleNotFound)
