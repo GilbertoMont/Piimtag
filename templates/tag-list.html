@@ -93,7 +93,8 @@
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o Super-Usuario</a>
+                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o
+                            Super-Usuario</a>
                         <a class="collapse-item" href="/user-list">Lista Usuarios</a>
                         <a class="collapse-item" href="/MedVets-list">Lista Médicos <br>Veterinarios</a>
                         <a class="collapse-item" href="/SuperuserVets-list">Lista Veterinarias</a>
@@ -142,7 +143,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -184,6 +186,7 @@
                                         <tr>
                                             <th>UID</th>
                                             <th>URL</th>
+                                            <th>QR</th> <!-- NUEVA COLUMNA -->
                                             <th>Asignado</th>
                                             <th>Fecha Asignado</th>
                                             <th>Fecha Creacion</th>
@@ -193,6 +196,17 @@
                                         <!-- Las filas se llenarán dinámicamente -->
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="qrModal" tabindex="-1" role="dialog" aria-labelledby="qrModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content text-center p-4">
+                                <h5 class="modal-title mb-3" id="qrModalLabel">Código QR</h5>
+                                <canvas id="qrCanvas" width="250" height="320" style="margin-bottom: 15px;"></canvas>
+                                <button class="btn btn-primary" onclick="descargarQR()">Descargar QR</button>
                             </div>
                         </div>
                     </div>
@@ -226,12 +240,91 @@
         <script src="https://cdn.datatables.net/1.10.23/js/dataTables.bootstrap4.min.js"></script>
         <script type="text/javascript" charset="utf8"
             src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/qr-code-styling/lib/qr-code-styling.js"></script>
 
         <script>
             $(document).ready(function () {
                 loadTags();
                 cargarFotoPerfil();
             });
+
+            let qrCodeInstance = null;
+
+            document.addEventListener('click', function (e) {
+                const qrIcon = e.target.closest('.qr-trigger');
+                if (qrIcon) {
+                    const url = qrIcon.getAttribute('data-url');
+                    generarQR(url);
+                    const modal = new bootstrap.Modal(document.getElementById('qrModal'));
+                    modal.show();
+                }
+            });
+
+            function generarQR(url) {
+                const canvas = document.getElementById("qrCanvas");
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (qrCodeInstance) {
+                    qrCodeInstance.update({ data: url });
+                } else {
+                    qrCodeInstance = new QRCodeStyling({
+                        width: 200,
+                        height: 200,
+                        data: url,
+                        image: "/assets-pets/images/qr-salmon.png",
+                        dotsOptions: {
+                            color: "#000",
+                            type: "rounded"
+                        },
+                        backgroundOptions: {
+                            color: "#ffffff"
+                        },
+                        imageOptions: {
+                            crossOrigin: "anonymous",
+                            margin: 4
+                        }
+                    });
+                }
+
+                const topLogo = new Image();
+                topLogo.crossOrigin = "anonymous";
+                topLogo.src = "/assets-pets/images/logo_2.png";
+
+                qrCodeInstance.getRawData("png").then(blob => {
+                    const qrImg = new Image();
+                    qrImg.src = URL.createObjectURL(blob);
+                    qrImg.onload = () => {
+                        ctx.fillStyle = "#FA8072";
+                        roundRect(ctx, 0, 0, canvas.width, canvas.height, 20);
+                        ctx.drawImage(topLogo, (canvas.width - 140) / 2, 15, 140, 60);
+                        ctx.drawImage(qrImg, 25, 95, 200, 200);
+                    };
+                });
+            }
+
+            function roundRect(ctx, x, y, width, height, radius) {
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.lineTo(x + width - radius, y);
+                ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+                ctx.lineTo(x + width, y + height - radius);
+                ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                ctx.lineTo(x + radius, y + height);
+                ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+                ctx.lineTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function descargarQR() {
+                const canvas = document.getElementById('qrCanvas');
+                const link = document.createElement('a');
+                link.download = 'codigo_qr.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            }
 
             function loadTags(asignado = '') {
                 const url = `/TagList?asignado=${asignado}`;
@@ -265,6 +358,11 @@
                         <td class="copy-url">
                             <span class="copy-icon" style="cursor: pointer;">&#x1F4CE;</span>
                             ${tag.URL}
+                        </td>
+                        <td class="qr-icon" style="text-align: center;">
+                            <span class="qr-trigger" style="cursor: pointer; color: black;" data-url="${tag.URL}">
+                                <i class="fas fa-qrcode"></i>
+                            </span>
                         </td>
                         <td>
                             <label class="switch">
