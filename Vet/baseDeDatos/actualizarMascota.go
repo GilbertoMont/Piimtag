@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	models "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
@@ -129,8 +130,20 @@ func ActualizarMascota(c *gin.Context) {
 	mascota.Recomendaciones = req.Mascota.Recomendaciones
 	mascota.CondicionMedica = req.Mascota.CondicionMedica
 	mascota.Extraviado = req.Mascota.Extraviado
-	if mascota.FechaExtraviado == nil || *mascota.FechaExtraviado == "" {
-		mascota.FechaExtraviado = nil // Asignamos nil si no tiene valor
+	if mascota.FechaExtraviado != nil && *mascota.FechaExtraviado != "" {
+		// Parsear string original a time.Time
+		parsed, err := time.Parse(time.RFC3339, *mascota.FechaExtraviado)
+		if err != nil {
+			log.Printf("Error al parsear FechaExtraviado: %v", err)
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Formato de fecha inválido"})
+			return
+		}
+
+		// Formatear como YYYY-MM-DD
+		formatted := parsed.Format("2006-01-02")
+		mascota.FechaExtraviado = &formatted
+	} else {
+		mascota.FechaExtraviado = nil
 	}
 
 	log.Printf("Guardando cambios para mascota: %+v", mascota) // Debugging

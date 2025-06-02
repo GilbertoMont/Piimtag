@@ -523,9 +523,11 @@ func RegistrarVeterinaria(c *gin.Context) {
 // Función para agregar promociones
 func AgregarPromocionesVeterinaria(c *gin.Context) {
 	var req struct {
-		UIDVets string                  `json:"UIDVets" binding:"required"`
-		Nombre  string                  `form:"nombre" json:"nombre" binding:"required"`
-		Files   []*multipart.FileHeader `json:"files,omitempty"`
+		UIDVets     string                  `json:"UIDVets" binding:"required"`
+		Nombre      string                  `form:"nombre" json:"nombre" binding:"required"`
+		Descripcion string                  `form:"descripcion" json:"descripcion" binding:"required"`
+		Descuento   string                  `form:"descuento" json:"descuento" binding:"required"`
+		Files       []*multipart.FileHeader `json:"files,omitempty"`
 	}
 
 	// Vincular los datos JSON
@@ -588,7 +590,7 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 
 		// Obtener el nombre original del archivo
 		extension := filepath.Ext(fileHeader.Filename)
-		nombreArchivo := req.Nombre + extension
+		nombreArchivo := req.Nombre + "-" + req.Descripcion + "-" + req.Descuento + extension
 		filePath := filepath.Join(promocionesDir, nombreArchivo)
 
 		// Verificar si el archivo ya existe
@@ -640,7 +642,7 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		log.Println(usuario.Nombre)
 
 		// Verificar que el Status sea diferente de 2
-		if usuario.Status != 2 {
+		if usuario.Status != 2 && usuario.StatusProm == true {
 			// Llamar a la función para enviar el correo
 			if err := email.EnviarCorreoPromocion(veterinaria, usuario.Nombre, acceso.Cliente, imageUrls); err != nil {
 				log.Println("Error al enviar el correo a", usuario.Email, ":", err)
@@ -1103,4 +1105,40 @@ func ActualizarEstadoVeterinariasHandler(c *gin.Context) {
 
 	// Si la operación es exitosa, devolvemos un mensaje de éxito
 	c.JSON(200, gin.H{"message": "Estado de veterinarias actualizado exitosamente."})
+}
+
+func CrearDistribuidor(c *gin.Context) {
+	var datosEntrada struct {
+		Nombre        string `json:"nombre" binding:"required"`
+		Representante string `json:"representante" binding:"required"`
+		Email         string `json:"email" binding:"required"`
+		Telefono      string `json:"telefono" binding:"required"`
+		Domicilio     string `json:"domicilio" binding:"required"`
+		Municipio     string `json:"municipio" binding:"required"`
+		Estado        string `json:"estado" binding:"required"`
+	}
+
+	if err := c.ShouldBindJSON(&datosEntrada); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	entidad := models.Distribuidores{
+		UID:           utils.GenerarContraseña(6),
+		Nombre:        datosEntrada.Nombre,
+		Representante: datosEntrada.Representante,
+		Email:         datosEntrada.Email,
+		Teléfono:      datosEntrada.Telefono,
+		Domicilio:     datosEntrada.Domicilio,
+		Municipio:     datosEntrada.Municipio,
+		Estado:        datosEntrada.Estado,
+		Status:        true, // 1
+	}
+
+	if err := setup.DB.Create(&entidad).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusCreated, entidad)
 }

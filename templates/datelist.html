@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Lista de Mascotas</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- CSS de Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+
+        .icono-grande {
+            font-size: 50px;
+            /* Cambia el tamaño a lo que necesites */
+        }
+
+        /* Estilos con !important para asegurarse que se apliquen */
+        .bg-green-important {
+            background-color: #d4edda !important;
+        }
+
+        .border-green-important {
+            border-left: 4px solid #28a745 !important;
+        }
+
+        .bg-blue-important {
+            background-color: #d1ecf1 !important;
+        }
+
+        .border-blue-important {
+            border-left: 4px solid #17a2b8 !important;
+        }
+
+        .bg-yellow-important {
+            background-color: #fff3cd !important;
+        }
+
+        .border-yellow-important {
+            border-left: 4px solid #ffc107 !important;
+        }
+
+        .bg-red-important {
+            background-color: #f8d7da !important;
+        }
+
+        .border-red-important {
+            border-left: 4px solid #dc3545 !important;
+        }
+
+        .bg-gray-important {
+            background-color: #f1f1f1 !important;
+        }
+
+        .border-gray-important {
+            border-left: 4px solid #6c757d !important;
+        }
+
+        .text-gray-important {
+            color: #495057 !important;
+        }
+
+        #actionItems {
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        #actionItems .dataTables_length,
+        #actionItems .dataTables_filter {
+            margin-bottom: 0;
+        }
+
+        .action-items label {
+            margin-bottom: 0;
+        }
+
+        .dataTables_length select {
+            padding: 7px !important;
+        }
+
+        .dataTables_length,
+        .dataTables_filter {
+            flex: 1;
+        }
+
+        .dataTables_filter input {
+            padding: 6px !important;
+        }
+
+        .dates-filters-container {
+            align-items: center;
+            flex: 2;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .date-container {
+            align-items: center;
+            display: inline-flex;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .date-container label {
+            margin: 0;
+        }
+
+        .date-container input {
+            width: 140px;
+        }
+
+        .action-items {
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-items {
+                flex-direction: column;
+                align-items: center;
+                /* Cambiar de stretch a center para centrar hijos */
+                gap: 1rem;
+            }
+
+            .controls-group {
+                width: 90%;
+                margin: 0 auto;
+                justify-content: space-between;
+            }
+
+            .dates-filters-container {
+                flex-direction: column;
+                align-items: stretch;
+                width: 90%;
+                margin: 0 auto;
+                /* <- Esto centra el contenedor */
+            }
+
+            .dates-filters-container .flex-grow-1 {
+                width: 100%;
+            }
+        }
+
+        .dates-filters-container label,
+        .dates-filters-container input {
+            color: #212529 !important;
+            /* Texto negro/bootstrap standard */
+        }
+
+        .dates-filters-container input {
+            background-color: #fff !important;
+            /* Fondo blanco */
+            border-color: #ced4da !important;
+            /* Borde gris claro */
+        }
+
+        .dataTables_info {
+            color: #212529 !important;
+            /* color oscuro */
+        }
+    </style>
+
+</head>
+
+<body class="body-scroll" data-page="" style="padding-bottom: 80px;">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <div class="sidebar-wrap  sidebar-overlay">
+        <!-- Add pushcontent or fullmenu instead overlay -->
+        <div class="closemenu text-opac">Close Menu</div>
+        <div class="sidebar">
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/User-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/User-Profile" style="text-decoration: none; color: inherit;">{{ .username }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <ul class="nav nav-pills">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="/home">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                                <div class="col">Inicio</div>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                aria-expanded="false">
+                                <div class="avatar avatar-40 rounded icon"><i class="fas fa-paw"></i></div>
+                                <div class="col">Mascotas</div>
+                                <div class="arrow"><i class="bi bi-plus plus"></i> <i class="bi bi-dash minus"></i>
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item nav-link" href="/add-form-pet">
+                                        <div class="avatar avatar-40 rounded icon"><i class="bi-plus-square"></i></div>
+                                        <div class="col">Agregar Mascota</div>
+                                    </a>
+                                </li>
+                                <li><a class="dropdown-item nav-link" href="/pet-list">
+                                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                        <div class="col">Listar Mascotas</div>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/Cliente-Date-List" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi-calendar2-check"></i></div>
+                                <div class="col">Citas Programadas</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                        <!--
+                        <li class="nav-item">
+                            <a class="nav-link" href="chat.html" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-shop"></i></div>
+                                <div class="col">Tienda online</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                        -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                                href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                                tabindex="-1" target="_blank">
+                                <div class="avatar avatar-40 rounded icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="col">Reportar un problema</div>
+                                <div class="arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="logout()" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                                <div class="col">Cerrar Sesión</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Logo al fondo absoluto -->
+                <div class="sidebar-logo-container">
+                    <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+            <div class="row">
+                <div class="card-body shadow-sm p-3">
+                    <div class="row align-items-start">
+                        <div class="col-12">
+                            <!-- Título estilo tarjeta de mascota -->
+                            <h6 class="card-title mb-3 " style="font-size: 1.5rem; text-align: center; color: purple;">
+                                Citas
+                            </h6>
+
+                            <!-- Tabla sin cabecera de tarjeta tradicional -->
+                            <div class="table-responsive rounded shadow-sm"
+                                style="background-color: rgba(255, 255, 255, 0.5);">
+                                <table id="citasTable"
+                                    class="table table-hover align-middle mb-0 text-sm text-dark-emphasis">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Hora</th>
+                                            <th>Mascota</th>
+                                            <th>Veterinario</th>
+                                            <th>Veterinaria</th>
+                                            <th>Descripción</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="citasTableBody">
+                                        <!-- Las filas se agregan dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- main page content ends -->
+
+        <footer class="footer">
+            <div class="container">
+                <ul class="nav nav-pills nav-justified">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home">
+                            <span>
+                                <i class="nav-icon bi bi-house"></i>
+                                <span class="nav-text">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Cliente-Date-List">
+                            <span>
+                                <i class="nav-icon bi bi-calendar"></i>
+                                <span class="nav-text">Stats</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item center-item">
+                        <a class="nav-link" href="/add-form-pet">
+                            <span class="icon-wrapper">
+                                <i class="fas fa-paw main-icon"></i>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pet-list">
+                            <span>
+                                <i class="nav-icon bi bi-card-list"></i>
+                                <span class="nav-text">Style</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/User-Profile">
+                            <span>
+                                <i class="nav-icon bi bi-gear"></i>
+                                <span class="nav-text">Settings</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+
+    </main>
+    <!-- Page ends-->
+
+
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        let strEndDate = "";
+        let strStartDate = "";
+
+        const defaultTableSettings = {
+            responsive: true,
+            autoWidth: false,
+            language: {
+                "sEmptyTable": "No hay datos disponibles en la tabla",
+                "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                "sLengthMenu": "Mostrar _MENU_ entradas",
+                "sLoadingRecords": "Cargando...",
+                "sProcessing": "Procesando...",
+                "sSearch": "Buscar:",
+                "sZeroRecords": "No se encontraron resultados",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            columns: [
+                { data: 'FechaFormateada' },
+                { data: 'HoraFormateada' },
+                { data: 'Mascota' },
+                { data: 'Veterinario' },
+                { data: 'Veterinaria' },
+                { data: 'Descripcion' },
+                { data: 'Status' },
+                { data: 'Actions' },
+            ],
+            createdRow: function (row, cita) {
+                switch (cita.Status) {
+                    case 'Completada':
+                        statusBadgeClass = {
+                            background: 'bg-green-important',
+                            text: 'text-gray-important',
+                            border: 'border-green-important',
+                            statusText: 'Completada'
+                        };
+                        break;
+                    case 'Programada':
+                        statusBadgeClass = {
+                            background: 'bg-blue-important',
+                            text: 'text-gray-important',
+                            border: 'border-blue-important',
+                            statusText: 'Programada'
+                        };
+                        break;
+                    case 'Reprogramada':
+                        statusBadgeClass = {
+                            background: 'bg-yellow-important',
+                            text: 'text-gray-important',
+                            border: 'border-yellow-important',
+                            statusText: 'Reprogramada'
+                        };
+                        break;
+                    case 'Cancelada':
+                        statusBadgeClass = {
+                            background: 'bg-red-important',
+                            text: 'text-gray-important',
+                            border: 'border-red-important',
+                            statusText: 'Cancelada'
+                        };
+                        break;
+                    default:
+                        statusBadgeClass = {
+                            background: 'bg-gray-important',
+                            text: 'text-gray-important',
+                            border: 'border-gray-important',
+                            statusText: 'Desconocido'
+                        };
+                        break;
+                }
+                $(row).addClass(`border ${statusBadgeClass.background} ${statusBadgeClass.text} ${statusBadgeClass.border}`);
+            },
+            initComplete: () => {
+                // Crear el contenedor de acciones
+                $("#citasTable_length").before("<div id='actionItems' class='action-items d-flex flex-wrap justify-content-between align-items-end gap-3'></div>");
+
+                // Reestructurar #citasTable_length manualmente
+                const $lengthSelect = $("#citasTable_length select")
+                    .addClass("form-select form-select-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm")
+                    .detach();
+
+                const $lengthContainer = $(`
+                    <div class="d-flex align-items-end gap-2 text-dark">
+                        <label class="form-label text-dark mb-0">Mostrar</label>
+                    </div>
+                `);
+                $lengthContainer.append($lengthSelect).append('<label class="form-label text-dark mb-0">entradas</label>');
+
+                // Reestructurar #citasTable_filter manualmente
+                const $filterInput = $("#citasTable_filter input")
+                    .addClass("form-control form-control-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm")
+                    .attr("placeholder", "Buscar...");
+                const $filterContainer = $('<div class="d-flex align-items-end gap-2"></div>')
+                    .append('<label class="form-label text-dark mb-0">Buscar:</label>')
+                    .append($filterInput);
+
+                // Agrupar controles de longitud y búsqueda
+                const controlsGroup = $('<div class="controls-group d-flex flex-wrap gap-3 align-items-end"></div>')
+                    .append($lengthContainer)
+                    .append($filterContainer);
+
+                // Agregar al contenedor principal
+                $("#actionItems").append(controlsGroup);
+
+                // Agregar los filtros de fecha
+                $("#actionItems").append(`
+                    <div class="d-flex flex-wrap gap-3 dates-filters-container">
+                        <div class="flex-grow-1">
+                            <label for="filterFechaInicio" class="form-label text-dark">Fecha de inicio</label>
+                            <input type="date" id="filterFechaInicio" class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle" ${strStartDate ? `value="${strStartDate}"` : ''}>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label for="filterFechaFin" class="form-label text-dark">Fecha de fin</label>
+                            <input type="date" id="filterFechaFin" class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle" ${strEndDate ? `value="${strEndDate}"` : ''}>
+                        </div>
+                    </div>
+                `);
+
+                // Asignar el evento de cambio
+                $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
+                $('#citasTable_length, #citasTable_filter').hide();
+            }
+        };
+
+        let citasTable = $('#citasTable').DataTable(defaultTableSettings);
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        // --- Cargar imagen del perfil al inicio ---
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        let citasBkp = [];
+        let citas = [];
+
+        function handleOnChangeDate() {
+            // Obtener los valores de las fechas de los filtros
+            strStartDate = $('#filterFechaInicio').val();
+            strEndDate = $('#filterFechaFin').val();
+            console.log({ strStartDate, strEndDate });
+
+            // Verificar si ambos valores de fecha son nulos o vacíos
+            if (!strStartDate && !strEndDate) {
+                // Si ambos son nulos o vacíos, mostrar todas las citas
+                citas = citasBkp;
+            } else if (strStartDate && strEndDate) {
+                // Si ambos valores están presentes, filtrar por el rango de fechas
+                const startDate = new Date(strStartDate);
+                const endDate = new Date(strEndDate);
+                endDate.setUTCHours(23, 59, 59, 999);
+                console.log({ startDate, endDate });
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate });
+                    return citaDate >= startDate && citaDate <= endDate;
+                });
+            } else if (strStartDate) {
+                // Si solo startDate está presente, filtrar citas después de esa fecha
+                const startDate = new Date(strStartDate);
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate, startDate });
+                    return citaDate >= startDate;
+                });
+            } else {
+                // Si solo endDate está presente, filtrar citas antes de esa fecha
+                const endDate = new Date(strEndDate);
+                endDate.setUTCHours(23, 59, 59, 999);
+                citas = citasBkp.filter(c => {
+                    const citaDate = new Date(c.Fecha);
+                    console.log({ citaDate });
+                    return citaDate <= endDate;
+                });
+            }
+
+            // Refrescar la tabla de citas con los datos filtrados
+            citasTable.destroy();
+            citasTable = $('#citasTable').DataTable({
+                ...defaultTableSettings,
+                data: citas,
+                responsive: true,
+                initComplete: defaultTableSettings.initComplete, // <-- incluye esta línea si defines initComplete
+            });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            const email = "{{ .email }}";
+            cargarFotoPerfil(email);
+            // Realizamos la solicitud AJAX cuando la página se carga
+            $.ajax({
+                url: '/citas/clienteObtain',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    email: "{{.email}}",
+                    Limit: 0
+                }),
+                success: function (response) {
+                    console.log('Respondiendo citas:', response);  // Debug: Ver la respuesta del servidor
+                    response.forEach(cita => {
+                        const citaFecha = new Date(cita.Fecha);
+                        const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
+
+                        const day = String(citaFechaLocal.getDate()).padStart(2, '0');
+                        const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');
+                        const year = citaFechaLocal.getFullYear();
+
+                        const hours = String(citaFechaLocal.getHours()).padStart(2, '0');
+                        const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');
+                        cita["FechaFormateada"] = `${day}-${month}-${year}`;
+                        cita["HoraFormateada"] = `${hours}:${minutes}`;
+                        cita['Actions'] = `<button class="btn btn-primary btn-sm reprogramar-btn text-white" data-cita-id="${cita.ID}" ${cita.Status === "Completada" || cita.Status === 'Cancelada' ? 'disabled' : ''}>Reprogramar</button>`;
+                    });
+
+                    citasBkp = [...response];
+                    citas = [...response];
+
+                    $('#citasTableBody').empty();
+
+                    if (citas && citas.length > 0) {
+                        // Inicializar DataTables
+                        citasTable.destroy();
+                        citasTable = $('#citasTable').DataTable({
+                            ...defaultTableSettings,
+                            responsive: true,
+                            data: citas,
+                        });
+
+                        // Asignar evento al botón de reprogramar
+                        $('#citasTableBody').on('click', '.reprogramar-btn', function () {
+                            const citaId = $(this).data('cita-id');
+                            const cita = citas.find(c => c.ID === citaId); // Encuentra la cita correspondiente
+                            console.log('Cita seleccionada:', cita);  // Debug: Ver la cita seleccionada
+
+                            // Hacer el fetch para enviar la solicitud de reprogramación
+                            fetch('/solicitud-reprogramcion', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify(cita) // Enviar todo el objeto de la cita
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    console.log('Respuesta del servidor:', data);  // Debug: Ver respuesta del servidor
+                                    if (data.message) {
+                                        showAlert('Solicitud de reprogramación enviada exitosamente', 'success');
+                                    } else {
+                                        showAlert('Hubo un error al enviar la solicitud de reprogramación', 'danger');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.log('Error al enviar la solicitud de reprogramación:', error);  // Debug: Error en la solicitud
+                                    showAlert('Hubo un error al enviar la solicitud de reprogramación', 'danger');
+                                });
+                        });
+
+                    } else {
+                        // Si no hay datos, mostrar el mensaje pero aún inicializar DataTable con el comportamiento responsive
+                        $('#citasTable').DataTable({
+                            ...defaultTableSettings,
+                            responsive: true,
+                            data: [], // Asegúrate de pasar un array vacío
+                        });
+
+                        $('#citasTableBody').html('<tr><td colspan="9">No hay citas registradas.</td></tr>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error al obtener citas:', error);  // Debug: Ver error al obtener citas
+                    $('#citasTableBody').append('<tr><td colspan="9">Hubo un error al obtener las citas.</td></tr>');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

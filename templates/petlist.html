@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Lista de Mascotas</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+
+    <style>
+        .text-purple{
+            color:purple
+        }
+        
+        .text-salmon {
+            color: #FA8072 !important;
+            /* Puedes ajustar este tono de salmón */
+            font-size: 1rem;
+        }
+
+        .switch {
+            margin-right: 10px;
+            /* Espaciado a la derecha del slider */
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            /* Ancho del switch */
+            height: 20px;
+            /* Altura del switch */
+        }
+
+        .switch input {
+            opacity: 0;
+            /* Oculta el checkbox */
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: salmon;
+            /* Color de fondo cuando está desactivado */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 20px;
+            /* Bordes redondeados */
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            /* Altura del círculo */
+            width: 14px;
+            /* Ancho del círculo */
+            left: 3px;
+            /* Espacio a la izquierda */
+            bottom: 3px;
+            /* Espacio inferior */
+            background-color: white;
+            /* Color del círculo */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 50%;
+            /* Círculo redondeado */
+        }
+
+        /* Estilo para el slider activado */
+        input:checked+.slider {
+            background-color: red;
+            /* Cambia el color de fondo cuando está activado */
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+            /* Mueve el círculo hacia la derecha */
+        }
+
+        .bg-light {
+            background-color: rgba(250, 128, 114, 0.25) !important;
+        }
+
+        .bg-danger-subtle {
+            background-color: rgba(220, 53, 69, 0.55) !important;
+        }
+
+        .object-cover {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .avatar-100 {
+            width: 100px;
+            height: 100px;
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+
+</head>
+
+<body class="body-scroll" data-page="" style="padding-bottom: 70px;">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <div class="sidebar-wrap  sidebar-overlay">
+        <!-- Add pushcontent or fullmenu instead overlay -->
+        <div class="closemenu text-opac">Close Menu</div>
+        <div class="sidebar">
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/User-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/User-Profile" style="text-decoration: none; color: inherit;">{{ .username }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <ul class="nav nav-pills">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="/home">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                                <div class="col">Inicio</div>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link active dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                aria-expanded="false">
+                                <div class="avatar avatar-40 rounded icon"><i class="fas fa-paw"></i></div>
+                                <div class="col">Mascotas</div>
+                                <div class="arrow"><i class="bi bi-plus plus"></i> <i class="bi bi-dash minus"></i>
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item nav-link" href="/add-form-pet">
+                                        <div class="avatar avatar-40 rounded icon"><i class="bi-plus-square"></i></div>
+                                        <div class="col">Agregar Mascota</div>
+                                    </a>
+                                </li>
+                                <li><a class="dropdown-item nav-link active" href="/pet-list">
+                                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                        <div class="col">Listar Mascotas</div>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Cliente-Date-List" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi-calendar2-check"></i></div>
+                                <div class="col">Citas Programadas</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                        <!--
+                        <li class="nav-item">
+                            <a class="nav-link" href="chat.html" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-shop"></i></div>
+                                <div class="col">Tienda online</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                        -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                                href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                                tabindex="-1" target="_blank">
+                                <div class="avatar avatar-40 rounded icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="col">Reportar un problema</div>
+                                <div class="arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="logout()" tabindex="-1">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                                <div class="col">Cerrar Sesión</div>
+                                <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Logo al fondo absoluto -->
+                <div class="sidebar-logo-container">
+                    <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+            <div class="row mb-3">
+                <div class="col" align="center">
+                    <h4 class="mb-0" style="color: purple;">Lista de Mascotas</h4>
+                </div>
+            </div>
+            <div class="row">
+                {{ range .pets }}
+                <div class="col-md-4 pet-card mb-4" data-uid="{{ .UID }}">
+                    <div class="card shadow-sm position-relative">
+                        <a href="/pet-details?token={{ .UID }}"
+                            class="position-absolute top-0 end-0 m-2 text-decoration-none text-salmon small"
+                            style="z-index: 10;">
+                            Ver detalles <i class="bi bi-chevron-right"></i>
+                        </a>
+
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <!-- Imagen a la izquierda -->
+                                <div class="col-4 text-center">
+                                    <!-- Contenedor -->
+                                    <figure
+                                        class="avatar avatar-100 mb-0 rounded-circle overflow-hidden position-relative">
+                                        <img src="" class="w-100 h-100 object-cover" alt="Foto de {{ .UID }}"
+                                            id="main-image-{{ .UID }}">
+                                    </figure>
+                                </div>
+
+                                <!-- Info a la derecha -->
+                                <div class="col-8">
+                                    <h6 class="card-title mb-1 text-color-theme" style="font-size: 1.2rem;">
+                                        {{ .Nombre }}
+                                    </h6>
+                                    <p class="text-small text-muted mb-1"><strong>Especie:</strong> {{ .Especie }}</p>
+                                    <p class="text-small text-muted mb-1"><strong>Raza:</strong> {{ .Raza }}</p>
+                                    <p class="text-small text-muted mb-0 birth-date">
+                                        <strong>Nacimiento:</strong> <span class="date-value">{{ .FechaNacimiento
+                                            }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer extraviado -->
+                        <div
+                            class="card-footer text-center extraviado-footer {{ if .Extraviado }}bg-danger-subtle{{ else }}bg-light{{ end }}">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <strong class="me-2 fw-bold {{if .Extraviado}}text-white{{else}}text-purple{{end}}">
+                                    ¿Extraviado?
+                                </strong>                                
+                                <label class="switch mb-0">
+                                    <input type="checkbox" class="extraviado-toggle" data-username="{{ $.email }}"
+                                        data-nombre="{{ .Nombre }}" onchange="updateExtraviado(this)" {{ if .Extraviado
+                                        }}checked{{ end }}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+
+        </div>
+        <!-- main page content ends -->
+
+        <footer class="footer">
+            <div class="container">
+                <ul class="nav nav-pills nav-justified">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home">
+                            <span>
+                                <i class="nav-icon bi bi-house"></i>
+                                <span class="nav-text">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Cliente-Date-List">
+                            <span>
+                                <i class="nav-icon bi bi-calendar"></i>
+                                <span class="nav-text">Stats</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item center-item">
+                        <a class="nav-link" href="/add-form-pet">
+                            <span class="icon-wrapper">
+                                <i class="fas fa-paw main-icon"></i>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/pet-list">
+                            <span>
+                                <i class="nav-icon bi bi-card-list"></i>
+                                <span class="nav-text">Style</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/User-Profile">
+                            <span>
+                                <i class="nav-icon bi bi-gear"></i>
+                                <span class="nav-text">Settings</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+
+    </main>
+    <!-- Page ends-->
+
+
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        function updateExtraviado(checkbox) {
+            const username = checkbox.dataset.username; // Obtiene el nombre de usuario
+            const nombre = checkbox.dataset.nombre; // Obtiene el nombre de la mascota
+            const extraviado = checkbox.checked; // true si está marcado, false si no
+
+            console.log('Checkbox marcado:', extraviado); // Verifica el estado del checkbox
+
+            // Crea un objeto con los datos a enviar
+            const data = {
+                username: username,
+                nombre_m: nombre,
+                extraviado: extraviado
+            };
+
+            console.log('Datos a enviar:', data); // Log para verificar los datos
+
+            // Enviar la solicitud a la API
+            fetch('/mascotas/extraviado', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.text().then(text => {
+                            console.error('Error de respuesta:', text);
+                            throw new Error(text);
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Éxito:', data);
+                    showAlert('Estado actualizado correctamente', 'success');
+
+                    // Si hay un estado en la respuesta, usa eso
+                    checkbox.checked = extraviado; // Actualiza el estado
+
+                    // ⚠️ CAMBIO DINÁMICO DEL FONDO
+                    const footer = checkbox.closest('.card-footer');
+                    if (footer) {
+                        footer.classList.toggle('bg-danger-subtle', extraviado);
+                        footer.classList.toggle('bg-light', !extraviado);
+                    }
+
+                    // Actualiza visualmente el slider si es necesario
+                    const slider = checkbox.nextElementSibling; // Obtiene el span del slider
+                    if (extraviado) {
+                        slider.classList.add('active'); // Añade una clase si es necesario
+                    } else {
+                        slider.classList.remove('active'); // Elimina la clase si no
+                    }
+                })
+
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('Error al actualizar el estado: ' + error.message, 'danger');
+
+                    // Si hay un error, revertir el checkbox a su estado anterior
+                    checkbox.checked = !extraviado; // Esto revertirá el estado si hubo un error
+                });
+        }
+
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+
+                if (isNaN(date.getTime())) {
+                    console.warn("Fecha inválida recibida:", dateString);
+                    return "Fecha no válida";
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+
+                return `${day}-${month}-${year}`;
+            } catch (error) {
+                console.error("Error al formatear la fecha:", error);
+                return "Error";
+            }
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        // --- Cargar imagen del perfil al inicio ---
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const email = "{{ .email }}";
+            cargarFotoPerfil(email);
+
+            const dateElements = document.querySelectorAll('.date-value');
+
+            dateElements.forEach(element => {
+                const originalDate = element.textContent.trim();
+                console.log("Fecha antes de formatear:", originalDate);
+                const formattedDate = formatDate(originalDate);
+                element.textContent = formattedDate;
+            });
+
+            // Carga de imágenes
+            const petCards = document.querySelectorAll('.pet-card');
+            petCards.forEach(card => {
+                const uid = card.dataset.uid;
+                if (!uid) {
+                    console.error("UID no encontrado para la tarjeta de mascota", card);
+                    return;
+                }
+
+                fetch(`/imgs/${uid}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const mainImage = document.querySelector(`#main-image-${uid}`);
+                        if (!mainImage) {
+                            console.warn(`Elemento de imagen no encontrado para UID: ${uid}`);
+                            return;
+                        }
+
+                        if (data.files.length > 0) {
+                            const imgUrl = data.files[0]; // Solo la primera imagen
+                            mainImage.src = imgUrl;
+                            mainImage.alt = `Foto de ${uid}`;
+                            mainImage.classList.remove('d-none'); // Asegura que se vea si estaba oculta
+                        } else {
+                            // Manejar caso sin imágenes
+                            mainImage.src = 'ruta/por/defecto.jpg'; // Opcional: imagen por defecto
+                            mainImage.alt = 'Sin imagen disponible';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al obtener imágenes:', error);
+                    });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -23,7 +23,7 @@ func HandleRegister(c *gin.Context) {
 
 	// Validación simple (deberías mejorarla)
 	if nombre == "" || direccion == "" || telefono == "" || email == "" || password == "" {
-		c.HTML(http.StatusBadRequest, "register.html", gin.H{
+		c.HTML(http.StatusBadRequest, "signup.html", gin.H{
 			"error": "Todos los campos son requeridos",
 		})
 		return
@@ -52,7 +52,7 @@ func HandleRegister(c *gin.Context) {
 
 	jsonData, err := json.Marshal(userData)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "signup.html", gin.H{
 			"error": "Error al procesar la solicitud",
 		})
 		return
@@ -61,7 +61,7 @@ func HandleRegister(c *gin.Context) {
 	// Hacer la solicitud POST
 	resp, err := http.Post("https://piimtag.com/usuarios", "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "signup.html", gin.H{
 			"error": "Error al registrar el usuario",
 		})
 		return
@@ -71,7 +71,7 @@ func HandleRegister(c *gin.Context) {
 	// Leer la respuesta
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "register.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "signup.html", gin.H{
 			"error": "Error al leer la respuesta del servidor",
 		})
 		return
@@ -86,7 +86,7 @@ func HandleRegister(c *gin.Context) {
 		return
 	} else {
 		// Manejo de error si el registro no fue exitoso
-		c.HTML(http.StatusBadRequest, "register.html", gin.H{
+		c.HTML(http.StatusBadRequest, "signup.html", gin.H{
 			"error": "Registro fallido. Inténtalo de nuevo.",
 		})
 		return

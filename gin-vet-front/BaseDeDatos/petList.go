@@ -34,15 +34,24 @@ func ShowPetList(c *gin.Context) {
 	session := sessions.Default(c)
 	userEmail := session.Get("email")
 	name := session.Get("nombre")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 	lastActivity := session.Get("last_activity")
+
+	fmt.Printf("SESSION VALUES -> Email: %v | Nombre: %v | Municipio: %v | Estado: %v | LastActivity: %v\n",
+		userEmail, name, municipio, estado, lastActivity)
 	if lastActivity != nil {
-		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
-		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
-			session.Clear()                        // Limpiar la sesión
-			session.Save()                         // Guardar los cambios
-			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
-			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
-			return
+		if ts, ok := lastActivity.(int64); ok {
+			lastTime := time.Unix(ts, 0)
+			if time.Since(lastTime) > 4*time.Hour {
+				session.Clear()
+				session.Save()
+				c.Redirect(http.StatusFound, "/login")
+				fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+				return
+			}
+		} else {
+			fmt.Println("Error: last_activity no es un int64 válido")
 		}
 	}
 
@@ -52,7 +61,7 @@ func ShowPetList(c *gin.Context) {
 
 	// Verificar si el usuario está autenticado
 	if userEmail == nil {
-		c.HTML(http.StatusUnauthorized, "pet-list.html", gin.H{
+		c.HTML(http.StatusUnauthorized, "petlist.html", gin.H{
 			"error": "Usuario no autenticado, por favor inicia sesión.",
 		})
 		return
@@ -61,7 +70,7 @@ func ShowPetList(c *gin.Context) {
 	// Convertir a string
 	username, ok := userEmail.(string)
 	if !ok {
-		c.HTML(http.StatusInternalServerError, "pet-list.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "petlist.html", gin.H{
 			"error": "Error al procesar el usuario en la sesión.",
 		})
 		return
@@ -77,7 +86,7 @@ func ShowPetList(c *gin.Context) {
 
 	jsonData, err := json.Marshal(petListParams)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "pet-list.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "petlist.html", gin.H{
 			"error": "Error al procesar los parámetros",
 		})
 		return
@@ -87,7 +96,7 @@ func ShowPetList(c *gin.Context) {
 	resp, err := http.Post(endpoint, "application/json", bytes.NewBuffer(jsonData))
 	if err != nil {
 		fmt.Println("Error al realizar la solicitud:", err)
-		c.HTML(http.StatusInternalServerError, "pet-list.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "petlist.html", gin.H{
 			"error": "Error al comunicarse con el servidor",
 		})
 		return
@@ -98,7 +107,7 @@ func ShowPetList(c *gin.Context) {
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		fmt.Println("Error al leer la respuesta:", err)
-		c.HTML(http.StatusInternalServerError, "pet-list.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "petlist.html", gin.H{
 			"error": "Error al leer la respuesta del servidor",
 		})
 		return
@@ -111,16 +120,18 @@ func ShowPetList(c *gin.Context) {
 	var pets []Pet
 	err = json.Unmarshal(body, &pets)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "pet-list.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "petlist.html", gin.H{
 			"error": "Error al deserializar la respuesta",
 		})
 		return
 	}
 
 	// Renderizar la plantilla HTML con los datos de las mascotas
-	c.HTML(http.StatusOK, "pet-list.html", gin.H{
-		"nombre_usuario": name,
-		"pets":           pets,
-		"email":          userEmail,
+	c.HTML(http.StatusOK, "petlist.html", gin.H{
+		"username":  name,
+		"pets":      pets,
+		"email":     userEmail,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }

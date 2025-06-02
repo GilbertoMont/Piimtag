@@ -91,10 +91,12 @@ func Login(c *gin.Context) {
 
 				// Responder con los datos de Veterinaria
 				c.JSON(http.StatusOK, gin.H{
-					"tipo":    "Veterinaria",      // Tipo de usuario
-					"status":  Veterinaria.Status, // Puedes poner un campo de status si es necesario
-					"nombre":  Veterinaria.Nombre,
-					"UIDVets": Veterinaria.UIDVets, // Agregar UIDVets
+					"tipo":      "Veterinaria",      // Tipo de usuario
+					"status":    Veterinaria.Status, // Puedes poner un campo de status si es necesario
+					"nombre":    Veterinaria.Nombre,
+					"UIDVets":   Veterinaria.UIDVets, // Agregar UIDVets
+					"municipio": Veterinaria.Municipio,
+					"estado":    Veterinaria.Estado,
 				})
 				return
 			}
@@ -130,10 +132,12 @@ func Login(c *gin.Context) {
 
 			// Responder con los datos del veterinario
 			c.JSON(http.StatusOK, gin.H{
-				"tipo":    "Veterinario", // Tipo de usuario
-				"status":  Veterinario.Status,
-				"nombre":  Veterinario.Nombre,
-				"UIDVets": Veterinario.UIDVets, // Agregar UIDVets
+				"tipo":      "Veterinario", // Tipo de usuario
+				"status":    Veterinario.Status,
+				"nombre":    Veterinario.Nombre,
+				"UIDVets":   Veterinario.UIDVets, // Agregar UIDVets
+				"municipio": Veterinario.Municipio,
+				"estado":    Veterinario.Estado,
 			})
 			return
 		}
@@ -164,9 +168,11 @@ func Login(c *gin.Context) {
 
 		// Responder con los datos del usuario
 		c.JSON(http.StatusOK, gin.H{
-			"tipo":   usuario.UserType, // Tipo de usuario (Veterinario o SuperUsuario)
-			"status": usuario.Status,
-			"nombre": usuario.Nombre,
+			"tipo":      usuario.UserType, // Tipo de usuario (Veterinario o SuperUsuario)
+			"status":    usuario.Status,
+			"nombre":    usuario.Nombre,
+			"municipio": usuario.Municipio,
+			"estado":    usuario.Estado,
 		})
 	}
 }

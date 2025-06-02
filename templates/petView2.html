@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en" class="h-100">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Login</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="https://piimtag.com/assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="https://piimtag.com/assets/css/style.css" rel="stylesheet" id="style">
+    <link href="https://piimtag.com/css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #007bff;
+        }
+
+        p {
+            margin: 0 0 15px;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        #selling-product .swiper {
+            width: 100%;
+            max-width: 300px;
+            /* Adjust as needed */
+        }
+
+        .product-large-slider {
+            margin-bottom: 20px;
+            /* Espacio entre la imagen grande y las miniaturas */
+        }
+
+        .product-large-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-thumbnail-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-info {
+            margin: 20px;
+            /* Ajusta el valor según lo necesites */
+        }
+
+        /* O para márgenes individuales */
+        .meta-item {
+            margin: 10px;
+            /* Ajusta este valor según lo necesites */
+        }
+
+        /* Si necesitas aplicar márgenes a cada elemento dentro de .meta-product */
+        .meta-product>.meta-item {
+            margin: 10px;
+            /* Igual para todos los elementos dentro de meta-product */
+        }
+
+        .image-container {
+            /*display: flex;*/
+            justify-content: center;
+            /* Centrar horizontalmente */
+            align-items: center;
+            /* Centrar verticalmente */
+            height: 500px;
+            /* Altura del contenedor */
+            overflow: hidden;
+            border-radius: 20px;
+            /* Bordes redondeados opcionales */
+        }
+
+        #large-image {
+            max-width: 100%;
+            /* Mantener el ancho máximo del 100% */
+            max-height: 100%;
+            /* Mantener la altura máxima del 100% */
+            object-fit: contain;
+            /* Ajustar la imagen sin recortarla */
+            border-radius: 20px;
+        }
+
+        .thumbnail {
+            height: 150px;
+            /* Altura fija */
+            width: auto;
+            /* Ancho automático para mantener la proporción */
+            margin: 5px;
+            /* Espaciado entre miniaturas */
+            cursor: pointer;
+            /* Cambiar cursor para indicar clickeable */
+            object-fit: contain;
+            /* Ajusta la imagen sin recortarla */
+        }
+
+        .thumbnail:hover {
+            opacity: 0.7;
+            /* Efecto al pasar el mouse */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Fondo semi-transparente oscuro */
+            backdrop-filter: blur(4px);
+            /* Difumina el fondo */
+            -webkit-backdrop-filter: blur(4px);
+            /* Soporte en Safari */
+        }
+
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            /* Fondo blanco con transparencia */
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            /* Esquinas redondeadas */
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            /* Sombra suave */
+            backdrop-filter: blur(10px);
+            /* Difuminado dentro también */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Ajustar la imagen dentro del modal */
+        .modal-img {
+            max-width: 400px;
+            /* Ajusta el tamaño de la imagen */
+            max-height: 400px;
+            border-radius: 16px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            /* Centrado */
+            display: block;
+        }
+
+        /* Nombre de la veterinaria en negrita */
+        .vet-name {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        #vetInfo p {
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        /* Media Query para pantallas más pequeñas */
+        @media (max-width: 768px) {
+            .modal-img {
+                max-height: 300px;
+                /* Ajusta la altura máxima en pantallas más pequeñas */
+            }
+        }
+
+        /* Media Query para pantallas muy pequeñas (por ejemplo, móviles) */
+        @media (max-width: 480px) {
+            .modal-img {
+                max-height: 250px;
+                /* Ajusta aún más la altura */
+            }
+        }
+
+        /* Espaciado y estructura */
+        .gallery-thumbs {
+            padding-bottom: 30px;
+            /* espacio para la paginación */
+        }
+
+        .gallery-thumbs .swiper-pagination {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Miniaturas */
+        .gallery-thumbs .swiper-slide {
+            width: 80px;
+            height: 80px;
+            opacity: 0.4;
+            cursor: pointer;
+        }
+
+        .gallery-thumbs .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+
+        .gallery-thumbs .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Imagen principal */
+        .gallery-top .swiper-slide img {
+            height: 350px;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-thumbs .swiper-slide img {
+            border-radius: 1rem;
+            /* esquinas redondeadas */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            /* sombra suave */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Efecto hover opcional en miniaturas */
+        .gallery-thumbs .swiper-slide img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-top .swiper-slide {
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+            /* o altura fija si lo prefieres */
+        }
+
+        .gallery-top .swiper-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .swal2-icon.no-border-icon {
+            border: none !important;
+            background: transparent !important;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body class="body-scroll d-flex flex-column h-100 dark-bg bg1" data-page="signin">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Tecnología para tu mascota<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+
+    <div class="row">
+        <div class="col-12 text-center mt-2">
+            <div class="logo-medium">
+                <img src="https://piimtag.com/assets/img/logos/logo.png" alt="" width="250" class="img">
+            </div>
+        </div>
+        <div id="alertContainer"></div>
+    </div>
+
+    <div class="container text-center">
+        <div class="hero-content py-3 my-1">
+            <h2 class="display-1 mt-3 mb-0 text-white">Hola, me llamo <span class="text-danger">{{
+                    .nombre_mascota }}</span></h2>
+        </div>
+    </div>
+
+    <section id="selling-product" style="margin-top: 0px;">
+        <div class="container my-md-5 py-2">
+            <div class="row g-md-5 justify-content-center">
+                <div class="col-12 col-lg-4 d-flex flex-column align-items-center">
+                    <!-- Carrusel grande -->
+                    <div class="swiper-container gallery-top mb-3" style="width: 100%; max-height: 400px;">
+                        <div class="swiper-wrapper" id="swiper-large">
+                            <div class="swiper-slide d-flex justify-content-center align-items-center" style="height: 100%;">
+                                <img src="ruta-de-la-imagen.jpg" alt="Imagen grande" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Carrusel de miniaturas -->
+                    <div class="swiper-container gallery-thumbs" style="width: 100%;">
+                        <div class="swiper-wrapper d-flex align-items-center" id="swiper-thumbs">
+                            <!-- Miniaturas se insertarán aquí -->
+                        </div>
+                        <div class="swiper-pagination mt-2"></div>
+                    </div>
+                </div>                
+
+                <div class="card card-light shadow-sm mb-4 mt-3">
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0 d-flex align-items-center">
+                            <i class="fas fa-id-card fs-2 text-primary me-2"></i> Información de mi Dueño
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <!-- Nombre del dueño -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-person-fill fs-4 text-secondary me-2"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Nombre del dueño</small><br>
+                                        <strong>{{ .nombre_usuario }}</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-telephone-fill fs-4 me-2" style="color: #517f51;"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Teléfono</small><br>
+                                        {{ if .telefono }}
+                                        <strong>{{ .telefono }}</strong>
+                                        {{ else }}
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                        {{ end }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-envelope-fill fs-4 me-2" style="color: darkred;"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Correo Electrónico</small><br>
+                                        {{ if .email }}
+                                        <strong>{{ .email }}</strong>
+                                        {{ else }}
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                        {{ end }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Dirección -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-geo-alt-fill fs-4 text-danger me-2"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Domicilio</small><br>
+                                        {{ if .direccion }}
+                                        <strong>{{ .direccion }}</strong>
+                                        {{ else }}
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                        {{ end }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-light shadow-sm mb-1">
+                    <!-- Nuevo Header con Título -->
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0 d-flex align-items-center">
+                            <i class="fas fa-info-circle fs-2 text-danger me-1"></i> Mi Información
+                        </h6>
+                    </div>
+
+                    <!-- Sección que antes estaba en el card-header -->
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <div class="row g-0">
+                            <!-- Raza -->
+                            <div
+                                class="{{ if not .pedigree }}col-4{{ else }}col-6{{ end }} col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if not .pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                <i class="fas fa-paw fs-4 me-2" style="color: orangered;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Raza</small><br>{{ .raza_mascota }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Sexo -->
+                            <div
+                                class="{{ if not .pedigree }}col-4{{ else }}col-6{{ end }} col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if not .pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                {{ if eq .sexo "Macho" }}
+                                <i class="bi bi-gender-male fs-4 text-primary me-2"></i>
+                                {{ else if eq .sexo "Hembra" }}
+                                <i class="bi bi-gender-female fs-4 me-2" style="color: #e83e8c;"></i>
+                                {{ else }}
+                                <i class="bi bi-gender-ambiguous fs-4 text-secondary me-2"></i>
+                                {{ end }}
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Sexo</small><br>{{ .sexo }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Talla -->
+                            <div
+                                class="{{ if not .pedigree }}col-4{{ else }}col-6{{ end }} col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if not .pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                <i class="bi bi-rulers fs-4 me-2" style="color: #517f51;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Talla</small><br>{{ .talla }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Vacunación -->
+                            <div
+                                class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if .pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
+                                <i class="fas fa-syringe fs-4 text-danger me-2"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Vacunación</small><br>{{ .vacunacion }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Nacimiento -->
+                            <div
+                                class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if .pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
+                                <i class="bi bi-cake2 fs-4 me-2" style="color: darkred;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Nacimiento</small><br>{{ .fecha_nacimiento }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pedigree -->
+                            {{ if .pedigree }}
+                            <div
+                                class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-start justify-content-lg-start">
+                                <i class="fas fa-award fs-4 text-info me-2"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Pedigree</small><br>{{ .pedigree }}
+                                    </p>
+                                </div>
+                            </div>
+                            {{ end }}
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0">
+                            <i class="fas fa-star align-items-center me-1" style="color: darkred;"></i> Personalidad
+                        </h6>
+                        <p class="text-opac" style="text-align: justify;">{{ .caracteristicas }}</p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="card-footer" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0">
+                            <i class="fas fa-id-card text-primary me-1"></i> Rasgos Específicos
+                        </h6>
+                        <p class="text-opac" style="text-align: justify;">{{ .rasgos_especificos }}</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <h6 class="mb-0">
+                            <i class="bi bi-heart-pulse-fill text-danger me-2"></i>
+                            Condición médica
+                        </h6>
+                        <p class="text-opac mb-0" style="text-align: justify;">{{ .condicion_medica }}</p>
+                        <small style="text-align: center;">*Para mayor información, consultar el historial
+                            clínico.</small>
+                        <div class="text-center mt-1">
+                            <button class="btn btn-danger btn-sm px-3 py-2" onclick="showAccessModal()">
+                                <span class="text-white d-flex align-items-center gap-2 m-0">
+                                    <i class="bi bi-file-medical-fill"></i> Historial Clínico
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal para solicitar acceso al historial clínico -->
+                <div id="fileUploadModal" class="modal" style="display: none;">
+                    <div class="modal-content" style="max-width: 800px; margin: auto;">
+                        <span id="closeAccessModal" class="close" onclick="hideAccessModal()">&times;</span>
+
+                        <h5 class="text-center text-danger fw-bold mb-3">Acceso al Historial Clínico</h5>
+
+                        <!-- Solicitud de acceso -->
+                        <div id="requestAccessFormContainer" class="mb-3">
+                            <form id="accessRequestForm">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                placeholder="Correo electrónico" required>
+                                            <label for="email">Correo electrónico</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 d-grid">
+                                        <button type="button" class="btn btn-danger text-white" onclick="requestAccess()">
+                                            Solicitar Acceso
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Habilitar vista previa -->
+                        <div id="enablePreviewFormContainer" class="mb-3">
+                            <form id="enablePreviewForm">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="id" name="id"
+                                                placeholder="ID de acceso" required>
+                                            <label for="id">ID de acceso</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 d-grid">
+                                        <button type="button" class="btn btn-primary text-white" onclick="enablePreview()">
+                                            Habilitar Vista Previa
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Vista previa -->
+                        <div id="filePreviewContainer" style="display:none;" class="mb-3">
+                            <button class="btn btn-danger mb-2" onclick="closePreview()">Cerrar Vista Previa</button>
+                            <h6 class="fw-bold text-danger">Vista Previa del Historial Clínico:</h6>
+                            <div id="filePreview" class="border rounded p-2 bg-light"
+                                style="max-height: 300px; overflow: auto;"></div>
+                        </div>
+
+                        <!-- Archivos subidos -->
+                        <div id="uploadedFilesListContainer" style="display:none;">
+                            <h6 class="fw-bold text-primary">Archivos Subidos:</h6>
+                            <ul id="uploadedFilesList" class="list-group"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-md-5">
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <!-- Recomendaciones -->
+                <div class="card card-light shadow-sm mb-4 mt-3">
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <div class="row align-items-center g-2">
+                            <!-- Icono -->
+                            <div class="col-auto">
+                                <i class="bi bi-geo-alt fs-2 text-primary"></i>
+                            </div>
+
+                            <!-- Texto -->
+                            <div class="col">
+                                <h6 class="mb-0">Recomendaciones en caso de Encontrarme</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-start mb-3">
+                            <i class="bi bi-hospital-fill me-3" style="color: #517f51;"></i> <!-- verde menta -->
+                            <div>
+                                <p class="lh-sm mb-0">
+                                    <small class="text-muted">Llevarme a la veterinaria</small><br>
+                                    <strong id="vetNameLink" class="vet-name-link" style="cursor: pointer; color: darkred;"
+                                        onclick="openVetModal(
+                                            '{{ .email_veterinaria }}', 
+                                            '{{ .nombre_veterinaria }}', 
+                                            '{{ .encargado_veterinaria }}', 
+                                            '{{ .direccion_veterinaria }}', 
+                                            '{{ .municipio_veterinaria }}', 
+                                            '{{ .estado_veterinaria }}', 
+                                            '{{ .telefono_veterinaria }}', 
+                                            '{{ .email_veterinaria }}'
+                                        )">
+                                        {{ .nombre_veterinaria }}
+                                    </strong>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-chat-left-text-fill text-secondary me-3"></i>
+                            <div>
+                                <p class="lh-sm mb-0" style="text-align: justify;">
+                                    <small class="text-muted">Otras recomendaciones</small><br>
+                                    {{ .recomendaciones }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal veterinaria -->
+                <div id="vetModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span id="closeModal" class="close">&times;</span>
+                        <img id="modalImg" class="modal-img mb-3" src="" alt="Imagen de veterinaria"
+                            style="max-width: 100%; max-height: 250px; object-fit: contain;">
+                        <div id="vetInfo">
+                            <h5 id="vetName" class="text-center text-danger fw-bold"></h5>
+                            <p><strong class="text-danger">Encargado:</strong> <span id="vetEncargado"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Email:</strong> <span id="vetEmail" class="text-dark"></span>
+                            </p>
+                            <p><strong class="text-danger">Teléfono:</strong> <span id="vetTelefono"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Dirección:</strong> <span id="vetDireccion"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Municipio:</strong> <span id="vetMunicipio"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Estado:</strong> <span id="vetEstado"
+                                    class="text-dark"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-bottom">
+        <div class="container">
+            <hr class="m-0">
+            <div class="row mt-3 mb-3">
+                <div class="col-md-6 copyright text-md-end">
+                    <p class="secondary-font">© 2025 Piimtag - Tecnología NFC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Required jquery and libraries -->
+    <script src="https://piimtag.com/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="https://piimtag.com/assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- page level custom script -->
+    <script src="https://piimtag.com/assets/js/app.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="https://piimtag.com/assets/js/main.js"></script>
+    <script src="https://piimtag.com/assets/js/color-scheme.js"></script>
+
+    <!-- PWA app service registration and works -->
+    <script src="https://piimtag.com/assets/js/pwa-services.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Cuando la página esté completamente cargada
+        window.onload = function () {
+            $(document).ready(function () {
+                // Pasamos las variables directamente a JavaScript desde Go
+                const uid = "{{ .uid }}"; // UID de la mascota
+                const nombreDueño = "{{ .nombre_usuario }}"; // Nombre del dueño
+                const nombreMascota = "{{ .nombre_mascota }}"; // Nombre de la mascota
+                const especieMascota = "{{ .especie_mascota }}"; // Especie de la mascota
+                const razaMascota = "{{ .raza_mascota }}"; // Raza de la mascota
+                const fotoMascotaURL = "{{ .rutaImagen }}"; // URL de la foto de la mascota
+                const email = "{{ .email }}"; // Email del dueño
+                const telefono = "{{ .telefono }}"; // Teléfono del dueño
+
+                loadImages(uid);
+
+                let swiperTop, swiperThumbs;
+                let firstImageUrl;
+
+                function loadImages(uid) {
+                    $.get(`/imgs/${uid}`)
+                        .done(function (data) {
+                            if (data.files.length > 0) {
+                                firstImageUrl = data.files[0];
+                                // Limpiar carruseles anteriores si existen
+                                $('#swiper-large').empty();
+                                $('#swiper-thumbs').empty();
+
+                                data.files.forEach((imgUrl) => {
+                                    $('#swiper-large').append(
+                                        `<div class="swiper-slide"><img src="${imgUrl}" class="img-fluid" /></div>`
+                                    );
+                                    $('#swiper-thumbs').append(
+                                        `<div class="swiper-slide"><img src="${imgUrl}" /></div>`
+                                    );
+                                });
+
+                                // Inicializar o reinicializar Swiper
+                                if (swiperTop) swiperTop.destroy();
+                                if (swiperThumbs) swiperThumbs.destroy();
+
+                                swiperThumbs = new Swiper('.gallery-thumbs', {
+                                    spaceBetween: 10,
+                                    slidesPerView: 4,
+                                    watchSlidesProgress: true,
+                                    pagination: {
+                                        el: '.gallery-thumbs .swiper-pagination',
+                                        clickable: true,
+                                    },
+                                });
+
+                                swiperTop = new Swiper('.gallery-top', {
+                                    spaceBetween: 10,
+                                    navigation: {
+                                        nextEl: '.swiper-button-next',
+                                        prevEl: '.swiper-button-prev',
+                                    },
+                                    thumbs: {
+                                        swiper: swiperThumbs,
+                                    },
+                                });
+
+                            } else {
+                                // Imagen por defecto si no hay imágenes
+                                $('#swiper-large').html(`
+                        <div class="swiper-slide">
+                            <img src="https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg" class="img-fluid" />
+                        </div>
+                    `);
+                                $('#swiper-thumbs').empty();
+                            }
+                        })
+                        .fail(function (error) {
+                            console.error('Error fetching images:', error);
+                            $('#swiper-large').html(`
+                    <div class="swiper-slide">
+                        <img src="https://piimtag.com/assets-pets/images/pet-view-404%202.jpeg" class="img-fluid" />
+                    </div>
+                `);
+                            $('#swiper-thumbs').empty();
+                        });
+                }
+
+                // Llamar a la función de solicitud de ubicación
+                setTimeout(() => {
+                    requestLocation(uid, nombreDueño, nombreMascota, especieMascota, razaMascota, fotoMascotaURL);
+                }, 3000); // Espera 1 segundo antes de solicitar la ubicación
+
+                // Función para solicitar la ubicación
+                function requestLocation(uid, nombreDueño, nombreMascota, especieMascota, razaMascota, fotoMascotaURL) {
+                    let data = {
+                        nombre_dueño: nombreDueño,
+                        nombre_mascota: nombreMascota,
+                        especie_mascota: especieMascota,
+                        raza_mascota: razaMascota,
+                        codigo_placa: uid,
+                        foto_mascota_url: firstImageUrl
+                    };
+
+                    Swal.fire({
+                        title: '¿Enviar ubicación?',
+                        text: 'Envia mi ubicación en tiempo real a mi dueño compartiendo tu ubicación.',
+                        iconHtml: '<i class="bi bi-geo-alt-fill text-primary" style="font-size: 5rem;"></i>',
+                        showCancelButton: true,
+                        confirmButtonColor: '#da6a7d',
+                        cancelButtonColor: '#3b3b3b', 
+                        confirmButtonText: 'Sí, compartir',
+                        cancelButtonText: 'Cancelar',
+                        backdrop: true,
+                        customClass: {
+                            icon: 'no-border-icon',
+                            popup: 'rounded-4 shadow',
+                            title: 'fs-5',
+                            htmlContainer: 'fs-6 text-secondary'
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            if (navigator.geolocation) {
+                                navigator.geolocation.getCurrentPosition(
+                                    function (position) {
+                                        data.latitud = position.coords.latitude;
+                                        data.longitud = position.coords.longitude;
+
+                                        sendNotification(data);
+                                        updateLocation(uid, data.latitud, data.longitud);
+                                        showAlert("Muchas gracias por ayudarme a encontrar a mi dueño.", "success");
+                                    },
+                                    function (error) {
+                                        console.error("Error al obtener la ubicación:", error);
+                                        sendNotification(data);
+                                        showAlert("No se pudo obtener tu ubicación, pero se notificó al dueño.", "warning");
+                                    }
+                                );
+                            } else {
+                                console.error("La geolocalización no es soportada.");
+                                sendNotification(data);
+                                showAlert("Tu navegador no soporta geolocalización.", "danger");
+                            }
+                        } else {
+                            sendNotification(data);
+                            showAlert("No se compartió ubicación, pero se notificó al dueño.", "info");
+                        }
+                    });
+                }
+
+                // Función para hacer la solicitud PUT al endpoint del servidor
+                function updateLocation(uid, latitud, longitud) {
+                    // Crear el objeto de datos que se enviará al servidor
+                    let locationData = {
+                        UID: uid,
+                        Latitud: latitud,
+                        Longitud: longitud
+                    };
+
+                    // Hacer la solicitud fetch al endpoint
+                    fetch('/mascotas/ubicacion', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(locationData), // Convertir el objeto a JSON
+                    })
+                        .then(response => response.json())  // Asumimos que el backend devuelve una respuesta en formato JSON
+                        .then(data => {
+                            console.log('Ubicación actualizada:', data);
+                        })
+                        .catch(error => {
+                            console.error('Error al actualizar la ubicación:', error);
+                        });
+                }
+
+                // Función para enviar la notificación con los datos al servidor
+                function sendNotification(data) {
+                    fetch("/send-notification", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Error al enviar la notificación');
+                            }
+                            return response.json();
+                        })
+                        .then(responseData => {
+                            console.log('Notificación enviada:', responseData);
+                        })
+                        .catch(error => {
+                            console.error('Error enviando la notificación:', error);
+                        });
+                }
+            });
+        };
+
+        // Función para cambiar la imagen principal al hacer clic en una miniatura
+        function changeMainImage(imgUrl) {
+            const largeImage = $("#large-image");
+            largeImage.attr("src", imgUrl); // Cambiar la imagen grande
+        }
+
+        function requestAccess() {
+            const email = document.getElementById("email").value;
+            const UID = "{{ .uid }}";      // Aquí debes obtener el UID de la mascota de alguna manera
+            const nombre = "{{ .nombre_usuario }}"; // Aquí deberías obtener el nombre del propietario
+
+            // Validar que el campo de correo no esté vacío
+            if (!email) {
+                alert("Por favor, ingresa tu correo electrónico.");
+                return;
+            }
+
+            // Realizar la solicitud POST al backend
+            fetch('/solicitar-acceso', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    to: email,
+                    nombre: nombre,
+                    UID: UID
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        // Si la respuesta contiene un mensaje de éxito, mostrar el mensaje
+                        showAlert(data.message, 'success');
+                    } else if (data.error) {
+                        // Si la respuesta contiene un error, mostrar el mensaje de error
+                        showAlert(data.error, 'error');
+                    } else {
+                        // Si no hay mensaje o error, mostrar un mensaje genérico
+                        showAlert('Hubo un problema al procesar tu solicitud. Inténtalo nuevamente.', 'error');
+                    }
+                })
+                .catch(error => {
+                    // Manejar errores de red
+                    showAlert('Hubo un error de red. Inténtalo nuevamente.', 'error');
+                    console.error('Error al realizar la solicitud:', error);
+                });
+        }
+
+        // Función para mostrar el modal
+        function showAccessModal() {
+            const modal = document.getElementById('fileUploadModal');
+            modal.style.display = 'block';
+
+            // Agrega una animación suave (opcional)
+            modal.classList.add('fade-in');
+        }
+
+        function hideAccessModal() {
+            const modal = document.getElementById('fileUploadModal');
+            modal.style.display = 'none';
+            modal.classList.remove('fade-in');
+        }
+
+
+        // Función para verificar el ID y mostrar los archivos
+        function enablePreview() {
+            const id = document.getElementById("id").value;
+
+            if (!id) {
+                showAlert("Por favor, ingresa el ID de acceso.", "warning");
+                return;
+            }
+
+            // Realizar la solicitud para verificar el token
+            fetch(`/verificar-token/${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        // Si la respuesta es positiva, cargamos los archivos de la mascota
+                        showAlert("Token válido. Cargando archivos...", "success");
+
+                        // Aquí se asume que el UID de la mascota está disponible en la respuesta
+                        const uid = "{{ .uid }}"; // El UID debería ser parte de la respuesta de verificación
+
+                        // Ocultar los formularios de ID y correo y mostrar los archivos
+                        document.getElementById("requestAccessFormContainer").style.display = "none";
+                        document.getElementById("enablePreviewFormContainer").style.display = "none";
+                        document.getElementById("uploadedFilesListContainer").style.display = "block";  // Mostrar la lista de archivos
+
+                        // Cargar los archivos subidos
+                        loadUploadedFiles(uid);
+                    } else if (data.error) {
+                        showAlert(data.error, "danger");  // Si el token es inválido
+                    }
+                })
+                .catch(error => {
+                    console.error("Error al verificar el token:", error);
+                    showAlert("Hubo un problema al verificar el ID de acceso.", "danger");
+                });
+        }
+
+        // Función para mostrar la vista previa de un archivo dado por su URL
+        function previewFile(fileUrl) {
+            console.log("URL del archivo a previsualizar:", fileUrl);
+
+            var previewContainer = document.getElementById('filePreviewContainer');
+            var previewElement = document.getElementById('filePreview');
+            var uploadedFilesListContainer = document.getElementById('uploadedFilesListContainer');
+
+            // Ocultar la lista de archivos y mostrar la vista previa
+            uploadedFilesListContainer.style.display = 'none';
+            previewContainer.style.display = 'block';  // Asegurarnos de que la vista previa se muestre
+
+            previewElement.innerHTML = '';  // Limpiar el contenido previo de la vista previa
+
+            var fileType = getFileType(fileUrl); // Obtener el tipo de archivo basado en la URL
+
+            if (fileType.startsWith('image/')) {
+                var img = document.createElement('img');
+                img.src = fileUrl;
+                img.style.maxWidth = '100%';
+                img.style.maxHeight = '700px';
+                previewElement.appendChild(img);
+            } else if (fileType === 'application/pdf') {
+                var iframe = document.createElement('iframe');
+                iframe.src = fileUrl;
+                iframe.style.width = '100%';
+                iframe.style.height = '700px';
+                iframe.style.border = 'none';
+                previewElement.appendChild(iframe);
+            } else if (fileType === 'text/plain') {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var pre = document.createElement('pre');
+                    pre.textContent = e.target.result;
+                    previewElement.appendChild(pre);
+                };
+
+                fetch(fileUrl)
+                    .then(response => response.text())
+                    .then(text => {
+                        reader.onload = function () {
+                            var pre = document.createElement('pre');
+                            pre.textContent = text;
+                            previewElement.appendChild(pre);
+                        };
+                        reader.readAsText(text);
+                    })
+                    .catch(error => {
+                        console.log("Error al cargar el archivo de texto:", error);
+                        previewElement.innerHTML = "<p>No se pudo cargar el archivo de texto.</p>";
+                    });
+            } else {
+                previewElement.innerHTML = '<p>No se puede previsualizar este tipo de archivo.</p>';
+            }
+        }
+
+        // Función para determinar el tipo de archivo basado en la URL
+        function getFileType(fileUrl) {
+            // Usamos una expresión regular para capturar correctamente la extensión de la URL
+            const extensionMatch = fileUrl.match(/\.(\w+)(\?.*)?$/); // Captura la extensión incluso si tiene parámetros
+
+            if (extensionMatch) {
+                const extension = extensionMatch[1].toLowerCase();
+
+                // Revisamos las extensiones conocidas y devolvemos el tipo MIME adecuado
+                if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(extension)) {
+                    return 'image/' + extension;
+                } else if (extension === 'pdf') {
+                    return 'application/pdf';
+                } else if (extension === 'txt') {
+                    return 'text/plain';
+                } else {
+                    return 'unknown';
+                }
+            }
+
+            return 'unknown'; // Si no se encuentra una extensión válida
+        }
+
+        function loadUploadedFiles(uid) {
+            console.log("Cargando archivos para la mascota con UID:", uid);
+
+            fetch(`/mascotas/historial/${uid}`)
+                .then(response => response.json())
+                .then(data => {
+                    var uploadedFilesList = document.getElementById('uploadedFilesList');
+                    uploadedFilesList.innerHTML = '';  // Limpiar la lista actual
+
+                    if (data && data.fileUrls && data.fileUrls.length > 0) {
+                        data.fileUrls.forEach(fileUrl => {
+                            var listItem = document.createElement('li');
+                            listItem.classList.add('list-group-item');
+                            listItem.style.display = 'flex';
+                            listItem.style.justifyContent = 'space-between';
+                            listItem.style.alignItems = 'center';
+
+                            // Extraer el nombre del archivo de la URL (por ejemplo, "historial1.pdf" de "https://example.com/files/historial1.pdf")
+                            var fileName = fileUrl.split('/').pop();  // Tomamos la última parte de la URL como el nombre del archivo
+
+                            // Crear el nombre del archivo
+                            var fileNameElement = document.createElement('span');
+                            fileNameElement.textContent = fileName || 'Nombre del archivo no disponible';  // Si no se puede extraer el nombre
+                            fileNameElement.style.flex = 1;  // Permite que el nombre del archivo ocupe el espacio disponible
+
+                            // Crear el botón de vista previa
+                            var previewButton = document.createElement('button');
+                            previewButton.classList.add('btn', 'btn-primary');
+                            previewButton.textContent = 'Ver archivo';
+                            previewButton.style.marginLeft = '10px';  // Espaciado entre el nombre del archivo y el botón
+                            previewButton.style.height = '35px';  // Ajustar la altura del botón
+                            previewButton.style.fontSize = '14px';  // Tamaño de la fuente del botón
+                            previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
+                            previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
+                            previewButton.style.alignItems = 'center';  // Centrar verticalmente
+
+                            // Verificar si el archivo es PDF
+                            var isPdf = fileUrl.toLowerCase().endsWith('.pdf');
+
+                            // Verificar si el usuario está en un dispositivo móvil
+                            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+                            // Si el archivo es PDF y estamos en un dispositivo móvil, abrir directamente el PDF
+                            if (isPdf && isMobile) {
+                                previewButton.onclick = function () {
+                                    window.open(fileUrl, '_blank');  // Abrir el archivo PDF en una nueva pestaña
+                                };
+                            } else {
+                                // Si el archivo no es PDF, o no estamos en un dispositivo móvil, usar la vista previa
+                                previewButton.onclick = function () {
+                                    previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
+                                };
+                            }
+
+                            // Añadir los elementos a la lista
+                            listItem.appendChild(fileNameElement);
+                            listItem.appendChild(previewButton);
+                            uploadedFilesList.appendChild(listItem);
+                        });
+                    } else {
+                        uploadedFilesList.innerHTML = '<li class="list-group-item">No hay archivos disponibles.</li>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar archivos:', error);
+                });
+        }
+
+        // Función para cerrar la vista previa y mostrar de nuevo los archivos
+        function closePreview() {
+            document.getElementById('filePreviewContainer').style.display = 'none';
+            document.getElementById('uploadedFilesListContainer').style.display = 'block';
+        }
+
+        function cargarFotoPerfilCarrusel(email) {
+            return new Promise((resolve, reject) => {
+                fetch(`/vet/profile/images/${email}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error(`Error al obtener la foto de perfil para ${email}: ${response.status}`);
+                            reject(new Error(`Error HTTP: ${response.status}`));
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            const imageUrl = data.files[0];
+                            resolve(imageUrl); // Devolvemos la URL de la imagen
+                        } else {
+                            console.log(`No se encontró foto para ${email}, mostrando leyenda.`);
+                            const defaultImageUrl = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg'; // Ruta a la imagen por defecto
+                            resolve(defaultImageUrl); // Devolvemos la imagen por defecto
+                        }
+                    })
+                    .catch(error => {
+                        console.error(`Error al cargar la foto de perfil para ${email}:`, error);
+                        const defaultImageUrl = 'https://piimtag.com/assets-pets/images/logo-default-vet.jpg'; // Ruta a la imagen por defecto
+                        resolve(defaultImageUrl); // Devolvemos la imagen por defecto en caso de error
+                    });
+            });
+        }
+
+        // Función para abrir el modal con la imagen y la información de la veterinaria
+        function openVetModal(email, name, encargado, direccion, municipio, estado, telefono, vetEmail) {
+            // Llamar a cargarFotoPerfilCarrusel para obtener la URL de la imagen de la veterinaria
+            cargarFotoPerfilCarrusel(email).then(imageUrl => {
+                // Mostrar el modal
+                const modal = document.getElementById('vetModal');
+                const modalImg = document.getElementById('modalImg');
+                const vetName = document.getElementById('vetName');
+                const vetEncargado = document.getElementById('vetEncargado');
+                const vetDireccion = document.getElementById('vetDireccion');
+                const vetMunicipio = document.getElementById('vetMunicipio');
+                const vetEstado = document.getElementById('vetEstado');
+                const vetTelefono = document.getElementById('vetTelefono');
+                const vetEmail = document.getElementById('vetEmail');
+
+                // Asignar los valores a los elementos del modal
+                modalImg.src = imageUrl || '';  // Si la URL está vacía, no mostrar ninguna imagen
+                vetName.textContent = name;
+                vetEncargado.textContent = encargado;
+                vetDireccion.textContent = direccion;
+                vetMunicipio.textContent = municipio;
+                vetEstado.textContent = estado;
+                vetTelefono.textContent = telefono;
+                vetEmail.textContent = email;
+
+                // Mostrar el modal
+                modal.style.display = 'block';
+
+                // Cerrar el modal cuando se haga clic en el botón de cerrar
+                const closeModal = document.getElementById('closeModal');
+                closeModal.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+
+                // Cerrar el modal si se hace clic fuera del contenido del modal
+                window.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }).catch(error => {
+                console.error('Error al obtener la foto de perfil:', error);
+            });
+        }
+
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="https://piimtag.com/assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+    </script>
+
+</body>
+
+</html>

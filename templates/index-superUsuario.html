@@ -21,6 +21,44 @@
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/alerts.css" rel="stylesheet">
+
+    <style>
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        .card-body {
+            font-size: 1.2rem;
+            /* Tamaño general del texto */
+        }
+
+        .card-body strong {
+            color: salmon;
+            /* Color específico solo para los <strong> */
+        }
+
+        #estadosVeterinarias {
+            display: grid;
+            grid-template-rows: repeat(4, auto);
+            /* 4 elementos por columna */
+            grid-auto-flow: column;
+            gap: 0.2rem 0.8rem;
+            /* Espacio mínimo entre filas y columnas */
+            list-style-type: disc;
+            padding-left: 1rem;
+            /* Puedes bajarlo más si quieres */
+            margin: 0;
+        }
+
+        #estadosVeterinarias li {
+            margin: 0;
+            padding: 0;
+            line-height: 1.2;
+            /* Reduce altura de línea para que queden más pegados */
+        }
+    </style>
+
 </head>
 
 <body id="page-top">
@@ -46,12 +84,15 @@
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingTags" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o Super-Usuario</a>
+                        <a class="collapse-item" href="/register-SuperUsuario">Registrar Veterinaria <br>o
+                            Super-Usuario</a>
                         <a class="collapse-item" href="/user-list">Lista Usuarios</a>
                         <a class="collapse-item" href="/MedVets-list">Lista Médicos <br>Veterinarios</a>
                         <a class="collapse-item" href="/SuperuserVets-list">Lista Veterinarias</a>
+                        <a class="collapse-item" href="/Dist-list">Lista Distribuidores</a>
                         <a class="collapse-item" href="/Superuser-list">Lista Super-Usuarios</a>
                         <a class="collapse-item" href="/Subscriptions-list">Lista Suscripciones</a>
+                        
                     </div>
                 </div>
             </li>
@@ -97,7 +138,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -120,15 +162,114 @@
                     <div id="alertContainer"></div> <!-- Contenedor de alertas -->
 
                     <div class="row">
-                        <div class="col-xl-12 col-lg-12">
+                        <div class="col-md-12 mb-4">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
-                                    <h6 class="m-0 font-weight-bold text-primary">Gestión de Usuarios y Tags</h6>
+                                    <h6 class="m-0 font-weight-bold text-primary" style="font-size: 1.3rem;">
+                                        Estadísticas Generales</h6>
                                 </div>
                                 <div class="card-body">
-                                    <p>Puedes crear nuevos usuarios y gestionar los tags aquí.</p>
-                                    <a href="/register-SuperUsuario" class="btn btn-primary">Registrar Nuevo Usuario</a>
-                                    <a href="/tag-list" class="btn btn-success">Lista de Tags</a>
+                                    <div class="row">
+                                        <!-- Columna de 4: Contadores -->
+                                        <div class="col-md-4">
+                                            <p><strong>Dueños Activos:</strong> <span id="clientesActivos">...</span></p>
+                                            <p><strong>Total de Mascotas:</strong> <span id="mascotasTotales">...</span></p>
+                                            <p><strong>Veterinarias Activas:</strong> <span id="veterinariasActivas">...</span></p>
+                                            <p><strong>Distribuidores Activos:</strong> <span id="distribuidoresActivos">...</span></p>
+                                        </div>
+                            
+                                        <!-- Columna de 8: Estados con presencia -->
+                                        <div class="col-md-8">
+                                            <p><strong>Estados con Presencia:</strong></p>
+                                            <ul id="estadosVeterinarias" class="mb-0"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center text-primary">Veterinarias por Estado</h5>
+                                    <canvas id="vetChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center text-primary">Distribuidores por Estado</h5>
+                                    <canvas id="distChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Card de Ventas -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center text-primary">Ventas por Sucursal</h5>
+                                    <canvas id="ventasChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card de Entregas -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center text-primary">Entregas por Sucursal</h5>
+                                    <canvas id="entregasChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Card de Ventas -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <!-- Título centrado y select en la misma línea -->
+                                    <div class="d-flex align-items-center position-relative mb-3">
+                                        <!-- Título centrado -->
+                                        <h5 class="flex-grow-1 text-center m-0 text-primary">Dueños por Día</h5>
+
+                                        <!-- Select a la derecha -->
+                                        <div class="ms-auto">
+                                            <select id="rangeUserSelector" class="form-select form-select-sm w-auto">
+                                                <option value="7">Últimos 7 días</option>
+                                                <option value="15">Últimos 15 días</option>
+                                                <option value="30">Últimos 30 días</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <canvas id="userChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <!-- Título centrado y select en la misma línea -->
+                                    <div class="d-flex align-items-center position-relative mb-3">
+                                        <!-- Título centrado -->
+                                        <h5 class="flex-grow-1 text-center m-0 text-primary">Mascotas por Día</h5>
+
+                                        <!-- Select a la derecha -->
+                                        <div class="ms-auto">
+                                            <select id="rangePetSelector" class="form-select form-select-sm w-auto">
+                                                <option value="7">Últimos 7 días</option>
+                                                <option value="15">Últimos 15 días</option>
+                                                <option value="30">Últimos 30 días</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <canvas id="petChart"></canvas>
                                 </div>
                             </div>
                         </div>
@@ -153,7 +294,343 @@
 
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="js/sb-admin-2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
     <script>
+        let userChartInstance;
+        let petChartInstance;
+        let vetChart;
+
+        async function cargarDatosYGraficar(dias = 7) {
+            try {
+                const response = await fetch(`/UserGraphics?dias=${dias}`);
+                const userData = await response.json();
+
+                const labels = userData.map(item => new Date(item.date).toLocaleDateString());
+                const dataPoints = userData.map(item => item.count);
+
+                const ctx = document.getElementById('userChart').getContext('2d');
+                const maxValue = Math.max(...dataPoints);
+                const yMax = Math.ceil(maxValue * 1.2);
+
+                if (userChartInstance) userChartInstance.destroy();
+
+                userChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Usuarios Nuevos',
+                            data: dataPoints,
+                            borderColor: '#4e73df',
+                            backgroundColor: 'rgba(78, 115, 223, 0.1)',
+                            tension: 0.3,
+                            fill: true,
+                            pointBackgroundColor: '#4e73df',
+                            pointBorderColor: '#fff',
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                max: yMax
+                            }
+                        },
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error al cargar el gráfico de usuarios:', error);
+            }
+        }
+
+        async function cargarMascotasYGraficar(dias = 7) {
+            try {
+                const response = await fetch(`/PetGraphics?dias=${dias}`);
+                const userData = await response.json();
+
+                const labels = userData.map(item => new Date(item.date).toLocaleDateString());
+                const dataPoints = userData.map(item => item.count);
+
+                const ctx = document.getElementById('petChart').getContext('2d');
+                const maxValue = Math.max(...dataPoints);
+                const yMax = Math.ceil(maxValue * 1.2);
+
+                if (petChartInstance) petChartInstance.destroy();
+
+                petChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Mascotas Nuevas',
+                            data: dataPoints,
+                            borderColor: '#fa8072', // Salmon
+                            backgroundColor: 'rgba(250, 128, 114, 0.1)', // Fondo salmon suave
+                            tension: 0.3,
+                            fill: true,
+                            pointBackgroundColor: '#fa8072', // Salmon
+                            pointBorderColor: '#fff',
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                max: yMax
+                            }
+                        },
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error al cargar el gráfico de mascotas:', error);
+            }
+        }
+
+        async function cargarEstadisticas() {
+            try {
+                const res = await fetch('/Statistics');
+                const data = await res.json();
+
+                document.getElementById('clientesActivos').textContent = data.totalClientesActivos;
+                document.getElementById('mascotasTotales').textContent = data.totalMascotas;
+                document.getElementById('veterinariasActivas').textContent = data.totalVeterinariasActivas;
+                document.getElementById('distribuidoresActivos').textContent = data.totalDistribuidoresActivos;
+
+                // Lista de estados combinados
+                const listaEstados = document.getElementById('estadosVeterinarias');
+                listaEstados.innerHTML = '';
+                data.estadosConPresencia.forEach(estado => {
+                    const li = document.createElement('li');
+                    li.textContent = estado;
+                    listaEstados.appendChild(li);
+                });
+
+                // === Veterinarias por estado ===
+                const estadosVet = data.veterinariasPorEstado.map(item => item.estado);
+                const totalesVet = data.veterinariasPorEstado.map(item => item.total);
+                const maxTotalVet = Math.max(...totalesVet);
+                const topTotalVet = Math.ceil(maxTotalVet * 1.2);
+                const ctxVet = document.getElementById('vetChart').getContext('2d');
+
+                // Destruir gráfico anterior si existe y tiene método destroy
+                if (window.vetChart && typeof window.vetChart.destroy === 'function') {
+                    window.vetChart.destroy();
+                }
+                window.vetChart = new Chart(ctxVet, {
+                    type: 'bar',
+                    data: {
+                        labels: estadosVet,
+                        datasets: [{
+                            label: 'Veterinarias Activas',
+                            data: totalesVet,
+                            backgroundColor: 'rgba(138, 43, 226, 0.6)', // Morado
+                            borderColor: '#8a2be2',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            datalabels: {
+                                color: '#000',
+                                anchor: 'end',
+                                align: 'top',
+                                font: {
+                                    weight: 'bold',
+                                    size: 14
+                                },
+                                formatter: value => value
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: topTotalVet
+                            }
+                        }
+                    }
+                });
+
+                // === Distribuidores por estado ===
+                const estadosDist = data.distribuidoresPorEstado.map(item => item.estado);
+                const totalesDist = data.distribuidoresPorEstado.map(item => item.total);
+                const maxTotalDist = Math.max(...totalesDist);
+                const topTotalDist = Math.ceil(maxTotalDist * 1.2);
+                const ctxDist = document.getElementById('distChart').getContext('2d');
+
+                if (window.distChart && typeof window.distChart.destroy === 'function') {
+                    window.distChart.destroy();
+                }
+                window.distChart = new Chart(ctxDist, {
+                    type: 'bar',
+                    data: {
+                        labels: estadosDist,
+                        datasets: [{
+                            label: 'Distribuidores Activos',
+                            data: totalesDist,
+                            backgroundColor: 'rgba(60, 179, 113, 0.6)', // Verde
+                            borderColor: '#3cb371',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            datalabels: {
+                                color: '#000',
+                                anchor: 'end',
+                                align: 'top',
+                                font: {
+                                    weight: 'bold',
+                                    size: 14
+                                },
+                                formatter: value => value
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: topTotalDist
+                            }
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error('Error al cargar estadísticas:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const userSelector = document.getElementById('rangeUserSelector');
+            cargarDatosYGraficar(parseInt(userSelector.value));
+            userSelector.addEventListener('change', () => {
+                cargarDatosYGraficar(parseInt(userSelector.value));
+            });
+
+            const petSelector = document.getElementById('rangePetSelector');
+            cargarMascotasYGraficar(parseInt(petSelector.value));
+            petSelector.addEventListener('change', () => {
+                cargarMascotasYGraficar(parseInt(petSelector.value));
+            });
+            cargarEstadisticas();
+        });
+
+        async function obtenerDatos() {
+            try {
+                const response = await fetch('/Tag/Graphics');
+                const data = await response.json();
+
+                const sucursales = data.map(item => item.sucursal);
+                const ventas = data.map(item => item.ventas);
+                const entregas = data.map(item => item.entregas);
+                const maxVentas = Math.max(...ventas);
+                const maxEntregas = Math.max(...entregas);
+
+                // Por ejemplo, un 20% más
+                const topVentas = Math.ceil(maxVentas * 1.2);
+                const topEntregas = Math.ceil(maxEntregas * 1.2);
+
+                const opcionesVentas = {
+                    plugins: {
+                        datalabels: {
+                            color: '#000',
+                            anchor: 'end',
+                            align: 'top',
+                            font: {
+                                weight: 'bold',
+                                size: 14
+                            },
+                            formatter: value => value
+                        }
+                    },
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: topVentas // tope ajustado
+                        }
+                    }
+                };
+
+                const opcionesEntregas = {
+                    plugins: {
+                        datalabels: {
+                            color: '#000',
+                            anchor: 'end',
+                            align: 'top',
+                            font: {
+                                weight: 'bold',
+                                size: 14
+                            },
+                            formatter: value => value
+                        }
+                    },
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: topEntregas // tope ajustado
+                        }
+                    }
+                };
+
+                // Gráfica de Ventas
+                new Chart(document.getElementById('ventasChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: sucursales,
+                        datasets: [{
+                            label: 'Ventas',
+                            data: ventas,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: opcionesVentas,
+                    plugins: [ChartDataLabels]
+                });
+
+                // Gráfica de Entregas
+                new Chart(document.getElementById('entregasChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: sucursales,
+                        datasets: [{
+                            label: 'Entregas',
+                            data: entregas,
+                            backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: opcionesEntregas,
+                    plugins: [ChartDataLabels]
+                });
+
+            } catch (error) {
+                console.error('Error al cargar los datos:', error);
+            }
+        }
+
+        obtenerDatos();
+
         function logout() {
             fetch('/logout', {
                 method: 'GET', // Método para cerrar sesión

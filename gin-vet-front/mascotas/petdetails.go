@@ -16,8 +16,32 @@ func HandlePetDetails(c *gin.Context) {
 	token := c.Query("token")
 
 	session := sessions.Default(c)
+	userEmail := session.Get("email")
 	name := session.Get("nombre")
-	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
+	lastActivity := session.Get("last_activity")
+
+	fmt.Printf("SESSION VALUES -> Email: %v | Nombre: %v | Municipio: %v | Estado: %v | LastActivity: %v\n",
+		userEmail, name, municipio, estado, lastActivity)
+	if lastActivity != nil {
+		if ts, ok := lastActivity.(int64); ok {
+			lastTime := time.Unix(ts, 0)
+			if time.Since(lastTime) > 4*time.Hour {
+				session.Clear()
+				session.Save()
+				c.Redirect(http.StatusFound, "/login")
+				fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+				return
+			}
+		} else {
+			fmt.Println("Error: last_activity no es un int64 válido")
+		}
+	}
+
+	// Actualizar la hora de la última actividad
+	session.Set("last_activity", time.Now())
+	session.Save()
 
 	// Validar el token
 	if token == "" {
@@ -39,11 +63,13 @@ func HandlePetDetails(c *gin.Context) {
 	}
 
 	// Renderizar la página de detalles de la mascota
-	c.HTML(http.StatusOK, "pet-details.html", gin.H{
-		"nombre_usuario": name,
-		"mascota":        pet,
-		"url":            url,
-		"email":          email,
+	c.HTML(http.StatusOK, "petDetails.html", gin.H{
+		"username":  name,
+		"mascota":   pet,
+		"url":       url,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 
@@ -57,13 +83,17 @@ func HandleVetPetDetails(c *gin.Context) {
 	UserType := session.Get("user_type")
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
-		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
-		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
-			session.Clear()                        // Limpiar la sesión
-			session.Save()                         // Guardar los cambios
-			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
-			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
-			return
+		if ts, ok := lastActivity.(int64); ok {
+			lastTime := time.Unix(ts, 0)
+			if time.Since(lastTime) > 4*time.Hour {
+				session.Clear()
+				session.Save()
+				c.Redirect(http.StatusFound, "/login")
+				fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+				return
+			}
+		} else {
+			fmt.Println("Error: last_activity no es un int64 válido")
 		}
 	}
 

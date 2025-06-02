@@ -12,7 +12,8 @@ type UidRequest struct {
 }
 
 type NameResponse struct {
-	Nombre string `json:"nombre" binding:"required"`
+	Nombre string `json:"nombre"`
+	Email  string `json:"email"`
 }
 
 type Username struct {
@@ -92,7 +93,9 @@ type Usuario struct {
 	StatusEmail     bool           `gorm:"default:0;column:StatusEmail" json:"status_email"`
 	StatusDireccion bool           `gorm:"default:0;column:StatusDireccion" json:"status_direccion"`
 	StatusTelefono  bool           `gorm:"default:0;column:StatusTelefono" json:"status_telefono"`
+	StatusProm      bool           `gorm:"default:0;column:StatusProm" json:"status_prom"`
 	FotoPerfil      string         `gorm:"type:varchar(256);column:FotoPerfil" json:"fotoperfil, omitempty"`
+	CreatedAt       time.Time      `gorm:"column:CreatedAt" json:"created_at"`
 	DeletedAt       gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"`
 }
 
@@ -121,6 +124,7 @@ type Mascotas struct {
 	FechaExtraviado   *string        `gorm:"type:date;default:NULL;column:FechaExtraviado" json:"fecha_extraviado,omitempty"`
 	RutaImagen        string         `gorm:"type:varchar(256);column:RutaImagen" json:"ruta_imagen,omitempty"`
 	HistorialClinico  string         `gorm:"type:varchar(256);column:HistorialClinico" json:"historial_clinico,omitempty"`
+	CreatedAt         time.Time      `gorm:"column:CreatedAt" json:"created_at"`
 	DeletedAt         gorm.DeletedAt `gorm:"column:DeletedAt;index" json:"deleted_at,omitempty"` // Soporte para soft delete (opcional)
 }
 
@@ -392,4 +396,16 @@ type UsuariosNoPiimtag struct {
 
 func (UsuariosNoPiimtag) TableName() string {
 	return "UsuariosNoPiimtag" // Especifica el nombre exacto de la tabla
+}
+
+type Distribuidores struct {
+	UID           string `gorm:"primaryKey;size:6" json:"uid"`
+	Nombre        string `gorm:"size:64;not null" json:"nombre"`
+	Representante string `gorm:"size:128;not null" json:"representante"`
+	Email         string `gorm:"size:128;not null" json:"email"`
+	Teléfono      string `gorm:"size:10;not null" json:"telefono"`
+	Domicilio     string `gorm:"size:128;not null" json:"domicilio"`
+	Municipio     string `gorm:"size:64;not null" json:"municipio"`
+	Estado        string `gorm:"size:64;not null" json:"estado"`
+	Status        bool   `gorm:"not null;default:false" json:"status"`
 }

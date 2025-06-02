@@ -322,9 +322,11 @@ func AgregarStockSucursal(c *gin.Context) {
 	var sucursal mo.Inventario
 	if err := setup.DB.Where("UIDVets = ? AND Sucursal = ?", input.UIDVets, input.Sucursal).First(&sucursal).Error; err != nil {
 		// Si no se encuentra el registro de la Sucursal, lo creamos con el stock proporcionado
+		// Si no se encuentra el registro de la Sucursal, lo creamos con el stock proporcionado
 		if err := setup.DB.Create(&mo.Inventario{
 			UIDVets:  input.UIDVets,
 			Sucursal: input.Sucursal,
+			Stock:    input.Stock, // Aquí se asigna el stock recibido
 		}).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "No se pudo crear el registro de la sucursal"})
 			return
@@ -483,4 +485,24 @@ func AgregarDistribuidor(c *gin.Context) {
 		"nuevo_stock":  sucursal.Stock,
 		"stock_bodega": bodega.Stock,
 	})
+}
+
+func GetNumeros(c *gin.Context) {
+	var datos []struct {
+		Sucursal string `json:"sucursal"`
+		Ventas   int    `json:"ventas"`
+		Entregas int    `json:"entregas"`
+	}
+
+	// Consultar solo Ventas y Entregas, excluyendo registros con Sucursal = 'Bodega'
+	if err := setup.DB.
+		Table("Inventario").
+		Select("Sucursal, Ventas, Entregas").
+		Where("Sucursal <> ?", "Bodega").
+		Find(&datos).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener los datos"})
+		return
+	}
+
+	c.JSON(http.StatusOK, datos)
 }

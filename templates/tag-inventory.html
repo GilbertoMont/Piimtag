@@ -145,6 +145,7 @@
                         <a class="collapse-item" href="/user-list">Lista Usuarios</a>
                         <a class="collapse-item" href="/MedVets-list">Lista Médicos <br>Veterinarios</a>
                         <a class="collapse-item" href="/SuperuserVets-list">Lista Veterinarias</a>
+                        <a class="collapse-item" href="/Dist-list">Lista Distribuidores</a>
                         <a class="collapse-item" href="/Superuser-list">Lista Super-Usuarios</a>
                         <a class="collapse-item" href="/Subscriptions-list">Lista Suscripciones</a>
                     </div>
@@ -318,21 +319,41 @@
                         aria-labelledby="distribuidorModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="distribuidorModalLabel">Agregar Distribuidor</h5>
+                                <div class="modal-header" style="justify-content: center;">
+                                    <h5 class="modal-title" id="distribuidorModalLabel" style="color:#4e73df !important; font-size: 1.2rem; font-weight: bold;">Agregar Distribuidor</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
+                                        aria-label="Cerrar"></button>
                                 </div>
                                 <div class="modal-body">
                                     <form id="formDistribuidor">
                                         <div class="mb-3">
-                                            <label for="nombreDistribuidor" class="form-label">Nombre del
-                                                Distribuidor</label>
-                                            <input type="text" class="form-control" id="nombreDistribuidor" required>
+                                            <label for="nombre" class="form-label">Nombre</label>
+                                            <input type="text" class="form-control" id="nombre" required>
                                         </div>
                                         <div class="mb-3">
-                                            <label for="stockDistribuidor" class="form-label">Stock Inicial</label>
-                                            <input type="number" class="form-control" id="stockDistribuidor" required>
+                                            <label for="representante" class="form-label">Representante</label>
+                                            <input type="text" class="form-control" id="representante" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Correo Electrónico</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="telefono" class="form-label">Teléfono</label>
+                                            <input type="text" class="form-control" id="telefono" maxlength="10"
+                                                required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="domicilio" class="form-label">Domicilio</label>
+                                            <input type="text" class="form-control" id="domicilio" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="municipio" class="form-label">Municipio</label>
+                                            <input type="text" class="form-control" id="municipio" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="estado" class="form-label">Estado</label>
+                                            <input type="text" class="form-control" id="estado" required>
                                         </div>
                                     </form>
                                 </div>
@@ -379,6 +400,41 @@
             $(document).ready(function () {
                 cargarInventario();
                 cargarFotoPerfil();
+            });
+
+            document.getElementById('formDistribuidor').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const data = {
+                    nombre: document.getElementById('nombre').value,
+                    representante: document.getElementById('representante').value,
+                    email: document.getElementById('email').value,
+                    telefono: document.getElementById('telefono').value,
+                    domicilio: document.getElementById('domicilio').value,
+                    municipio: document.getElementById('municipio').value,
+                    estado: document.getElementById('estado').value
+                };
+
+                fetch('/Tag/Inventory/Stock/Distributor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                }).then(response => {
+                    if (!response.ok) throw new Error("Error al crear entidad");
+                    return response.json();
+                }).then(entidad => {
+                    console.log("Entidad creada:", entidad);
+                    // cerrar modal y limpiar formulario
+                    document.getElementById('formDistribuidor').reset();
+                    var modal = bootstrap.Modal.getInstance(document.getElementById('distribuidorModal'));
+                    modal.hide();
+                    // Actualizar tabla o UI aquí si aplica
+                }).catch(error => {
+                    console.error(error);
+                    alert("Ocurrió un error al guardar la entidad");
+                });
             });
 
             const addStockModal = new bootstrap.Modal(document.getElementById('addStockModal'));
@@ -442,12 +498,12 @@
 
                             // Crear celdas para cada dato y agregar las filas
                             row.innerHTML = `
-                    <td>${item.Sucursal}</td>
-                    <td>${item.UIDVets}</td>
-                    <td>${item.Stock}</td>
-                    <td>${item.Ventas}</td>
-                    <td>${item.Entregas}</td>
-                `;
+                                <td>${item.Sucursal}</td>
+                                <td>${item.UIDVets}</td>
+                                <td>${item.Stock}</td>
+                                <td>${item.Ventas}</td>
+                                <td>${item.Entregas}</td>
+                            `;
 
                             // Agregar la fila al cuerpo de la tabla
                             tagsTableBody.appendChild(row);
@@ -539,48 +595,6 @@
                     .catch(error => {
                         // Mostrar un mensaje de error si ocurre algún problema
                         showAlert(error.message, 'danger');
-                    });
-            });
-
-            document.getElementById('guardarDistribuidorBtn').addEventListener('click', function (event) {
-                event.preventDefault();
-
-                const nombre = document.getElementById('nombreDistribuidor').value;
-                const stock = document.getElementById('stockDistribuidor').value;
-
-                // Verificar que los campos no estén vacíos
-                if (!nombre || !stock) {
-                    alert("Por favor, completa todos los campos.");
-                    return;
-                }
-
-                // Crear el objeto de datos para enviar al backend
-                const data = {
-                    Sucursal: nombre,  // Usar el nombre del distribuidor como "Sucursal"
-                    Stock: parseInt(stock)  // Convertir el stock a número
-                };
-
-                // Realizar el fetch
-                fetch('/Tag/Inventory/Stock/Distributor', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.error) {
-                            showAlert(data.error, 'danger');
-                        } else {
-                            cargarInventario();  // Aquí recargamos los datos de la tabla
-                            closeDistributorModal();
-                            showAlert(data.message + "\nNuevo Stock: " + data.nuevo_stock, 'success');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error al agregar el distribuidor:', error);
-                        showAlert('Hubo un error al agregar el distribuidor. Intenta nuevamente.', 'danger');
                     });
             });
 
@@ -698,18 +712,41 @@
 
                 // Función para cargar las veterinarias
                 function loadVets() {
-                    fetch('/getVets')  // Endpoint para obtener veterinarias
+                    fetch('/getVetList')  // Endpoint que devuelve veterinarias y distribuidores
                         .then(response => response.json())
                         .then(data => {
-                            // Llenar el select con las veterinarias obtenidas
-                            data.forEach(vet => {
+                            const vetSelect = document.getElementById('vetSelect');
+
+                            // Limpiar el select antes de llenar
+                            vetSelect.innerHTML = '';
+
+                            // Grupo para veterinarias
+                            const grupoVets = document.createElement('optgroup');
+                            grupoVets.label = 'Veterinarias';
+
+                            data.veterinarias.forEach(vet => {
                                 const option = document.createElement('option');
-                                option.value = vet.uidvets;  // ID de la veterinaria
-                                option.textContent = vet.nombre;  // Nombre de la veterinaria
-                                vetSelect.appendChild(option);
+                                option.value = vet.uidvets;
+                                option.textContent = vet.nombre;
+                                grupoVets.appendChild(option);
                             });
+
+                            // Grupo para distribuidores
+                            const grupoDistribuidores = document.createElement('optgroup');
+                            grupoDistribuidores.label = 'Distribuidores';
+
+                            data.distribuidores.forEach(dist => {
+                                const option = document.createElement('option');
+                                option.value = dist.uid;
+                                option.textContent = dist.nombre;
+                                grupoDistribuidores.appendChild(option);
+                            });
+
+                            // Agregar ambos grupos al select
+                            vetSelect.appendChild(grupoVets);
+                            vetSelect.appendChild(grupoDistribuidores);
                         })
-                        .catch(error => console.error('Error al cargar veterinarias:', error));
+                        .catch(error => console.error('Error al cargar entidades:', error));
                 }
 
                 // Cargar veterinarias al cargar la página

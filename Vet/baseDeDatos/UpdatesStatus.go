@@ -160,6 +160,24 @@ func UpdateAccountStatus(c *gin.Context) {
 		return
 	}
 
+	var distribuidores mo.Distribuidores
+	if err := setup.DB.Where("email = ?", input.Email).First(&distribuidores).Error; err == nil {
+		// Si encontramos a la distribuidores en la tabla `Distribuidores`
+		if err := setup.DB.Model(&distribuidores).Update("Status", input.Status).Error; err != nil {
+			fmt.Println("Error al actualizar el estado en Distribuidores:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al actualizar el estado en Distribuidores"})
+			return
+		}
+		// Respuesta exitosa si se encontró y actualizó en Distribuidores
+		c.JSON(http.StatusOK, gin.H{"message": "Estado actualizado correctamente en Distribuidores"})
+		return
+	} else if err.Error() != "record not found" {
+		// Si ocurre otro error (que no sea no encontrar el registro)
+		fmt.Println("Error al buscar en Distribuidores:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al buscar la distribuidores en Distribuidores"})
+		return
+	}
+
 	// Si no se encontró en ninguna tabla
 	c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado en ninguna de las tablas"})
 }

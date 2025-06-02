@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -21,6 +23,163 @@ func GetUsers(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, usuarios) // Responder con la lista de usuarios
+}
+
+func GetStatistics(c *gin.Context) {
+	var countClientes int64
+	var countMascotas int64
+	var countVeterinariasActivas int64
+	var countDistribuidoresActivos int64
+
+	var veterinariasPorEstado []struct {
+		Estado string `json:"estado"`
+		Total  int    `json:"total"`
+	}
+	var distribuidoresPorEstado []struct {
+		Estado string `json:"estado"`
+		Total  int    `json:"total"`
+	}
+
+	var estadosVeterinarias []string
+	var estadosDistribuidores []string
+
+	// Contar clientes activos
+	if err := setup.DB.Model(&models.Usuario{}).
+		Where("usertype = ? AND status = ?", "Cliente", 1).
+		Count(&countClientes).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al contar clientes: " + err.Error()})
+		return
+	}
+
+	// Contar mascotas
+	if err := setup.DB.Model(&models.Mascotas{}).Count(&countMascotas).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al contar mascotas: " + err.Error()})
+		return
+	}
+
+	// Contar veterinarias activas
+	if err := setup.DB.Model(&models.Veterinarias{}).
+		Where("status = ?", 1).
+		Count(&countVeterinariasActivas).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al contar veterinarias: " + err.Error()})
+		return
+	}
+
+	// Contar distribuidores activos
+	if err := setup.DB.Model(&models.Distribuidores{}).
+		Where("status = ?", 1).
+		Count(&countDistribuidoresActivos).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al contar distribuidores: " + err.Error()})
+		return
+	}
+
+	// Veterinarias por estado
+	if err := setup.DB.Model(&models.Veterinarias{}).
+		Where("status = ?", 1).
+		Select("estado, COUNT(*) as total").
+		Group("estado").
+		Scan(&veterinariasPorEstado).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error agrupando veterinarias: " + err.Error()})
+		return
+	}
+
+	// Distribuidores por estado
+	if err := setup.DB.Model(&models.Distribuidores{}).
+		Where("status = ?", 1).
+		Select("estado, COUNT(*) as total").
+		Group("estado").
+		Scan(&distribuidoresPorEstado).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error agrupando distribuidores: " + err.Error()})
+		return
+	}
+
+	// Obtener estados únicos
+	if err := setup.DB.Model(&models.Veterinarias{}).
+		Where("status = ?", 1).
+		Distinct().Pluck("estado", &estadosVeterinarias).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error obteniendo estados de veterinarias: " + err.Error()})
+		return
+	}
+
+	if err := setup.DB.Model(&models.Distribuidores{}).
+		Where("status = ?", 1).
+		Distinct().Pluck("estado", &estadosDistribuidores).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error obteniendo estados de distribuidores: " + err.Error()})
+		return
+	}
+
+	// Unificar estados sin duplicados
+	estadoSet := make(map[string]bool)
+	for _, estado := range estadosVeterinarias {
+		estadoSet[estado] = true
+	}
+	for _, estado := range estadosDistribuidores {
+		estadoSet[estado] = true
+	}
+
+	var estadosUnicos []string
+	for estado := range estadoSet {
+		estadosUnicos = append(estadosUnicos, estado)
+	}
+
+	// Respuesta final
+	c.JSON(http.StatusOK, gin.H{
+		"totalClientesActivos":       countClientes,
+		"totalMascotas":              countMascotas,
+		"totalVeterinariasActivas":   countVeterinariasActivas,
+		"totalDistribuidoresActivos": countDistribuidoresActivos,
+		"veterinariasPorEstado":      veterinariasPorEstado,
+		"distribuidoresPorEstado":    distribuidoresPorEstado,
+		"estadosConPresencia":        estadosUnicos,
+	})
+}
+
+func GetUsersbyDate(c *gin.Context) {
+	type DailyCount struct {
+		Date  time.Time `json:"date"`
+		Count int       `json:"count"`
+	}
+
+	daysParam := c.DefaultQuery("dias", "7")
+	days, err := strconv.Atoi(daysParam)
+	if err != nil || days <= 0 {
+		days = 7
+	}
+
+	startDate := time.Now().AddDate(0, 0, -days).Truncate(24 * time.Hour)
+
+	// Consulta los datos existentes
+	var results []DailyCount
+	if err := setup.DB.
+		Model(&models.Usuario{}).
+		Select("DATE(CreatedAt) as date, COUNT(*) as count").
+		Where("usertype = ? AND CreatedAt >= ?", "Cliente", startDate).
+		Group("DATE(CreatedAt)").
+		Order("date ASC").
+		Scan(&results).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Crear un mapa de fechas -> conteo
+	countMap := make(map[string]int)
+	for _, r := range results {
+		countMap[r.Date.Format("2006-01-02")] = r.Count
+	}
+
+	// Completar con días faltantes
+	var filledResults []DailyCount
+	for i := 0; i <= days; i++ {
+		date := startDate.AddDate(0, 0, i)
+		dateStr := date.Format("2006-01-02")
+		count := countMap[dateStr]
+		filledResults = append(filledResults, DailyCount{
+			Date:  date,
+			Count: count,
+		})
+	}
+
+	c.JSON(http.StatusOK, filledResults)
 }
 
 func GetSuperusers(c *gin.Context) {
@@ -46,15 +205,26 @@ func GetMedVets(c *gin.Context) {
 }
 
 func GetVets(c *gin.Context) {
-	var usuarios []models.Veterinarias // Cambiado a Usuario
+	var veterinarias []models.Veterinarias
+	var distribuidores []models.Distribuidores
 
-	// Agregar condición para filtrar solo las veterinarias con Status = true
-	if err := setup.DB.Where("status = ?", true).Find(&usuarios).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	// Buscar veterinarias con status = true
+	if err := setup.DB.Where("status = ?", true).Find(&veterinarias).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener veterinarias: " + err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK, usuarios) // Responder con la lista filtrada de usuarios
+	// Buscar distribuidores con status = true
+	if err := setup.DB.Where("status = ?", true).Find(&distribuidores).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener distribuidores: " + err.Error()})
+		return
+	}
+
+	// Devolver ambas listas en la respuesta
+	c.JSON(http.StatusOK, gin.H{
+		"veterinarias":   veterinarias,
+		"distribuidores": distribuidores,
+	})
 }
 
 func GetVetsList(c *gin.Context) {
@@ -192,6 +362,7 @@ func BuscarVetNameHandler(c *gin.Context) {
 	// Crear una respuesta con solo el nombre del usuario
 	response := models.NameResponse{
 		Nombre: Veterinaria.Nombre,
+		Email:  Veterinaria.Email,
 	}
 
 	c.JSON(http.StatusOK, response)
@@ -223,6 +394,20 @@ func BuscarVetsHandler(c *gin.Context) {
 	// Responder con el listado de veterinarias filtradas
 	log.Printf("Veterinarias obtenidas: %v", veterinarias)
 	c.JSON(http.StatusOK, veterinarias)
+}
+
+func BuscarDistHandler(c *gin.Context) {
+	// Obtener todos los distribuidores sin filtrar por status
+	var distribuidores []models.Distribuidores
+
+	if err := setup.DB.Find(&distribuidores).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener distribuidores"})
+		return
+	}
+
+	// Responder con el listado de distribuidores
+	log.Printf("Distribuidores obtenidos: %v", distribuidores)
+	c.JSON(http.StatusOK, distribuidores)
 }
 
 func GetCompras(c *gin.Context) {

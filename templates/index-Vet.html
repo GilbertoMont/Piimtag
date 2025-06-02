@@ -90,9 +90,11 @@
         }
 
         .break-word {
-    word-wrap: break-word; /* Permite que el texto se divida si es necesario */
-    word-break: break-word; /* Opcional, fuerza la ruptura de las palabras largas */
-}
+            word-wrap: break-word;
+            /* Permite que el texto se divida si es necesario */
+            word-break: break-word;
+            /* Opcional, fuerza la ruptura de las palabras largas */
+        }
 
         @media (max-width: 768px) {
 
@@ -380,6 +382,12 @@
                                                 <input type="text" class="form-control" id="nombre" name="nombre"
                                                     style="height: auto; margin-bottom: 5px;"
                                                     placeholder="Nombre de la promoción">
+                                                <input type="text" class="form-control" id="descripcion"
+                                                    name="descripcion" style="height: auto; margin-bottom: 5px;"
+                                                    placeholder="Descripcion de la promoción">
+                                                <input type="text" class="form-control" id="descuento" name="descuento"
+                                                    style="height: auto; margin-bottom: 5px;"
+                                                    placeholder="Descuento o Precio de la promoción">
                                             </div>
 
                                             <!-- Contenedor para la vista previa de las imágenes seleccionadas dentro del modal -->
@@ -1097,13 +1105,13 @@
                                         <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
                                             <div>
                                                 ${acceso.Autorizacion ?
-                                                    // Si está autorizado, el nombre es un enlace
-                                                    `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800 break-word">
+                                            // Si está autorizado, el nombre es un enlace
+                                            `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800 break-word">
                                                         ${clienteNombre}
                                                     </a>` :
-                                                    // Si no está autorizado, solo el nombre como texto
-                                                    `<strong class="${claseAutorizacion} text-lg font-semibold break-word">${clienteNombre}</strong>`
-                                                }
+                                            // Si no está autorizado, solo el nombre como texto
+                                            `<strong class="${claseAutorizacion} text-lg font-semibold break-word">${clienteNombre}</strong>`
+                                        }
                                                 
                                                 <br>
                                                 <span class="text-base text-gray-800 break-word">${acceso.Cliente}</span><br> <!-- Correo en línea separada -->

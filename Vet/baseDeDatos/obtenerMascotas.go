@@ -2,6 +2,8 @@ package basededatos
 
 import (
 	"net/http"
+	"strconv"
+	"time"
 
 	models "Vet-Unificado/Vet/Models" // Ajusta según la ruta de tus modelos
 	setup "Vet-Unificado/Vet/Setup"   // Ajusta según la ruta de configuración de tu base de datos
@@ -168,4 +170,52 @@ func BuscarMascotasSinPiimtagHandler(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, respuestas)
+}
+
+func GetMascotasByDate(c *gin.Context) {
+	type DailyCount struct {
+		Date  time.Time `json:"date"`
+		Count int       `json:"count"`
+	}
+
+	daysParam := c.DefaultQuery("dias", "7")
+	days, err := strconv.Atoi(daysParam)
+	if err != nil || days <= 0 {
+		days = 7
+	}
+
+	startDate := time.Now().AddDate(0, 0, -days).Truncate(24 * time.Hour)
+
+	// Consulta los datos existentes de mascotas
+	var results []DailyCount
+	if err := setup.DB.
+		Model(&models.Mascotas{}).
+		Select("DATE(CreatedAt) as date, COUNT(*) as count").
+		Where("CreatedAt >= ?", startDate).
+		Group("DATE(CreatedAt)").
+		Order("date ASC").
+		Scan(&results).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Crear un mapa de fechas -> conteo
+	countMap := make(map[string]int)
+	for _, r := range results {
+		countMap[r.Date.Format("2006-01-02")] = r.Count
+	}
+
+	// Completar con días faltantes
+	var filledResults []DailyCount
+	for i := 0; i <= days; i++ {
+		date := startDate.AddDate(0, 0, i)
+		dateStr := date.Format("2006-01-02")
+		count := countMap[dateStr]
+		filledResults = append(filledResults, DailyCount{
+			Date:  date,
+			Count: count,
+		})
+	}
+
+	c.JSON(http.StatusOK, filledResults)
 }

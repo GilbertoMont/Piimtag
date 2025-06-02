@@ -348,13 +348,17 @@ func CitaDetalles(c *gin.Context) {
 	UserType := session.Get("user_type")
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
-		// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
-		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
-			session.Clear()                        // Limpiar la sesión
-			session.Save()                         // Guardar los cambios
-			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
-			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
-			return
+		if ts, ok := lastActivity.(int64); ok {
+			lastTime := time.Unix(ts, 0)
+			if time.Since(lastTime) > 4*time.Hour {
+				session.Clear()
+				session.Save()
+				c.Redirect(http.StatusFound, "/login")
+				fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+				return
+			}
+		} else {
+			fmt.Println("Error: last_activity no es un int64 válido")
 		}
 	}
 

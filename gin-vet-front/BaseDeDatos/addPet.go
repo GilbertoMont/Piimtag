@@ -56,7 +56,7 @@ func HandleAddPet(c *gin.Context) {
 	// Validación de campos requeridos
 	if err := validatePetFields(pet); err != nil {
 		log.Println("Error de validación:", err)
-		c.HTML(http.StatusBadRequest, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusBadRequest, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
@@ -67,21 +67,21 @@ func HandleAddPet(c *gin.Context) {
 	// Agregar campos al multipart
 	if err := addFieldsToWriter(writer, pet); err != nil {
 		log.Println(err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
 	// Manejo de archivos
 	if err := handleFilesUpload(c, writer); err != nil {
 		log.Println(err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
 	// Finalizar el writer
 	if err := writer.Close(); err != nil {
 		log.Printf("Error al cerrar el writer: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al procesar la solicitud"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al procesar la solicitud"})
 		return
 	}
 
@@ -89,7 +89,7 @@ func HandleAddPet(c *gin.Context) {
 	resp, err := http.Post("https://piimtag.com/mascotas", writer.FormDataContentType(), &buf)
 	if err != nil {
 		log.Printf("Error al hacer la solicitud POST: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al agregar la mascota"})
 		return
 	}
 	defer resp.Body.Close()
@@ -97,7 +97,7 @@ func HandleAddPet(c *gin.Context) {
 	// Verificar la respuesta
 	if resp.StatusCode != http.StatusOK {
 		log.Printf("Error al agregar la mascota: respuesta del servidor %d", resp.StatusCode)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al agregar la mascota"})
 		return
 	}
 
@@ -105,7 +105,7 @@ func HandleAddPet(c *gin.Context) {
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Printf("Error al leer la respuesta del servidor: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al leer la respuesta del servidor"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al leer la respuesta del servidor"})
 		return
 	}
 
@@ -231,7 +231,7 @@ func HandleAddPetVet(c *gin.Context) {
 	// Validación de campos requeridos
 	if err := validatePetVetFields(pet); err != nil {
 		log.Println("Error de validación:", err)
-		c.HTML(http.StatusBadRequest, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusBadRequest, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
@@ -242,21 +242,21 @@ func HandleAddPetVet(c *gin.Context) {
 	// Agregar campos al multipart
 	if err := addFieldsToWriterVet(writer, pet); err != nil {
 		log.Println(err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
 	// Manejo de archivos
 	if err := handleFilesUpload(c, writer); err != nil {
 		log.Println(err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": err.Error()})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": err.Error()})
 		return
 	}
 
 	// Finalizar el writer
 	if err := writer.Close(); err != nil {
 		log.Printf("Error al cerrar el writer: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al procesar la solicitud"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al procesar la solicitud"})
 		return
 	}
 
@@ -264,7 +264,7 @@ func HandleAddPetVet(c *gin.Context) {
 	resp, err := http.Post("https://piimtag.com/mascotas", writer.FormDataContentType(), &buf)
 	if err != nil {
 		log.Printf("Error al hacer la solicitud POST: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al agregar la mascota"})
 		return
 	}
 	defer resp.Body.Close()
@@ -272,7 +272,7 @@ func HandleAddPetVet(c *gin.Context) {
 	// Verificar la respuesta
 	if resp.StatusCode != http.StatusOK {
 		log.Printf("Error al agregar la mascota: respuesta del servidor %d", resp.StatusCode)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al agregar la mascota"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al agregar la mascota"})
 		return
 	}
 
@@ -280,7 +280,7 @@ func HandleAddPetVet(c *gin.Context) {
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Printf("Error al leer la respuesta del servidor: %v", err)
-		c.HTML(http.StatusInternalServerError, "add_pet.html", gin.H{"error": "Error al leer la respuesta del servidor"})
+		c.HTML(http.StatusInternalServerError, "addPet.html", gin.H{"error": "Error al leer la respuesta del servidor"})
 		return
 	}
 

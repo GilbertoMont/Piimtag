@@ -41,6 +41,8 @@ func ShowPetView(c *gin.Context) {
 	telefonoValido := user.StatusTelefono
 	direccionValida := user.StatusDireccion
 
+	fmt.Println(pet.Pedigree)
+
 	// Crear variables para email, teléfono y dirección si son válidos
 	var email, telefono, direccion string
 	if emailValido {
@@ -69,7 +71,7 @@ func ShowPetView(c *gin.Context) {
 	}
 
 	// Renderizar la página con la información de la mascota obtenida del servidor
-	c.HTML(http.StatusOK, "pet-view.html", gin.H{
+	c.HTML(http.StatusOK, "petView2.html", gin.H{
 		"nombre_usuario":     user.Nombre,
 		"nombre_mascota":     pet.NombreM,
 		"especie_mascota":    pet.Especie,
@@ -77,6 +79,7 @@ func ShowPetView(c *gin.Context) {
 		"ultima_vez_visto":   pet.UltimaVezVisto,
 		"sexo":               pet.Sexo,
 		"talla":              pet.Talla,
+		"pedigree":           pet.Pedigree,
 		"rasgos_especificos": pet.RasgosEspecificos,
 		"caracteristicas":    pet.Caracteristicas,
 		"recomendaciones":    pet.Recomendaciones,
