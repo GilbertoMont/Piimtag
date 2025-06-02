@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en" class="h-100">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Login</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="https://piimtag.com/assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="https://piimtag.com/assets/css/style.css" rel="stylesheet" id="style">
+    <link href="https://piimtag.com/css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #007bff;
+        }
+
+        p {
+            margin: 0 0 15px;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        #selling-product .swiper {
+            width: 100%;
+            max-width: 300px;
+            /* Adjust as needed */
+        }
+
+        .product-large-slider {
+            margin-bottom: 20px;
+            /* Espacio entre la imagen grande y las miniaturas */
+        }
+
+        .product-large-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-thumbnail-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-info {
+            margin: 20px;
+            /* Ajusta el valor según lo necesites */
+        }
+
+        /* O para márgenes individuales */
+        .meta-item {
+            margin: 10px;
+            /* Ajusta este valor según lo necesites */
+        }
+
+        /* Si necesitas aplicar márgenes a cada elemento dentro de .meta-product */
+        .meta-product>.meta-item {
+            margin: 10px;
+            /* Igual para todos los elementos dentro de meta-product */
+        }
+
+        .image-container {
+            /*display: flex;*/
+            justify-content: center;
+            /* Centrar horizontalmente */
+            align-items: center;
+            /* Centrar verticalmente */
+            height: 500px;
+            /* Altura del contenedor */
+            overflow: hidden;
+            border-radius: 20px;
+            /* Bordes redondeados opcionales */
+        }
+
+        #large-image {
+            max-width: 100%;
+            /* Mantener el ancho máximo del 100% */
+            max-height: 100%;
+            /* Mantener la altura máxima del 100% */
+            object-fit: contain;
+            /* Ajustar la imagen sin recortarla */
+            border-radius: 20px;
+        }
+
+        .thumbnail {
+            height: 150px;
+            /* Altura fija */
+            width: auto;
+            /* Ancho automático para mantener la proporción */
+            margin: 5px;
+            /* Espaciado entre miniaturas */
+            cursor: pointer;
+            /* Cambiar cursor para indicar clickeable */
+            object-fit: contain;
+            /* Ajusta la imagen sin recortarla */
+        }
+
+        .thumbnail:hover {
+            opacity: 0.7;
+            /* Efecto al pasar el mouse */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Fondo semi-transparente oscuro */
+            backdrop-filter: blur(4px);
+            /* Difumina el fondo */
+            -webkit-backdrop-filter: blur(4px);
+            /* Soporte en Safari */
+        }
+
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            /* Fondo blanco con transparencia */
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            /* Esquinas redondeadas */
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            /* Sombra suave */
+            backdrop-filter: blur(10px);
+            /* Difuminado dentro también */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Ajustar la imagen dentro del modal */
+        .modal-img {
+            max-width: 400px;
+            /* Ajusta el tamaño de la imagen */
+            max-height: 400px;
+            border-radius: 16px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            /* Centrado */
+            display: block;
+        }
+
+        /* Nombre de la veterinaria en negrita */
+        .vet-name {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        #vetInfo p {
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        /* Media Query para pantallas más pequeñas */
+        @media (max-width: 768px) {
+            .modal-img {
+                max-height: 300px;
+                /* Ajusta la altura máxima en pantallas más pequeñas */
+            }
+        }
+
+        /* Media Query para pantallas muy pequeñas (por ejemplo, móviles) */
+        @media (max-width: 480px) {
+            .modal-img {
+                max-height: 250px;
+                /* Ajusta aún más la altura */
+            }
+        }
+
+        /* Espaciado y estructura */
+        .gallery-thumbs {
+            padding-bottom: 30px;
+            /* espacio para la paginación */
+        }
+
+        .gallery-thumbs .swiper-pagination {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Miniaturas */
+        .gallery-thumbs .swiper-slide {
+            width: 80px;
+            height: 80px;
+            opacity: 0.4;
+            cursor: pointer;
+        }
+
+        .gallery-thumbs .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+
+        .gallery-thumbs .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Imagen principal */
+        .gallery-top .swiper-slide img {
+            height: 350px;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-thumbs .swiper-slide img {
+            border-radius: 1rem;
+            /* esquinas redondeadas */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            /* sombra suave */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Efecto hover opcional en miniaturas */
+        .gallery-thumbs .swiper-slide img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-top .swiper-slide {
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+            /* o altura fija si lo prefieres */
+        }
+
+        .gallery-top .swiper-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .swal2-icon.no-border-icon {
+            border: none !important;
+            background: transparent !important;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body class="body-scroll d-flex flex-column h-100 dark-bg bg1" data-page="signin">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Tecnología para tu mascota<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+
+    <div class="row">
+        <div class="col-12 text-center mt-2">
+            <div class="logo-medium">
+                <img src="https://piimtag.com/assets/img/logos/logo.png" alt="" width="250" class="img">
+            </div>
+        </div>
+        <div id="alertContainer"></div>
+    </div>
+
+    <div class="container text-center">
+        <div class="hero-content py-3 my-1">
+            <h2 class="display-1 mt-3 mb-0 text-white">Tag Sin Mascota Asignada</span></h2>
+        </div>
+        <button id="register-button" class="btn btn-danger" onclick="window.location.href='/register'" style="font-size: x-large;">
+            <i class="fas fa-user"></i> ¡Quiero Registrarme!
+        </button>
+    </div>
+
+    <section id="selling-product" style="margin-top: 0px;">
+        <div class="container my-md-5 py-2">
+            <div class="row g-md-5 justify-content-center">
+                <div class="col-12 col-lg-4 d-flex flex-column align-items-center">
+                    <!-- Imagen estática sin Swiper -->
+                    <div class="mb-3" style="width: 100%; max-height: 400px;">
+                        <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                            <img src="https://piimtag.com/assets-pets/images/pet-view-404 2.jpeg" alt="Imagen sin datos" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-light shadow-sm mb-4 mt-3">
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0 d-flex align-items-center">
+                            <i class="fas fa-id-card fs-2 text-primary me-2"></i> Información de mi Dueño
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <!-- Nombre del dueño -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-person-fill fs-4 text-secondary me-2"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Nombre del dueño</small><br>
+                                        <strong>Desconocido</strong>
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Teléfono -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-telephone-fill fs-4 me-2" style="color: #517f51;"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Teléfono</small><br>
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Email -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-envelope-fill fs-4 me-2" style="color: darkred;"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Correo Electrónico</small><br>
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Dirección -->
+                            <div class="col-12 col-md-6 d-flex align-items-start">
+                                <i class="bi bi-geo-alt-fill fs-4 text-danger me-2"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Domicilio</small><br>
+                                        <strong style="color: darkred;">PRIVADO</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-light shadow-sm mb-1">
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0 d-flex align-items-center">
+                            <i class="fas fa-info-circle fs-2 text-danger me-1"></i> Mi Información
+                        </h6>
+                    </div>
+                
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <div class="row g-0">
+                            <!-- Raza -->
+                            <div class="col-4 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-center justify-content-lg-start">
+                                <i class="fas fa-paw fs-4 me-2" style="color: orangered;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Raza</small><br>Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Sexo -->
+                            <div class="col-4 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-center justify-content-lg-start">
+                                <i class="bi bi-gender-ambiguous fs-4 text-secondary me-2"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Sexo</small><br>Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Talla -->
+                            <div class="col-4 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-center justify-content-lg-start">
+                                <i class="bi bi-rulers fs-4 me-2" style="color: #517f51;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Talla</small><br>Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Vacunación -->
+                            <div class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-center justify-content-lg-start">
+                                <i class="fas fa-syringe fs-4 text-danger me-2"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Vacunación</small><br>Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Nacimiento -->
+                            <div class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-center justify-content-lg-start">
+                                <i class="bi bi-cake2 fs-4 me-2" style="color: darkred;"></i>
+                                <div>
+                                    <p class="lh-16 mb-0">
+                                        <small class="text-muted">Nacimiento</small><br>Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                
+                            <!-- Pedigree (oculto al no haber datos) -->
+                        </div>
+                    </div>
+                
+                    <div class="card-body" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0">
+                            <i class="fas fa-star align-items-center me-1" style="color: darkred;"></i> Personalidad
+                        </h6>
+                        <p class="text-opac" style="text-align: justify;">Desconocido</p>
+                    </div>
+                
+                    <div class="card-footer" style="border-bottom: 2px solid #da6a7d;">
+                        <h6 class="mb-0">
+                            <i class="fas fa-id-card text-primary me-1"></i> Rasgos Específicos
+                        </h6>
+                        <p class="text-opac" style="text-align: justify;">Desconocido</p>
+                    </div>
+                
+                    <div class="card-footer">
+                        <h6 class="mb-0">
+                            <i class="bi bi-heart-pulse-fill text-danger me-2"></i>
+                            Condición médica
+                        </h6>
+                        <p class="text-opac mb-0" style="text-align: justify;">Desconocido</p>
+                        <small style="text-align: center;">*Para mayor información, consultar el historial clínico.</small>
+                        <div class="text-center mt-1">
+                            <button class="btn btn-danger btn-sm px-3 py-2" onclick="showAccessModal()" disabled>
+                                <span class="text-white d-flex align-items-center gap-2 m-0">
+                                    <i class="bi bi-file-medical-fill"></i> Historial Clínico
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                
+
+                <!-- Modal para solicitar acceso al historial clínico -->
+                <div id="fileUploadModal" class="modal" style="display: none;">
+                    <div class="modal-content" style="max-width: 800px; margin: auto;">
+                        <span id="closeAccessModal" class="close" onclick="hideAccessModal()">&times;</span>
+
+                        <h5 class="text-center text-danger fw-bold mb-3">Acceso al Historial Clínico</h5>
+
+                        <!-- Solicitud de acceso -->
+                        <div id="requestAccessFormContainer" class="mb-3">
+                            <form id="accessRequestForm">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                placeholder="Correo electrónico" required>
+                                            <label for="email">Correo electrónico</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 d-grid">
+                                        <button type="button" class="btn btn-danger text-white" onclick="requestAccess()">
+                                            Solicitar Acceso
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Habilitar vista previa -->
+                        <div id="enablePreviewFormContainer" class="mb-3">
+                            <form id="enablePreviewForm">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="id" name="id"
+                                                placeholder="ID de acceso" required>
+                                            <label for="id">ID de acceso</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 d-grid">
+                                        <button type="button" class="btn btn-primary text-white" onclick="enablePreview()">
+                                            Habilitar Vista Previa
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Vista previa -->
+                        <div id="filePreviewContainer" style="display:none;" class="mb-3">
+                            <button class="btn btn-danger mb-2" onclick="closePreview()">Cerrar Vista Previa</button>
+                            <h6 class="fw-bold text-danger">Vista Previa del Historial Clínico:</h6>
+                            <div id="filePreview" class="border rounded p-2 bg-light"
+                                style="max-height: 300px; overflow: auto;"></div>
+                        </div>
+
+                        <!-- Archivos subidos -->
+                        <div id="uploadedFilesListContainer" style="display:none;">
+                            <h6 class="fw-bold text-primary">Archivos Subidos:</h6>
+                            <ul id="uploadedFilesList" class="list-group"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-md-5">
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <!-- Recomendaciones -->
+                <div class="card card-light shadow-sm mb-4 mt-3">
+                    <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                        <div class="row align-items-center g-2">
+                            <!-- Icono -->
+                            <div class="col-auto">
+                                <i class="bi bi-geo-alt fs-2 text-primary"></i>
+                            </div>
+
+                            <!-- Texto -->
+                            <div class="col">
+                                <h6 class="mb-0">Recomendaciones en caso de Encontrarme</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-light shadow-sm mb-4 mt-3">
+                        <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                            <div class="row align-items-center g-2">
+                                <!-- Icono -->
+                                <div class="col-auto">
+                                    <i class="bi bi-geo-alt fs-2 text-primary"></i>
+                                </div>
+                                <!-- Texto -->
+                                <div class="col">
+                                    <h6 class="mb-0">Recomendaciones en caso de Encontrarme</h6>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <i class="bi bi-hospital-fill me-3" style="color: #517f51;"></i>
+                                <div>
+                                    <p class="lh-sm mb-0">
+                                        <small class="text-muted">Llevarme a la veterinaria</small><br>
+                                        <strong id="vetNameLink" class="vet-name-link" style="color: darkred;">
+                                            Desconocido
+                                        </strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-chat-left-text-fill text-secondary me-3"></i>
+                                <div>
+                                    <p class="lh-sm mb-0" style="text-align: justify;">
+                                        <small class="text-muted">Otras recomendaciones</small><br>
+                                        Desconocido
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Modal veterinaria -->
+                <div id="vetModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span id="closeModal" class="close">&times;</span>
+                        <img id="modalImg" class="modal-img mb-3" src="" alt="Imagen de veterinaria"
+                            style="max-width: 100%; max-height: 250px; object-fit: contain;">
+                        <div id="vetInfo">
+                            <h5 id="vetName" class="text-center text-danger fw-bold"></h5>
+                            <p><strong class="text-danger">Encargado:</strong> <span id="vetEncargado"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Email:</strong> <span id="vetEmail" class="text-dark"></span>
+                            </p>
+                            <p><strong class="text-danger">Teléfono:</strong> <span id="vetTelefono"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Dirección:</strong> <span id="vetDireccion"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Municipio:</strong> <span id="vetMunicipio"
+                                    class="text-dark"></span></p>
+                            <p><strong class="text-danger">Estado:</strong> <span id="vetEstado"
+                                    class="text-dark"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-bottom">
+        <div class="container">
+            <hr class="m-0">
+            <div class="row mt-3 mb-3">
+                <div class="col-md-6 copyright text-md-end">
+                    <p class="secondary-font">© 2025 Piimtag - Tecnología NFC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Required jquery and libraries -->
+    <script src="https://piimtag.com/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="https://piimtag.com/assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- page level custom script -->
+    <script src="https://piimtag.com/assets/js/app.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="https://piimtag.com/assets/js/main.js"></script>
+    <script src="https://piimtag.com/assets/js/color-scheme.js"></script>
+
+    <!-- PWA app service registration and works -->
+    <script src="https://piimtag.com/assets/js/pwa-services.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+
+</html>

@@ -28,7 +28,7 @@ func ShowPetView(c *gin.Context) {
 	userPetResponse, err := bd.FetchUserAndPetInfo(shortUid)
 	if err != nil {
 		// Si hay un error, simplemente renderizas la página sin mensaje de error
-		c.HTML(http.StatusInternalServerError, "404-pet-view.html", gin.H{})
+		c.HTML(http.StatusInternalServerError, "petView404.html", gin.H{})
 		return
 	}
 
