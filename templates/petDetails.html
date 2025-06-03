@@ -362,7 +362,9 @@
                         <div
                             class="card-footer text-center extraviado-footer {{ if .mascota.Extraviado }}bg-danger-subtle{{ else }}bg-light{{ end }}">
                             <div class="d-flex justify-content-center align-items-center">
-                                <strong class="me-2 fw-bold text-white">¿Extraviado?</strong>
+                                <strong class="me-2 fw-bold {{if .Extraviado}}text-white{{else}}text-purple{{end}}">
+                                    ¿Extraviado?
+                                </strong>
                                 <label class="switch mb-0">
                                     <input type="checkbox" class="extraviado-toggle" data-username="{{ $.email }}"
                                         data-nombre="{{ .mascota.NombreM }}" onchange="updateExtraviado(this)" {{ if
@@ -458,7 +460,7 @@
                                     class="
                                 col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0
                                 {{ if .mascota.Pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
-                                    <i class="bi bi-cake2 fs-4 text-warning me-2"></i>
+                                    <i class="bi bi-cake2 fs-4 me-2" style="color: darkred;"></i>
                                     <div>
                                         <p class="lh-16 mb-0">
                                             <small class="text-muted">Nacimiento</small><br>{{ .mascota.FechaNacimiento
@@ -1216,6 +1218,12 @@
                     if (footer) {
                         footer.classList.toggle('bg-danger-subtle', extraviado);
                         footer.classList.toggle('bg-light', !extraviado);
+
+                        const labelText = footer.querySelector('strong');
+                        if (labelText) {
+                            labelText.classList.toggle('text-white', extraviado);
+                            labelText.classList.toggle('text-purple', !extraviado);
+                        }
                     }
 
                     // Actualiza visualmente el slider si es necesario
