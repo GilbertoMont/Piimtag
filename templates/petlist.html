@@ -292,8 +292,7 @@
                 <div class="col-md-4 pet-card mb-4" data-uid="{{ .UID }}">
                     <div class="card shadow-sm position-relative">
                         <a href="/pet-details?token={{ .UID }}"
-                            class="position-absolute top-0 end-0 m-2 text-decoration-none text-salmon small"
-                            style="z-index: 10;">
+                            class="position-absolute top-0 end-0 m-2 text-decoration-none text-salmon small">
                             Ver detalles <i class="bi bi-chevron-right"></i>
                         </a>
 
@@ -461,6 +460,12 @@
                     if (footer) {
                         footer.classList.toggle('bg-danger-subtle', extraviado);
                         footer.classList.toggle('bg-light', !extraviado);
+
+                        const labelText = footer.querySelector('strong');
+                        if (labelText) {
+                            labelText.classList.toggle('text-white', extraviado);
+                            labelText.classList.toggle('text-purple', !extraviado);
+                        }
                     }
 
                     // Actualiza visualmente el slider si es necesario
