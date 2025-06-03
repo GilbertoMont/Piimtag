@@ -12841,7 +12841,7 @@ body {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 9;
+  z-index: 20;
   height: 64px;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
   -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
@@ -13782,7 +13782,7 @@ main.has-header {
   bottom: 0;
   left: 0;
   width: 100%;
-  z-index: 9;
+  z-index: 20;
   background-color: rgba(255, 255, 255, 0.75);
   box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.1);
   -moz-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.1);
