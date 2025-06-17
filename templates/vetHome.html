@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Home</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="assets/manifest.json" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <style>
+        .titulo {
+            color: #2B0040;
+        }
+
+        .swiper-pagination {
+            text-align: center;
+            margin-top: 10px;
+            position: relative;
+            /* o absolute si quieres ubicarlo encima del carrusel */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Fondo semi-transparente oscuro */
+            backdrop-filter: blur(4px);
+            /* Difumina el fondo */
+            -webkit-backdrop-filter: blur(4px);
+            /* Soporte en Safari */
+        }
+
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            /* Fondo blanco con transparencia */
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            /* Esquinas redondeadas */
+            width: 95%;
+            max-width: 600px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            /* Sombra suave */
+            backdrop-filter: blur(10px);
+            /* Difuminado dentro también */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Ajustar la imagen dentro del modal */
+        .modal-img {
+            max-width: 400px;
+            /* Ajusta el tamaño de la imagen */
+            max-height: 400px;
+            border-radius: 16px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            /* Centrado */
+            display: block;
+        }
+
+        /* Nombre de la veterinaria en negrita */
+        .vet-name {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        #vetInfo p {
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        /* Media Query para pantallas más pequeñas */
+        @media (max-width: 768px) {
+            .modal-img {
+                max-height: 300px;
+                /* Ajusta la altura máxima en pantallas más pequeñas */
+            }
+        }
+
+        /* Media Query para pantallas muy pequeñas (por ejemplo, móviles) */
+        @media (max-width: 480px) {
+            .modal-img {
+                max-height: 250px;
+                /* Ajusta aún más la altura */
+            }
+        }
+
+        /* Botón Mostrar ubicación centrado con fondo azul */
+        #showLocationBtn {
+            /* Fondo azul */
+            color: white;
+            /* Texto en blanco */
+            padding: 10px 20px;
+            /* Espaciado */
+            font-size: 16px;
+            /* Tamaño de texto */
+            border: none;
+            /* Sin borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            cursor: pointer;
+            /* Cursor de puntero */
+            margin-top: 20px;
+            /* Espacio superior */
+            width: auto;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: auto;
+            /* Centrar el botón */
+        }
+
+        .salmón-text {
+            color: #fa8072;
+            /* Color salmón */
+            font-size: 0.8rem;
+            /* Hacer el texto más pequeño */
+            margin: 0;
+            /* Eliminar cualquier margen alrededor del texto */
+            padding: 0;
+            /* Eliminar cualquier padding alrededor del texto */
+            display: flex;
+            flex-wrap: wrap;
+            /* Hace que el contenido se apile si no cabe */
+            flex-direction: column;
+            /* Dirección en fila por defecto */
+            justify-content: center;
+        }
+
+        .text-lila {
+            color: salmon;
+        }
+
+        /* Fondo transparente para el modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Aquí puedes ajustar la opacidad del fondo */
+            z-index: 1040;
+            /* Asegúrate de que esté debajo del modal */
+        }
+
+        /* Si deseas un fondo completamente transparente */
+        .modal-backdrop.transparent {
+            background-color: transparent;
+            z-index: 1040;
+        }
+
+        .pet-image {
+            height: 200px;
+        }
+
+        .switch {
+            margin-right: 0.625rem !important;
+            /* 10px */
+            position: relative !important;
+            display: inline-block !important;
+            width: 2.125rem !important;
+            /* 34px */
+            height: 1.25rem !important;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .slider {
+            position: absolute !important;
+            cursor: pointer !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            background-color: #ccc !important;
+            transition: 0.4s !important;
+            border-radius: 1.25rem !important;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute !important;
+            content: "" !important;
+            height: 0.875rem !important;
+            /* 14px */
+            width: 0.875rem !important;
+            /* 14px */
+            left: 0.1875rem !important;
+            /* 3px */
+            bottom: 0.1875rem !important;
+            /* 3px */
+            background-color: white !important;
+            transition: 0.4s !important;
+            border-radius: 50% !important;
+        }
+
+        /* Cambia el color del slider cuando está activado */
+        .switch input:checked+.slider {
+            background-color: salmon !important;
+            /* Color del slider cuando está activado */
+        }
+
+        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
+        .slider.active::before {
+            transform: translateX(100%) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Inicialización del círculo en la posición desactivada */
+        .slider::before {
+            transition: 0.4s;
+            transform: translateX(0) !important;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        .cita-header {
+            background: linear-gradient(to right, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%) !important;
+        }
+
+        .no-gap-below {
+            margin-bottom: 0 !important;
+        }
+
+        /* Fondo oscuro tipo modal */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1050;
+            /* más alto que cualquier otro contenido */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor del contenido del popup */
+        .popup-content {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        /* Imagen dentro del popup */
+        .popup-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Botón de eliminar */
+        .popup-delete-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .popup-delete-button:hover {
+            background-color: #c82333;
+        }
+
+        @media (min-width: 768px) {
+            .popup-content {
+                width: 600px;
+                /* o 50% si prefieres algo más fluido */
+                max-height: 80vh;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .popup-content {
+                width: 500px;
+            }
+        }
+
+        input[type="radio"].form-check-input:checked {
+            accent-color: #fb737c;
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="home">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <!-- Sidebar main menu -->
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Vet-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Vet-Profile" style="text-decoration: none; color: inherit;">{{ .username }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/Vet-home">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                        <div class="col">Inicio</div>
+                    </a>
+                </li>
+
+                {{ if (eq .user_type "Veterinaria") }}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-stethoscope"></i></div>
+                        <div class="col">Usuarios</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Veterinario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus"></i></div>
+                                <div class="col">Registrar Médico</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Vets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-ul"></i></div>
+                                <div class="col">Lista Médicos</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{ end }}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-users"></i></div>
+                        <div class="col">Clientes</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Client-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                <div class="col">Lista de Clientes</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Tag-Sell">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tag"></i></div>
+                                <div class="col">Venta de Tags</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="col">Citas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Date">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-calendar-plus"></i></div>
+                                <div class="col">Agendar una Cita</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Date-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-check"></i></div>
+                                <div class="col">Lista de Citas</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                        target="_blank">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="col">Reportar un problema</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logo -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+    <!-- Sidebar main menu ends -->
+
+    <!-- Begin page -->
+    <main class="h-100 has-header has-footer">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+            <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                    <div class="card card-light shadow mb-4">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 font-weight-bold text-danger">Nuevo Cliente</h6>
+                            <!-- Botón para abrir el modal -->
+                            <!-- Bootstrap 5 compatible version -->
+                            <button class="btn btn-danger text-white" data-bs-toggle="modal"
+                                data-bs-target="#clientModal">
+                                Cliente sin Piimtag
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="newClientForm" method="POST" action="/accesos/register">
+                                <div class="input-group">
+                                    <input type="email" class="form-control" id="clientEmail" name="cliente"
+                                        placeholder="Ingresa el correo del Cliente" required>
+                                    <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-danger text-white" type="submit" id="submitButton"
+                                            disabled>Registrar</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal para agregar nuevo cliente -->
+            <div class="modal fade" id="clientModal" tabindex="-1" role="dialog" aria-labelledby="clientModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content rounded-3 shadow">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-danger" id="clientModalLabel">Agregar Nuevo Cliente</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body px-1 pt-4 pb-2">
+                            <!-- Formulario dentro del modal -->
+                            <form id="clientModalForm" method="POST" action="/clientes/sinPiimtag"
+                                class="was-validated">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="clientName" name="nombre"
+                                        placeholder="Nombre completo" required>
+                                    <label for="clientName">Nombre completo</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="clientEmailModal" name="cliente"
+                                        placeholder="Correo electrónico" required>
+                                    <label for="clientEmailModal">Correo electrónico</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="clientAddress" name="direccion"
+                                        placeholder="Dirección" required>
+                                    <label for="clientAddress">Dirección</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input type="tel" class="form-control" id="clientPhone" name="telefono"
+                                        placeholder="Teléfono" required>
+                                    <label for="clientPhone">Teléfono</label>
+                                </div>
+
+                                <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
+
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-danger text-white w-70">Registrar
+                                        Cliente</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card para mostrar citas -->
+            <div class="row mb-4">
+                <!-- Columna izquierda: citas -->
+                <div class="col-12 col-lg-6 mb-3 mb-lg-0">
+                    <div class="card shadow-sm">
+                        <ul class="list-group citas-list bg-none"></ul>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: accesos -->
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm">
+                        <ul class="list-group accesos-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">Promociones vigentes</h5>
+                    <button type="button" class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                        data-bs-target="#fileUploadModal">
+                        Subir Promociones
+                    </button>
+                </div>
+            </div>
+
+            <div class="swiper-container offerslides">
+                <div class="swiper-wrapper">
+                    <!-- Aquí se insertarán dinámicamente los slides -->
+                </div>
+                <div class="pagination-offerslides swiper-pagination"></div>
+            </div>
+
+            <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content rounded-3 shadow">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-danger" id="fileUploadModalLabel">Subir Promociones</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body px-1 pt-4 pb-2">
+                            <!-- Contenedor centrado al 90% del ancho -->
+                            <div class="mx-auto" style="width: 100%;">
+                                <form id="promotionsForm" enctype="multipart/form-data" method="POST"
+                                    class="needs-validation" novalidate>
+
+                                    <div class="mb-3">
+                                        <label for="promotionsInput" class="form-label">Selecciona la imágen de la
+                                            promoción</label>
+                                        <input type="file" class="form-control" id="promotionsInput" name="promotions"
+                                            accept="image/*" multiple required onchange="previewPromotions(event)">
+                                        <div class="invalid-feedback">Debes seleccionar al menos una imagen.</div>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="nombre" name="nombre"
+                                            placeholder="Nombre de la promoción" required>
+                                        <label for="nombre">Nombre de la promoción</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="descripcion" name="descripcion"
+                                            placeholder="Descripción" required>
+                                        <label for="descripcion">Descripción</label>
+                                    </div>
+
+                                    <!-- Checkboxes para tipo de promoción -->
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Tipo de promoción:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="tipoPromocion"
+                                                id="tipoPrecio" value="precio" checked
+                                                onchange="actualizarTipoPromocion()">
+                                            <label class="form-check-label" for="tipoPrecio">Precio</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="tipoPromocion"
+                                                id="tipoDescuento" value="descuento"
+                                                onchange="actualizarTipoPromocion()">
+                                            <label class="form-check-label" for="tipoDescuento">Descuento</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="tipoPromocion"
+                                                id="tipoGratis" value="gratis" onchange="actualizarTipoPromocion()">
+                                            <label class="form-check-label" for="tipoGratis">¡Gratis!</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Campo de descuento o precio -->
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="descuento" name="descuento"
+                                            placeholder="Descuento o Precio" required>
+                                        <label for="descuento">Descuento o Precio</label>
+                                    </div>
+
+                                    <!-- Vista previa -->
+                                    <div id="promotionsPreviewContainer" style="display: none;">
+                                        <h6>Vista previa de la promoción:</h6>
+                                        <div id="promotionsThumbnailsModal"
+                                            class="d-flex flex-wrap gap-2 justify-content-center"></div>
+                                    </div>
+
+                                    <!-- Botón de envío -->
+                                    <div class="text-end mt-3">
+                                        <button type="button" class="btn btn-danger text-white w-70"
+                                            id="submitPromotionsButton" onclick="uploadPromotions()">
+                                            Subir Promoción
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/Vet-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Date-List">
+                        <span>
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link" href="/register-Date">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-calendar-plus main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client-List">
+                        <span>
+                            <i class="nav-icon fas fa-users"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-Profile">
+                        <span>
+                            <i class="nav-icon bi bi-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <!-- Footer ends-->
+
+    <!-- PWA app install toast message 
+    <div class="position-fixed bottom-0 start-50 translate-middle-x  z-index-9">
+        <div class="toast mb-3" role="alert" aria-live="assertive" aria-atomic="true" id="toastinstall"
+            data-bs-animation="true">
+            <div class="toast-header">
+                <img src="assets/img/favicon32.png" class="rounded me-2" alt="...">
+                <strong class="me-auto">Install PWA App</strong>
+                <small>now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                <div class="row">
+                    <div class="col">
+                        Click "Install" to install PWA app and experience as indepedent app.
+                    </div>
+                    <div class="col-auto align-self-center">
+                        <button class="btn-default btn btn-sm" id="addtohome">Install</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- Required jquery and libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/assets/js/jquery.cookie.js"></script>
+
+    <!-- Si tienes tu archivo, este debe servirse desde un servidor HTTPS -->
+    <script src="assets/js/pwa-services.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@14.6.3/distribute/nouislider.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        function closeModal() {
+            $('#fileUploadModal').modal('hide');  // Cerrar el modal usando Bootstrap 4
+
+            // Opcional: Reiniciar el backdrop manualmente (si persiste)
+            $('.modal-backdrop').remove();  // Eliminar el backdrop manualmente
+        }
+
+        function previewPromotions(event) {
+            const previewContainer = document.getElementById("promotionsPreviewContainer");
+            const thumbnailsContainer = document.getElementById("promotionsThumbnailsModal");
+
+            // Limpiar miniaturas previas
+            thumbnailsContainer.innerHTML = "";
+            previewContainer.style.display = "block";
+
+            const files = event.target.files;
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+                    img.style.justifyContent = "center";
+                    img.style.width = "300px";
+                    img.style.height = "auto";
+                    img.style.objectFit = "cover";
+                    img.style.marginRight = "10px";
+                    img.style.marginBottom = "10px";
+                    img.style.borderRadius = "8px";
+                    img.classList.add("shadow-sm");
+
+                    thumbnailsContainer.appendChild(img);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function actualizarTipoPromocion() {
+            const input = document.getElementById('descuento');
+            const tipo = document.querySelector('input[name="tipoPromocion"]:checked').value;
+
+            if (tipo === 'gratis') {
+                input.value = '¡GRATIS!';
+                input.disabled = true;
+            } else {
+                input.disabled = false;
+                input.value = ''; // Limpiar campo al cambiar tipo
+                input.placeholder = tipo === 'precio' ? 'Ej: 100' : 'Ej: 25';
+            }
+        }
+
+        // Función para subir las promociones usando AJAX
+        function uploadPromotions() {
+            const UIDVets = "{{ .UIDVets }}";
+            const form = document.getElementById('promotionsForm');
+            const formData = new FormData(form);
+
+            const tipo = document.querySelector('input[name="tipoPromocion"]:checked').value;
+            const valorBruto = document.getElementById('descuento').value.trim();
+
+            let valorFormateado = '';
+            if (tipo === 'precio') {
+                valorFormateado = `$${valorBruto.replace(/^\$/, '')}`; // Asegura solo un "$"
+            } else if (tipo === 'descuento') {
+                valorFormateado = valorBruto; // Ej: "25" o "25% OFF"
+            } else if (tipo === 'gratis') {
+                valorFormateado = '¡GRATIS!';
+            }
+
+            formData.set('UIDVets', UIDVets);
+            formData.set('nombre', document.getElementById('nombre').value);
+            formData.set('descripcion', document.getElementById('descripcion').value);
+            formData.set('tipoPromocion', tipo);
+            formData.set('descuento', valorFormateado);  // Ya procesado
+
+            const submitButton = document.getElementById('submitPromotionsButton');
+            submitButton.disabled = true;
+
+            $.ajax({
+                url: '/vet/promotions/upload',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    console.log("Respuesta recibida:", data);
+                    if (data.message) {
+                        showAlert(data.message, 'success');
+                        cargarPromociones();
+                    } else {
+                        showAlert(data.error || 'Error al subir las promociones', 'danger');
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                    showAlert('Hubo un problema con la subida de las promociones', 'danger');
+                },
+                complete: function () {
+                    submitButton.disabled = false;
+                    closeModal();
+                }
+            });
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        function cargarPromociones() {
+            const UIDVets = "{{ .UIDVets }}";
+
+            fetch(`/vet/promotions/images/${UIDVets}`)
+                .then(response => response.json())
+                .then(promoData => {
+                    const swiperWrapper = document.querySelector('.swiper-wrapper');
+
+                    if (!swiperWrapper) {
+                        console.error('Contenedor swiper-wrapper no encontrado.');
+                        return;
+                    }
+
+                    // Limpiar contenido anterior
+                    swiperWrapper.innerHTML = '';
+
+                    if (promoData.files && promoData.files.length > 0) {
+                        promoData.files.forEach(file => {
+                            const fileNameWithExt = file.split('/').pop();
+                            const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, '');
+                            const [promoName = '', promoDescription = '', promoDiscountRaw = ''] = fileNameWithoutExt.split('-');
+
+                            const promoDiscount = promoDiscountRaw.includes('$') || promoDiscountRaw.toLowerCase().includes('gratis')
+                                ? promoDiscountRaw
+                                : promoDiscountRaw ? `${promoDiscountRaw}% OFF` : '';
+
+                            // Crear slide
+                            const slide = document.createElement('div');
+                            slide.classList.add('swiper-slide');
+                            slide.style.cursor = 'pointer'; // Mejora UX
+
+                            slide.innerHTML = `
+                                <div class="card shadow-sm card-theme h-100">
+                                    <div class="card-body py-1 h-100">
+                                        <div class="row h-100">
+                                            <div class="col-6">
+                                                <img src="${file}" alt="${promoName}" class="mw-100 pet-image" style="border-radius: 12px;">
+                                            </div>
+                                            <div class="col text-start align-self-center ps-0">
+                                                <h4 class="mb-4 text-muted"><strong>${promoName}</strong></h4>
+                                                ${promoDiscount ? `<h2>${promoDiscount}</h2>` : ''}
+                                                <h6 class="fw-normal mb-0">${promoDescription}</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+
+                            // ✅ Hacer todo el slide clickeable para abrir el popup
+                            slide.addEventListener('pointerup', (e) => {
+                                // Verifica si el Swiper no estaba en movimiento
+                                if (window.promoSwiper && window.promoSwiper.allowClick) {
+                                    openPopup(file, slide, fileNameWithExt, UIDVets);
+                                }
+                            });
+
+                            swiperWrapper.appendChild(slide);
+                        });
+
+                        // Reinicializar Swiper
+                        if (window.promoSwiper) {
+                            window.promoSwiper.destroy(true, true);
+                        }
+
+                        window.promoSwiper = new Swiper('.offerslides', {
+                            slidesPerView: 1,
+                            spaceBetween: 10,
+                            pagination: {
+                                el: '.pagination-offerslides',
+                                clickable: true,
+                            },
+                            breakpoints: {
+                                768: {
+                                    slidesPerView: 2,
+                                    spaceBetween: 15
+                                },
+                                992: {
+                                    slidesPerView: 3,
+                                    spaceBetween: 20
+                                }
+                            }
+                        });
+
+                    } else {
+                        const noPromo = document.createElement('p');
+                        noPromo.textContent = 'No hay promociones disponibles.';
+                        swiperWrapper.appendChild(noPromo);
+                    }
+                })
+                .catch(error => console.error('Error fetching promociones:', error));
+        }
+
+        function openPopup(imageUrl, slideElement, promoID, UIDVets) {
+            // Crear overlay
+            const popup = document.createElement('div');
+            popup.classList.add('popup-overlay');
+
+            // Crear contenido del popup
+            const popupContent = document.createElement('div');
+            popupContent.classList.add('popup-content');
+
+            const largeImage = document.createElement('img');
+            largeImage.src = imageUrl;
+            largeImage.alt = 'Promoción';
+            largeImage.classList.add('popup-image');
+
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Eliminar';
+            deleteButton.classList.add('popup-delete-button');
+
+            // Evento eliminar
+            deleteButton.addEventListener('click', function () {
+                e.stopPropagation();
+                fetch('/vet/promotions/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ UIDVets, PromoID: promoID })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.message === "Promoción eliminada con éxito") {
+                            slideElement.remove(); // Elimina slide del DOM
+
+                            if (window.promoSwiper) {
+                                window.promoSwiper.update(); // Actualiza Swiper
+                            }
+
+                            const slides = document.querySelectorAll('.swiper-slide');
+                            if (slides.length === 0) {
+                                const wrapper = document.querySelector('.swiper-wrapper');
+                                const noPromoText = document.createElement('p');
+                                noPromoText.textContent = 'No hay promociones disponibles.';
+                                wrapper.appendChild(noPromoText);
+                            }
+
+                            showAlert(data.message, 'success');
+                            closePopup(popup);
+                        } else {
+                            showAlert('Error al eliminar la promoción: ' + data.message, 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al eliminar promoción:', error);
+                        showAlert('Error en la solicitud.', 'danger');
+                    });
+            });
+
+            popupContent.appendChild(largeImage);
+            popupContent.appendChild(deleteButton);
+            popup.appendChild(popupContent);
+            document.body.appendChild(popup);
+
+            // Cierra si se hace clic fuera del contenido
+            popup.addEventListener('click', e => {
+                if (e.target === popup) {
+                    closePopup(popup);
+                }
+            });
+        }
+
+        function closePopup(popup) {
+            if (popup && popup.parentNode) {
+                popup.parentNode.removeChild(popup);
+            }
+        }
+
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            const email = "{{.email}}";
+            cargarFotoPerfil(email);
+            $(document).on('click', function (e) {
+                // Si el clic es fuera del dropdown, cerramos el menú
+                if (!$(e.target).closest('.dropdown-menu').length && !$(e.target).closest('.dropdown-toggle').length) {
+                    $('.dropdown-menu').removeClass('show');
+                }
+            });
+
+            // También puedes forzar el comportamiento del dropdown
+            $('#userDropdown').on('click', function (e) {
+                $(this).next('.dropdown-menu').toggleClass('show');
+            });
+            // Definir el campo de email y el botón de submit
+            const emailInput = $('#clientEmail');
+            const submitButton = $('#submitButton');
+
+            // Función para habilitar el botón de submit
+            function toggleSubmitButton() {
+                if (emailInput.val().trim() !== "") {
+                    submitButton.prop('disabled', false); // Habilitar el botón
+                } else {
+                    submitButton.prop('disabled', true); // Deshabilitar el botón
+                }
+            }
+
+            // Ejecutar la validación cuando el usuario escriba en el campo de email
+            emailInput.on('input', function () {
+                toggleSubmitButton(); // Verificar si el campo no está vacío
+            });
+
+            // Validar el botón de submit al cargar la página
+            toggleSubmitButton();
+
+            // Enviar el formulario utilizando AJAX
+            $('#newClientForm').on('submit', function (e) {
+                e.preventDefault(); // Prevenir el comportamiento predeterminado (enviar el formulario)
+                console.log("Formulario enviado"); // Verificar en consola si se está ejecutando
+
+                // Obtener los datos del formulario
+                const formData = $(this).serialize();
+                console.log("Datos del formulario:", formData); // Verificar los datos que se están enviando
+
+                // Realizar la solicitud AJAX
+                $.ajax({
+                    url: $(this).attr('action'), // URL de la acción del formulario
+                    method: 'POST', // Método POST
+                    data: formData, // Datos serializados
+                    success: function (response) {
+                        // Mostrar alerta de éxito utilizando showAlert
+                        showAlert('Cliente registrado con éxito.', 'success');
+                        console.log(response); // Ver la respuesta del servidor en consola
+
+                        // Después de registrar al cliente, hacer la segunda llamada AJAX
+                        $.ajax({
+                            url: '/accesos/obtain',  // URL para obtener los accesos
+                            method: 'POST',
+                            contentType: 'application/json',  // Especificamos que estamos enviando datos JSON
+                            data: JSON.stringify({
+                                UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                                Limit: 5                  // Limitamos a 5 accesos
+                            }),
+                            success: function (response) {
+                                console.log("Respuesta del servidor:", response);  // Depuración para verificar la respuesta
+
+                                const accesos = response.accesos;  // Asumimos que la respuesta es un array de accesos
+                                console.log("Accesos:", accesos);  // Verificar que el array de accesos se recibe correctamente
+
+                                // Limpiar la lista antes de agregar nuevos accesos
+                                $('#accesosList').empty();
+
+                                if (accesos && accesos.length > 0) {
+                                    accesos.forEach(function (acceso) {
+                                        console.log("Acceso:", acceso);  // Depuración para ver cada acceso
+
+                                        // Hacer el fetch para obtener el nombre del cliente
+                                        fetch('/clientes/obtainName', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/json'
+                                            },
+                                            body: JSON.stringify({
+                                                email: acceso.Cliente  // Enviar el correo del cliente como email
+                                            })
+                                        })
+                                            .then(response => response.json())  // Convertir la respuesta a JSON
+                                            .then(data => {
+                                                // Si el fetch es exitoso, obtenemos el nombre del cliente
+                                                const clienteNombre = data.nombre || acceso.Cliente; // Si no se obtiene nombre, usar el correo
+
+                                                // Convertir la fecha en el formato "dd-mm-aaaa"
+                                                const fecha = new Date(acceso.Fecha);
+                                                const day = String(fecha.getDate()).padStart(2, '0');
+                                                const month = String(fecha.getMonth() + 1).padStart(2, '0');
+                                                const year = fecha.getFullYear();
+                                                const formattedDate = `${day}-${month}-${year}`;
+
+                                                // Cambiar el valor de Autorizacion: true -> "Completa", false -> "Pendiente"
+                                                const autorizacion = acceso.Autorizacion ? "Completa" : "Pendiente";
+
+                                                // Determinar las clases para el fondo de la fila según el estado de autorización
+                                                const autorizacionClase = acceso.Autorizacion ? "bg-green-100 text-green-800 border-green-400" : "bg-red-100 text-red-800 border-red-400"; // Verde si Completa, Rojo si Pendiente
+                                                const claseAutorizacion = acceso.Autorizacion ? "" : "text-red";  // Rojo y texto blanco si no está autorizado
+
+                                                // Crear el elemento HTML con el nombre y el correo en líneas separadas
+                                                const accesoElement = `
+                                                    <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
+                                                        <div>
+                                                            ${acceso.Autorizacion ?
+                                                        // Si está autorizado, el nombre es un enlace
+                                                        `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800">
+                                                            ${clienteNombre}
+                                                        </a>` :
+                                                        // Si no está autorizado, solo el nombre como texto
+                                                        `<strong class="${claseAutorizacion} text-lg font-semibold">${clienteNombre}</strong>`}
+
+                                                                    <br>
+                                                                    <span class="text-base text-gray-800">${acceso.Cliente}</span><br> <!-- Correo en línea separada -->
+                                                                    <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
+                                                                </div>
+
+                                                                <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
+                                                                    ${autorizacion}
+                                                                </span> <!-- Badge que ocupa toda la fila -->
+                                                            </li>
+                                                        `;
+
+                                                $('#accesosList').append(accesoElement);  // Agregar cada acceso a la lista
+                                            })
+                                            .catch(error => {
+                                                console.error('Error al obtener el nombre del cliente:', error);
+                                                // Si no se obtiene el nombre, usar el correo electrónico
+                                                const accesoElement = `
+                                                    <li class="flex justify-between items-center p-4 mb-2 border rounded-lg bg-red-100 text-red-800 border-red-400">
+                                                        <div>
+                                                            <a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-red-600">
+                                                                <strong>${acceso.Cliente}</strong>
+                                                            </a><br>
+                                                            <span class="text-s text-gray-500">Fecha: ${formattedDate}</span><br>
+                                                        </div>
+
+                                                        <span class="text-xs font-medium py-1 px-3 rounded-full border bg-red-100 text-red-800 border-red-400">
+                                                            Pendiente
+                                                        </span> <!-- Badge roja que ocupa toda la fila -->
+                                                    </li>
+                                                `;
+                                                $('#accesosList').append(accesoElement);  // Agregar el acceso a la lista
+                                            });
+                                    });
+                                } else {
+                                    $('#accesosList').append('<li class="p-4 text-center text-gray-500">No hay accesos registrados.</li>');
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                // Si hay un error en la solicitud
+                                console.log('Error al obtener los accesos:', error);
+                                $('#accesosList').append('<li class="p-4 text-center text-gray-500">Hubo un error al obtener los accesos.</li>');
+                            }
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        // En caso de error en el primer AJAX (al registrar el cliente)
+                        let errorMessage = 'Ocurrió un error al registrar el cliente.';
+
+                        // Verificar si el servidor ha enviado un mensaje de error
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMessage = xhr.responseJSON.error; // Mostrar el error enviado por el servidor
+                        } else {
+                            console.log("Detalles del error:", xhr.responseText); // Ver más detalles del error en consola
+                        }
+
+                        // Mostrar el mensaje de error al usuario utilizando showAlert
+                        showAlert(errorMessage, 'danger');
+
+                        // Mostrar detalles del error en la consola para depuración
+                        console.log('Error de la solicitud:', errorMessage);
+                        console.log('Detalles del error:', xhr.responseText);
+                    }
+                });
+            });
+
+            // Realizamos la solicitud AJAX cuando la página se carga
+            fetch('/citas/obtain', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",
+                    Limit: 5
+                })
+            })
+                .then(response => response.json())
+                .then(citas => {
+                    const citasList = document.querySelector('.citas-list');
+                    citasList.innerHTML = '';
+
+                    const header = document.createElement('li');
+                    header.className = 'list-group-item d-flex justify-content-between align-items-center cita-header';
+                    header.setAttribute('style', 'background: linear-gradient(to right, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%) !important; border: none !important; cursor: pointer; font-size: 1.1rem;');
+
+                    header.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <div class="d-flex align-items-center">
+                                <strong class="me-2">Próximas Citas</strong>
+                            </div>
+                            <div class="text-end">
+                                <i class="bi bi-chevron-down" id="citasChevron"></i>
+                            </div>
+                        </div>
+                    `;
+                    citasList.appendChild(header);
+
+                    if (!Array.isArray(citas) || citas.length === 0) {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item bg-secondary text-muted';
+                        li.innerHTML = `
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-info-circle-fill fs-4 me-2"></i>
+                                <span style="font-size: 1rem;">No hay citas registradas</span>
+                            </div>
+                        `;
+                        citasList.appendChild(li);
+                        return;
+                    }
+
+                    citas.forEach((cita, index) => {
+                        const citaFechaLocal = new Date(cita.Fecha.replace("Z", "").replace("T", " "));
+                        const day = String(citaFechaLocal.getDate()).padStart(2, '0');
+                        const month = String(citaFechaLocal.getMonth() + 1).padStart(2, '0');
+                        const year = citaFechaLocal.getFullYear();
+                        const hours = String(citaFechaLocal.getHours()).padStart(2, '0');
+                        const minutes = String(citaFechaLocal.getMinutes()).padStart(2, '0');
+                        const formattedDate = `${day}-${month}-${year} ${hours}:${minutes}`;
+
+                        const status = cita.Status || 'Pendiente';
+                        const estados = {
+                            'Completada': { text: 'text-success', bg: 'bg-success' },
+                            'Cancelada': { text: 'text-danger', bg: 'bg-danger' },
+                            'Reprogramada': { text: 'text-warning', bg: 'bg-warning' },
+                            'Programada': { text: 'text-primary', bg: 'bg-primary' },
+                            'Pendiente': { text: 'text-secondary', bg: 'bg-secondary' }
+                        };
+                        const estado = estados[status] || estados['Pendiente'];
+
+                        const li = document.createElement('li');
+                        li.className = `list-group-item ${estado.bg} text-white`;
+                        li.innerHTML = `
+                            <div class="row gx-3">
+                                <div class="col-auto d-flex justify-content-center align-items-center">
+                                    <i class="bi bi-calendar-check ${estado.text} fs-2"></i>
+                                </div>
+                                <div class="col">
+                                    <div><strong class="text-dark" style="font-size: 1.2rem;">${cita.Mascota}</strong></div>
+                                    <div class="text-muted" style="font-size: 0.9rem;">${formattedDate}</div>
+                                    <div class="text-dark" style="font-size: 0.9rem;">${cita.Veterinario}</div>
+                                    <div class="text-muted" style="font-size: 0.9rem;">${cita.Descripcion || ''}</div>
+                                </div>
+                                <div class="col-auto align-self-center">
+                                    <span class="badge ${estado.bg} text-white" style="font-size: 1rem;">${status}</span>
+                                </div>
+                            </div>
+                        `;
+                        if (index > 0) li.style.display = 'none';
+                        citasList.appendChild(li);
+                    });
+
+                    // Toggle de expansión
+                    const toggleChevron = document.getElementById('citasChevron');
+                    const toggleHeader = citasList.querySelector('.cita-header');
+                    let citasExpandido = false;
+
+                    toggleHeader.addEventListener('click', () => {
+                        const citas = citasList.querySelectorAll('li:not(.cita-header)');
+                        citas.forEach((item, i) => {
+                            if (i > 0) item.style.display = citasExpandido ? 'none' : 'block';
+                        });
+
+                        toggleChevron.classList.toggle('bi-chevron-down', citasExpandido);
+                        toggleChevron.classList.toggle('bi-chevron-up', !citasExpandido);
+                        citasExpandido = !citasExpandido;
+                    });
+                })
+                .catch(error => {
+                    console.error('Error al obtener citas:', error);
+                    const citasList = document.querySelector('.citas-list');
+                    citasList.innerHTML = `
+                        <li class="list-group-item bg-danger text-white">
+                            <i class="bi bi-x-circle-fill me-2"></i> No se pudieron cargar las citas.
+                        </li>`;
+                });
+
+            $.ajax({
+                url: '/accesos/obtain',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",
+                    Limit: 5
+                }),
+                success: function (response) {
+                    const accesos = response.accesos || [];
+                    const accesosList = $('.accesos-list');
+                    accesosList.empty();
+
+                    // Encabezado fijo
+                    const header = $(`
+                        <li class="list-group-item cita-header"
+                            style="background: linear-gradient(to right, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%) !important; border: none !important; cursor: pointer; font-size: 1.1rem;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>Clientes Recientes</strong>
+                                <i class="bi bi-chevron-down" id="accesosChevron"></i>
+                            </div>
+                        </li>
+                    `);
+
+                    accesosList.append(header);
+
+                    if (accesos.length === 0) {
+                        accesosList.append(`
+                            <li class="list-group-item bg-secondary text-white">
+                                <i class="bi bi-info-circle-fill me-2"></i> No hay accesos registrados.
+                            </li>
+                        `);
+                        return;
+                    }
+
+                    accesos.forEach((acceso, index) => {
+                        fetch('/clientes/obtainName', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: acceso.Cliente })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                const clienteNombre = data.nombre || acceso.Cliente;
+                                const fecha = new Date(acceso.Fecha);
+                                const formattedDate = `${String(fecha.getDate()).padStart(2, '0')}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${fecha.getFullYear()}`;
+                                const autorizacion = acceso.Autorizacion ? "Completa" : "Pendiente";
+                                const estado = acceso.Autorizacion
+                                    ? { text: "text-success", badge: "bg-success" }
+                                    : { text: "text-danger", badge: "bg-danger" };
+
+                                const clienteElemento = `
+                                    <li class="list-group-item">
+                                        <div class="row gx-3 align-items-center">
+                                            <div class="col-auto d-flex justify-content-center align-items-center">
+                                                <i class="bi bi-person-circle fs-2 ${acceso.Autorizacion ? 'text-success' : 'text-danger'}"></i>
+                                            </div>
+                                            <div class="col">
+                                                ${acceso.Autorizacion
+                                        ? `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="fw-semibold text-danger" style="font-size: 1.05rem;">${clienteNombre}</a>`
+                                        : `<div class="fw-semibold text-dark" style="font-size: 1.05rem;">${clienteNombre}</div>`
+                                    }
+                                                <div class="text-muted" style="font-size: 0.9rem;">${acceso.Cliente}</div>
+                                                <div class="text-muted" style="font-size: 0.9rem;">Fecha: ${formattedDate}</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <span class="badge ${acceso.Autorizacion ? 'bg-success' : 'bg-danger'} text-white" style="font-size: 1rem;">
+                                                    ${autorizacion}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                `;
+
+                                accesosList.append(clienteElemento);
+                            })
+                            .catch(error => {
+                                console.error("Error al obtener nombre:", error);
+                            });
+                    });
+
+                    // Toggle expansión
+                    let accesosExpandido = false;
+                    $('#accesosChevron').on('click', function () {
+                        const items = accesosList.find('li:not(.cita-header)');
+                        items.each((i, el) => {
+                            if (i > 0) $(el).toggle(!accesosExpandido);
+                        });
+                        $(this).toggleClass('bi-chevron-down bi-chevron-up');
+                        accesosExpandido = !accesosExpandido;
+                    });
+                },
+                error: function (xhr, status, error) {
+                    $('.accesos-list').html(`
+                    <li class="list-group-item bg-danger">
+                        <i class="bi bi-x-circle-fill me-2"></i> Error al cargar los accesos.
+                    </li>
+                `);
+                }
+            });
+
+            // Función que se llama cuando un acceso no está autorizado
+            function alertUnauthorized() {
+                showAlert("Este acceso no está autorizado. Contacte al administrador.", 'danger');
+            }
+            cargarPromociones();
+
+            $('#clientModalForm').on('submit', function (event) {
+                event.preventDefault();  // Evitar el envío por defecto del formulario
+
+                // Obtener los datos del formulario
+                var formData = {
+                    nombre: $('#clientName').val(),
+                    cliente: $('#clientEmailModal').val(),
+                    direccion: $('#clientAddress').val(),
+                    telefono: $('#clientPhone').val(),
+                    UIDVets: $('#UIDVets').val()
+                };
+
+                // Enviar los datos mediante AJAX
+                $.ajax({
+                    url: '/clientes/sinPiimtag',  // URL del endpoint
+                    method: 'POST',
+                    data: formData,  // Enviar los datos del formulario
+                    success: function (response) {
+                        console.log("Respuesta del servidor:", response);
+
+                        // Mostrar un alert con la respuesta
+                        if (response.acceso && response.usuario) {
+                            $('#clientModal').modal('hide');  // Esto asume que usas Bootstrap para el modal
+
+                            // Limpiar los campos del formulario
+                            $('#clientName').val('');
+                            $('#clientEmailModal').val('');
+                            $('#clientAddress').val('');
+                            $('#clientPhone').val('');
+                            $('#UIDVets').val('');
+                            showAlert("Cliente registrado exitosamente.", 'success');
+
+                            // Realizar la segunda solicitud para obtener los accesos
+                            $.ajax({
+                                url: '/accesos/obtain',
+                                method: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify({
+                                    UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
+                                    Limit: 5  // Limitamos a 5 accesos
+                                }),
+                                success: function (response) {
+                                    console.log("Respuesta de accesos:", response);  // Depuración para verificar la respuesta
+
+                                    const accesos = response.accesos;
+                                    console.log("Accesos:", accesos);  // Verificar que el array de accesos se recibe correctamente
+
+                                    // Limpiar la lista antes de agregar nuevos accesos
+                                    $('#accesosList').empty();
+
+                                    if (accesos && accesos.length > 0) {
+                                        accesos.forEach(function (acceso) {
+                                            console.log("Acceso:", acceso);
+
+                                            // Hacer el fetch para obtener el nombre del cliente
+                                            fetch('/clientes/obtainName', {
+                                                method: 'POST',
+                                                headers: {
+                                                    'Content-Type': 'application/json'
+                                                },
+                                                body: JSON.stringify({
+                                                    email: acceso.Cliente  // Enviar el correo del cliente como email
+                                                })
+                                            })
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    const clienteNombre = data.nombre || acceso.Cliente; // Si no se obtiene nombre, usar el correo
+
+                                                    // Convertir la fecha en formato "dd-mm-aaaa"
+                                                    const fecha = new Date(acceso.Fecha);
+                                                    const day = String(fecha.getDate()).padStart(2, '0');
+                                                    const month = String(fecha.getMonth() + 1).padStart(2, '0');
+                                                    const year = fecha.getFullYear();
+                                                    const formattedDate = `${day}-${month}-${year}`;
+
+                                                    // Cambiar valor de Autorizacion: true -> "Completa", false -> "Pendiente"
+                                                    const autorizacion = acceso.Autorizacion ? "Completa" : "Pendiente";
+
+                                                    // Determinar las clases para el fondo de la fila según el estado de autorización
+                                                    const autorizacionClase = acceso.Autorizacion ? "bg-green-100 text-green-800 border-green-400" : "bg-red-100 text-red-800 border-red-400";
+                                                    const claseAutorizacion = acceso.Autorizacion ? "" : "text-red";
+
+                                                    const accesoElement = `
+                                                <li class="flex justify-between items-center p-4 mb-2 border rounded-lg ${autorizacionClase}">
+                                                    <div>
+                                                        ${acceso.Autorizacion ?
+                                                            `<a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-lg font-semibold text-blue-600 hover:text-blue-800">
+                                                            ${clienteNombre}
+                                                        </a>` :
+                                                            `<strong class="${claseAutorizacion} text-lg font-semibold">${clienteNombre}</strong>`
+                                                        }
+                                                        <br>
+                                                        <span class="text-base text-gray-800">${acceso.Cliente}</span><br>
+                                                        <span class="text-base text-gray-800">Fecha: ${formattedDate}</span>
+                                                    </div>
+                                                    
+                                                    <span class="text-base font-semibold py-1 px-3 ${autorizacionClase} text-center text-lg font-semibold">
+                                                        ${autorizacion}
+                                                    </span>
+                                                </li>
+                                            `;
+
+                                                    $('#accesosList').append(accesoElement);
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error al obtener el nombre del cliente:', error);
+
+                                                    const accesoElement = `
+                                                <li class="flex justify-between items-center p-4 mb-2 border rounded-lg bg-red-100 text-red-800 border-red-400">
+                                                    <div>
+                                                        <a href="/vet-client-details?email=${encodeURIComponent(acceso.Cliente)}" class="text-red-600">
+                                                            <strong>${acceso.Cliente}</strong>
+                                                        </a><br>
+                                                        <span class="text-s text-gray-500">Fecha: ${formattedDate}</span><br>
+                                                    </div>
+                                                    
+                                                    <span class="text-xs font-medium py-1 px-3 rounded-full border bg-red-100 text-red-800 border-red-400">
+                                                        Pendiente
+                                                    </span>
+                                                </li>
+                                            `;
+                                                    $('#accesosList').append(accesoElement);
+                                                });
+                                        });
+                                    } else {
+                                        $('#accesosList').append('<li class="p-4 text-center text-gray-500">No hay accesos registrados.</li>');
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    console.log('Error al obtener los accesos:', error);
+                                    $('#accesosList').append('<li class="p-4 text-center text-gray-500">Hubo un error al obtener los accesos.</li>');
+                                }
+                            });
+                        } else {
+                            showAlert("Hubo un problema al registrar el cliente.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log('Error al registrar el cliente:', error);
+                        showAlert("Error al registrar el cliente.");
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

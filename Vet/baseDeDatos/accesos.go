@@ -234,6 +234,78 @@ func ObtenerAccesosPorUIDVets(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"accesos": accesos})
 }
 
+func ObtenerAccesosFiltradosPorUIDVets(c *gin.Context) {
+	var req struct {
+		UIDVets string `json:"UIDVets" binding:"required"`
+		Limit   int    `json:"limit" binding:"omitempty,min=0"`
+	}
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Println("Error al recibir datos:", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos", "details": err.Error()})
+		return
+	}
+
+	var accesos []models.Accesos
+	var err error
+
+	if req.Limit == 0 {
+		err = setup.DB.Where("UIDVets = ?", req.UIDVets).
+			Order("Fecha ASC").
+			Find(&accesos).Error
+	} else {
+		err = setup.DB.Where("UIDVets = ?", req.UIDVets).
+			Order("Fecha ASC").
+			Limit(req.Limit).
+			Find(&accesos).Error
+	}
+
+	if err != nil {
+		log.Println("Error al obtener los accesos:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener los accesos"})
+		return
+	}
+
+	if len(accesos) == 0 {
+		log.Println("No se encontraron accesos para el UIDVets proporcionado")
+		c.JSON(http.StatusNotFound, gin.H{"error": "No se encontraron accesos para el UIDVets proporcionado"})
+		return
+	}
+
+	// Obtener lista de correos permitidos desde UsuariosNoPiimtag
+	var usuariosPermitidos []string
+	if err := setup.DB.Table("UsuariosNoPiimtag").
+		Select("email").
+		Scan(&usuariosPermitidos).Error; err != nil {
+		log.Println("Error al obtener los usuarios permitidos:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al filtrar accesos"})
+		return
+	}
+
+	// Convertir a map para búsqueda rápida
+	usuariosMap := make(map[string]bool)
+	for _, email := range usuariosPermitidos {
+		usuariosMap[email] = true
+	}
+
+	// Filtrar los accesos
+	var accesosFiltrados []models.Accesos
+	for _, acceso := range accesos {
+		if usuariosMap[acceso.Cliente] {
+			accesosFiltrados = append(accesosFiltrados, acceso)
+		}
+	}
+
+	if len(accesosFiltrados) == 0 {
+		log.Println("No hay accesos válidos según la tabla UsuariosNoPiimtag")
+		c.JSON(http.StatusNotFound, gin.H{"error": "No hay accesos válidos para mostrar"})
+		return
+	}
+
+	log.Printf("Accesos filtrados: %v", accesosFiltrados)
+	c.JSON(http.StatusOK, gin.H{"accesos": accesosFiltrados})
+}
+
 // ModificarAutorizacion permite modificar el estado de autorización de un acceso
 func ModificarAutorizacion(c *gin.Context) {
 	// Obtener el ID y el nuevo estado de autorización desde el cuerpo de la solicitud

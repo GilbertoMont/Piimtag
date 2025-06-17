@@ -46,7 +46,6 @@
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 
     <style>
-
         .icono-grande {
             font-size: 50px;
             /* Cambia el tamaño a lo que necesites */
@@ -543,55 +542,69 @@
                 $(row).addClass(`border ${statusBadgeClass.background} ${statusBadgeClass.text} ${statusBadgeClass.border}`);
             },
             initComplete: () => {
-                // Crear el contenedor de acciones
-                $("#citasTable_length").before("<div id='actionItems' class='action-items d-flex flex-wrap justify-content-between align-items-end gap-3'></div>");
+                // Contenedor principal de controles
+                $("#citasTable_length").before("<div id='actionItems' class='action-items mb-3'></div>");
 
-                // Reestructurar #citasTable_length manualmente
+                // Crear select de "Mostrar"
                 const $lengthSelect = $("#citasTable_length select")
-                    .addClass("form-select form-select-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm")
+                    .addClass("form-select form-select-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm w-auto")
                     .detach();
 
                 const $lengthContainer = $(`
-                    <div class="d-flex align-items-end gap-2 text-dark">
+                    <div class="d-flex flex-row align-items-lg-center justify-content-center gap-2 text-dark">
                         <label class="form-label text-dark mb-0">Mostrar</label>
                     </div>
                 `);
                 $lengthContainer.append($lengthSelect).append('<label class="form-label text-dark mb-0">entradas</label>');
 
-                // Reestructurar #citasTable_filter manualmente
+                // Campo de búsqueda
                 const $filterInput = $("#citasTable_filter input")
                     .addClass("form-control form-control-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm")
                     .attr("placeholder", "Buscar...");
-                const $filterContainer = $('<div class="d-flex align-items-end gap-2"></div>')
-                    .append('<label class="form-label text-dark mb-0">Buscar:</label>')
-                    .append($filterInput);
+                const $filterContainer = $(`
+                    <div class="d-flex flex-row align-items-lg-center gap-2">
+                        <label class="form-label text-dark mb-0">Buscar:</label>
+                    </div>
+                `).append($filterInput);
 
-                // Agrupar controles de longitud y búsqueda
-                const controlsGroup = $('<div class="controls-group d-flex flex-wrap gap-3 align-items-end"></div>')
-                    .append($lengthContainer)
-                    .append($filterContainer);
-
-                // Agregar al contenedor principal
-                $("#actionItems").append(controlsGroup);
-
-                // Agregar los filtros de fecha
-                $("#actionItems").append(`
-                    <div class="d-flex flex-wrap gap-3 dates-filters-container">
-                        <div class="flex-grow-1">
-                            <label for="filterFechaInicio" class="form-label text-dark">Fecha de inicio</label>
-                            <input type="date" id="filterFechaInicio" class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle" ${strStartDate ? `value="${strStartDate}"` : ''}>
-                        </div>
-                        <div class="flex-grow-1">
-                            <label for="filterFechaFin" class="form-label text-dark">Fecha de fin</label>
-                            <input type="date" id="filterFechaFin" class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle" ${strEndDate ? `value="${strEndDate}"` : ''}>
-                        </div>
+                // Filtros de fechas
+                const $fechaInicio = $(`
+                    <div class="d-flex flex-row align-items-center gap-2">
+                        <label for="filterFechaInicio" class="form-label text-dark mb-0 text-nowrap">Fecha inicio</label>
+                        <input type="date" id="filterFechaInicio"
+                            class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle"
+                            ${strStartDate ? `value="${strStartDate}"` : ''}>
                     </div>
                 `);
 
-                // Asignar el evento de cambio
+                const $fechaFin = $(`
+                    <div class="d-flex flex-row align-items-center gap-2">
+                        <label for="filterFechaFin" class="form-label text-dark mb-0 text-nowrap">Fecha fin</label>
+                        <input type="date" id="filterFechaFin"
+                            class="form-control form-control-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle"
+                            ${strEndDate ? `value="${strEndDate}"` : ''}>
+                    </div>
+                `);
+
+                // Grupo combinado responsivo
+                const $controlsGroup = $(`
+                    <div class="controls-group d-flex flex-column flex-lg-row flex-wrap gap-2 align-items-stretch align-items-lg-end justify-content-lg-between mx-auto" style="width: 95%;"></div>
+                `)
+                    .append($lengthContainer)
+                    .append($fechaInicio)
+                    .append($fechaFin)
+                    .append($filterContainer);
+
+                // Agregar al contenedor principal
+                $("#actionItems").append($controlsGroup);
+
+                // Eventos
                 $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
+
+                // Ocultar elementos originales de DataTables
                 $('#citasTable_length, #citasTable_filter').hide();
             }
+
         };
 
         let citasTable = $('#citasTable').DataTable(defaultTableSettings);

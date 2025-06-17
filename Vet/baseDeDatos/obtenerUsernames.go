@@ -3,6 +3,7 @@ package basededatos
 import (
 	models "Vet-Unificado/Vet/Models"
 	setup "Vet-Unificado/Vet/Setup"
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -423,7 +424,7 @@ func GetCompras(c *gin.Context) {
 }
 
 func GetCompra(c *gin.Context) {
-	var compras []models.Placas // Cambiado a Placas (o Usuario según el caso)
+	var compra models.Placas // o el modelo que corresponda
 
 	// Estructura para recibir el JSON con el campo 'codigo'
 	var requestData struct {
@@ -432,22 +433,30 @@ func GetCompra(c *gin.Context) {
 
 	// Bind JSON del cuerpo de la solicitud a la estructura requestData
 	if err := c.ShouldBindJSON(&requestData); err != nil {
+		log.Println("Error al hacer BindJSON:", err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON data"})
 		return
 	}
 
+	log.Println("Código recibido para consulta:", requestData.Codigo)
+
 	// Filtrar por el 'codigo' recibido
-	if err := setup.DB.Where("codigo = ?", requestData.Codigo).Find(&compras).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	if err := setup.DB.Where("codigo = ?", requestData.Codigo).First(&compra).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{"message": "No se encontraron registros con el código especificado"})
+		} else {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		}
 		return
 	}
 
-	// Si no se encuentran registros, devolver mensaje de error
-	if len(compras) == 0 {
-		c.JSON(http.StatusNotFound, gin.H{"message": "No se encontraron registros con el código especificado"})
+	// Verificar si ya fue canjeado
+	if compra.Status {
+		log.Println("El código ya fue canjeado:", requestData.Codigo)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Este código de compra ya fue canjeado"})
 		return
 	}
 
-	// Responder con los registros encontrados
-	c.JSON(http.StatusOK, compras)
+	// Respuesta exitosa
+	c.JSON(http.StatusOK, compra)
 }

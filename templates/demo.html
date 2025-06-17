@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DataTables Responsive Demo</title>
+
+    <!-- CSS DataTables -->
+    <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons para los íconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        /* Para simular las clases de colores */
+        .bg-green-important { background-color: #d4edda !important; }
+        .text-green-important { color: #155724 !important; }
+        .bg-red-important { background-color: #f8d7da !important; }
+        .text-red-important { color: #721c24 !important; }
+    </style>
+</head>
+<body>
+
+<table id="clientesTable" class="display nowrap" style="width:100%">
+    <thead>
+        <tr>
+            <th>Cliente</th>    <!-- Col 0 -->
+            <th>Fecha</th>      <!-- Col 1 -->
+            <th>Email</th>      <!-- Col 2 -->
+            <th>Estado</th>     <!-- Col 3 -->
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-green-important text-green-important">
+            <td>Juan Pérez</td>
+            <td>12-06-2025</td>
+            <td>juan@mail.com</td>
+            <td>
+                <span class="d-inline-flex align-items-center">
+                    <i class="bi bi-check-circle-fill" style="color: #28a745; padding: 0.2rem; font-size: 1rem; margin-right: 0.5rem;"></i>
+                    <strong>Autorizado</strong>
+                </span>
+            </td>
+        </tr>
+        <tr class="bg-red-important text-red-important">
+            <td>María López</td>
+            <td>13-06-2025</td>
+            <td>maria@mail.com</td>
+            <td>
+                <span class="d-inline-flex align-items-center">
+                    <i class="bi bi-x-circle-fill" style="color: #dc3545; padding: 0.2rem; font-size: 1rem; margin-right: 0.5rem;"></i>
+                    <strong>Pendiente</strong>
+                </span>
+            </td>
+        </tr>
+        <!-- Más filas aquí si quieres -->
+    </tbody>
+</table>
+
+<!-- JS jQuery y DataTables -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    $('#clientesTable').DataTable({
+        responsive: {
+            details: {
+                renderer: function (api, rowIdx, columns) {
+                    const data = columns
+                        .filter(col => col.hidden)
+                        .map(col => {
+                            return `<div class="mb-2"><strong>${col.title}:</strong> ${col.data}</div>`;
+                        })
+                        .join('');
+
+                    return data ? $('<div/>').addClass('px-3 py-2').html(data) : false;
+                }
+            }
+        },
+        autoWidth: false,
+        columnDefs: [
+            { responsivePriority: 1, targets: 0 }, // Cliente
+            { responsivePriority: 2, targets: 1 }, // Fecha
+            { responsivePriority: 10000, targets: '_all' } // Ocultar primero Email y Estado
+        ],
+        language: {
+            sEmptyTable: "No hay datos disponibles en la tabla",
+            sInfo: "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+            sInfoEmpty: "Mostrando 0 a 0 de 0 entradas",
+            sInfoFiltered: "(filtrado de _MAX_ entradas totales)",
+            sLengthMenu: "Mostrar _MENU_ entradas",
+            sLoadingRecords: "Cargando...",
+            sProcessing: "Procesando...",
+            sSearch: "Buscar:",
+            sZeroRecords: "No se encontraron resultados",
+            oPaginate: {
+                sFirst: "Primero",
+                sLast: "Último",
+                sNext: "Siguiente",
+                sPrevious: "Anterior"
+            },
+            oAria: {
+                sSortAscending: ": Activar para ordenar la columna de manera ascendente",
+                sSortDescending: ": Activar para ordenar la columna de manera descendente"
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

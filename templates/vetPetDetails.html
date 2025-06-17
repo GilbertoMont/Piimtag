@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Detalles de tu Mascota</title>
+
+    <!-- manifest meta -->
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+
+    <style>
+        .img-rounded {
+            border-radius: 1rem;
+            /* o 20px, 50% si quieres círculo */
+            overflow: hidden;
+        }
+
+        .switch {
+            margin-right: 10px;
+            /* Espaciado a la derecha del slider */
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            /* Ancho del switch */
+            height: 20px;
+            /* Altura del switch */
+        }
+
+        .switch input {
+            opacity: 0;
+            /* Oculta el checkbox */
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: salmon;
+            /* Color de fondo cuando está desactivado */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 20px;
+            /* Bordes redondeados */
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            /* Altura del círculo */
+            width: 14px;
+            /* Ancho del círculo */
+            left: 3px;
+            /* Espacio a la izquierda */
+            bottom: 3px;
+            /* Espacio inferior */
+            background-color: white;
+            /* Color del círculo */
+            transition: .4s;
+            /* Transición suave */
+            border-radius: 50%;
+            /* Círculo redondeado */
+        }
+
+        /* Estilo para el slider activado */
+        input:checked+.slider {
+            background-color: red;
+            /* Cambia el color de fondo cuando está activado */
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+            /* Mueve el círculo hacia la derecha */
+        }
+
+        .bg-light {
+            background-color: rgba(250, 128, 114, 0.25) !important;
+        }
+
+        .bg-danger-subtle {
+            background-color: rgba(220, 53, 69, 0.55) !important;
+        }
+
+        .form-floating textarea {
+            height: 120px !important;
+            /* Altura más cómoda */
+            padding-top: 2rem !important;
+            /* Espacio para el label flotante */
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="product" style="padding-bottom: 100px;">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Vet-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Vet-Profile" style="text-decoration: none; color: inherit;">{{ .usuario.Nombre }}</a>
+                    </h6>
+                    <p class="text-opac" id="perfilUbicacion">{{ .usuario.Municipio }}, {{ .usuario.Estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                        <div class="col">Inicio</div>
+                    </a>
+                </li>
+
+                {{ if (eq .user_type "Veterinaria") }}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-stethoscope"></i></div>
+                        <div class="col">Usuarios</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Veterinario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus"></i></div>
+                                <div class="col">Registrar Médico</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Vets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-ul"></i></div>
+                                <div class="col">Lista Médicos</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{ end }}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-users"></i></div>
+                        <div class="col">Clientes</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Client-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                <div class="col">Lista de Clientes</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Tag-Sell">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tag"></i></div>
+                                <div class="col">Venta de Tags</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="col">Citas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Date">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-calendar-plus"></i></div>
+                                <div class="col">Agendar una Cita</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Date-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-check"></i></div>
+                                <div class="col">Lista de Citas</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                        target="_blank">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="col">Reportar un problema</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logo -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- Products -->
+
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div class="row mb-3">
+                <div class="col" align="center">
+                    <h4 class="mb-0" style="color: purple;">Detalles de la Mascota</h4>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body pb-0 position-relative">
+                            <!-- Swiper adaptado -->
+                            <div class="swiper-container mascotaswiper-{{ .mascota.UID }}">
+                                <div class="swiper-wrapper text-center" id="swiper-wrapper-{{ .mascota.UID }}">
+                                    <!-- Imágenes inyectadas dinámicamente -->
+                                </div>
+                                <div class="swiper-pagination swiper-pagination-{{ .mascota.UID }}"></div>
+                                <div class="swiper-button-next swiper-button-next-{{ .mascota.UID }}"></div>
+                                <div class="swiper-button-prev swiper-button-prev-{{ .mascota.UID }}"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Especie -->
+                    <div class="row align-items-center mb-3">
+                        <!-- Columna 1: Especie y Nombre -->
+                        <div class="col-4 col-md-6">
+                            <p class="mb-1 fs-6">
+                                <span id="especieMascota" class="text-opac">{{ .mascota.Especie }}</span>
+                            </p>
+                            <h3 class="text-color-theme mb-0 fs-2">{{ .mascota.NombreM }}</h3>
+                        </div>
+
+                        <!-- Columna 2: Botones alineados horizontalmente y centrados verticalmente -->
+                        <div class="col-8 col-md-6 d-flex justify-content-end mt-3 mt-md-0 align-items-center">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-danger d-flex align-items-center text-white"
+                                    data-bs-toggle="modal" data-bs-target="#qrModal-{{ .mascota.UID }}">
+                                    <i class="bi bi-qr-code me-1"></i> QR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- delivery time -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <!-- Ícono reloj a la izquierda -->
+                                <div class="col-auto">
+                                    <figure class="text-center mb-0 avatar avatar-50 page-bg rounded">
+                                        <i class="bi bi-clock fs-2 text-color-theme"></i>
+                                    </figure>
+                                </div>
+
+                                <!-- Texto principal -->
+                                <div class="col">
+                                    <h5 class="mb-1">Última vez visto</h5>
+                                    <p class="mb-0">
+                                        <span class="text-opac">Fecha:</span>
+                                        <strong id="ultimaVezVisto">
+                                            {{ if .mascota.UltimaVezVisto }}
+                                            {{ .mascota.UltimaVezVisto }}
+                                            {{ else }}
+                                            No ha sido visto recientemente
+                                            {{ end }}
+                                        </strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- description -->
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-0">Recomendaciones</h5>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12">
+                    <p class="text-opac" style="text-align: justify;">{{.mascota.Recomendaciones }}</p>
+                </div>
+            </div>
+
+            <!-- description of vitamins -->
+            <div class="row mb-1">
+                <div class="col-12">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-header" style="border-bottom: 2px solid #da6a7d;">
+                            <div class="row g-0">
+                                <!-- Raza -->
+                                <div
+                                    class="
+                                {{ if not .mascota.Pedigree }}col-4{{ else }}col-6{{ end }}
+                                col-lg-2 d-flex align-items-center mb-2 mb-lg-0
+                                {{ if not .mascota.Pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                    <i class="fas fa-paw fs-4 me-2" style="color: orangered;"></i>
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Raza</small><br>{{ .mascota.Raza }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Sexo -->
+                                <div
+                                    class="
+                                {{ if not .mascota.Pedigree }}col-4{{ else }}col-6{{ end }}
+                                col-lg-2 d-flex align-items-center mb-2 mb-lg-0
+                                {{ if not .mascota.Pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                    {{ if eq .mascota.Sexo "Macho" }}
+                                    <i class="bi bi-gender-male fs-4 text-primary me-2"></i>
+                                    {{ else if eq .mascota.Sexo "Hembra" }}
+                                    <i class="bi bi-gender-female fs-4 me-2" style="color: #e83e8c;"></i>
+                                    {{ else }}
+                                    <i class="bi bi-gender-ambiguous fs-4 text-secondary me-2"></i>
+                                    {{ end }}
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Sexo</small><br>{{ .mascota.Sexo }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Talla -->
+                                <div
+                                    class="
+                                {{ if not .mascota.Pedigree }}col-4{{ else }}col-6{{ end }}
+                                col-lg-2 d-flex align-items-center mb-2 mb-lg-0
+                                {{ if not .mascota.Pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
+                                    <i class="bi bi-rulers fs-4 text-success me-2"></i>
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Talla</small><br>{{ .mascota.Talla }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Vacunación -->
+                                <div
+                                    class="
+                                col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0
+                                {{ if .mascota.Pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
+                                    <i class="fas fa-syringe fs-4 text-danger me-2"></i>
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Vacunación</small><br>{{ .mascota.Vacunacion }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Nacimiento -->
+                                <div
+                                    class="
+                                col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0
+                                {{ if .mascota.Pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
+                                    <i class="bi bi-cake2-fill fs-4 text-warning me-2"></i>
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Nacimiento</small><br>{{ .mascota.FechaNacimiento
+                                            }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Pedigree -->
+                                {{ if .mascota.Pedigree }}
+                                <div
+                                    class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 justify-content-start justify-content-lg-start">
+                                    <i class="fas fa-award fs-4 text-info me-2"></i>
+                                    <div>
+                                        <p class="lh-16 mb-0">
+                                            <small class="text-muted">Pedigree</small><br>{{ .mascota.Pedigree }}
+                                        </p>
+                                    </div>
+                                </div>
+                                {{ end }}
+                            </div>
+                        </div>
+
+                        <div class="card-body" style="border-bottom: 2px solid #da6a7d;">
+                            <h6 class="mb-0">
+                                <i class="fas fa-star align-items-center text-warning me-1"></i> Personalidad
+                            </h6>
+                            <p class="text-opac" style="text-align: justify;">{{ .mascota.Caracteristicas }}</p>
+                        </div>
+
+                        <div class="card-footer">
+                            <h6 class="mb-0">
+                                <i class="fas fa-id-card text-primary me-1"></i> Rasgos Específicos
+                            </h6>
+                            <p class="text-opac" style="text-align: justify;">{{ .mascota.RasgosEspecificos }}</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <!-- Ícono reloj a la izquierda -->
+                                <div class="col-auto">
+                                    <figure class="text-center mb-0 avatar avatar-50 page-bg rounded">
+                                        <i class="fas fa-heartbeat fs-2 text-color-theme"></i>
+                                    </figure>
+                                </div>
+
+                                <!-- Texto principal -->
+                                <div class="col">
+                                    <h5 class="mb-1">Condición Medica</h5>
+                                    <p class="mb-0">
+                                        <span class="text-opac">{{ .mascota.CondicionMedica }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="qrModal-{{ .mascota.UID }}" data-url="{{ .url }}"
+                data-nombre="{{ .mascota.NombreM }}">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content text-center p-4">
+                        <h5 class="modal-title mb-3" id="qrModalLabel-{{ .mascota.UID }}">
+                            Código QR de {{ .mascota.NombreM }}
+                        </h5>
+                        <canvas id="qrCanvas" width="250" height="320"
+                            style="margin-bottom: 15px;"></canvas>
+                        <button class="btn btn-primary text-white"
+                            onclick="descargarQR('{{ .mascota.UID }}', '{{ .mascota.NombreM }}')">Descargar
+                            QR</button>
+                        <button class="btn btn-danger text-white mt-2" onclick="enviarQRPorCorreo()">Enviar por correo</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <!-- main page content ends -->
+
+
+    </main>
+    <!-- Page ends-->
+
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Date-List">
+                        <span>
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link" href="/register-Date">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-calendar-plus main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client-List">
+                        <span>
+                            <i class="nav-icon fas fa-users"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-Profile">
+                        <span>
+                            <i class="nav-icon bi bi-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/vendor/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling/lib/qr-code-styling.js"></script>
+
+    <script>
+        function enviarQRPorCorreo() {
+            const email = "{{ .emaild }}"; // Ya lo tienes del servidor
+            const nombre = "{{ .mascota.NombreM }}";
+
+            // Obtener la imagen del canvas como base64
+            const qrImage = canvas.toDataURL("image/png");
+
+            const data = {
+                email: email,
+                qrImage: qrImage,
+                nombre: nombre
+            };
+
+            fetch("/api/enviar-qr", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.message) {
+                        showAlert("Correo enviado exitosamente", 'success');
+                    } else {
+                        showAlert("Hubo un error al enviar el correo", 'danger');
+                    }
+                })
+                .catch(err => {
+                    console.error("Error:", err);
+                    showAlert("No se pudo enviar el correo. Intenta más tarde.", 'danger');
+                });
+        }
+
+        const qrCode = new QRCodeStyling({
+            width: 200,
+            height: 200,
+            data: "{{ .url }}", // Reemplaza con tu ruta
+            image: "/assets-pets/images/qr-salmon.png",
+            dotsOptions: {
+                color: "#000",
+                type: "rounded"
+            },
+            backgroundOptions: {
+                color: "#ffffff"
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 4
+            }
+        });
+
+        const canvas = document.getElementById("qrCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const topLogo = new Image();
+        topLogo.crossOrigin = "anonymous";
+        topLogo.src = "/assets-pets/images/logo_2.png";
+
+        // Esperar que el logo esté cargado y luego generar el QR
+        topLogo.onload = () => {
+            qrCode.getRawData("png").then(blob => {
+                const qrImg = new Image();
+                qrImg.src = URL.createObjectURL(blob);
+                qrImg.onload = () => {
+                    ctx.fillStyle = "#FA8072"; // Marco salmón
+                    roundRect(ctx, 0, 0, canvas.width, canvas.height, 20);
+
+                    ctx.drawImage(topLogo, (canvas.width - 140) / 2, 15, 140, 60); // Logo arriba
+                    ctx.drawImage(qrImg, 25, 95, 200, 200); // QR
+                };
+            });
+        };
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function descargarQR() {
+            const link = document.createElement("a");
+            link.download = "qr_{{ .mascota.NombreM }}.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+
+        function loadImages() {
+            const uid = '{{ .mascota.UID }}';
+            fetch(`/imgs/${uid}`)
+                .then(response => response.json())
+                .then(data => {
+                    const wrapper = document.getElementById(`swiper-wrapper-${uid}`);
+                    wrapper.innerHTML = '';
+
+                    if (data.files.length > 0) {
+                        data.files.forEach((imgUrl) => {
+                            const slide = `
+                                <div class="swiper-slide text-center mb-0">
+                                    <img src="${imgUrl}" 
+                                        class="mb-2 mx-auto img-rounded d-block" 
+                                        style="max-height: 300px; max-width: 100%; height: auto; cursor: pointer;" 
+                                        alt="Foto de ${uid}" 
+                                        onclick="openImageModal('${imgUrl}')">
+                                </div>
+                            `;
+                            wrapper.innerHTML += slide;
+                        });
+
+                        const slideCount = data.files.length;
+
+                        // Ocultar navegación y paginación si hay solo una imagen
+                        if (slideCount <= 1) {
+                            document.querySelector(`.swiper-button-next-${uid}`)?.classList.add('d-none');
+                            document.querySelector(`.swiper-button-prev-${uid}`)?.classList.add('d-none');
+                            document.querySelector(`.swiper-pagination-${uid}`)?.classList.add('d-none');
+                        }
+
+                        // Inicializar Swiper
+                        new Swiper(`.mascotaswiper-${uid}`, {
+                            loop: slideCount > 1,
+                            autoplay: slideCount > 1
+                                ? { delay: 3000, disableOnInteraction: false }
+                                : false,
+                            pagination: {
+                                el: `.swiper-pagination-${uid}`,
+                                clickable: true,
+                            },
+                            navigation: {
+                                nextEl: `.swiper-button-next-${uid}`,
+                                prevEl: `.swiper-button-prev-${uid}`,
+                            },
+                            slidesPerView: 1, // valor por defecto (pantallas chicas)
+                            spaceBetween: 20,
+                            breakpoints: {
+                                768: {
+                                    slidesPerView: 2,
+                                },
+                                992: {
+                                    slidesPerView: 2,
+                                },
+                                1200: {
+                                    slidesPerView: 3, // antes era 4
+                                }
+                            }
+                        });
+                    } else {
+                        console.warn(`No hay imágenes disponibles para la mascota con UID: ${uid}`);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching images:', error);
+                });
+        }
+
+        // Llama a la función al cargar el documento
+        document.addEventListener("DOMContentLoaded", function () {
+            // Ejecutar funciones iniciales
+            loadImages();       // Cargar carruseles
+            const email = "{{ .email }}";
+            cargarFotoPerfil(email);
+        });
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'warning');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        // --- Cargar imagen del perfil al inicio ---
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+    </script>
+</body>
+
+</html>

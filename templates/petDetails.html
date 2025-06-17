@@ -303,7 +303,7 @@
                         <!-- Columna 2: Botones alineados horizontalmente y centrados verticalmente -->
                         <div class="col-8 col-md-6 d-flex justify-content-end mt-3 mt-md-0 align-items-center">
                             <div class="d-flex gap-2">
-                                <button class="btn btn-info d-flex align-items-center text-white"
+                                <button class="btn btn-primary d-flex align-items-center text-white"
                                     onclick="openUploadPhotoModal()">
                                     <i class="fas fa-upload me-1"></i> Subir foto
                                 </button>
@@ -351,7 +351,7 @@
                                     <div class="d-flex align-items-center text-primary fw-semibold" role="button"
                                         onclick="toggleMap('{{ .mascota.UID }}')">
                                         <span class="me-2">Ver Ubicación</span>
-                                        <i class="bi bi-geo-alt fs-2"></i>
+                                        <i class="bi bi-geo-alt-fill fs-2"></i>
                                     </div>
                                 </div>
                                 {{ end }}
@@ -464,7 +464,7 @@
                                     class="
                                 col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0
                                 {{ if .mascota.Pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
-                                    <i class="bi bi-cake2 fs-4 me-2" style="color: darkred;"></i>
+                                    <i class="bi bi-cake2-fill fs-4 text-warning me-2"></i>
                                     <div>
                                         <p class="lh-16 mb-0">
                                             <small class="text-muted">Nacimiento</small><br>{{ .mascota.FechaNacimiento
@@ -763,7 +763,7 @@
                         </h5>
                         <canvas id="qrCanvas-{{ .mascota.UID }}" width="250" height="320"
                             style="margin-bottom: 15px;"></canvas>
-                        <button class="btn btn-primary"
+                        <button class="btn btn-primary text-white"
                             onclick="descargarQR('{{ .mascota.UID }}', '{{ .mascota.NombreM }}')">Descargar
                             QR</button>
                     </div>

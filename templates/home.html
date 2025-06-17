@@ -15,7 +15,7 @@
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
 
     <!-- Google fonts-->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
@@ -312,6 +312,11 @@
             font-size: 2rem;
             color: white;
             cursor: pointer;
+        }
+
+        body {
+            padding-bottom: 70px;
+            /* Ajusta según la altura real del footer */
         }
     </style>
 </head>
@@ -627,21 +632,21 @@
     <div id="mascotaModal" class="modal" style="display: none;">
         <div class="modal-dialog">
             <div class="modal-content">
-    
+
                 <div class="modal-header">
                     <h5 class="modal-title" id="mascotaModalLabel">Selecciona tu mascota</h5>
                     <button type="button" class="btn-close" id="closeModal" aria-label="Close"></button>
                 </div>
-    
+
                 <div class="modal-body">
                     <div class="container">
                         <div class="row">
-    
+
                             <!-- Mensaje si no hay mascotas -->
                             <div class="col-12 d-none" id="mensajeNoMascotas">
                                 <p>No tienes mascotas registradas sin Piimtag.</p>
                             </div>
-    
+
                             <!-- Select de mascotas -->
                             <div class="col-12">
                                 <div class="form-floating mb-3">
@@ -651,26 +656,28 @@
                                     <label for="mascota">Mascota</label>
                                 </div>
                             </div>
-    
+
                             <!-- Input UID Piimtag -->
                             <div class="col-12">
                                 <div class="form-floating mb-3">
-                                    <input type="text" class="form-control" id="uidPiimtag" placeholder="UID de Piimtag">
+                                    <input type="text" class="form-control" id="uidPiimtag"
+                                        placeholder="UID de Piimtag">
                                     <label for="uidPiimtag">UID de Piimtag</label>
                                 </div>
                             </div>
-    
+
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger text-white" id="assignMascotaButton">Asignar Mascota</button>
+                    <button type="button" class="btn btn-danger text-white" id="assignMascotaButton">Asignar
+                        Mascota</button>
                 </div>
-    
+
             </div>
         </div>
-    </div>    
+    </div>
 
     <!-- Footer -->
     <footer class="footer">

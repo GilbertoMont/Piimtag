@@ -35,22 +35,22 @@ Table of content
  */
 /* 2. custome template defined variables */
 :root {
-  --bs-blue: #7297f8;
+  --bs-blue: #4FAED2;
   --bs-indigo: #6610f2;
   --bs-purple: #7521F3;
   --bs-pink: #d63384;
   --bs-red: #fb737c;
   --bs-orange: #fd7e14;
   --bs-yellow: #FFC400;
-  --bs-green: #52E5A5;
+  --bs-green: #5FBF72;
   --bs-teal: #20c997;
   --bs-cyan: #0dcaf0;
   --bs-white: #fff;
   --bs-gray: #6c757d;
   --bs-gray-dark: #343a40;
-  --bs-primary: #7297f8;
+  --bs-primary: #4FAED2;
   --bs-secondary: #6c757d;
-  --bs-success: #52E5A5;
+  --bs-success: #5FBF72;
   --bs-info: #0dcaf0;
   --bs-warning: #FFC400;
   --bs-danger: #fb737c;
@@ -260,7 +260,7 @@ sup {
 }
 
 a {
-  color: #7297f8;
+  color: #4FAED2;
   text-decoration: underline;
 }
 
@@ -2571,8 +2571,8 @@ textarea.form-control-lg {
 }
 
 .form-check-input:checked {
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .form-check-input:checked[type="checkbox"] {
@@ -2584,8 +2584,8 @@ textarea.form-control-lg {
 }
 
 .form-check-input[type="checkbox"]:indeterminate {
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
 }
 
@@ -2674,7 +2674,7 @@ textarea.form-control-lg {
   width: 1rem;
   height: 1rem;
   margin-top: -0.25rem;
-  background-color: #7297f8;
+  background-color: #4FAED2;
   border: 0;
   border-radius: 1rem;
   transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
@@ -2704,7 +2704,7 @@ textarea.form-control-lg {
 .form-range::-moz-range-thumb {
   width: 1rem;
   height: 1rem;
-  background-color: #7297f8;
+  background-color: #4FAED2;
   border: 0;
   border-radius: 1rem;
   transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
@@ -2898,7 +2898,7 @@ textarea.form-control-lg {
   width: 100%;
   margin-top: 0.25rem;
   font-size: 0.875em;
-  color: #52E5A5;
+  color: #5FBF72;
 }
 
 .valid-tooltip {
@@ -2924,7 +2924,7 @@ textarea.form-control-lg {
 
 .form-control .was-validated :valid,
 .form-control .is-valid {
-  border-color: #52E5A5;
+  border-color: #5FBF72;
   padding-right: calc(1.5em + 0.75rem);
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2352E5A5' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
@@ -2934,7 +2934,7 @@ textarea.form-control-lg {
 
 .form-control .was-validated :valid:focus,
 .form-control .is-valid:focus {
-  border-color: #52E5A5;
+  border-color: #5FBF72;
   box-shadow: 0 0 0 0.25rem rgba(82, 229, 165, 0.25);
 }
 
@@ -2946,7 +2946,7 @@ textarea.form-control .is-valid {
 
 .form-select .was-validated :valid,
 .form-select .is-valid {
-  border-color: #52E5A5;
+  border-color: #5FBF72;
 }
 
 .form-select .was-validated :valid:not([multiple]):not([size]),
@@ -2961,18 +2961,18 @@ textarea.form-control .is-valid {
 
 .form-select .was-validated :valid:focus,
 .form-select .is-valid:focus {
-  border-color: #52E5A5;
+  border-color: #5FBF72;
   box-shadow: 0 0 0 0.25rem rgba(82, 229, 165, 0.25);
 }
 
 .form-check-input .was-validated :valid,
 .form-check-input .is-valid {
-  border-color: #52E5A5;
+  border-color: #5FBF72;
 }
 
 .form-check-input .was-validated :valid:checked,
 .form-check-input .is-valid:checked {
-  background-color: #52E5A5;
+  background-color: #5FBF72;
 }
 
 .form-check-input .was-validated :valid:focus,
@@ -2982,7 +2982,7 @@ textarea.form-control .is-valid {
 
 .form-check-input .was-validated :valid~.form-check-label,
 .form-check-input .is-valid~.form-check-label {
-  color: #52E5A5;
+  color: #5FBF72;
 }
 
 .form-check-inline .form-check-input~.valid-feedback {
@@ -3156,8 +3156,8 @@ fieldset:disabled .btn {
 
 .btn-primary {
   color: #000;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .btn-primary:hover {
@@ -3195,8 +3195,8 @@ fieldset:disabled .btn {
 .btn-primary:disabled,
 .btn-primary.disabled {
   color: #000;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .btn-secondary {
@@ -3246,8 +3246,8 @@ fieldset:disabled .btn {
 
 .btn-success {
   color: #000;
-  background-color: #52E5A5;
-  border-color: #52E5A5;
+  background-color: #5FBF72;
+  border-color: #5FBF72;
 }
 
 .btn-success:hover {
@@ -3285,8 +3285,8 @@ fieldset:disabled .btn {
 .btn-success:disabled,
 .btn-success.disabled {
   color: #000;
-  background-color: #52E5A5;
-  border-color: #52E5A5;
+  background-color: #5FBF72;
+  border-color: #5FBF72;
 }
 
 .btn-info {
@@ -3515,14 +3515,14 @@ fieldset:disabled .btn {
 }
 
 .btn-outline-primary {
-  color: #7297f8;
-  border-color: #7297f8;
+  color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .btn-outline-primary:hover {
   color: #000;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .btn-check:focus+.btn-outline-primary,
@@ -3536,8 +3536,8 @@ fieldset:disabled .btn {
 .btn-outline-primary.active,
 .btn-outline-primary.dropdown-toggle.show {
   color: #000;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .btn-check:checked+.btn-outline-primary:focus,
@@ -3550,7 +3550,7 @@ fieldset:disabled .btn {
 
 .btn-outline-primary:disabled,
 .btn-outline-primary.disabled {
-  color: #7297f8;
+  color: #4FAED2;
   background-color: transparent;
 }
 
@@ -3595,14 +3595,14 @@ fieldset:disabled .btn {
 }
 
 .btn-outline-success {
-  color: #52E5A5;
-  border-color: #52E5A5;
+  color: #5FBF72;
+  border-color: #5FBF72;
 }
 
 .btn-outline-success:hover {
   color: #000;
-  background-color: #52E5A5;
-  border-color: #52E5A5;
+  background-color: #5FBF72;
+  border-color: #5FBF72;
 }
 
 .btn-check:focus+.btn-outline-success,
@@ -3616,8 +3616,8 @@ fieldset:disabled .btn {
 .btn-outline-success.active,
 .btn-outline-success.dropdown-toggle.show {
   color: #000;
-  background-color: #52E5A5;
-  border-color: #52E5A5;
+  background-color: #5FBF72;
+  border-color: #5FBF72;
 }
 
 .btn-check:checked+.btn-outline-success:focus,
@@ -3630,7 +3630,7 @@ fieldset:disabled .btn {
 
 .btn-outline-success:disabled,
 .btn-outline-success.disabled {
-  color: #52E5A5;
+  color: #5FBF72;
   background-color: transparent;
 }
 
@@ -3836,7 +3836,7 @@ fieldset:disabled .btn {
 
 .btn-link {
   font-weight: 400;
-  color: #7297f8;
+  color: #4FAED2;
   text-decoration: underline;
 }
 
@@ -4177,7 +4177,7 @@ fieldset:disabled .btn {
 .dropdown-item:active {
   color: #fff;
   text-decoration: none;
-  background-color: #7297f8;
+  background-color: #4FAED2;
 }
 
 .dropdown-item.disabled,
@@ -4225,7 +4225,7 @@ fieldset:disabled .btn {
 .dropdown-menu-dark .dropdown-item.active,
 .dropdown-menu-dark .dropdown-item:active {
   color: #fff;
-  background-color: #7297f8;
+  background-color: #4FAED2;
 }
 
 .dropdown-menu-dark .dropdown-item.disabled,
@@ -4367,7 +4367,7 @@ fieldset:disabled .btn {
 .nav-link {
   display: block;
   padding: 0.5rem 1rem;
-  color: #7297f8;
+  color: #4FAED2;
   text-decoration: none;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
@@ -4435,7 +4435,7 @@ fieldset:disabled .btn {
 .nav-pills .nav-link.active,
 .nav-pills .show>.nav-link {
   color: #fff;
-  background-color: #7297f8;
+  background-color: #4FAED2;
 }
 
 .nav-fill>.nav-link,
@@ -5191,7 +5191,7 @@ fieldset:disabled .btn {
 .page-link {
   position: relative;
   display: block;
-  color: #7297f8;
+  color: #4FAED2;
   text-decoration: none;
   background-color: #fff;
   border: 1px solid #dee2e6;
@@ -5226,8 +5226,8 @@ fieldset:disabled .btn {
 .page-item.active .page-link {
   z-index: 3;
   color: #fff;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .page-item.disabled .page-link {
@@ -5434,7 +5434,7 @@ fieldset:disabled .btn {
   color: #fff;
   text-align: center;
   white-space: nowrap;
-  background-color: #7297f8;
+  background-color: #4FAED2;
   transition: width 0.6s ease;
 }
 
@@ -5526,8 +5526,8 @@ fieldset:disabled .btn {
 .list-group-item.active {
   z-index: 2;
   color: #fff;
-  background-color: #7297f8;
-  border-color: #7297f8;
+  background-color: #4FAED2;
+  border-color: #4FAED2;
 }
 
 .list-group-item+.list-group-item {
@@ -6930,7 +6930,7 @@ fieldset:disabled .btn {
 }
 
 .link-primary {
-  color: #7297f8;
+  color: #4FAED2;
 }
 
 .link-primary:hover,
@@ -6948,7 +6948,7 @@ fieldset:disabled .btn {
 }
 
 .link-success {
-  color: #52E5A5;
+  color: #5FBF72;
 }
 
 .link-success:hover,
@@ -7356,7 +7356,7 @@ fieldset:disabled .btn {
 }
 
 .border-primary {
-  border-color: #7297f8 !important;
+  border-color: #4FAED2 !important;
 }
 
 .border-secondary {
@@ -7364,7 +7364,7 @@ fieldset:disabled .btn {
 }
 
 .border-success {
-  border-color: #52E5A5 !important;
+  border-color: #5FBF72 !important;
 }
 
 .border-info {
@@ -8185,7 +8185,7 @@ fieldset:disabled .btn {
 
 /* rtl:end:remove */
 .text-primary {
-  color: #7297f8 !important;
+  color: #4FAED2  !important;
 }
 
 .text-secondary {
@@ -8193,7 +8193,7 @@ fieldset:disabled .btn {
 }
 
 .text-success {
-  color: #52E5A5 !important;
+  color: #5FBF72 !important;
 }
 
 .text-info {
@@ -8201,7 +8201,7 @@ fieldset:disabled .btn {
 }
 
 .text-warning {
-  color: #FFC400 !important;
+  color: #C78F1F  !important;
 }
 
 .text-danger {
@@ -8241,7 +8241,7 @@ fieldset:disabled .btn {
 }
 
 .bg-primary {
-  background-color: #7297f8 !important;
+  background-color: #4FAED2 !important;
 }
 
 .bg-secondary {
@@ -8249,7 +8249,7 @@ fieldset:disabled .btn {
 }
 
 .bg-success {
-  background-color: #52E5A5 !important;
+  background-color: #5FBF72 !important;
 }
 
 .bg-info {
@@ -12363,7 +12363,7 @@ body {
 
 .btn-default {
   color: #ffffff;
-  background-color: #52E5A5;
+  background-color: #5FBF72;
 }
 
 .btn-default:hover,
@@ -12488,7 +12488,7 @@ body {
   height: 80%;
   width: 6px;
   border-radius: 4px;
-  background-color: #52E5A5;
+  background-color: #5FBF72;
   position: absolute;
   left: 4px;
   top: 10%;
@@ -12670,12 +12670,12 @@ body {
 }
 
 .wizard-wrapper .wizard-link.filled i {
-  background-color: #52E5A5;
+  background-color: #5FBF72;
   color: #FFFFFF;
 }
 
 .wizard-wrapper .wizard-link.filled .wizard-text {
-  color: #52E5A5;
+  color: #5FBF72;
 }
 
 .amountfield {
@@ -13104,9 +13104,9 @@ main.has-header {
   float: left;
   display: block;
   background: #FF1C52;
-  background: -moz-linear-gradient(top, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%);
-  background: -webkit-linear-gradient(top, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%);
-  background: linear-gradient(to bottom, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%);
+  background: -moz-linear-gradient(top, #f1b3b3 0%, #f2926e 50%, #cf5a4a 100%);
+  background: -webkit-linear-gradient(top, #f1b3b3 0%, #f2926e 50%, #cf5a4a 100%);
+  background: linear-gradient(to bottom, #f1b3b3 0%, #f2926e 50%, #cf5a4a 100%);
   background-attachment: fixed;
   background-size: 100% 100%;
   color: #FFFFFF;
@@ -14253,7 +14253,7 @@ main.has-footer {
 }
 
 .daterange-center.daterangepicker .drp-buttons .applyBtn {
-  background-color: #52E5A5;
+  background-color: #5FBF72;
   color: white;
   border: 0;
   border-radius: 5px;

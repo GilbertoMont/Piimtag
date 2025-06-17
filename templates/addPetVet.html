@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Agregar Mascota</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .titulo {
+            color: #2B0040;
+        }
+
+        .switch {
+            margin-right: 0.625rem !important;
+            /* 10px */
+            position: relative !important;
+            display: inline-block !important;
+            width: 2.125rem !important;
+            /* 34px */
+            height: 1.25rem !important;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .slider {
+            position: absolute !important;
+            cursor: pointer !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            background-color: #ccc !important;
+            transition: 0.4s !important;
+            border-radius: 1.25rem !important;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute !important;
+            content: "" !important;
+            height: 0.875rem !important;
+            /* 14px */
+            width: 0.875rem !important;
+            /* 14px */
+            left: 0.1875rem !important;
+            /* 3px */
+            bottom: 0.1875rem !important;
+            /* 3px */
+            background-color: white !important;
+            transition: 0.4s !important;
+            border-radius: 50% !important;
+        }
+
+        /* Cambia el color del slider cuando está activado */
+        .switch input:checked+.slider {
+            background-color: salmon !important;
+            /* Color del slider cuando está activado */
+        }
+
+        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
+        .slider.active::before {
+            transform: translateX(100%) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Inicialización del círculo en la posición desactivada */
+        .slider::before {
+            transition: 0.4s;
+            transform: translateX(0) !important;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        .triangle-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-right: 30px solid salmon;
+            /* Triángulo a la derecha */
+            border-top: 30px solid transparent;
+            z-index: 2;
+        }
+
+        .icono-cambiar {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            transform: translate(220%, 40%);
+            font-size: 12px;
+            color: white;
+            z-index: 3;
+        }
+
+        #imagePreviewContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #previewImagenMascota {
+            max-width: 18.75rem;
+            max-height: 14rem;
+            border-radius: 0.3125rem;
+            display: none;
+            margin-top: 0.625rem;
+        }
+
+        .img-thumbnail {
+            padding: 0.3125rem;
+            background-color: rgba(255, 255, 255, 0);
+            border: 0.3125rem solid transparent;
+            border-radius: 1.25rem;
+        }
+
+        /* CENTRAR EL CONTENIDO DEL CARRUSEL */
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            max-width: 650px;
+            /* 300px */
+            max-height: 300px;
+            /* 224px */
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 1.25rem;
+            /* Opcional: 20px */
+        }
+
+        .form-floating textarea {
+            height: 120px !important;
+        }
+
+        .swiper-pagination {
+            position: relative;
+            z-index: 10;
+            margin-top: 1rem;
+            pointer-events: auto;
+        }
+
+        .swiper-pagination {
+            position: relative;
+            z-index: 10;
+            margin-top: 1rem;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Tecnología para tu mascota<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <!-- Sidebar main menu -->
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Vet-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Vet-Profile" style="text-decoration: none; color: inherit;">{{ .usuario.Nombre }}</a>
+                    </h6>
+                    <p class="text-opac" id="perfilUbicacion">{{ .usuario.Municipio }}, {{ .usuario.Estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                        <div class="col">Inicio</div>
+                    </a>
+                </li>
+
+                {{ if (eq .user_type "Veterinaria") }}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-stethoscope"></i></div>
+                        <div class="col">Usuarios</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Veterinario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus"></i></div>
+                                <div class="col">Registrar Médico</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Vets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-ul"></i></div>
+                                <div class="col">Lista Médicos</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{ end }}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-users"></i></div>
+                        <div class="col">Clientes</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Client-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                <div class="col">Lista de Clientes</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Tag-Sell">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tag"></i></div>
+                                <div class="col">Venta de Tags</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="col">Citas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Date">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-calendar-plus"></i></div>
+                                <div class="col">Agendar una Cita</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Date-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-check"></i></div>
+                                <div class="col">Lista de Citas</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                        target="_blank">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="col">Reportar un problema</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logo -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header has-footer">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div class="container-fluid">
+                <div id="alertContainer"></div>
+                <div class="col mb-3" align="center">
+                    <h4 class="mb-0" style="color: purple;">Agregar Mascota a {{ .clientName }}</h4>
+                </div>
+                <form class="user" enctype="multipart/form-data" id="petForm">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <!-- Columna 1 -->
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-control" id="Nombre" name="Nombre" required>
+                                            <option value="" disabled selected>Selecciona un cliente</option>
+                                        </select>
+                                        <label for="cliente">Cliente</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" id="Email" name="Email"
+                                            placeholder="Correo electrónico" readonly required>
+                                        <label for="emailCliente">Correo electrónico</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="NombreM" name="NombreM"
+                                            placeholder="Nombre" required>
+                                        <label for="NombreM">Nombre</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="NombreMConfirm"
+                                            name="NombreMConfirm" placeholder="Confirmar Nombre" required>
+                                        <label for="NombreMConfirm">Confirmar Nombre</label>
+                                    </div>
+
+                                    <small class="form-text text-muted text-center d-block mb-3">
+                                        La confirmación del nombre se requiere porque no se podrá cambiar en el futuro.
+                                    </small>
+
+                                    <div class="form-floating mb-3">
+                                        <select class="form-control" id="Especie" name="Especie" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="Perro">Perro</option>
+                                            <option value="Gato">Gato</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                        <label for="Especie">Especie</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="Raza" name="Raza" placeholder="Raza"
+                                            required>
+                                        <label for="Raza">Raza</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3">
+                                        <select class="form-control" id="Talla" name="Talla" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="Extra Chica">Extra Chica</option>
+                                            <option value="Chica">Chica</option>
+                                            <option value="Mediana">Mediana</option>
+                                            <option value="Grande">Grande</option>
+                                            <option value="Extra Grande">Extra Grande</option>
+                                        </select>
+                                        <label for="Talla">Talla</label>
+                                    </div>
+                                </div>
+
+                                <!-- Columna 2 -->
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating mb-3">
+                                        <input type="date" class="form-control" id="FechaNacimiento"
+                                            name="FechaNacimiento" required>
+                                        <label for="FechaNacimiento">Fecha de nacimiento</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="Sexo" name="Sexo" aria-label="Sexo">
+                                            <option selected disabled></option>
+                                            <option value="Macho">Macho</option>
+                                            <option value="Hembra">Hembra</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                        <label for="Sexo">Sexo</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <select class="form-control" id="Vacunacion" name="Vacunacion"
+                                            required></select>
+                                        <label for="Vacunacion">Vigencia de vacunación (año)</label>
+                                    </div>
+                                    <script>
+                                        const select = document.getElementById('Vacunacion');
+                                        const currentYear = new Date().getFullYear();
+                                        for (let i = 0; i <= 6; i++) {
+                                            const year = currentYear + i;
+                                            const option = document.createElement('option');
+                                            option.value = year;
+                                            option.textContent = year;
+                                            select.appendChild(option);
+                                        }
+                                    </script>
+                                    <div class="form-floating mb-3">
+                                        <textarea class="form-control" id="Caracteristicas" name="Caracteristicas"
+                                            placeholder="Personalidad" style="height: 100px" required></textarea>
+                                        <label for="Caracteristicas">Personalidad</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <textarea class="form-control" id="Recomendaciones" name="Recomendaciones"
+                                            placeholder="Recomendaciones" style="height: 100px" required></textarea>
+                                        <label for="Recomendaciones">Recomendaciones</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="RasgosEspecificos"
+                                            name="RasgosEspecificos" placeholder="Rasgos Físicos">
+                                        <label for="RasgosEspecificos">Rasgos Físicos</label>
+                                    </div>
+                                </div>
+
+                                <!-- Columna 3 -->
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="CondicionMedica"
+                                            name="CondicionMedica" placeholder="Condición médica" required></input>
+                                        <label for="CondicionMedica">Condición médica</label>
+                                    </div>
+                                    <div class="form-floating position-relative mb-3">
+                                        <input type="text" class="form-control" id="Pedigree" name="Pedigree"
+                                            placeholder="Pedigrí" disabled>
+                                        <label for="Pedigree">Pedigrí</label>
+                                        <button type="button"
+                                            class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2"
+                                            id="togglePedigree">
+                                            <input type="checkbox" class="form-check-input" hidden>
+                                            <i class="bi bi-check-circle"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-floating mb-0">
+                                        <input type="file" class="form-control pt-4" id="imagenMascotaInput"
+                                            name="files" multiple accept="image/*">
+                                        <label for="imagenMascotaInput"
+                                            style="transform: scale(0.85) translateY(-0.6rem); opacity: 0.65;">Foto de
+                                            la mascota</label>
+                                    </div>
+                                    <small class="form-text text-muted text-center">Formato: JPG, PNG. Tamaño máximo:
+                                        5MB.
+                                        Máximo 5 archivos.</small>
+
+                                    <!-- Swiper -->
+                                    <div class="swiper mySwiper mt-3" style="max-width: 300px;">
+                                        <div class="swiper-wrapper" id="swiperWrapper">
+                                            <!-- Las imágenes se insertan aquí dinámicamente -->
+                                        </div>
+                                        <div class="swiper-button-prev text-danger"></div>
+                                        <div class="swiper-button-next text-danger"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <button type="submit" class="btn btn-danger text-white w-100" style="font-size: 18px;"
+                                disabled>Agregar Mascota</button>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <a href="/Vet-home" class="btn btn-secondary w-100" style="font-size: 18px;">Regresar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        <!-- main page content ends -->
+
+
+    </main>
+    <!-- Page ends-->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Date-List">
+                        <span>
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link" href="/register-Date">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-calendar-plus main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client-List">
+                        <span>
+                            <i class="nav-icon fas fa-users"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-Profile">
+                        <span>
+                            <i class="nav-icon bi bi-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <!-- Footer ends-->
+
+
+
+    <!-- Required jquery and libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        function logout() {
+            fetch('/logout', { method: 'GET' })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = '/login';
+                    } else {
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(() => showAlert('Error de red. Intenta nuevamente.', 'danger'));
+        }
+
+        // Alerta estilizada con logo
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+
+                        // Actualizar el avatar de perfil
+                        const avatarImg = document.getElementById("fotoPerfilAvatar");
+                        if (avatarImg) {
+                            avatarImg.src = imageUrl;
+                        }
+                        const previewImg = document.getElementById("photoPreview");
+                        if (previewImg) {
+                            previewImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        $(document).ready(function () {
+            const email = "{{ .email}}";
+            cargarFotoPerfil(email);
+
+            $.ajax({
+                url: '/accesos/filtered',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    UIDVets: "{{.UIDVets}}",
+                    Limit: 5
+                }),
+                success: function (response) {
+                    console.log("Respuesta del servidor:", response);
+                    const accesos = response.accesos;
+
+                    $('#cliente').empty().append('<option value="">Selecciona un cliente</option>');
+
+                    if (accesos && accesos.length > 0) {
+                        accesos.forEach(function (acceso) {
+                            fetch('/clientes/obtainName', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({ email: acceso.Cliente })
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    const nombre = data.nombre || acceso.Cliente;
+                                    const option = new Option(nombre, acceso.Cliente);
+                                    $('#Nombre').append(option);
+                                })
+                                .catch(error => {
+                                    console.error('Error al obtener el nombre del cliente:', error);
+                                    const option = new Option(acceso.Cliente, acceso.Cliente);
+                                    $('#Nombre').append(option);
+                                });
+                        });
+                    } else {
+                        $('#Nombre').append('<option value="">No hay clientes disponibles</option>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error al obtener los accesos:', error);
+                    $('#Nombre').append('<option value="">Hubo un error al obtener los accesos</option>');
+                }
+            });
+
+            $('#Nombre').change(function () {
+                const emailCliente = $(this).val();
+                $('#Email').val(emailCliente || '');
+            });
+
+            $('#enablePedigree').on('change', function () {
+                const isChecked = $(this).is(':checked');
+                const pedigreeField = $('#Pedigree');
+
+                if (isChecked) {
+                    pedigreeField.prop('disabled', false); // Habilitar el campo Pedigree
+                    pedigreeField.attr('required', true);  // Requerir el campo cuando esté habilitado
+                } else {
+                    pedigreeField.prop('disabled', true); // Deshabilitar el campo Pedigree
+                    pedigreeField.removeAttr('required');  // Eliminar el requisito cuando esté deshabilitado
+                }
+
+                enableSubmitButton(); // Verificar si habilitar el botón de envío
+            });
+
+            // Validate name confirmation
+            $('#NombreM, #NombreMConfirm').on('input', function () {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                if (name === confirmName && name !== "") {
+                    $('#NombreM, #NombreMConfirm').addClass('border-green').removeClass('border-red');
+                } else {
+                    $('#NombreM, #NombreMConfirm').addClass('border-red').removeClass('border-green');
+                }
+                enableSubmitButton(); // Verificar si se debe habilitar el botón de envío
+            });
+
+            function enableSubmitButton() {
+                const name = $('#NombreM').val();
+                const confirmName = $('#NombreMConfirm').val();
+                const isPedigreeEnabled = !$('#Pedigree').prop('disabled'); // Verificar si Pedigree está habilitado
+                const isPedigreeValid = isPedigreeEnabled ? $('#Pedigree').val() !== "" : true; // Verificar si Pedigree tiene valor solo si está habilitado
+
+                // Habilita el botón solo si ambos campos coinciden y el UID está disponible
+                if (name === confirmName) {
+                    $('button[type="submit"]').prop('disabled', false);
+                } else {
+                    $('button[type="submit"]').prop('disabled', true);
+                }
+            }
+
+            // Función para cerrar sesión
+            function logout() {
+                fetch('/logout', {
+                    method: 'GET', // Método para cerrar sesión
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                            window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                        } else {
+                            // Si hubo un error, mostrar una alerta estilizada
+                            showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Si hay un error de red, mostrar una alerta estilizada
+                        showAlert('Error de red. Intenta nuevamente.', 'danger');
+                    });
+            }
+
+            // Función para mostrar alertas estilizadas con logo y nombre de la app
+            function showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+
+                // Crear un div de alerta con las clases de Bootstrap
+                const alertDiv = document.createElement('div');
+                alertDiv.classList.add('alert', `alert-${type}`, 'alert-dismissible', 'fade', 'show');
+                alertDiv.setAttribute('role', 'alert');
+
+                // Contenido de la alerta con el logo y el nombre de la app centrados
+                alertDiv.innerHTML = `
+                    <div class="alert-content">
+                        <img src="assets-pets/images/logo_2.png" alt="Logo" class="alert-logo">
+                        <div class="alert-text">
+                            <strong>${message}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                `;
+
+                // Agregar la alerta al contenedor
+                alertContainer.appendChild(alertDiv);
+
+                // Opcional: Desaparecer la alerta después de un tiempo (por ejemplo, 5 segundos)
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    alertDiv.remove(); // Elimina el alert del DOM para evitar desplazamiento innecesario
+                }, 5000);
+            }
+
+            $('#petForm').on('submit', function (event) {
+                event.preventDefault();  // Prevenir el envío para depuración
+
+                const nombre = $('#Nombre').val();
+                const email = $('#Email').val();
+                console.log('Nombre:', nombre);
+                console.log('Email:', email);
+
+                // Asignar valores a los campos
+                $('#Nombre').val('{{.nombre_usuario}}');
+                $('#Email').val('{{.email}}');
+
+                // Si todo es correcto, puedes permitir el envío aquí
+                this.submit();  // Esto se enviará solo después de que se haya procesado el código.
+            });
+
+            // Carga de imágenes
+            document.getElementById('imagenMascotaInput').addEventListener('change', function (event) {
+                const files = event.target.files;
+                const carouselImages = document.getElementById('carouselImages');
+                carouselImages.innerHTML = ''; // Limpiar las imágenes anteriores
+
+                if (files.length > 0) {
+                    document.getElementById('imageSlider').style.display = 'block'; // Mostrar el slider
+
+                    for (let i = 0; i < files.length; i++) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            const activeClass = i === 0 ? 'active' : ''; // Clase activa para el primer elemento
+                            carouselImages.innerHTML += `
+                            <div class="carousel-item ${activeClass}">
+                                <img src="${e.target.result}" class="img-thumbnail" alt="Imagen ${i + 1}">
+                            </div>
+                        `;
+                        }
+                        reader.readAsDataURL(files[i]);
+                    }
+                } else {
+                    document.getElementById('imageSlider').style.display = 'none'; // Ocultar el slider si no hay imágenes
+                }
+            });
+        });
+
+        document.getElementById("petForm").addEventListener("submit", function (event) {
+            event.preventDefault();  // Prevenir el comportamiento predeterminado del formulario (enviar página)
+
+            // Obtener los valores del formulario
+            const nombreM = document.getElementById("NombreM").value;
+            const nombre = document.getElementById("Nombre").value;  // Este lo pasas desde el servidor
+            const email = document.getElementById("Email").value;    // Este también es pasado desde el servidor
+            const especie = document.getElementById("Especie").value;
+            const raza = document.getElementById("Raza").value;
+            const sexo = document.getElementById("Sexo").value;
+            const talla = document.getElementById("Talla").value;
+            const pedigree = document.getElementById("Pedigree").value;
+            const rasgosEspecificos = document.getElementById("RasgosEspecificos").value;
+            const fechaNacimiento = document.getElementById("FechaNacimiento").value;
+            const vacunacion = document.getElementById("Vacunacion").value;
+            const caracteristicas = document.getElementById("Caracteristicas").value;
+            const recomendaciones = document.getElementById("Recomendaciones").value;
+            const condicionMedica = document.getElementById("CondicionMedica").value;
+
+            // Crear el objeto FormData para enviar los datos
+            const data = new FormData();
+
+            // Verificar si los valores del formulario son correctos antes de agregarlos a FormData
+            console.log("Formulario: ");
+            console.log("nombre_m:", nombreM);
+            console.log("nombre:", nombre);
+            console.log("email:", email);
+            console.log("especie:", especie);
+            console.log("raza:", raza);
+            console.log("sexo:", sexo);
+            console.log("talla:", talla);
+            console.log("pedigree:", pedigree);
+            console.log("rasgosespecificos:", rasgosEspecificos);
+            console.log("fechanacimiento:", fechaNacimiento);
+            console.log("vacunacion:", vacunacion);
+            console.log("caracteristicas:", caracteristicas);
+            console.log("recomendaciones:", recomendaciones);
+            console.log("condicionmedica:", condicionMedica);
+
+            // Añadir los datos del formulario al FormData
+            data.append("nombre_m", nombreM);
+            data.append("nombre", nombre);
+            data.append("email", email);
+            data.append("especie", especie);
+            data.append("raza", raza);
+            data.append("sexo", sexo);
+            data.append("talla", talla);
+            data.append("pedigree", pedigree);
+            data.append("rasgosespecificos", rasgosEspecificos);
+            data.append("fechanacimiento", fechaNacimiento);
+            data.append("vacunacion", vacunacion);
+            data.append("caracteristicas", caracteristicas);
+            data.append("recomendaciones", recomendaciones);
+            data.append("condicionmedica", condicionMedica);
+
+            // Obtener los archivos de la imagen (si hay)
+            const filesInput = document.getElementById("imagenMascotaInput");
+            const files = filesInput.files;
+
+            console.log("Archivos seleccionados:", files);
+
+            // Añadir los archivos al FormData si existen
+            for (let i = 0; i < files.length; i++) {
+                data.append("files", files[i]);
+            }
+
+            // Verificar los datos antes de enviarlos
+            for (const [key, value] of data.entries()) {
+                console.log(`${key}: ${value}`);
+            }
+
+            // Hacer la solicitud POST usando fetch
+            fetch("/mascotasSinPiimtag", {
+                method: "POST",
+                body: data  // Enviar como FormData
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Respuesta no OK del servidor");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Éxito:", data);
+                    showAlert("Mascota agregada con éxito", 'success');
+
+                    // Redireccionar al detalle del cliente si fue exitoso
+                    window.location.href = `/vet-client-details?email=${encodeURIComponent(email)}`;
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    showAlert("Hubo un error al agregar la mascota.", 'danger');
+                });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

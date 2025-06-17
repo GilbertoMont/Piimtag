@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Perfil</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <style>
+        .titulo {
+            color: #2B0040;
+        }
+
+        .switch {
+            margin-right: 0.625rem !important;
+            /* 10px */
+            position: relative !important;
+            display: inline-block !important;
+            width: 2.125rem !important;
+            /* 34px */
+            height: 1.25rem !important;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .slider {
+            position: absolute !important;
+            cursor: pointer !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            background-color: #ccc !important;
+            transition: 0.4s !important;
+            border-radius: 1.25rem !important;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute !important;
+            content: "" !important;
+            height: 0.875rem !important;
+            /* 14px */
+            width: 0.875rem !important;
+            /* 14px */
+            left: 0.1875rem !important;
+            /* 3px */
+            bottom: 0.1875rem !important;
+            /* 3px */
+            background-color: white !important;
+            transition: 0.4s !important;
+            border-radius: 50% !important;
+        }
+
+        /* Cambia el color del slider cuando está activado */
+        .switch input:checked+.slider {
+            background-color: salmon !important;
+            /* Color del slider cuando está activado */
+        }
+
+        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
+        .slider.active::before {
+            transform: translateX(100%) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Inicialización del círculo en la posición desactivada */
+        .slider::before {
+            transition: 0.4s;
+            transform: translateX(0) !important;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        .triangle-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-right: 30px solid salmon;
+            /* Triángulo a la derecha */
+            border-top: 30px solid transparent;
+            z-index: 2;
+        }
+
+        .icono-cambiar {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            transform: translate(220%, 40%);
+            font-size: 12px;
+            color: white;
+            z-index: 3;
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Tecnología para tu mascota<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <!-- Sidebar main menu -->
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Vet-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Vet-Profile" style="text-decoration: none; color: inherit;">{{ .usuario.Nombre }}</a>
+                    </h6>
+                    <p class="text-opac" id="perfilUbicacion">{{ .usuario.Municipio }}, {{ .usuario.Estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-house-door"></i></div>
+                        <div class="col">Inicio</div>
+                    </a>
+                </li>
+
+                {{ if (eq .user_type "Veterinaria") }}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-stethoscope"></i></div>
+                        <div class="col">Usuarios</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Veterinario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus"></i></div>
+                                <div class="col">Registrar Médico</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Vets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-ul"></i></div>
+                                <div class="col">Lista Médicos</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{ end }}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-users"></i></div>
+                        <div class="col">Clientes</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Client-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-task"></i></div>
+                                <div class="col">Lista de Clientes</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Tag-Sell">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tag"></i></div>
+                                <div class="col">Venta de Tags</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-expanded="false">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="col">Citas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item nav-link" href="/register-Date">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-calendar-plus"></i></div>
+                                <div class="col">Agendar una Cita</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item nav-link" href="/Date-List">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-list-check"></i></div>
+                                <div class="col">Lista de Citas</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform"
+                        target="_blank">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="col">Reportar un problema</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logo -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+    <!-- Begin page -->
+    <main class="h-100 has-header has-footer">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <a href="/User-Profile" class="link text-color-theme">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+            <!-- profile picture -->
+            <div class="row mb-4">
+                <div class="col-auto">
+                    <figure class="avatar avatar-100 rounded mx-auto position-relative" style="cursor: pointer;"
+                        id="fotoPerfilContainer">
+                        <img id="fotoPerfilAvatar" src="assets/img/user2.jpg" alt="">
+                        <div class="triangle-overlay">
+                            <i class="bi bi-camera-fill icono-cambiar"></i>
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="col align-self-center">
+                    <h2 class="titulo mb-0">{{ .usuario.Nombre }}</h2>
+                    <button class="btn btn-danger btn-sm mt-2"
+                        style="background-color: rgba(220, 53, 69, 0.5); color: white; border: none; padding: 4px 10px; font-size: 0.8rem;"
+                        onclick="deleteUser('{{ .usuario.Email }}')">
+                        Eliminar Cuenta
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- profile information -->
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-0 titulo">Información del Usuario</h5>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                {{ if eq .user_type "Veterinario" }}
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Email }}"
+                                            placeholder="Email" id="emailVeterinario" readonly>
+                                        <label for="emailVeterinario">Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Telefono }}"
+                                            placeholder="Teléfono" id="telefonoVeterinario">
+                                        <label for="telefonoVeterinario">Teléfono</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Direccion }}"
+                                            placeholder="Dirección" id="direccionVeterinario">
+                                        <label for="direccionVeterinario">Dirección</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Municipio }}"
+                                            placeholder="Municipio" id="municipioVeterinario">
+                                        <label for="municipioVeterinario">Municipio</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Estado }}"
+                                            placeholder="Estado" id="estadoVeterinario">
+                                        <label for="estadoVeterinario">Estado</label>
+                                    </div>
+                                </div>
+                                {{ else if eq .user_type "Veterinaria" }}
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Email }}"
+                                            placeholder="Email" id="emailVeterinaria" readonly>
+                                        <label for="emailVeterinaria">Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Encargado }}"
+                                            placeholder="Encargado" id="encargadoVeterinaria">
+                                        <label for="encargadoVeterinaria">Encargado</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Telefono }}"
+                                            placeholder="Teléfono" id="telefonoVeterinaria">
+                                        <label for="telefonoVeterinaria">Teléfono</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Direccion }}"
+                                            placeholder="Dirección" id="direccionVeterinaria">
+                                        <label for="direccionVeterinaria">Dirección</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Municipio }}"
+                                            placeholder="Municipio" id="municipioVeterinaria">
+                                        <label for="municipioVeterinaria">Municipio</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-group form-floating mb-3">
+                                        <input type="text" class="form-control" value="{{ .usuario.Estado }}"
+                                            placeholder="Estado" id="estadoVeterinaria">
+                                        <label for="estadoVeterinaria">Estado</label>
+                                    </div>
+                                </div>
+                                {{ end }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- change password -->
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-0 titulo">Cambiar Contraseña</h5>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row h-100">
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating  mb-3">
+                                        <input type="password" class="form-control" value="" placeholder="Password"
+                                            id="currentPassword">
+                                        <label for="password">Contraseña Actual</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating  mb-3">
+                                        <input type="password" class="form-control" value="" placeholder="Password"
+                                            id="newPassword">
+                                        <label for="password">Nueva Contraseña</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="form-floating ">
+                                        <input type="password" class="form-control" placeholder="Confirm Password"
+                                            id="confirmPassword">
+                                        <label for="confirmpassword">Confirmar Nueva Contraseña</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row h-100 mb-4 justify-content-center">
+                <div class="col-md-12">
+                    <button type="button" id="saveChangesBtn" class="btn btn-lg btn-danger shadow-sm w-100 text-white">
+                        Guardar Cambios
+                    </button>                    
+                </div>
+            </div>
+
+            <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel">
+                <div class="modal-dialog modal-lg custom-width">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="fileUploadModalLabel">Cambiar Foto de Perfil</h5>
+                            <!-- Se eliminó el botón de cerrar (X) -->
+                        </div>
+                        <div class="modal-body">
+                            <form id="profilePhotoForm" style="display: block;" enctype="multipart/form-data">
+                                <div class="form-group">
+                                    <label for="photoInput">Selecciona una foto</label>
+                                    <input type="file" class="form-control" id="photoInput" name="photo"
+                                        style="height: auto;" accept="image/*" onchange="previewImage(event)">
+                                </div>
+                                <!-- Contenedor para la vista previa de la imagen -->
+                                <div id="previewContainer" style="display: none;">
+                                    <h6>Vista previa:</h6>
+                                    <img id="photoPreview" src="" alt="Vista previa"
+                                        style="max-width: 100%; height: auto; border-radius: 8px;">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary text-white"
+                                data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger text-white" onclick="uploadPhoto()">Subir
+                                Foto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Confirmación Personalizada -->
+            <div class="modal fade" id="customConfirmModal" tabindex="-1" role="dialog"
+                aria-labelledby="customConfirmModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content text-center p-4">
+                        <div class="alert-content">
+                            <img src="assets/img/logos/logo_piimtag.png" alt="Logo" class="alert-logo mb-3"
+                                style="width: 120px; height: 60px; margin-top: 0;">
+                            <div class="alert-text">
+                                <strong id="customConfirmMessage">¿Estás seguro de que deseas continuar?</strong>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="button" class="btn btn-danger me-2 text-white" id="customConfirmYes">Sí,
+                                eliminar</button>
+                            <button type="button" class="btn btn-secondary text-white"
+                                data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- main page content ends -->
+
+
+    </main>
+    <!-- Page ends-->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vet-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Date-List">
+                        <span>
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link" href="/register-Date">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-calendar-plus main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client-List">
+                        <span>
+                            <i class="nav-icon fas fa-users"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/Vet-Profile">
+                        <span>
+                            <i class="nav-icon bi bi-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <!-- Footer ends-->
+
+
+
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        // --- Funciones de carga de foto de perfil ---
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+
+            if (file && file.type.startsWith('image/')) {
+                reader.onload = function (e) {
+                    const previewContainer = document.getElementById('previewContainer');
+                    const photoPreview = document.getElementById('photoPreview');
+                    photoPreview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('previewContainer').style.display = 'none';
+            }
+        }
+
+        function uploadPhoto() {
+            const formData = new FormData();
+            const email = "{{ .usuario.Email }}";  // Verifica que esta variable esté interpolada correctamente por el backend
+            const tipoUsuario = "{{ .user_type }}";
+
+            formData.append("email", email);
+            formData.append("tipoUsuario", tipoUsuario);
+
+            const photoInput = document.getElementById("photoInput");
+            if (photoInput.files.length > 0) {
+                formData.append("files", photoInput.files[0]);
+            } else {
+                showAlert("Por favor selecciona una foto.", 'warning');
+                return;
+            }
+
+            fetch("/vet/profile/upload", {
+                method: "POST",
+                body: formData
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.message === "Foto subida exitosamente") {
+                        showAlert("Foto subida exitosamente!", 'success');
+                        $('#fileUploadModal').modal('hide');
+
+                        cargarFotoPerfil(email);
+                    } else {
+                        showAlert("Hubo un error al subir la foto.", 'warning');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al subir la foto:', error);
+                    showAlert("Hubo un error al subir la foto.", 'danger');
+                });
+        }
+
+        function updateStatus(checkbox, email, statusField) {
+            const activo = checkbox.checked;
+
+            const data = {
+                email: email,
+                status_field: statusField,
+                status: activo
+            };
+
+            fetch('/Usuarios/Status', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error al actualizar el estado');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Éxito:', data);
+                    showAlert('Estado actualizado correctamente', 'success');
+                    checkbox.checked = activo;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('No se pudo actualizar el estado.', 'danger');
+                });
+        }
+
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        // Forzar recarga con un parámetro de timestamp
+                        const imageUrl = `${data.files[0]}?t=${new Date().getTime()}`;
+
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+
+                        const avatarImg = document.getElementById("fotoPerfilAvatar");
+                        if (avatarImg) {
+                            avatarImg.src = imageUrl;
+                        }
+
+                        const previewImg = document.getElementById("photoPreview");
+                        if (previewImg) {
+                            previewImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        function guardarCambiosPerfil() {
+            const userType = '{{ .user_type }}';
+
+            // --- Obtener datos de usuario ---
+            const email = userType === 'Veterinario'
+                ? document.getElementById("emailVeterinario").value
+                : document.getElementById("emailVeterinaria").value;
+
+            const telefono = userType === 'Veterinario'
+                ? document.getElementById("telefonoVeterinario").value
+                : document.getElementById("telefonoVeterinaria").value;
+
+            const direccion = userType === 'Veterinario'
+                ? document.getElementById("direccionVeterinario").value
+                : document.getElementById("direccionVeterinaria").value;
+
+            const municipio = userType === 'Veterinario'
+                ? document.getElementById("municipioVeterinario").value
+                : document.getElementById("municipioVeterinaria").value;
+
+            const estado = userType === 'Veterinario'
+                ? document.getElementById("estadoVeterinario").value
+                : document.getElementById("estadoVeterinaria").value;
+
+            const encargado = userType === 'Veterinaria'
+                ? document.getElementById("encargadoVeterinaria").value
+                : null;
+
+            // --- Construir objeto para actualizar perfil ---
+            const userData = {
+                email,
+                telefono,
+                direccion,
+                municipio,
+                estado
+            };
+
+            if (userType === 'Veterinaria') {
+                userData.encargado = encargado;
+            }
+
+            const urlPerfil = userType === 'Veterinario'
+                ? '/veterinarios/actualizar'
+                : '/veterinarias/actualizar';
+
+            // --- Hacer solicitud AJAX para perfil ---
+            $.ajax({
+                url: urlPerfil,
+                method: 'PUT',
+                contentType: 'application/json',
+                data: JSON.stringify(userData),
+                success: function (response) {
+                    if (response.usuario) {
+                        showAlert("Datos actualizados correctamente.", 'success');
+                        document.getElementById("perfilUbicacion").textContent = `${municipio}, ${estado}`;
+                    } else {
+                        showAlert("Hubo un error al actualizar los datos.", 'danger');
+                    }
+                },
+                error: function () {
+                    showAlert("Error al guardar los cambios del perfil.", 'danger');
+                }
+            });
+
+            // --- Cambiar contraseña si se ingresó ---
+            const currentPassword = document.getElementById('currentPassword').value.trim();
+            const newPassword = document.getElementById('newPassword').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+            if (currentPassword || newPassword || confirmPassword) {
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    showAlert("Completa todos los campos de contraseña para cambiarla.", 'warning');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    showAlert("Las contraseñas no coinciden.", 'danger');
+                    return;
+                }
+
+                fetch('/updatePasswordbyProfile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        currentPassword: currentPassword,
+                        newPassword: newPassword
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.message) {
+                            showAlert('Contraseña cambiada con éxito.', 'success');
+                            document.getElementById('currentPassword').value = '';
+                            document.getElementById('newPassword').value = '';
+                            document.getElementById('confirmPassword').value = '';
+                        } else {
+                            showAlert('Error al cambiar la contraseña: ' + (data.message || 'Desconocido'), 'danger');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error cambiando contraseña:', err);
+                        showAlert("Hubo un error al cambiar la contraseña.", 'danger');
+                    });
+            }
+        }
+
+        function deleteUser(email) {
+            const confirmMessage = `¿Estás seguro de que deseas eliminar al usuario con email ${email}?`;
+            const confirmModal = new bootstrap.Modal(document.getElementById('customConfirmModal'));
+
+            // Establecer el mensaje del modal
+            document.getElementById('customConfirmMessage').innerText = confirmMessage;
+
+            // Mostrar el modal
+            confirmModal.show();
+
+            // Limpiar eventos anteriores por si acaso
+            const yesBtn = document.getElementById('customConfirmYes');
+            const newBtn = yesBtn.cloneNode(true);
+            yesBtn.parentNode.replaceChild(newBtn, yesBtn);
+
+            // Al confirmar, llamar al servidor
+            newBtn.addEventListener('click', function () {
+                confirmModal.hide();
+
+                fetch("/eliminar-cuenta", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ email: email }),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log("Respuesta del servidor:", data);
+                        if (data.message === "Se ha eliminado tu cuenta exitosamente.") {
+                            showAlert('Cuenta eliminada con éxito', 'success');
+                            setTimeout(() => window.location.href = "/", 2000);
+                        } else {
+                            showAlert('Hubo un error al eliminar la cuenta', 'danger');
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error al eliminar la cuenta:", error);
+                        showAlert("Hubo un error al intentar eliminar la cuenta. Por favor, intenta más tarde.", 'danger');
+                    });
+            });
+        }
+
+        document.getElementById("saveChangesBtn").addEventListener("click", guardarCambiosPerfil);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarFotoPerfil('{{ .usuario.Email }}');
+            const avatar = document.getElementById("fotoPerfilAvatar");
+
+            if (avatar) {
+                avatar.style.cursor = "pointer";
+                avatar.addEventListener("click", function (e) {
+                    e.preventDefault(); // Por si está en un <a> en el futuro
+                    console.log('Imagen de perfil clickeada');
+                    $('#fileUploadModal').modal('show');
+                    document.getElementById('fileUploadModal').setAttribute('aria-hidden', 'false');
+                });
+            } else {
+                console.warn('No se encontró la imagen de perfil "fotoPerfilAvatar"');
+            }
+
+            const photoPreview = document.getElementById('photoPreview');
+            const previewContainer = document.getElementById('previewContainer');
+
+            if (photoPreview && photoPreview.src && !photoPreview.src.includes('base64') && photoPreview.src.trim() !== '') {
+                previewContainer.style.display = 'block';
+            } else {
+                previewContainer.style.display = 'none';
+            }
+
+            $('#fileUploadModal').on('hidden.bs.modal', function () {
+                document.activeElement.blur(); // o enfocar otra cosa, como un botón fuera del modal
+            });
+        });
+    </script>
+
+</body>
+
+</html>

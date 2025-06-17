@@ -55,7 +55,7 @@ func GetUser(c *gin.Context) {
 		return
 	}
 
-	// Validate UID
+	// Validate Email (UID)
 	if req.Email == "" {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "UID no puede estar vacío"})
 		return
@@ -63,12 +63,23 @@ func GetUser(c *gin.Context) {
 
 	var user models.Usuario
 
-	// Buscar la mascota en la base de datos
-	if err := setup.DB.First(&user, "email = ?", req.Email).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
+	// Buscar el usuario en la tabla "usuarios"
+	err := setup.DB.First(&user, "email = ?", req.Email).Error
+	if err == nil {
+		// Encontró el usuario en la tabla usuarios
+		c.JSON(http.StatusOK, gin.H{"Usuario": user})
 		return
 	}
 
-	// Envolver la respuesta en un objeto
-	c.JSON(http.StatusOK, gin.H{"Usuario": user})
+	// Si no se encontró, buscar en la tabla UsuariosNoPiimtag
+	var userNoPiimtag models.UsuariosNoPiimtag
+	err = setup.DB.Table("UsuariosNoPiimtag").Where("email = ?", req.Email).First(&userNoPiimtag).Error
+	if err == nil {
+		// Encontró el usuario en UsuariosNoPiimtag
+		c.JSON(http.StatusOK, gin.H{"Usuario": userNoPiimtag})
+		return
+	}
+
+	// No encontró usuario en ninguna tabla
+	c.JSON(http.StatusNotFound, gin.H{"error": "Usuario no encontrado"})
 }

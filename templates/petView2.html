@@ -401,7 +401,7 @@
 
                             <!-- Teléfono -->
                             <div class="col-12 col-md-6 d-flex align-items-start">
-                                <i class="bi bi-telephone-fill fs-4 me-2" style="color: #517f51;"></i>
+                                <i class="bi bi-telephone-fill fs-4 me-2 text-success"></i>
                                 <div>
                                     <p class="lh-sm mb-0">
                                         <small class="text-muted">Teléfono</small><br>
@@ -416,7 +416,7 @@
 
                             <!-- Email -->
                             <div class="col-12 col-md-6 d-flex align-items-start">
-                                <i class="bi bi-envelope-fill fs-4 me-2" style="color: darkred;"></i>
+                                <i class="bi bi-envelope-fill fs-4 me-2 text-warning"></i>
                                 <div>
                                     <p class="lh-sm mb-0">
                                         <small class="text-muted">Correo Electrónico</small><br>
@@ -489,7 +489,7 @@
                             <!-- Talla -->
                             <div
                                 class="{{ if not .pedigree }}col-4{{ else }}col-6{{ end }} col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if not .pedigree }} justify-content-center{{ else }} justify-content-start{{ end }} justify-content-lg-start">
-                                <i class="bi bi-rulers fs-4 me-2" style="color: #517f51;"></i>
+                                <i class="bi bi-rulers fs-4 me-2 text-success"></i>
                                 <div>
                                     <p class="lh-16 mb-0">
                                         <small class="text-muted">Talla</small><br>{{ .talla }}
@@ -511,7 +511,7 @@
                             <!-- Nacimiento -->
                             <div
                                 class="col-6 col-lg-2 d-flex align-items-center mb-2 mb-lg-0 {{ if .pedigree }}justify-content-start{{ else }}justify-content-center{{ end }} justify-content-lg-start">
-                                <i class="bi bi-cake2 fs-4 me-2" style="color: darkred;"></i>
+                                <i class="bi bi-cake2-fill fs-4 me-2 text-warning"></i>
                                 <div>
                                     <p class="lh-16 mb-0">
                                         <small class="text-muted">Nacimiento</small><br>{{ .fecha_nacimiento }}
@@ -537,7 +537,7 @@
                     <!-- Body -->
                     <div class="card-body" style="border-bottom: 2px solid #da6a7d;">
                         <h6 class="mb-0">
-                            <i class="fas fa-star align-items-center me-1" style="color: darkred;"></i> Personalidad
+                            <i class="fas fa-star align-items-center me-1 text-warning"></i> Personalidad
                         </h6>
                         <p class="text-opac" style="text-align: justify;">{{ .caracteristicas }}</p>
                     </div>
@@ -655,7 +655,7 @@
                     </div>
                     <div class="card-body">
                         <div class="d-flex align-items-start mb-3">
-                            <i class="bi bi-hospital-fill me-3" style="color: #517f51;"></i> <!-- verde menta -->
+                            <i class="bi bi-hospital-fill me-3 text-success"></i> <!-- verde menta -->
                             <div>
                                 <p class="lh-sm mb-0">
                                     <small class="text-muted">Llevarme a la veterinaria</small><br>

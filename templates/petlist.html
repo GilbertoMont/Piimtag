@@ -42,10 +42,10 @@
     <link href="css/alerts.css" rel="stylesheet">
 
     <style>
-        .text-purple{
-            color:purple
+        .text-purple {
+            color: purple
         }
-        
+
         .text-salmon {
             color: #FA8072 !important;
             /* Puedes ajustar este tono de salmón */
@@ -138,7 +138,7 @@
 
 </head>
 
-<body class="body-scroll" data-page="" style="padding-bottom: 70px;">
+<body class="body-scroll" data-page="" style="padding-bottom: 70px; padding-top: 60px;">
 
     <!-- loader section -->
     <div class="container-fluid loader-wrap">
@@ -292,8 +292,8 @@
                 <div class="col-md-4 pet-card mb-4" data-uid="{{ .UID }}">
                     <div class="card shadow-sm position-relative">
                         <a href="/pet-details?token={{ .UID }}"
-                           class="position-absolute top-0 end-0 m-2 text-decoration-none text-salmon small"
-                           style="z-index: 30;">
+                            class="position-absolute top-0 end-0 m-2 text-decoration-none text-salmon small"
+                            style="z-index: 30;">
                             Ver detalles <i class="bi bi-chevron-right"></i>
                         </a>
                         <div class="card-body">
@@ -329,7 +329,7 @@
                             <div class="d-flex justify-content-center align-items-center">
                                 <strong class="me-2 fw-bold {{if .Extraviado}}text-white{{else}}text-purple{{end}}">
                                     ¿Extraviado?
-                                </strong>                                
+                                </strong>
                                 <label class="switch mb-0">
                                     <input type="checkbox" class="extraviado-toggle" data-username="{{ $.email }}"
                                         data-nombre="{{ .Nombre }}" onchange="updateExtraviado(this)" {{ if .Extraviado
@@ -460,12 +460,6 @@
                     if (footer) {
                         footer.classList.toggle('bg-danger-subtle', extraviado);
                         footer.classList.toggle('bg-light', !extraviado);
-
-                        const labelText = footer.querySelector('strong');
-                        if (labelText) {
-                            labelText.classList.toggle('text-white', extraviado);
-                            labelText.classList.toggle('text-purple', !extraviado);
-                        }
                     }
 
                     // Actualiza visualmente el slider si es necesario

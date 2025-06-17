@@ -346,6 +346,9 @@ func CitaDetalles(c *gin.Context) {
 	session := sessions.Default(c)
 	userEmail := session.Get("email")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
+
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
 		if ts, ok := lastActivity.(int64); ok {
@@ -434,17 +437,32 @@ func CitaDetalles(c *gin.Context) {
 		return
 	}
 
+	// Formatear fecha de nacimiento de la mascota
+	var fechaNacimientoFormateada string
+	if mascota.FechaNacimiento != "" {
+		if fechaNacimiento, err := time.Parse(time.RFC3339, mascota.FechaNacimiento); err == nil {
+			fechaNacimientoFormateada = fechaNacimiento.Format("02-01-2006")
+		} else {
+			fechaNacimientoFormateada = mascota.FechaNacimiento // fallback si no se pudo parsear
+		}
+	} else {
+		fechaNacimientoFormateada = ""
+	}
+
 	log.Printf("Detalles de la Cita: %+v", cita) // Esto imprime los detalles de la cita
 	log.Printf("Detalles de la Mascota: %+v", mascota)
 
 	// Devolvemos los detalles de la cita en la vista
-	c.HTML(http.StatusOK, "cita-details.html", gin.H{
-		"Cita":      cita,
-		"Mascota":   mascota,
-		"email":     userEmail,
-		"user_type": UserType,
-		"Fecha":     fechaFormateada, // Fecha en formato dd-mm-aaaa
-		"Hora":      horaFormateada,
+	c.HTML(http.StatusOK, "dateDetails.html", gin.H{
+		"Cita":            cita,
+		"Mascota":         mascota,
+		"email":           userEmail,
+		"user_type":       UserType,
+		"Fecha":           fechaFormateada,
+		"Hora":            horaFormateada,
+		"FechaNacimiento": fechaNacimientoFormateada,
+		"municipio":       municipio,
+		"estado":          estado,
 	})
 }
 

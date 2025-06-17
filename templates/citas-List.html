@@ -48,7 +48,7 @@
         }
 
         .border-yellow-important {
-            border-color: #ca8a04 !important;
+            border-color: #e1ac39 !important;
         }
 
         .bg-blue-important {
@@ -265,7 +265,8 @@
                                     Perfil
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
+                                <a class="dropdown-item"
+                                    href="https://docs.google.com/forms/d/1wYqB5U9zvih8Gdn9Z5xoHSdIf39wKUHoVdNB8SVZt1Q/viewform">
                                     <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Reportar un problema
                                 </a>
@@ -674,9 +675,9 @@
                         cita["FechaFormateada"] = `${day}-${month}-${year}`;
                         cita["HoraFormateada"] = `${hours}:${minutes}`;
                         cita['Actions'] = `
-                            <div class="d-flex flex-column align-items-center">  <!-- Flexbox para alinear verticalmente y centrar -->
+                        <div class="d-flex flex-wrap justify-content-center gap-2"> <!-- Flexbox para alinear verticalmente y centrar -->
                                 <!-- Botón Reprogramar -->
-                                <button class="btn btn-sm mb-2 reprogramar-btn" 
+                                <button class="btn btn-outline-info btn-sm d-flex align-items-center gap-1 reprogramar-btn"
                                         data-cita-id="${cita.ID}" 
                                         data-fecha="${cita.Fecha}" 
                                         data-hora="${cita.HoraFormateada}"
@@ -691,7 +692,7 @@
                                 </button>
                                 
                                 <!-- Botón Ver Detalles -->
-                                <button class="btn btn-info btn-sm ver-detalles-btn" 
+                                <button class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1 ver-detalles-btn"
                                         data-cita-id="${cita.ID}"
                                         data-email="${cita.EmailCliente}">
                                     <i class="fas fa-eye"></i> Ver Detalles
@@ -721,7 +722,14 @@
                             data: [], // Asegúrate de pasar un array vacío
                         });
 
-                        $('#citasTableBody').html('<tr><td colspan="9">No hay citas registradas.</td></tr>');
+                        $('#citasTableBody').html(`
+                            <tr>
+                                <td colspan="9" class="text-center text-muted py-4">
+                                    <i class="fas fa-calendar-times fa-2x mb-2"></i><br>
+                                    No hay citas registradas.
+                                </td>
+                            </tr>
+                        `);
                     }
                 },
                 error: function (xhr, status, error) {

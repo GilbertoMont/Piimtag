@@ -257,6 +257,8 @@ func main() {
 		email := session.Get("email")
 		UIDVets := session.Get("UIDVets")
 		UserType := session.Get("user_type")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -278,11 +280,13 @@ func main() {
 		session.Set("last_activity", time.Now())
 		session.Save()
 
-		c.HTML(http.StatusOK, "vet-List.html", gin.H{
+		c.HTML(http.StatusOK, "vetMedList.html", gin.H{
 			"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 			"email":          email,
 			"UIDVets":        UIDVets,
 			"user_type":      UserType,
+			"municipio":      municipio,
+			"estado":         estado,
 		})
 	})
 
@@ -344,7 +348,7 @@ func main() {
 	router.GET("/TagList", bd.GetAllTags)
 	router.GET("/Tag/Inventory/Registers", bd.GetAllRegisters)
 	router.PUT("/Tag/Assigned", bd.UpdateAssignedStatus)
-	router.PUT("/Tag/Delivered", bd.EntregarPlaca)
+	router.PUT("/Tag/Delivered", bd.EntregarPlaca2)
 	router.GET("/Tag/Inventory", bd.GetInventario)
 	router.GET("/Tag/Graphics", bd.GetNumeros)
 	router.POST("/Tag/Inventory/Stock/Winery", bd.AgregarStock)
@@ -365,6 +369,7 @@ func main() {
 	router.POST("/accesos/register", bd.InsertarAcceso)
 	router.PUT("/accesos/update", bd.ModificarAutorizacion)
 	router.POST("/accesos/obtain", bd.ObtenerAccesosPorUIDVets)
+	router.POST("/accesos/filtered", bd.ObtenerAccesosFiltradosPorUIDVets)
 	router.POST("/clientes/sinPiimtag", bd.InsertarClienteSinPiimtag)
 	router.POST("/citas/recordatorios", bd.ObtenerCitasFecha)
 	router.POST("/clientes/obtainName", bd.BuscarUsuarioHandler)
@@ -742,6 +747,9 @@ func showAddPetVetPage(c *gin.Context) {
 	UserType := session.Get("user_type")
 	clientEmail := session.Get("clientEmail")
 	clientName := session.Get("clientName")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
+
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
 		if ts, ok := lastActivity.(int64); ok {
@@ -767,13 +775,15 @@ func showAddPetVetPage(c *gin.Context) {
 		return
 	}
 
-	c.HTML(http.StatusOK, "add_pet_vet.html", gin.H{
+	c.HTML(http.StatusOK, "addPetVet.html", gin.H{
 		"email":          email,
 		"nombre_usuario": username,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
 		"clientEmail":    clientEmail,
 		"clientName":     clientName,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -868,6 +878,8 @@ func showVetRegisterPage(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -889,11 +901,13 @@ func showVetRegisterPage(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "register-Vet.html", gin.H{
+	c.HTML(http.StatusOK, "vetRegister.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -903,6 +917,8 @@ func showVetRegisterDate(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -924,11 +940,13 @@ func showVetRegisterDate(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "Registrar-Cita.html", gin.H{
+	c.HTML(http.StatusOK, "dateRegister.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -938,6 +956,8 @@ func showTagSell(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -959,11 +979,13 @@ func showTagSell(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "Tag-sell.html", gin.H{
+	c.HTML(http.StatusOK, "tagSell.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -971,8 +993,10 @@ func showVetDateList(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
-	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	UIDVets := session.Get("UIDVets")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -994,11 +1018,13 @@ func showVetDateList(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "citas-List.html", gin.H{
+	c.HTML(http.StatusOK, "vetDateList.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -1045,6 +1071,8 @@ func showVetClientList(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -1066,11 +1094,13 @@ func showVetClientList(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "clientes-List.html", gin.H{
+	c.HTML(http.StatusOK, "clientList.html", gin.H{
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -1078,8 +1108,10 @@ func showVetHomePage(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
-	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
+	UIDVets := session.Get("UIDVets")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -1111,11 +1143,13 @@ func showVetHomePage(c *gin.Context) {
 	}
 
 	// Renderiza la página con el nombre de usuario y el tipo de usuario
-	c.HTML(http.StatusOK, "index-Vet.html", gin.H{
-		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
-		"email":          email,
-		"UIDVets":        UIDVets,
-		"user_type":      UserType,
+	c.HTML(http.StatusOK, "vetHome.html", gin.H{
+		"username":  username, // Pasar el tipo de usuario a la vista
+		"email":     email,
+		"user_type": UserType,
+		"municipio": municipio,
+		"estado":    estado,
+		"UIDVets":   UIDVets,
 	})
 
 	// Debugging: confirmar que se está mostrando la página correctamente

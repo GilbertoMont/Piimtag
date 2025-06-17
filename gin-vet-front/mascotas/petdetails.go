@@ -81,7 +81,10 @@ func HandleVetPetDetails(c *gin.Context) {
 	email := session.Get("email")
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 	lastActivity := session.Get("last_activity")
+
 	if lastActivity != nil {
 		if ts, ok := lastActivity.(int64); ok {
 			lastTime := time.Unix(ts, 0)
@@ -121,7 +124,7 @@ func HandleVetPetDetails(c *gin.Context) {
 	}
 
 	// Renderizar la página de detalles de la mascota
-	c.HTML(http.StatusOK, "vet-pet-details.html", gin.H{
+	c.HTML(http.StatusOK, "vetPetDetails.html", gin.H{
 		"nombre_usuario": name,
 		"mascota":        pet,
 		"url":            url,
@@ -129,5 +132,7 @@ func HandleVetPetDetails(c *gin.Context) {
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }

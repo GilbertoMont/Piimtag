@@ -343,16 +343,22 @@ func ShowClientDetails(c *gin.Context) {
 
 	UIDVets := session.Get("UIDVets")
 	UserType := session.Get("user_type")
-	lastActivity := session.Get("last_activity")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
-	// Verificar si ha pasado más de 4 horas (14400 segundos) desde la última actividad
+	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
-		if time.Now().Sub(lastActivity.(time.Time)) > 4*time.Hour {
-			session.Clear()                        // Limpiar la sesión
-			session.Save()                         // Guardar los cambios
-			c.Redirect(http.StatusFound, "/login") // Redirigir a la página de login
-			fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
-			return
+		if ts, ok := lastActivity.(int64); ok {
+			lastTime := time.Unix(ts, 0)
+			if time.Since(lastTime) > 4*time.Hour {
+				session.Clear()
+				session.Save()
+				c.Redirect(http.StatusFound, "/login")
+				fmt.Println("Sesión expiró por inactividad, redirigiendo a /login")
+				return
+			}
+		} else {
+			fmt.Println("Error: last_activity no es un int64 válido")
 		}
 	}
 
@@ -361,13 +367,15 @@ func ShowClientDetails(c *gin.Context) {
 	session.Save()
 
 	// Renderizar la plantilla HTML con los datos obtenidos del usuario y las mascotas
-	c.HTML(http.StatusOK, "vet-client-details.html", gin.H{
+	c.HTML(http.StatusOK, "clientDetails.html", gin.H{
 		"usuario":        userInfo,
 		"pets":           pets,
 		"nombre_usuario": username, // Pasar el tipo de usuario a la vista
 		"email":          email,
 		"UIDVets":        UIDVets,
 		"user_type":      UserType,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 }
 
@@ -499,7 +507,7 @@ func ShowVetProfile(c *gin.Context) {
 	// Verificar si el usuario está autenticado y si tiene tipo de usuario
 	if userEmail == nil || userType == nil {
 		fmt.Println("Error: Usuario no autenticado o tipo de usuario no encontrado.")
-		c.HTML(http.StatusUnauthorized, "vet-Profile.html", gin.H{
+		c.HTML(http.StatusUnauthorized, "vetSettings.html", gin.H{
 			"error": "Usuario no autenticado o tipo de usuario no encontrado. Por favor inicia sesión.",
 		})
 		return
@@ -514,7 +522,7 @@ func ShowVetProfile(c *gin.Context) {
 
 	if !okEmail || !okUserType {
 		fmt.Println("Error: Fallo en la conversión de tipos de usuario o email.")
-		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "vetSettings.html", gin.H{
 			"error": "Error al procesar el usuario o el tipo de usuario en la sesión.",
 		})
 		return
@@ -525,7 +533,7 @@ func ShowVetProfile(c *gin.Context) {
 	userInfo, err := FetchVetInfo(email, userTypeStr)
 	if err != nil {
 		fmt.Println("Error al obtener la información del usuario:", err)
-		c.HTML(http.StatusInternalServerError, "vet-Profile.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "vetSettings.html", gin.H{
 			"error": "Error al obtener la información del usuario.",
 		})
 		return
@@ -536,7 +544,7 @@ func ShowVetProfile(c *gin.Context) {
 
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
 	fmt.Println("Renderizando la plantilla HTML con los datos del usuario.")
-	c.HTML(http.StatusOK, "vet-Profile.html", gin.H{
+	c.HTML(http.StatusOK, "vetSettings.html", gin.H{
 		"usuario":   userInfo,
 		"user_type": userTypeStr, // Pasar el tipo de usuario también si es necesario
 	})
