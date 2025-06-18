@@ -365,10 +365,10 @@
                     </div>
                 </div>
                 <div class="col-auto align-self-center">
-                    <a href="/User-Profile" class="link text-color-theme">
+                    <div class="link text-color-theme" role="button" onclick="abrirModalFotoPerfil()" tabindex="0">
                         <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
                             style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
-                    </a>
+                    </div>
                 </div>
             </div>
         </header>
@@ -870,6 +870,14 @@
         $(document).ready(function () {
             const email = "{{ .email }}";
             cargarFotoPerfil(email);
+
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoy.getDate()).padStart(2, '0');
+            const fechaMin = `${yyyy}-${mm}-${dd}`;
+            $('#fechaCita').attr('min', fechaMin);
+
             // Realizamos la solicitud AJAX cuando la página se carga
             $.ajax({
                 url: '/citas/obtain',

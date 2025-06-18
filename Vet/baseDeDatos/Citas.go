@@ -149,6 +149,15 @@ func RegistrarCita(c *gin.Context) {
 		hora.Hour(), hora.Minute(), hora.Second(), 0, time.Local)
 	fmt.Println("Fecha y hora combinadas:", fechaHora)
 
+	// Validación: Verificar que la fecha y hora no sean anteriores a ahora
+	ahora := time.Now()
+	if fechaHora.Before(ahora) {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "No se puede registrar una cita en una fecha y hora pasadas",
+		})
+		return
+	}
+
 	// Buscar el nombre de la veterinaria usando el UIDVets
 	var veterinaria models.Veterinarias
 	if err := setup.DB.Where("UIDVets = ?", request.UIDVets).First(&veterinaria).Error; err != nil {
@@ -319,8 +328,19 @@ func ActualizarCita(c *gin.Context) {
 	fmt.Println("Hora convertida correctamente:", hora)
 
 	// Combinar la nueva fecha y hora en un solo time.Time
-	fechaHora := time.Date(fecha.Year(), fecha.Month(), fecha.Day(), hora.Hour(), hora.Minute(), hora.Second(), 0, time.Local)
+	fechaHora := time.Date(
+		fecha.Year(), fecha.Month(), fecha.Day(),
+		hora.Hour(), hora.Minute(), hora.Second(), 0, time.Local)
 	fmt.Println("Fecha y hora combinadas:", fechaHora)
+
+	// Validación: Verificar que la fecha y hora no sean anteriores a ahora
+	ahora := time.Now()
+	if fechaHora.Before(ahora) {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "No se puede registrar una cita en una fecha y hora pasadas",
+		})
+		return
+	}
 
 	// Realizar el update directo de los campos Fecha y Hora
 	if err := setup.DB.Model(&models.Citas{}).
