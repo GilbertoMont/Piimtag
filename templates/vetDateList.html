@@ -563,6 +563,7 @@
     <script>
         let strEndDate = "";
         let strStartDate = "";
+        let strStatus = "";
 
         const defaultTableSettings = {
             responsive: true,
@@ -689,6 +690,18 @@
                     </div>
                 `);
 
+                const $statusFilter = $(`
+                    <div class="d-flex flex-row align-items-center gap-2">
+                        <label for="filterStatus" class="form-label text-dark mb-0 text-nowrap">Estado</label>
+                        <select id="filterStatus" class="form-select form-select-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle">
+                            <option value="">Todos</option>
+                            <option value="Programada">Programada</option>
+                            <option value="Reprogramada">Reprogramada</option>
+                            <option value="Completada">Completada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                `);
                 // Grupo combinado responsivo
                 const $controlsGroup = $(`
                     <div class="controls-group d-flex flex-column flex-lg-row flex-wrap gap-2 align-items-stretch align-items-lg-end justify-content-lg-between mx-auto" style="width: 95%;"></div>
@@ -696,13 +709,15 @@
                     .append($lengthContainer)
                     .append($fechaInicio)
                     .append($fechaFin)
-                    .append($filterContainer);
+                    .append($filterContainer)
+                    .append($statusFilter);
 
                 // Agregar al contenedor principal
                 $("#actionItems").append($controlsGroup);
 
                 // Eventos
                 $('#filterFechaInicio, #filterFechaFin').on('change', handleOnChangeDate);
+                $('#filterStatus').on('change', handleOnChangeDate);
 
                 // Ocultar elementos originales de DataTables
                 $('#citasTable_length, #citasTable_filter').hide();
@@ -820,6 +835,8 @@
             // Obtener los valores de las fechas de los filtros
             strStartDate = $('#filterFechaInicio').val();
             strEndDate = $('#filterFechaFin').val();
+            strStatus = $('#filterStatus').val();
+
             console.log({ strStartDate, strEndDate });
 
             // Verificar si ambos valores de fecha son nulos o vacíos
@@ -854,6 +871,10 @@
                     console.log({ citaDate });
                     return citaDate <= endDate;
                 });
+            }
+
+            if (strStatus) {
+                citas = citas.filter(c => c.Status === strStatus);
             }
 
             // Refrescar la tabla de citas con los datos filtrados
