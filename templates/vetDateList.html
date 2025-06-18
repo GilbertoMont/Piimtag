@@ -694,14 +694,15 @@
                     <div class="d-flex flex-row align-items-center gap-2">
                         <label for="filterStatus" class="form-label text-dark mb-0 text-nowrap">Estado</label>
                         <select id="filterStatus" class="form-select form-select-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle">
-                            <option value="">Todos</option>
-                            <option value="Programada">Programada</option>
-                            <option value="Reprogramada">Reprogramada</option>
-                            <option value="Completada">Completada</option>
-                            <option value="Cancelada">Cancelada</option>
+                            <option value="" ${strStatus === '' ? 'selected' : ''}>Todos</option>
+                            <option value="Programada" ${strStatus === 'Programada' ? 'selected' : ''}>Programada</option>
+                            <option value="Reprogramada" ${strStatus === 'Reprogramada' ? 'selected' : ''}>Reprogramada</option>
+                            <option value="Completada" ${strStatus === 'Completada' ? 'selected' : ''}>Completada</option>
+                            <option value="Cancelada" ${strStatus === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
                         </select>
                     </div>
                 `);
+
                 // Grupo combinado responsivo
                 const $controlsGroup = $(`
                     <div class="controls-group d-flex flex-column flex-lg-row flex-wrap gap-2 align-items-stretch align-items-lg-end justify-content-lg-between mx-auto" style="width: 95%;"></div>
