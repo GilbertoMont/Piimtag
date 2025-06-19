@@ -1778,8 +1778,10 @@
                 })
                 .then(data => {
                     console.log("🧾 Datos recibidos:", data);
-                    // Si la compra es válida
-                    if (data && data.Codigo) {
+
+                    if (Array.isArray(data) && data.length > 0) {
+                        const compra = data[0]; // 👈 obtenemos el primer (y único) objeto del array
+
                         // Mostrar mensaje de verificación
                         const message = document.getElementById('verificationMessage');
                         message.innerHTML = "Compra verificada correctamente.";
