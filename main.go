@@ -1160,6 +1160,8 @@ func showSuperUserHome(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -1185,9 +1187,11 @@ func showSuperUserHome(c *gin.Context) {
 	fmt.Println("Usuario en sesión:", email)
 
 	// Renderiza la página para superusuario
-	c.HTML(http.StatusOK, "index-superUsuario.html", gin.H{
+	c.HTML(http.StatusOK, "superuserHome.html", gin.H{
 		"nombre_usuario": username,
 		"email":          email,
+		"municipio":      municipio,
+		"estado":         estado,
 	})
 
 	// Debugging: confirmar que se está mostrando la página correctamente

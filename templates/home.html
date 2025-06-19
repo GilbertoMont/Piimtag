@@ -455,7 +455,7 @@
                     </div>
                 </div>
                 <div class="col-auto align-self-center">
-                    <div class="link text-color-theme" role="button" onclick="abrirModalFotoPerfil()" tabindex="0">
+                    <div class="link text-color-theme" tabindex="0">
                         <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
                             style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
                     </div>
@@ -1260,10 +1260,39 @@
                 },
                 body: JSON.stringify({
                     email: email,
-                    limit: 5
+                    limit: 0
                 })
             })
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        if (response.status === 404) {
+                            console.log("No se encontraron accesos para este usuario.");
+
+                            // Mostrar mensaje visual en la lista
+                            const veterinariasList = document.querySelector('.veterinarias-list');
+                            if (veterinariasList) {
+                                veterinariasList.innerHTML = '';
+
+                                const li = document.createElement('li');
+                                li.className = 'list-group-item bg-secondary text-muted';
+                                li.innerHTML = `
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-info-circle-fill fs-4 me-2"></i>
+                                        <span style="font-size: 1rem;">No tienes veterinarias</span>
+                                    </div>
+                                `;
+                                veterinariasList.appendChild(li);
+                            }
+
+                            return null; // Para que el .then(data => ...) siguiente no se ejecute
+                        } else {
+                            showAlert('Error al obtener accesos', 'danger');
+                            throw new Error("Error en la solicitud: " + response.status);
+                        }
+                    }
+
+                    return response.json();
+                })
                 .then(data => {
                     const accesos = data.accesos;
                     const veterinariasList = document.querySelector('.veterinarias-list'); // ul.list-group
@@ -1444,7 +1473,6 @@
                 })
                 .catch(error => {
                     console.error('Error obteniendo accesos:', error);
-                    showAlert('Error al cargar accesos de veterinarias', 'danger');
                 });
 
             const popupContainer = document.querySelector('#popup-container');

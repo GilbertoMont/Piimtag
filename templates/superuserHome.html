@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Piimtag - Home</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="assets/manifest.json" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <style>
+        .titulo {
+            color: #2B0040;
+        }
+
+        .swiper-pagination {
+            text-align: center;
+            margin-top: 10px;
+            position: relative;
+            /* o absolute si quieres ubicarlo encima del carrusel */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Fondo semi-transparente oscuro */
+            backdrop-filter: blur(4px);
+            /* Difumina el fondo */
+            -webkit-backdrop-filter: blur(4px);
+            /* Soporte en Safari */
+        }
+
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            /* Fondo blanco con transparencia */
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            /* Esquinas redondeadas */
+            width: 95%;
+            max-width: 600px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            /* Sombra suave */
+            backdrop-filter: blur(10px);
+            /* Difuminado dentro también */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Ajustar la imagen dentro del modal */
+        .modal-img {
+            max-width: 400px;
+            /* Ajusta el tamaño de la imagen */
+            max-height: 400px;
+            border-radius: 16px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            /* Centrado */
+            display: block;
+        }
+
+        /* Nombre de la veterinaria en negrita */
+        .vet-name {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        #vetInfo p {
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        /* Media Query para pantallas más pequeñas */
+        @media (max-width: 768px) {
+            .modal-img {
+                max-height: 300px;
+                /* Ajusta la altura máxima en pantallas más pequeñas */
+            }
+        }
+
+        /* Media Query para pantallas muy pequeñas (por ejemplo, móviles) */
+        @media (max-width: 480px) {
+            .modal-img {
+                max-height: 250px;
+                /* Ajusta aún más la altura */
+            }
+        }
+
+        /* Botón Mostrar ubicación centrado con fondo azul */
+        #showLocationBtn {
+            /* Fondo azul */
+            color: white;
+            /* Texto en blanco */
+            padding: 10px 20px;
+            /* Espaciado */
+            font-size: 16px;
+            /* Tamaño de texto */
+            border: none;
+            /* Sin borde */
+            border-radius: 5px;
+            /* Bordes redondeados */
+            cursor: pointer;
+            /* Cursor de puntero */
+            margin-top: 20px;
+            /* Espacio superior */
+            width: auto;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: auto;
+            /* Centrar el botón */
+        }
+
+        .salmón-text {
+            color: #fa8072;
+            /* Color salmón */
+            font-size: 0.8rem;
+            /* Hacer el texto más pequeño */
+            margin: 0;
+            /* Eliminar cualquier margen alrededor del texto */
+            padding: 0;
+            /* Eliminar cualquier padding alrededor del texto */
+            display: flex;
+            flex-wrap: wrap;
+            /* Hace que el contenido se apile si no cabe */
+            flex-direction: column;
+            /* Dirección en fila por defecto */
+            justify-content: center;
+        }
+
+        .text-lila {
+            color: salmon;
+        }
+
+        /* Fondo transparente para el modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Aquí puedes ajustar la opacidad del fondo */
+            z-index: 1040;
+            /* Asegúrate de que esté debajo del modal */
+        }
+
+        /* Si deseas un fondo completamente transparente */
+        .modal-backdrop.transparent {
+            background-color: transparent;
+            z-index: 1040;
+        }
+
+        .pet-image {
+            height: 200px;
+        }
+
+        .switch {
+            margin-right: 0.625rem !important;
+            /* 10px */
+            position: relative !important;
+            display: inline-block !important;
+            width: 2.125rem !important;
+            /* 34px */
+            height: 1.25rem !important;
+            /* 20px */
+        }
+
+        .switch input {
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .slider {
+            position: absolute !important;
+            cursor: pointer !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            background-color: #ccc !important;
+            transition: 0.4s !important;
+            border-radius: 1.25rem !important;
+            /* 20px */
+        }
+
+        .slider:before {
+            position: absolute !important;
+            content: "" !important;
+            height: 0.875rem !important;
+            /* 14px */
+            width: 0.875rem !important;
+            /* 14px */
+            left: 0.1875rem !important;
+            /* 3px */
+            bottom: 0.1875rem !important;
+            /* 3px */
+            background-color: white !important;
+            transition: 0.4s !important;
+            border-radius: 50% !important;
+        }
+
+        /* Cambia el color del slider cuando está activado */
+        .switch input:checked+.slider {
+            background-color: salmon !important;
+            /* Color del slider cuando está activado */
+        }
+
+        /* Movimiento del círculo (pseudo-elemento) cuando se activa el slider */
+        .slider.active::before {
+            transform: translateX(100%) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        /* Inicialización del círculo en la posición desactivada */
+        .slider::before {
+            transition: 0.4s;
+            transform: translateX(0) !important;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(0.875rem) !important;
+            /* Mueve el círculo a la derecha */
+        }
+
+        .cita-header {
+            background: linear-gradient(to right, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%) !important;
+        }
+
+        .no-gap-below {
+            margin-bottom: 0 !important;
+        }
+
+        /* Fondo oscuro tipo modal */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1050;
+            /* más alto que cualquier otro contenido */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor del contenido del popup */
+        .popup-content {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        /* Imagen dentro del popup */
+        .popup-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Botón de eliminar */
+        .popup-delete-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .popup-delete-button:hover {
+            background-color: #c82333;
+        }
+
+        @media (min-width: 768px) {
+            .popup-content {
+                width: 600px;
+                /* o 50% si prefieres algo más fluido */
+                max-height: 80vh;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .popup-content {
+                width: 500px;
+            }
+        }
+
+        input[type="radio"].form-check-input:checked {
+            accent-color: #fb737c;
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="home">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <!-- Sidebar main menu -->
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Superuser-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Superuser-Profile" style="text-decoration: none; color: inherit;">{{ .nombre_usuario }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+
+                <!-- Usuarios y Cuentas -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-people-fill"></i></div>
+                        <div class="col">Usuarios y Cuentas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/register-SuperUsuario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus-fill"></i></div>
+                                <div class="col">Registrar Usuario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/user-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-lines-fill"></i></div>
+                                <div class="col">Lista de Usuarios</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Superuser-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-shield-lock"></i></div>
+                                <div class="col">SuperUsuarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Veterinarias y Médicos -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-clinic-medical"></i></div>
+                        <div class="col">Veterinarias y Médicos</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/SuperuserVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-building"></i></div>
+                                <div class="col">Veterinarias</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/MedVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-clipboard-heart"></i></div>
+                                <div class="col">Médicos Veterinarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Distribución -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-truck-moving"></i></div>
+                        <div class="col">Distribución</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/Dist-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-truck"></i></div>
+                                <div class="col">Distribuidores</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Subscriptions-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-credit-card-2-front"></i>
+                                </div>
+                                <div class="col">Suscripciones</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Gestión de Tags -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-tags"></i></div>
+                        <div class="col">Tags</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/tag-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tags-fill"></i></div>
+                                <div class="col">Lista de Tags</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-selling">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-cart"></i></div>
+                                <div class="col">Ventas</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-inventory">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-seam"></i></div>
+                                <div class="col">Inventario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-registers">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-journal-text"></i></div>
+                                <div class="col">Registros</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Cerrar Sesión -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right-fill"></i></div>
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Logo inferior -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+    <!-- Sidebar main menu ends -->
+
+    <!-- Begin page -->
+    <main class="h-100 has-header has-footer">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <div class="link text-color-theme" tabindex="0">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+
+            <!-- Título de bienvenida -->
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <h4 class="fw-bold">Bienvenido, {{ .nombre_usuario }}</h4>
+                </div>
+            </div>
+
+            <!-- Estadísticas generales -->
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-danger fs-5">Estadísticas Generales</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Dueños Activos:</strong> <span id="clientesActivos" class="text-danger">...</span></p>
+                                    <p><strong>Total de Mascotas:</strong> <span id="mascotasTotales" class="text-danger">...</span></p>
+                                    <p><strong>Veterinarias Activas:</strong> <span id="veterinariasActivas" class="text-danger">...</span>
+                                    </p>
+                                    <p><strong>Distribuidores Activos:</strong> <span
+                                            id="distribuidoresActivos" class="text-danger">...</span></p>
+                                </div>
+                                <div class="col-md-8">
+                                    <p><strong>Estados con Presencia:</strong></p>
+                                    <ul id="estadosVeterinarias" class="mb-0 text-danger"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficas de estados -->
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center" style="color: rgba(138, 43, 226, 1);">Veterinarias por Estado</h5>
+                            <canvas id="vetChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center" style="color: rgba(244, 164, 164, 1);">Distribuidores por Estado</h5>
+                            <canvas id="distChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <h5 class="flex-grow-1 text-center m-0" style="color: rgba(200, 160, 255, 1);">Dueños por Día</h5>
+                                <select id="rangeUserSelector" class="form-select form-select-sm w-auto ms-auto">
+                                    <option value="7">Ultimos 7 días</option>
+                                    <option value="15">Ultimos 15 días</option>
+                                    <option value="30">Ultimos 30 días</option>
+                                </select>
+                            </div>
+                            <canvas id="userChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <h5 class="flex-grow-1 text-center m-0" style="color: rgba(250, 128, 114, 1);">Mascotas por Día</h5>
+                                <select id="rangePetSelector" class="form-select form-select-sm w-auto ms-auto">
+                                    <option value="7">Ultimos 7 días</option>
+                                    <option value="15">Ultimos 15 días</option>
+                                    <option value="30">Ultimos 30 días</option>
+                                </select>
+                            </div>
+                            <canvas id="petChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficas de ventas y entregas -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center" style="color: rgb(243, 181, 106);">Ventas por Sucursal</h5>
+                            <canvas id="ventasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center" style="color: rgba(255, 99, 132, 1);">Entregas por Sucursal</h5>
+                            <canvas id="entregasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/superusuario-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/SuperuserVets-list">
+                        <span>
+                            <i class="nav-icon bi bi-hospital-fill"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link" href="/register-SuperUsuario">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-person-plus-fill main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tag-list">
+                        <span>
+                            <i class="nav-icon bi bi-tags-fill"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tag-selling">
+                        <span>
+                            <i class="nav-icon bi bi-cart"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <!-- Footer ends-->
+
+    <!-- Required jquery and libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/assets/js/jquery.cookie.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+    <!-- Si tienes tu archivo, este debe servirse desde un servidor HTTPS -->
+    <script src="assets/js/pwa-services.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@14.6.3/distribute/nouislider.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        let userChartInstance;
+        let petChartInstance;
+        let vetChart;
+
+        async function cargarDatosYGraficar(dias = 7) {
+            try {
+                const response = await fetch(`/UserGraphics?dias=${dias}`);
+                const userData = await response.json();
+                console.log('Datos recibidos:', userData);
+
+                const labels = userData.map(item => new Date(item.date).toLocaleDateString());
+                const dataPoints = userData.map(item => item.count);
+
+                const ctx = document.getElementById('userChart').getContext('2d');
+                const maxValue = Math.max(...dataPoints);
+                const yMax = Math.ceil(maxValue * 1.2);
+
+                // Crear gradiente personalizado
+                const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+                gradient.addColorStop(0, 'rgba(200, 160, 255, 0.2)');
+                gradient.addColorStop(1, 'rgba(200, 160, 255, 0.8)');
+                // Se desvanece al fondo
+
+                // Destruir gráfico anterior si existe
+                if (userChartInstance) userChartInstance.destroy();
+
+                userChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Usuarios Nuevos',
+                            data: dataPoints,
+                            borderColor: 'rgba(200, 160, 255, 1)',
+                            backgroundColor: gradient,
+                            tension: 0.3,
+                            fill: true,
+                            pointBackgroundColor: 'rgba(200, 160, 255, 1)',
+                            pointBorderColor: '#fff',
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false  // Oculta líneas verticales
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                max: yMax,
+                                grid: {
+                                    display: false  // Oculta líneas horizontales
+                                }
+                            }
+                        },
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+                console.log('Labels:', labels);
+                console.log('DataPoints:', dataPoints);
+
+            } catch (error) {
+                console.error('Error al cargar el gráfico de usuarios:', error);
+            }
+        }
+
+        async function cargarMascotasYGraficar(dias = 7) {
+            try {
+                const response = await fetch(`/PetGraphics?dias=${dias}`);
+                const userData = await response.json();
+
+                const labels = userData.map(item => new Date(item.date).toLocaleDateString());
+                const dataPoints = userData.map(item => item.count);
+
+                const ctx = document.getElementById('petChart').getContext('2d');
+                const maxValue = Math.max(...dataPoints);
+                const yMax = Math.ceil(maxValue * 1.2);
+
+                // Crear gradiente suave salmón
+                const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                gradient.addColorStop(0, 'rgba(250, 128, 114, 0.2)');
+                gradient.addColorStop(1, 'rgba(250, 128, 114, 0.8)');
+
+                if (petChartInstance) petChartInstance.destroy();
+
+                petChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Mascotas Nuevas',
+                            data: dataPoints,
+                            borderColor: '#fa8072',
+                            backgroundColor: gradient,
+                            tension: 0.3,
+                            fill: true,
+                            pointBackgroundColor: '#fa8072',
+                            pointBorderColor: '#fff',
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            x: {
+                                grid: { display: false } // Quitar líneas verticales
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                max: yMax,
+                                grid: { display: false } // Quitar líneas horizontales
+                            }
+                        },
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error al cargar el gráfico de mascotas:', error);
+            }
+        }
+
+        async function cargarEstadisticas() {
+            try {
+                const res = await fetch('/Statistics');
+                const data = await res.json();
+
+                document.getElementById('clientesActivos').textContent = data.totalClientesActivos;
+                document.getElementById('mascotasTotales').textContent = data.totalMascotas;
+                document.getElementById('veterinariasActivas').textContent = data.totalVeterinariasActivas;
+                document.getElementById('distribuidoresActivos').textContent = data.totalDistribuidoresActivos;
+
+                // Lista de estados combinados
+                const listaEstados = document.getElementById('estadosVeterinarias');
+                listaEstados.innerHTML = '';
+                data.estadosConPresencia.forEach(estado => {
+                    const li = document.createElement('li');
+                    li.textContent = estado;
+                    listaEstados.appendChild(li);
+                });
+
+                // === Veterinarias por estado ===
+                const estadosVet = data.veterinariasPorEstado.map(item => item.estado);
+                const totalesVet = data.veterinariasPorEstado.map(item => item.total);
+                const maxTotalVet = Math.max(...totalesVet);
+                const topTotalVet = Math.ceil(maxTotalVet * 1.2);
+                const ctxVet = document.getElementById('vetChart').getContext('2d');
+                const gradientVet = ctxVet.createLinearGradient(0, 0, 0, 300);
+                gradientVet.addColorStop(0, 'rgba(138, 43, 226, 0.7)');
+                gradientVet.addColorStop(1, 'rgba(138, 43, 226, 0.2)');
+
+                // Destruir gráfico anterior si existe y tiene método destroy
+                if (window.vetChart && typeof window.vetChart.destroy === 'function') {
+                    window.vetChart.destroy();
+                }
+                window.vetChart = new Chart(ctxVet, {
+                    type: 'bar',
+                    data: {
+                        labels: estadosVet,
+                        datasets: [{
+                            label: 'Veterinarias Activas',
+                            data: totalesVet,
+                            backgroundColor: gradientVet, // Morado
+                            borderColor: 'rgba(138, 43, 226, 1)',
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            barThickness: 40, // opcional
+                            categoryPercentage: 0.8,
+                            barPercentage: 0.9
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: {
+                                color: '#000',
+                                anchor: 'end',
+                                align: 'top',
+                                font: {
+                                    weight: 'bold',
+                                    size: 14
+                                },
+                                formatter: value => value
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                max: topTotalVet,
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+
+                // === Distribuidores por estado ===
+                const estadosDist = data.distribuidoresPorEstado.map(item => item.estado);
+                const totalesDist = data.distribuidoresPorEstado.map(item => item.total);
+                const maxTotalDist = Math.max(...totalesDist);
+                const topTotalDist = Math.ceil(maxTotalDist * 1.2);
+                const ctxDist = document.getElementById('distChart').getContext('2d');
+                const gradientDist = ctxDist.createLinearGradient(0, 0, 0, 300);
+                gradientDist.addColorStop(0, 'rgba(244, 164, 164, 0.7)');
+                gradientDist.addColorStop(1, 'rgba(244, 164, 164, 0.2)');
+
+                if (window.distChart && typeof window.distChart.destroy === 'function') {
+                    window.distChart.destroy();
+                }
+                window.distChart = new Chart(ctxDist, {
+                    type: 'bar',
+                    data: {
+                        labels: estadosDist,
+                        datasets: [{
+                            label: 'Distribuidores Activos',
+                            data: totalesDist,
+                            backgroundColor: gradientDist, // Verde
+                            borderColor: 'rgba(244, 164, 164, 1)',
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            barThickness: 40, // opcional
+                            categoryPercentage: 0.8,
+                            barPercentage: 0.9
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: {
+                                color: '#000',
+                                anchor: 'end',
+                                align: 'top',
+                                font: {
+                                    weight: 'bold',
+                                    size: 14
+                                },
+                                formatter: value => value
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                max: topTotalDist,
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error('Error al cargar estadísticas:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const userSelector = document.getElementById('rangeUserSelector');
+            cargarDatosYGraficar(parseInt(userSelector.value));
+            userSelector.addEventListener('change', () => {
+                cargarDatosYGraficar(parseInt(userSelector.value));
+            });
+
+            const petSelector = document.getElementById('rangePetSelector');
+            cargarMascotasYGraficar(parseInt(petSelector.value));
+            petSelector.addEventListener('change', () => {
+                cargarMascotasYGraficar(parseInt(petSelector.value));
+            });
+            cargarEstadisticas();
+        });
+
+        async function obtenerDatos() {
+            try {
+                const response = await fetch('/Tag/Graphics');
+                const data = await response.json();
+
+                // 🔵 Ventas ordenadas
+                const ventasData = [...data].sort((a, b) => b.ventas - a.ventas).slice(0, 5);
+                const sucursalesVentas = ventasData.map(item => item.sucursal);
+                const ventas = ventasData.map(item => item.ventas);
+                const maxVentas = Math.max(...ventas);
+                const topVentas = Math.ceil(maxVentas * 1.2);
+
+                // 🔴 Entregas ordenadas
+                const entregasData = [...data].sort((a, b) => b.entregas - a.entregas).slice(0, 5);
+                const sucursalesEntregas = entregasData.map(item => item.sucursal);
+                const entregas = entregasData.map(item => item.entregas);
+                const maxEntregas = Math.max(...entregas);
+                const topEntregas = Math.ceil(maxEntregas * 1.2);
+
+                const opcionesBase = (maxY) => ({
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: {
+                            color: '#000',
+                            anchor: 'end',
+                            align: 'top',
+                            font: {
+                                weight: 'bold',
+                                size: 14
+                            },
+                            formatter: value => value
+                        }
+                    },
+                    responsive: true,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: {
+                            beginAtZero: true,
+                            max: maxY,
+                            grid: { display: false }
+                        }
+                    }
+                });
+
+                const ctxVentas = document.getElementById('ventasChart').getContext('2d');
+                const gradientVentas = ctxVentas.createLinearGradient(0, 0, 0, 300);
+                gradientVentas.addColorStop(0, 'rgba(243, 181, 106, 0.7)');
+                gradientVentas.addColorStop(1, 'rgba(243, 181, 106, 0.2)');
+                const ctxEntregas = document.getElementById('entregasChart').getContext('2d');
+                const gradientEntregas = ctxEntregas.createLinearGradient(0, 0, 0, 300);
+                gradientEntregas.addColorStop(0, 'rgba(255, 99, 132, 0.7)');
+                gradientEntregas.addColorStop(1, 'rgba(255, 99, 132, 0.2)');
+
+                new Chart(document.getElementById('ventasChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: sucursalesVentas,
+                        datasets: [{
+                            label: '',
+                            data: ventas,
+                            backgroundColor: gradientVentas,
+                            borderColor: 'rgba(243, 181, 106, 1)',
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            barThickness: 40, // opcional
+                            categoryPercentage: 0.8,
+                            barPercentage: 0.9
+                        }]
+                    },
+                    options: opcionesBase(topVentas),
+                    plugins: [ChartDataLabels]
+                });
+
+                // 🔴 Gráfica de Entregas
+                new Chart(document.getElementById('entregasChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: sucursalesEntregas,
+                        datasets: [{
+                            label: '',
+                            data: entregas,
+                            backgroundColor: gradientEntregas,
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            barThickness: 40, // opcional
+                            categoryPercentage: 0.8,
+                            barPercentage: 0.9
+                        }]
+                    },
+                    options: opcionesBase(topEntregas),
+                    plugins: [ChartDataLabels]
+                });
+
+            } catch (error) {
+                console.error('Error al cargar los datos:', error);
+            }
+        }
+
+        obtenerDatos();
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            const email = "{{.email}}";
+            cargarFotoPerfil(email);
+        });
+    </script>
+
+</body>
+
+</html>
