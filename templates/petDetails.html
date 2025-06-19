@@ -684,52 +684,39 @@
                 </div>
             </div>
 
-            <div class="modal fade" id="checkPlateModal" tabindex="-1" aria-labelledby="checkPlateModalLabel"
-                aria-hidden="true">
+            <div class="modal fade" id="checkPlateModal" tabindex="-1" aria-labelledby="checkPlateModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
-
+            
                         <div class="modal-header">
-                            <h5 class="modal-title" id="checkPlateModalLabel">Verificar Compra</h5>
+                            <h5 class="modal-title" id="checkPlateModalLabel">Cambiar UID</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-
+            
                         <div class="modal-body">
                             <div class="container">
                                 <div class="row">
-
-                                    <!-- Mensaje de verificación oculto -->
-                                    <div class="col-12">
-                                        <div id="verificationMessage" class="alert alert-info d-none mt-2"></div>
-                                    </div>
-
+            
                                     <!-- Input con estilo form-floating -->
                                     <div class="col-12">
                                         <div class="form-floating mb-3">
-                                            <input type="text" class="form-control" id="codigoCompra"
-                                                placeholder="Código de Compra">
-                                            <label for="codigoCompra">Código de Compra</label>
+                                            <input type="text" class="form-control" id="nuevoUID" placeholder="Nuevo UID">
+                                            <label for="nuevoUID">Nuevo UID</label>
                                         </div>
                                     </div>
-
-                                    <!-- Botón de verificación -->
+            
+                                    <!-- Botón para cambiar UID -->
                                     <div class="col-12">
-                                        <button type="button" class="btn btn-primary w-100 text-white"
-                                            id="verificationButton" onclick="verifyCompra()">Verificar</button>
+                                        <button type="button" class="btn btn-success w-100 text-white" onclick="changeUID()">Cambiar UID</button>
                                     </div>
-
-                                    <!-- Botón de cambio oculto -->
-                                    <div class="col-12 mt-3">
-                                        <div id="changeButton" style="display: none;"></div>
-                                    </div>
-
+            
                                 </div>
                             </div>
                         </div>
-
+            
                     </div>
                 </div>
-            </div>
+            </div>            
 
             <div id="vetModal" class="modal" style="display: none;">
                 <div class="modal-content">
