@@ -1777,6 +1777,7 @@
                     return response.json();
                 })
                 .then(data => {
+                    console.log("🧾 Datos recibidos:", data);
                     // Si la compra es válida
                     if (data && data.codigo) {
                         // Mostrar mensaje de verificación
