@@ -680,6 +680,13 @@ func ActualizarUIDMascota(c *gin.Context) {
 	}
 	log.Println("Nuevo UID verificado, no está en uso por otra mascota.")
 
+	var tag models.Tag
+	if err := setup.DB.Where("uid = ?", req.NewUID).First(&tag).Error; err != nil {
+		handleError(c, errors.New("El nuevo UID no existe en la tabla de tags"), http.StatusBadRequest)
+		return
+	}
+	log.Println("Nuevo UID existe en la tabla Tag.")
+
 	// Actualizar el UID de la mascota en la base de datos
 	mascotaExistente.UID = req.NewUID
 	if err := setup.DB.Model(&mascotaExistente).Where("UID = ?", req.OldUID).Update("UID", req.NewUID).Error; err != nil {
