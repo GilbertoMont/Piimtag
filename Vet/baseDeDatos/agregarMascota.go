@@ -682,7 +682,7 @@ func ActualizarUIDMascota(c *gin.Context) {
 
 	var tag models.Tag
 	if err := setup.DB.Where("uid = ?", req.NewUID).First(&tag).Error; err != nil {
-		handleError(c, errors.New("El nuevo UID no existe en la tabla de tags"), http.StatusBadRequest)
+		handleError(c, errors.New("El nuevo UID no existe"), http.StatusBadRequest)
 		return
 	}
 	log.Println("Nuevo UID existe en la tabla Tag.")
