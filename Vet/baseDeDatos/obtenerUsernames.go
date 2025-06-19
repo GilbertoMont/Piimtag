@@ -458,5 +458,6 @@ func GetCompra(c *gin.Context) {
 	}
 
 	// Respuesta exitosa
+	log.Println(compra)
 	c.JSON(http.StatusOK, []models.Placas{compra})
 }
