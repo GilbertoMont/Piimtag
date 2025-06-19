@@ -684,42 +684,39 @@
                 </div>
             </div>
 
-            <div class="modal fade" id="checkPlateModal" tabindex="-1" aria-labelledby="checkPlateModalLabel"
-                aria-hidden="true">
+            <div class="modal fade" id="checkPlateModal" tabindex="-1" aria-labelledby="checkPlateModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
-
+            
                         <div class="modal-header">
                             <h5 class="modal-title" id="checkPlateModalLabel">Cambiar UID</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-
+            
                         <div class="modal-body">
                             <div class="container">
                                 <div class="row">
-
+            
                                     <!-- Input con estilo form-floating -->
                                     <div class="col-12">
                                         <div class="form-floating mb-3">
-                                            <input type="text" class="form-control" id="nuevoUID"
-                                                placeholder="Nuevo UID">
+                                            <input type="text" class="form-control" id="nuevoUID" placeholder="Nuevo UID">
                                             <label for="nuevoUID">Nuevo UID</label>
                                         </div>
                                     </div>
-
+            
                                     <!-- Botón para cambiar UID -->
                                     <div class="col-12">
-                                        <button type="button" class="btn btn-danger w-100 text-white"
-                                            onclick="changeUID()">Cambiar UID</button>
+                                        <button type="button" class="btn btn-danger w-100 text-white" onclick="changeUID()">Cambiar UID</button>
                                     </div>
-
+            
                                 </div>
                             </div>
                         </div>
-
+            
                     </div>
                 </div>
-            </div>
+            </div>            
 
             <div id="vetModal" class="modal" style="display: none;">
                 <div class="modal-content">
@@ -1813,19 +1810,22 @@
         }
 
         function changeUID() {
-            var nuevoUID = document.getElementById('codigoCompra').value;
+            var nuevoUID = document.getElementById('nuevoUID').value;
             var UID = '{{ .mascota.UID }}';
 
+            // Verificar que el nuevo UID no esté vacío
             if (!nuevoUID) {
                 showAlert("Por favor, ingrese el nuevo UID.", 'warning');
                 return;
             }
 
+            // Crear el objeto que se enviará al backend
             var body = {
                 OldUID: UID,
                 NewUID: nuevoUID
             };
 
+            // Realizar la solicitud PUT al endpoint /mascotas/cambio-uid
             fetch('/mascotas/cambio-uid', {
                 method: 'PUT',
                 headers: {
@@ -1833,26 +1833,20 @@
                 },
                 body: JSON.stringify(body)
             })
-                .then(async response => {
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        // Mostrar el mensaje exacto del backend si existe
-                        const mensaje = data?.error || "Ocurrió un error desconocido.";
-                        showAlert(mensaje, 'warning');
-                        throw new Error(mensaje);
-                    }
-
-                    if (data.message === "UID y rutas actualizados con éxito") {
+                .then(response => response.json())
+                .then(data => {
+                    // Manejar la respuesta del servidor
+                    if (data.message == "UID y rutas actualizados con éxito") {
                         showAlert("UID actualizado correctamente.", 'success');
+                        // Aquí puedes agregar código para hacer algo tras una actualización exitosa
                         $('#checkPlateModal').modal('hide');
                     } else {
-                        showAlert("Respuesta inesperada del servidor.", 'warning');
+                        showAlert("Hubo un error al actualizar el UID.", 'warning');
                     }
                 })
                 .catch(error => {
-                    console.error('Error en el cambio de UID:', error);
-                    // No es necesario otro showAlert aquí porque ya lo mostramos en el bloque anterior
+                    console.error('Error:', error);
+                    showAlert("Ocurrió un error al cambiar el UID.", 'danger');
                 });
         }
     </script>
