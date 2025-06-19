@@ -1778,7 +1778,7 @@
                 })
                 .then(data => {
                     // Si la compra es válida
-                    if (data && data.ID) {
+                    if (data && data.codigo) {
                         // Mostrar mensaje de verificación
                         const message = document.getElementById('verificationMessage');
                         message.innerHTML = "Compra verificada correctamente.";
