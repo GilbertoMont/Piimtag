@@ -1103,7 +1103,7 @@
             deleteButton.classList.add('popup-delete-button');
 
             // Evento eliminar
-            deleteButton.addEventListener('click', function () {
+            deleteButton.addEventListener('click', function (e) {
                 e.stopPropagation();
                 fetch('/vet/promotions/delete', {
                     method: 'POST',
