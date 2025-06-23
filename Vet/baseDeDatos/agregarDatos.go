@@ -685,7 +685,7 @@ func ServePromotionImages(c *gin.Context) {
 			for _, validExt := range validImageExtensions {
 				if strings.EqualFold(extension, validExt) {
 					// Construir la URL pública de la imagen
-					imageUrl := fmt.Sprintf("http://%s/vet/promotions/images/%s-promociones/%s", c.Request.Host, uid, file.Name())
+					imageUrl := fmt.Sprintf("https://%s/vet/promotions/images/%s-promociones/%s", c.Request.Host, uid, file.Name())
 					imageUrls = append(imageUrls, imageUrl)
 					break
 				}
@@ -941,7 +941,7 @@ func ServeProfileImages(c *gin.Context) {
 			for _, validExt := range validImageExtensions {
 				if strings.EqualFold(extension, validExt) {
 					// Construir la URL pública de la imagen
-					imageUrl := fmt.Sprintf("http://%s/vet/profile/images/%s-fotoPerfil/%s", c.Request.Host, email, file.Name())
+					imageUrl := fmt.Sprintf("https://%s/vet/profile/images/%s-fotoPerfil/%s", c.Request.Host, email, file.Name())
 					imageUrls = append(imageUrls, imageUrl)
 					break
 				}
