@@ -593,6 +593,7 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 	}
 
 	log.Printf("Archivo guardado: %s", filePath)
+	imageURL := fmt.Sprintf("https://%s/vet/promotions/images/%s-promociones/%s", c.Request.Host, req.UIDVets, nombreArchivo)
 
 	veterinaria.Promociones = promocionesDir
 	if err := setup.DB.Save(&veterinaria).Error; err != nil {
@@ -614,7 +615,7 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		}
 
 		if usuario.Status != 2 && usuario.StatusProm == true {
-			if err := email.EnviarCorreoPromocion(veterinaria, usuario.Nombre, acceso.Cliente, filePath); err != nil {
+			if err := email.EnviarCorreoPromocion(veterinaria, usuario.Nombre, acceso.Cliente, imageURL); err != nil {
 				log.Println("Error al enviar el correo a", usuario.Email, ":", err)
 			} else {
 				log.Println("Correo enviado a:", acceso.Cliente)
