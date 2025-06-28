@@ -1110,13 +1110,12 @@
                                         <td class="column_cell text_dark text_link"
                                           style="vertical-align: top; color: #333333; text-align: center; padding-left: 16px; padding-right: 16px; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
                                           <h3 style="color: #ffffff; font-size: 20px;">Detalles de la promoción:</h3>
-                                          {{range .ImageUrls}}
+                                          
                                           <div style="text-align: center; margin-bottom: 16px;">
                                             <!-- Foto de la Mascota -->
-                                            <img src="{{.}}" alt="Promoción"
+                                            <img src="{{.ImageUrl}}" alt="Promoción"
                                               style="max-width: 250px; max-height: 250px; border-radius: 50%; margin-bottom: 16px;">
                                           </div>
-                                          {{end}}
                                           <p style="color: #333333; font-size: 16px;">
                                             <span style="color: #ffffff;"><strong>Veterinaria:</strong></span> {{.Veterinaria.Nombre}} <br>
                                             <span style="color: #ffffff;"><strong>Dirección:</strong></span> {{.Veterinaria.Direccion}} <br>

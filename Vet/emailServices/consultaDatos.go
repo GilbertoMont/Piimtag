@@ -923,11 +923,11 @@ func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to st
 	data := struct {
 		Nombre      string
 		Veterinaria models.Veterinarias
-		ImageUrls   string
+		ImageUrl    string
 	}{
 		Nombre:      nombre,
 		Veterinaria: veterinaria,
-		ImageUrls:   imageUrls, // Pasa las URLs de las imágenes
+		ImageUrl:    imageUrls, // Pasa las URLs de las imágenes
 	}
 	log.Printf("Datos de la plantilla preparados: Nombre=%s, Veterinaria=%s", nombre, veterinaria.Nombre)
 
