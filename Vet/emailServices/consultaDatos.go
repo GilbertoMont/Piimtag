@@ -908,7 +908,7 @@ func enviarCorreo(nombre, to string) error {
 	return nil
 }
 
-func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to string, imageUrls []string) error {
+func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to string, imageUrls string) error {
 	log.Printf("Iniciando el envío de correo a: %s", to)
 
 	// 1. Cargar la plantilla HTML para el correo
@@ -923,7 +923,7 @@ func EnviarCorreoPromocion(veterinaria models.Veterinarias, nombre string, to st
 	data := struct {
 		Nombre      string
 		Veterinaria models.Veterinarias
-		ImageUrls   []string
+		ImageUrls   string
 	}{
 		Nombre:      nombre,
 		Veterinaria: veterinaria,

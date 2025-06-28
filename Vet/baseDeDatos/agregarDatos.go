@@ -530,126 +530,91 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		Files       []*multipart.FileHeader `json:"files,omitempty"`
 	}
 
-	// Vincular los datos JSON
 	if err := c.ShouldBind(&req); err != nil {
 		log.Println("Error al vincular los datos:", err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Datos inválidos", "details": err.Error()})
 		return
 	}
 
-	// Verificar qué valores están llegando
 	log.Printf("Datos recibidos: UIDVets = %s, Nombre = %s", req.UIDVets, req.Nombre)
 
-	// Verificar que UIDVets no esté vacío
 	if req.UIDVets == "" {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "El campo UIDVets es requerido"})
 		return
 	}
 
-	// Obtener la veterinaria por UIDVets
 	var veterinaria models.Veterinarias
 	if err := setup.DB.Where("UIDVets = ?", req.UIDVets).First(&veterinaria).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Veterinaria no encontrada"})
 		return
 	}
 
-	// Obtener el formulario de archivos
 	form, err := c.MultipartForm()
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Error al obtener los archivos"})
 		return
 	}
 
-	// Obtener los archivos de las promociones
 	files := form.File["promotions"]
 	if len(files) == 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "No se recibieron archivos"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "No se recibió ningún archivo"})
+		return
+	}
+	if len(files) > 1 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Solo se permite subir un archivo de promoción"})
 		return
 	}
 
-	// Crear un directorio para las promociones de la veterinaria
 	promocionesDir := filepath.Join(uploadBaseDir, req.UIDVets+"-promociones")
 	if err := os.MkdirAll(promocionesDir, os.ModePerm); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al crear el directorio de promociones"})
 		return
 	}
 
-	// Validar que no se exceda el número máximo de archivos
-	if len(files) > maxFiles {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Se permite un máximo de 5 archivos"})
+	fileHeader := files[0]
+
+	if fileHeader.Size > maxFileSize {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo es demasiado grande."})
 		return
 	}
 
-	// Procesar y guardar los archivos de promociones
-	for _, fileHeader := range files {
-		// Verificar el tamaño del archivo
-		if fileHeader.Size > maxFileSize {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo " + fileHeader.Filename + " es demasiado grande."})
-			return
-		}
+	extension := filepath.Ext(fileHeader.Filename)
+	nombreArchivo := req.Nombre + "-" + req.Descripcion + "-" + req.Descuento + extension
+	filePath := filepath.Join(promocionesDir, nombreArchivo)
 
-		// Obtener el nombre original del archivo
-		extension := filepath.Ext(fileHeader.Filename)
-		nombreArchivo := req.Nombre + "-" + req.Descripcion + "-" + req.Descuento + extension
-		filePath := filepath.Join(promocionesDir, nombreArchivo)
-
-		// Verificar si el archivo ya existe
-		if _, err := os.Stat(filePath); err == nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo " + req.Nombre + " ya existe."})
-			return
-		}
-
-		// Guardar el archivo
-		if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar el archivo de promoción"})
-			return
-		}
-
-		log.Printf("Archivo guardado: %s", filePath)
+	if _, err := os.Stat(filePath); err == nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "El archivo " + req.Nombre + " ya existe."})
+		return
 	}
 
-	// Asignar la ruta del directorio de promociones al campo "Promociones" de la veterinaria
-	veterinaria.Promociones = promocionesDir
+	if err := c.SaveUploadedFile(fileHeader, filePath); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar el archivo de promoción"})
+		return
+	}
 
-	// Actualizar la veterinaria con el nuevo directorio de promociones
+	log.Printf("Archivo guardado: %s", filePath)
+
+	veterinaria.Promociones = promocionesDir
 	if err := setup.DB.Save(&veterinaria).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al guardar las promociones"})
 		return
 	}
 
-	// Consulta a la tabla de accesos con el UIDVets
 	var accesos []models.Accesos
 	if err := setup.DB.Where("UIDVets = ?", req.UIDVets).Find(&accesos).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener los accesos"})
 		return
 	}
 
-	// Generar las URLs de las imágenes de promoción
-	var imageUrls []string
-	for _, file := range accesos {
-		imageUrl := fmt.Sprintf("http://%s/vet/promotions/images/%s-promociones/%s", c.Request.Host, req.UIDVets, file)
-		imageUrls = append(imageUrls, imageUrl)
-	}
-
-	log.Println("DEBUG - URLs de imágenes de promoción:")
-	for _, url := range imageUrls {
-		log.Println(" ->", url)
-	}
-
-	// Recorrer los registros de accesos y verificar el status del usuario
 	for _, acceso := range accesos {
 		var usuario models.Usuario
 		if err := setup.DB.Where("email = ?", acceso.Cliente).First(&usuario).Error; err != nil {
 			log.Println("Usuario no encontrado:", err)
 			continue
 		}
-		log.Println(acceso.Cliente)
-		log.Println(usuario.Nombre)
 
-		// Verificar que el Status sea diferente de 2
 		if usuario.Status != 2 && usuario.StatusProm == true {
-			// Llamar a la función para enviar el correo
-			if err := email.EnviarCorreoPromocion(veterinaria, usuario.Nombre, acceso.Cliente, imageUrls); err != nil {
+			if err := email.EnviarCorreoPromocion(veterinaria, usuario.Nombre, acceso.Cliente, filePath); err != nil {
 				log.Println("Error al enviar el correo a", usuario.Email, ":", err)
 			} else {
 				log.Println("Correo enviado a:", acceso.Cliente)
@@ -657,7 +622,6 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		}
 	}
 
-	// Responder con la veterinaria actualizada
 	c.JSON(http.StatusOK, gin.H{"message": "Promoción agregada con éxito", "veterinaria": veterinaria})
 }
 
