@@ -631,6 +631,11 @@ func AgregarPromocionesVeterinaria(c *gin.Context) {
 		imageUrls = append(imageUrls, imageUrl)
 	}
 
+	log.Println("DEBUG - URLs de imágenes de promoción:")
+	for _, url := range imageUrls {
+		log.Println(" ->", url)
+	}
+
 	// Recorrer los registros de accesos y verificar el status del usuario
 	for _, acceso := range accesos {
 		var usuario models.Usuario
