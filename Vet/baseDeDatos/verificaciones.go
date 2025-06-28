@@ -27,6 +27,19 @@ func VerificarEmail(c *gin.Context) {
 		return
 	}
 
+	var usuarioNP mo.UsuariosNoPiimtag
+	result = Set.DB.Where("email = ?", email).First(&usuarioNP)
+	if result.Error != nil && !errors.Is(result.Error, gorm.ErrRecordNotFound) {
+		// Manejar el error de consulta en la tabla Usuario
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error de la base de datos en Usuario"})
+		return
+	}
+	// Si se encontró un registro en Usuario, retornar con exists: true
+	if result.RowsAffected > 0 {
+		c.JSON(http.StatusOK, gin.H{"exists": true})
+		return
+	}
+
 	// Si no se encontró en Usuario, verificar en Veterinario
 	var veterinario mo.Veterinarios
 	result = Set.DB.Where("email = ?", email).First(&veterinario)
@@ -104,4 +117,27 @@ func CheckUID(c *gin.Context) {
 
 	exists := result.RowsAffected > 0
 	c.JSON(http.StatusOK, gin.H{"exists": exists})
+}
+
+func VerificarMascota(c *gin.Context) {
+	email := c.Query("email")
+	nombre := c.Query("nombre")
+
+	var mascota mo.Mascotas
+	result := Set.DB.Where("email = ? AND nombreM = ?", email, nombre).First(&mascota)
+
+	if result.Error != nil && !errors.Is(result.Error, gorm.ErrRecordNotFound) {
+		// Error de base de datos
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error de la base de datos en Mascotas"})
+		return
+	}
+
+	if result.RowsAffected > 0 {
+		// La mascota con ese email y nombre fue encontrada
+		c.JSON(http.StatusOK, gin.H{"exists": true})
+		return
+	}
+
+	// No se encontró ninguna coincidencia
+	c.JSON(http.StatusOK, gin.H{"ok": true})
 }

@@ -199,6 +199,25 @@
             color: #212529 !important;
             /* color oscuro */
         }
+
+        /* Cambia el color del texto de los botones */
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            color: #212529 !important;
+            /* azul Bootstrap por ejemplo */
+            border: none;
+            background-color: transparent;
+        }
+
+        /* Cambia el color del botón activo */
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            color: #212529 !important;
+            border-radius: 0.375rem;
+        }
+
+        /* Cambia el hover de los botones */
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            border-radius: 0.375rem;
+        }
     </style>
 
 </head>
@@ -941,7 +960,8 @@
                                 <!-- Botón Ver Detalles -->
                                 <button class="btn btn-primary text-white btn-sm d-flex align-items-center gap-1 ver-detalles-btn"
                                         data-cita-id="${cita.ID}"
-                                        data-email="${cita.EmailCliente}">
+                                        data-email="${cita.EmailCliente}"
+                                        data-nombre="${cita.Mascota}">
                                     <i class="fas fa-eye"></i> Ver Detalles
                                 </button>
                             </div>
@@ -1051,18 +1071,28 @@
 
             $('#citasTable').on('click', '.ver-detalles-btn', function () {
                 const citaId = $(this).data('cita-id');
-                const emailCliente = $(this).data('email'); // Obtén el email del cliente desde el botón
+                const emailCliente = $(this).data('email');
+                const nombreMascota = $(this).data('nombre'); // Asegúrate de que el botón tenga data-nombre
 
-                // Realizar la verificación del email
-                $.get(`/verificaciones/email?email=${emailCliente}`, function (data) {
-                    if (data.ok) {
-                        // El correo NO está registrado
-                        showAlert("La mascota no tiene perfil en Piimtag.", 'danger');
-                    } else {
-                        // El correo está registrado, redirigir a la página de detalles
-                        window.location.href = `/cita-details-${citaId}`;
-                    }
-                });
+                // Ejecutar ambas verificaciones en paralelo
+                Promise.all([
+                    $.get(`/verificaciones/email?email=${encodeURIComponent(emailCliente)}`),
+                    $.get(`/verificaciones/mascota?email=${encodeURIComponent(emailCliente)}&nombre=${encodeURIComponent(nombreMascota)}`)
+                ])
+                    .then(([verificacionEmail, verificacionMascota]) => {
+                        if (verificacionEmail.ok) {
+                            showAlert("La cliente no tiene perfil en Piimtag.", 'danger');
+                        } else if (verificacionMascota.ok) {
+                            showAlert("La mascota no está registrada en Piimtag.", 'danger');
+                        } else {
+                            // Ambas verificaciones pasaron: redirigir
+                            window.location.href = `/cita-details-${citaId}`;
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error al verificar:", error);
+                        showAlert("Hubo un error al realizar la verificación.", 'danger');
+                    });
             });
         });
     </script>

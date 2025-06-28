@@ -225,6 +225,8 @@ func main() {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
 		email := session.Get("email")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -246,9 +248,11 @@ func main() {
 		session.Set("last_activity", time.Now())
 		session.Save()
 
-		c.HTML(http.StatusOK, "SuperuserVets-List.html", gin.H{
-			"username": username,
-			"email":    email,
+		c.HTML(http.StatusOK, "superuserVetList.html", gin.H{
+			"username":  username,
+			"email":     email,
+			"municipio": municipio,
+			"estado":    estado,
 		})
 	})
 	router.GET("/Vets-list", func(c *gin.Context) {
@@ -358,6 +362,7 @@ func main() {
 	router.PUT("/Account/Status", bd.UpdateAccountStatus)
 	router.GET("/verificaciones/email", bd.VerificarEmail)
 	router.GET("/verificaciones/emailVet", bd.VerificarEmail)
+	router.GET("/verificaciones/mascota", bd.VerificarMascota)
 	router.GET("/verificaciones/uid", bd.VerificarUID)
 	router.GET("/check-uid", bd.CheckUID)
 	router.POST("/Usuarios/Rango", bd.GetUsersCountByDateRange)
@@ -464,6 +469,8 @@ func showTagList(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -485,9 +492,11 @@ func showTagList(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "tag-list.html", gin.H{
-		"username": username,
-		"email":    email,
+	c.HTML(http.StatusOK, "superuserTagList.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 

@@ -195,6 +195,49 @@
             margin-top: 1rem;
             pointer-events: auto;
         }
+
+        .select2-container--default .select2-selection--single {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 0.5rem;
+            height: calc(3.5rem + 2px);
+            padding: 1.5rem 0.7rem;
+            font-size: 1rem;
+            font-family: inherit;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+        }
+
+        /* Texto dentro del select */
+        .select2-selection__rendered {
+            line-height: 1.5 !important;
+            color: #212529;
+        }
+
+        /* Flecha */
+        .select2-selection__arrow {
+            top: 1.5rem !important;
+            right: 1rem !important;
+        }
+
+        /* Posición del label flotante */
+        .form-floating>label {
+            z-index: 5;
+        }
+
+        /* Asegurar que el dropdown esté dentro del contenedor flotante */
+        .select2-container {
+            width: 100% !important;
+        }
+
+        /* Borrar focus azul de select2 y mantener el del input */
+        .select2-container--default .select2-selection--single:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .select2-selection__placeholder {
+            color: #000000 !important;
+        }
     </style>
 </head>
 
@@ -678,56 +721,58 @@
 
             // Llenar el select de clientes
             $.ajax({
-                url: '/accesos/obtain',  // URL para obtener los accesos
+                url: '/accesos/obtain',
                 method: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify({
-                    UIDVets: "{{.UIDVets}}",  // UIDVets de la sesión
-                    Limit: 5                  // Limitamos a 5 accesos
+                    UIDVets: "{{.UIDVets}}",
+                    Limit: 0
                 }),
                 success: function (response) {
-                    console.log("Respuesta del servidor:", response);
-
-                    const accesos = response.accesos;  // Suponemos que es un array de accesos
-                    console.log("Accesos:", accesos);
-
-                    // Limpiar el select de clientes
                     $('#cliente').empty();
-                    $('#cliente').append('<option value="">Selecciona un cliente</option>'); // Opción por defecto
+                    $('#cliente').append('<option value="">Selecciona un cliente</option>');
+
+                    const accesos = response.accesos;
 
                     if (accesos && accesos.length > 0) {
-                        accesos.forEach(function (acceso) {
-                            // Fetch para obtener el nombre del cliente
-                            fetch('/clientes/obtainName', {
+                        let promesas = accesos.map(function (acceso) {
+                            return fetch('/clientes/obtainName', {
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json'
                                 },
-                                body: JSON.stringify({
-                                    email: acceso.Cliente  // Usamos el correo del cliente
-                                })
+                                body: JSON.stringify({ email: acceso.Cliente })
                             })
                                 .then(response => response.json())
                                 .then(data => {
-                                    const clienteNombre = data.nombre || acceso.Cliente;  // Usar el nombre si se obtiene, o el correo
-
-                                    // Crear una opción para el select de clientes
+                                    const clienteNombre = data.nombre || acceso.Cliente;
                                     const option = new Option(clienteNombre, acceso.Cliente);
                                     $('#cliente').append(option);
                                 })
-                                .catch(error => {
-                                    console.error('Error al obtener el nombre del cliente:', error);
-                                    // Si no se obtiene el nombre, usar el correo
+                                .catch(() => {
                                     const option = new Option(acceso.Cliente, acceso.Cliente);
                                     $('#cliente').append(option);
                                 });
                         });
+
+                        // Espera a que se agreguen todas las opciones antes de inicializar Select2
+                        Promise.all(promesas).then(() => {
+                            $('#cliente').select2({
+                                placeholder: "Selecciona un cliente",
+                                width: '100%'
+                            });
+                            $('#mascota').select2({
+                                placeholder: "Selecciona una mascota",
+                                width: '100%',
+                                dropdownParent: $('#mascota').parent()
+                            });
+                        });
+
                     } else {
                         $('#cliente').append('<option value="">No hay clientes disponibles</option>');
                     }
                 },
-                error: function (xhr, status, error) {
-                    console.log('Error al obtener los accesos:', error);
+                error: function () {
                     $('#cliente').append('<option value="">Hubo un error al obtener los accesos</option>');
                 }
             });

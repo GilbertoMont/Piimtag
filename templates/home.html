@@ -533,11 +533,12 @@
                                     <div class="card shadow-sm product mb-4">
                                         <div class="card-body">
                                             <figure class="text-center">
-                                                <img src="{{ .RutaImagen }}" alt="{{ .Nombre }}" class="pet-image">
+                                                <a href="/pet-details?token={{ .UID }}">
+                                                    <img src="{{ .RutaImagen }}" alt="{{ .Nombre }}" class="pet-image">
+                                                </a>
                                             </figure>
                                             <p class="mb-1">
-                                                <span class="text-opac" style="font-size: 1rem;">{{ .Especie
-                                                    }}</span>
+                                                <span class="text-opac" style="font-size: 1rem;">{{ .Especie }}</span>
                                             </p>
                                             <a href="/pet-details?token={{ .UID }}" class="text-normal">
                                                 <h4 class="text-color-theme">{{ .Nombre }}</h4>
@@ -547,9 +548,9 @@
                                 </div>
                                 {{ end }}
                             </div>
-
+                        
                             <div class="swiper-pagination"></div>
-                        </div>
+                        </div>                        
 
                         {{else}}
                         <p>No tienes mascotas.</p>
@@ -1294,170 +1295,170 @@
                     return response.json();
                 })
                 .then(data => {
-                const accesos = data.accesos;
-                const veterinariasList = document.querySelector('.veterinarias-list');
-                veterinariasList.innerHTML = '';
-            
-                accesos.forEach(access => {
-                    fetch('/vet/obtainName', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ UIDVets: access.UIDVets })
-                    })
-                        .then(response => response.json())
-                        .then(vetData => {
-                            console.log('✅ Parsed JSON:', vetData);
-                            const name = vetData.nombre;
-                            const email = vetData.email;
-                            const autorizacion = access.Autorizacion;
-                            const sliderId = `slider-${access.UIDVets}`;
-                            const safeEmail = (email || '').replace(/[@.]/g, '-');
-            
-                            const li = document.createElement('li');
-                            li.className = `list-group-item ${autorizacion ? 'bg-primary' : 'bg-secondary'}`;
-                            li.innerHTML = `
-                                <div class="row gx-3 align-items-center">
-                                    <div class="col-auto">
-                                        <div class="img-placeholder" id="img-${safeEmail}"></div>
-                                    </div>
-                                    <div class="col">
-                                        <div><strong style="font-size: 1.2rem;">${name}</strong></div>
-                                    </div>
-                                    <div class="col-auto d-flex justify-content-end">
-                                        <label class="switch">
-                                            <input type="checkbox" id="${sliderId}" ${autorizacion ? 'checked' : ''}>
-                                            <span class="slider ${autorizacion ? 'active' : ''}"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            `;
-            
-                            const slider = li.querySelector(`#${sliderId}`);
-                            slider.addEventListener('change', function () {
-                                const nuevoEstado = slider.checked;
-                                li.classList.remove('bg-primary', 'bg-secondary');
-                                li.classList.add(nuevoEstado ? 'bg-primary' : 'bg-secondary');
-            
-                                fetch('/accesos/update', {
-                                    method: 'PUT',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({
-                                        ID: access.ID,
-                                        autorizacion: nuevoEstado
+                    const accesos = data.accesos;
+                    const veterinariasList = document.querySelector('.veterinarias-list');
+                    veterinariasList.innerHTML = '';
+
+                    accesos.forEach(access => {
+                        fetch('/vet/obtainName', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ UIDVets: access.UIDVets })
+                        })
+                            .then(response => response.json())
+                            .then(vetData => {
+                                console.log('✅ Parsed JSON:', vetData);
+                                const name = vetData.nombre;
+                                const email = vetData.email;
+                                const autorizacion = access.Autorizacion;
+                                const sliderId = `slider-${access.UIDVets}`;
+                                const safeEmail = (email || '').replace(/[@.]/g, '-');
+
+                                const li = document.createElement('li');
+                                li.className = `list-group-item ${autorizacion ? 'bg-primary' : 'bg-secondary'}`;
+                                li.innerHTML = `
+                    <div class="row gx-3 align-items-center">
+                        <div class="col-auto">
+                            <div class="img-placeholder" id="img-${safeEmail}"></div>
+                        </div>
+                        <div class="col">
+                            <div><strong style="font-size: 1.2rem;">${name}</strong></div>
+                        </div>
+                        <div class="col-auto d-flex justify-content-end">
+                            <label class="switch">
+                                <input type="checkbox" id="${sliderId}" ${autorizacion ? 'checked' : ''}>
+                                <span class="slider ${autorizacion ? 'active' : ''}"></span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+
+                                const slider = li.querySelector(`#${sliderId}`);
+                                slider.addEventListener('change', function () {
+                                    const nuevoEstado = slider.checked;
+                                    li.classList.remove('bg-primary', 'bg-secondary');
+                                    li.classList.add(nuevoEstado ? 'bg-primary' : 'bg-secondary');
+
+                                    fetch('/accesos/update', {
+                                        method: 'PUT',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: JSON.stringify({
+                                            ID: access.ID,
+                                            autorizacion: nuevoEstado
+                                        })
                                     })
-                                })
-                                    .then(response => response.json())
-                                    .then(data => {
-                                        if (data.mensaje === 'Estado de autorización actualizado con éxito') {
-                                            showAlert('Estado de autorización actualizado con éxito', 'success');
-                                        } else {
-                                            showAlert('Error al actualizar el estado de autorización', 'danger');
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            if (data.mensaje === 'Estado de autorización actualizado con éxito') {
+                                                showAlert('Estado de autorización actualizado con éxito', 'success');
+                                            } else {
+                                                showAlert('Error al actualizar el estado de autorización', 'danger');
+                                                slider.checked = !nuevoEstado;
+                                                li.classList.remove('bg-primary', 'bg-secondary');
+                                                li.classList.add(slider.checked ? 'bg-primary' : 'bg-secondary');
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error('Error en la solicitud:', error);
+                                            showAlert('Error en la solicitud de actualización', 'danger');
                                             slider.checked = !nuevoEstado;
                                             li.classList.remove('bg-primary', 'bg-secondary');
                                             li.classList.add(slider.checked ? 'bg-primary' : 'bg-secondary');
+                                        });
+                                });
+
+                                veterinariasList.appendChild(li);
+
+                                // 📦 Obtener promociones
+                                fetch(`/vet/promotions/images/${access.UIDVets}`)
+                                    .then(response => response.json())
+                                    .then(promoData => {
+                                        const swiperWrapper = document.querySelector('.swiper-wrapper');
+
+                                        if (!swiperWrapper) {
+                                            console.error('Contenedor swiper-wrapper no encontrado.');
+                                            return;
+                                        }
+
+                                        if (promoData.files && promoData.files.length > 0) {
+                                            promoData.files.forEach(file => {
+                                                const fileNameWithExt = file.split('/').pop();
+                                                const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, '');
+                                                const [promoName, promoDescription, promoDiscountRaw] = fileNameWithoutExt.split('-');
+
+                                                const promoDiscount = promoDiscountRaw.includes('$') || promoDiscountRaw.toLowerCase().includes('gratis')
+                                                    ? promoDiscountRaw
+                                                    : `${promoDiscountRaw}% OFF`;
+
+                                                const slide = document.createElement('div');
+                                                slide.classList.add('swiper-slide');
+
+                                                slide.innerHTML = `
+                                    <div class="card shadow-sm card-theme">
+                                        <div class="card-body py-1">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <img src="${file}" alt="${promoName}" class="mw-100 pet-image" style="cursor: pointer; border-radius: 12px;">
+                                                </div>
+                                                <div class="col text-start align-self-center ps-0">
+                                                    <h4 class="mb-0 text-muted"><strong>${name}</strong></h4>
+                                                    <h5 class="fw-normal mb-0">${promoName}</h5>
+                                                    <h2>${promoDiscount}</h2>
+                                                    <h6 class="fw-normal mb-0">${promoDescription}</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+
+                                                const img = slide.querySelector('img');
+                                                img.addEventListener('click', () => {
+                                                    openPopup(file, slide, access.PromoID, access.UIDVets); // asegúrate de que access.PromoID exista
+                                                });
+
+                                                swiperWrapper.appendChild(slide);
+                                            });
+
+                                            if (window.promoSwiper) {
+                                                window.promoSwiper.update();
+                                            } else {
+                                                window.promoSwiper = new Swiper('.offerslides', {
+                                                    slidesPerView: 1,
+                                                    spaceBetween: 10,
+                                                    pagination: {
+                                                        el: '.pagination-offerslides',
+                                                        clickable: true,
+                                                    },
+                                                    breakpoints: {
+                                                        768: {
+                                                            slidesPerView: 2,
+                                                            spaceBetween: 15
+                                                        },
+                                                        992: {
+                                                            slidesPerView: 3,
+                                                            spaceBetween: 20
+                                                        }
+                                                    }
+                                                });
+                                            }
+
+                                        } else {
+                                            const noPromo = document.createElement('p');
+                                            noPromo.textContent = 'No hay promociones disponibles.';
+                                            swiperWrapper.appendChild(noPromo);
                                         }
                                     })
-                                    .catch(error => {
-                                        console.error('Error en la solicitud:', error);
-                                        showAlert('Error en la solicitud de actualización', 'danger');
-                                        slider.checked = !nuevoEstado;
-                                        li.classList.remove('bg-primary', 'bg-secondary');
-                                        li.classList.add(slider.checked ? 'bg-primary' : 'bg-secondary');
-                                    });
+                                    .catch(error => console.error('Error fetching promociones:', error));
                             });
-            
-                            veterinariasList.appendChild(li);
-            
-                            // 📦 Obtener promociones
-                            fetch(`/vet/promotions/images/${access.UIDVets}`)
-                                .then(response => response.json())
-                                .then(promoData => {
-                                    const swiperWrapper = document.querySelector('.swiper-wrapper');
-            
-                                    if (!swiperWrapper) {
-                                        console.error('Contenedor swiper-wrapper no encontrado.');
-                                        return;
-                                    }
-            
-                                    if (promoData.files && promoData.files.length > 0) {
-                                        promoData.files.forEach(file => {
-                                            const fileNameWithExt = file.split('/').pop();
-                                            const fileNameWithoutExt = fileNameWithExt.replace(/\.[^/.]+$/, '');
-                                            const [promoName, promoDescription, promoDiscountRaw] = fileNameWithoutExt.split('-');
-            
-                                            const promoDiscount = promoDiscountRaw.includes('$') || promoDiscountRaw.toLowerCase().includes('gratis')
-                                                ? promoDiscountRaw
-                                                : `${promoDiscountRaw}% OFF`;
-            
-                                            const slide = document.createElement('div');
-                                            slide.classList.add('swiper-slide');
-            
-                                            slide.innerHTML = `
-                                                <div class="card shadow-sm card-theme">
-                                                    <div class="card-body py-1">
-                                                        <div class="row">
-                                                            <div class="col-6">
-                                                                <img src="${file}" alt="${promoName}" class="mw-100 pet-image" style="cursor: pointer; border-radius: 12px;">
-                                                            </div>
-                                                            <div class="col text-start align-self-center ps-0">
-                                                                <h4 class="mb-0 text-muted"><strong>${name}</strong></h4>
-                                                                <h5 class="fw-normal mb-0">${promoName}</h5>
-                                                                <h2>${promoDiscount}</h2>
-                                                                <h6 class="fw-normal mb-0">${promoDescription}</h6>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            `;
-            
-                                            const img = slide.querySelector('img');
-                                            img.addEventListener('click', () => {
-                                                openPopup(file, slide, access.PromoID, access.UIDVets); // asegúrate de que access.PromoID exista
-                                            });
-            
-                                            swiperWrapper.appendChild(slide);
-                                        });
-            
-                                        if (window.promoSwiper) {
-                                            window.promoSwiper.update();
-                                        } else {
-                                            window.promoSwiper = new Swiper('.offerslides', {
-                                                slidesPerView: 1,
-                                                spaceBetween: 10,
-                                                pagination: {
-                                                    el: '.pagination-offerslides',
-                                                    clickable: true,
-                                                },
-                                                breakpoints: {
-                                                    768: {
-                                                        slidesPerView: 2,
-                                                        spaceBetween: 15
-                                                    },
-                                                    992: {
-                                                        slidesPerView: 3,
-                                                        spaceBetween: 20
-                                                    }
-                                                }
-                                            });
-                                        }
-            
-                                    } else {
-                                        const noPromo = document.createElement('p');
-                                        noPromo.textContent = 'No hay promociones disponibles.';
-                                        swiperWrapper.appendChild(noPromo);
-                                    }
-                                })
-                                .catch(error => console.error('Error fetching promociones:', error));
-                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error obteniendo accesos:', error);
                 });
-            })
-            .catch(error => {
-                console.error('Error obteniendo accesos:', error);
-            });
 
             const popupContainer = document.querySelector('#popup-container');
             const popupImage = document.querySelector('#popup-image');
