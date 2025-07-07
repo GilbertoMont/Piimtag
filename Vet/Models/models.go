@@ -407,5 +407,5 @@ type Distribuidores struct {
 	Domicilio     string `gorm:"size:128;not null" json:"domicilio"`
 	Municipio     string `gorm:"size:64;not null" json:"municipio"`
 	Estado        string `gorm:"size:64;not null" json:"estado"`
-	Status        bool   `gorm:"not null;default:false" json:"status"`
+	Status        int    `gorm:"not null;default:0" json:"status"`
 }

@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Registro de Veterinaria / Superusuario</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .hidden-important {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="body-scroll" data-page="">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Tecnología para tu mascota<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <!-- Sidebar main menu -->
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Superuser-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Superuser-Profile" style="text-decoration: none; color: inherit;">{{ .username
+                            }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+
+                <!-- Usuarios y Cuentas -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-people-fill"></i></div>
+                        <div class="col">Usuarios y Cuentas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link active" href="/register-SuperUsuario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus-fill"></i></div>
+                                <div class="col">Registrar Usuario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/user-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-lines-fill"></i></div>
+                                <div class="col">Lista de Usuarios</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Superuser-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-shield-lock"></i></div>
+                                <div class="col">SuperUsuarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Veterinarias y Médicos -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-clinic-medical"></i></div>
+                        <div class="col">Veterinarias y Médicos</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/SuperuserVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-building"></i></div>
+                                <div class="col">Veterinarias</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/MedVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-clipboard-heart"></i></div>
+                                <div class="col">Médicos Veterinarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Distribución -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-truck-moving"></i></div>
+                        <div class="col">Distribución</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/Dist-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-truck"></i></div>
+                                <div class="col">Distribuidores</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Subscriptions-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-credit-card-2-front"></i>
+                                </div>
+                                <div class="col">Suscripciones</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Gestión de Tags -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-tags"></i></div>
+                        <div class="col">Tags</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/tag-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tags-fill"></i></div>
+                                <div class="col">Lista de Tags</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-selling">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-cart"></i></div>
+                                <div class="col">Ventas</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-inventory">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-seam"></i></div>
+                                <div class="col">Inventario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-registers">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-journal-text"></i></div>
+                                <div class="col">Registros</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Cerrar Sesión -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right-fill"></i></div>
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Logo inferior -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header has-footer">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <div class="link text-color-theme" tabindex="0">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div class="container-fluid">
+                <div id="alertContainer"></div>
+
+                <div class="col mb-3 text-center">
+                    <h4 class="mb-0" style="font-size: 1.5rem; color: purple;">Formulario de Registro</h4>
+                </div>
+
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="userType" id="superUserOption"
+                            value="SuperUsuario" checked>
+                        <label class="form-check-label" for="superUserOption">SuperUsuario</label>
+                    </div>
+                    <div class="form-check form-check-inline ms-3">
+                        <input class="form-check-input" type="radio" name="userType" id="veterinariaOption"
+                            value="Veterinaria">
+                        <label class="form-check-label" for="veterinariaOption">Veterinaria</label>
+                    </div>
+                </div>
+
+                <!-- SuperUsuario -->
+                <form method="POST" action="/register-SuperUsuario" id="superUsuarioForm" class="user"
+                    style="display: block;">
+                    <div class="card shadow-sm mb-4 mx-auto" style="max-width: 600px;">
+                        <div class="card-body">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="superUsuarioEmail" name="email"
+                                    placeholder="Correo" required>
+                                <label for="superUsuarioEmail">Correo</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="superUsuarioNombre" name="nombre"
+                                    placeholder="Nombre" required>
+                                <label for="superUsuarioNombre">Nombre completo</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="superUsuarioDireccion" name="direccion"
+                                    placeholder="Dirección" required>
+                                <label for="superUsuarioDireccion">Dirección</label>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="superUsuarioMunicipio"
+                                            name="municipio" placeholder="Municipio" required>
+                                        <label for="superUsuarioMunicipio">Municipio</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="superUsuarioEstado" name="estado"
+                                            placeholder="Estado" required>
+                                        <label for="superUsuarioEstado">Estado</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="tel" class="form-control" id="superUsuarioTelefono" name="telefono"
+                                    placeholder="Teléfono" required>
+                                <label for="superUsuarioTelefono">Teléfono</label>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="superUsuarioPassword"
+                                            name="password" placeholder="Contraseña" required>
+                                        <label for="superUsuarioPassword">Contraseña</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="superUsuarioRepeatPassword"
+                                            name="repeatPassword" placeholder="Repetir contraseña" required>
+                                        <label for="superUsuarioRepeatPassword">Repetir contraseña</label>
+                                    </div>
+                                </div>
+                                <span id="superUsuario-password-error" class="text-danger d-block mb-3"
+                                    style="display: none;">Las contraseñas no coinciden.</span>
+                            </div>
+                            <button type="submit" class="btn btn-danger text-white w-100" id="superUsuario-register-button"
+                                disabled>Registrar cuenta</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Veterinaria -->
+                <form method="POST" action="/veterinarias/register" id="veterinariaForm" class="user"
+                    style="display: none;">
+                    <div class="card shadow-sm mb-4 mx-auto" style="max-width: 600px;">
+                        <div class="card-body">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="veterinariaEmail" name="email"
+                                    placeholder="Correo" required>
+                                <label for="veterinariaEmail">Correo</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="veterinariaNombre" name="nombre"
+                                    placeholder="Nombre" required>
+                                <label for="veterinariaNombre">Nombre</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="veterinariaEncargado" name="encargado"
+                                    placeholder="Encargado" required>
+                                <label for="veterinariaEncargado">Nombre del Encargado</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="veterinariaDireccion" name="direccion"
+                                    placeholder="Dirección" required>
+                                <label for="veterinariaDireccion">Dirección</label>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="veterinariaMunicipio"
+                                            name="municipio" placeholder="Municipio" required>
+                                        <label for="veterinariaMunicipio">Municipio</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="veterinariaEstado" name="estado"
+                                            placeholder="Estado" required>
+                                        <label for="veterinariaEstado">Estado</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="tel" class="form-control" id="veterinariaTelefono" name="telefono"
+                                    placeholder="Teléfono (10 dígitos)" required pattern="^\d{10}$">
+                                <label for="veterinariaTelefono">Teléfono</label>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="veterinariaPassword"
+                                            name="password" placeholder="Contraseña" required>
+                                        <label for="veterinariaPassword">Contraseña</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="veterinariaRepeatPassword"
+                                            name="repeatPassword" placeholder="Repetir contraseña" required>
+                                        <label for="veterinariaRepeatPassword">Repetir contraseña</label>
+                                    </div>
+                                </div>
+                                <span id="veterinaria-password-error" class="text-danger d-block mb-3"
+                                    style="display: none;">Las contraseñas no coinciden.</span>
+                            </div>
+                            <button type="submit" class="btn btn-danger text-white w-100" id="veterinaria-register-button"
+                                disabled>Registrar cuenta</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- main page content ends -->
+
+
+    </main>
+    <!-- Page ends-->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="nav nav-pills nav-justified">
+                <li class="nav-item">
+                    <a class="nav-link" href="/superusuario-home">
+                        <span>
+                            <i class="nav-icon bi bi-house"></i>
+                            <span class="nav-text">Home</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/SuperuserVets-list">
+                        <span>
+                            <i class="nav-icon bi bi-hospital-fill"></i>
+                            <span class="nav-text">Stats</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item center-item">
+                    <a class="nav-link active" href="/register-SuperUsuario">
+                        <span class="icon-wrapper">
+                            <i class="bi bi-person-plus-fill main-icon"></i>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tag-list">
+                        <span>
+                            <i class="nav-icon bi bi-tags-fill"></i>
+                            <span class="nav-text">Style</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tag-selling">
+                        <span>
+                            <i class="nav-icon bi bi-cart"></i>
+                            <span class="nav-text">Settings</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <!-- Footer ends-->
+
+    <!-- Required jquery and libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+
+                        // Actualizar el avatar de perfil
+                        const avatarImg = document.getElementById("fotoPerfilAvatar");
+                        if (avatarImg) {
+                            avatarImg.src = imageUrl;
+                        }
+                        const previewImg = document.getElementById("photoPreview");
+                        if (previewImg) {
+                            previewImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        function validateSuperUsuarioForm() {
+            console.log('Validando formulario de SuperUsuario');
+
+            const emailAvailable = !$('#superUsuarioEmail').hasClass('unavailable'); // Verificar disponibilidad del correo
+            const passwordsMatch = $('#superUsuarioPassword').val() === $('#superUsuarioRepeatPassword').val(); // Validar si las contraseñas coinciden
+            const allFieldsFilled = $('#superUsuarioForm input').toArray().every(input => $(input).val()); // Verificar si todos los campos están llenos
+
+            console.log(`Correo disponible: ${emailAvailable}`);
+            console.log(`Contraseñas coinciden: ${passwordsMatch}`);
+            console.log(`Todos los campos llenos: ${allFieldsFilled}`);
+
+            // Habilitar o deshabilitar el botón de registro según la validación
+            $('#superUsuario-register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+        }
+
+        // Función para validar el formulario de Veterinaria
+        function validateVeterinariaForm() {
+            console.log('Validando formulario de Veterinaria');
+
+            const emailAvailable = !$('#veterinariaEmail').hasClass('unavailable'); // Verificar disponibilidad del correo
+            const passwordsMatch = $('#veterinariaPassword').val() === $('#veterinariaRepeatPassword').val(); // Validar si las contraseñas coinciden
+            const allFieldsFilled = $('#veterinariaForm input').toArray().every(input => $(input).val()); // Verificar si todos los campos están llenos
+
+            console.log(`Correo disponible: ${emailAvailable}`);
+            console.log(`Contraseñas coinciden: ${passwordsMatch}`);
+            console.log(`Todos los campos llenos: ${allFieldsFilled}`);
+
+            // Habilitar o deshabilitar el botón de registro según la validación
+            $('#veterinaria-register-button').prop('disabled', !(emailAvailable && passwordsMatch && allFieldsFilled));
+        }
+
+        $(document).ready(function () {
+            const email = "{{ .email}}";
+            cargarFotoPerfil(email);
+
+            $('#superUsuarioForm input, #veterinariaForm input').on('focus', function () {
+                $(this).addClass('input-focus');
+            }).on('blur', function () {
+                $(this).removeClass('input-focus');
+                // Verificar si el campo está lleno
+                if ($(this).val()) {
+                    $(this).removeClass('input-invalid').addClass('input-valid'); // Borde verde si está lleno
+                } else {
+                    $(this).removeClass('input-valid'); // Eliminar borde verde si está vacío
+                }
+            });
+
+            // Verificación del correo electrónico para SuperUsuario
+            $('#superUsuarioEmail').on('blur', function () {
+                const email = $(this).val();
+                console.log(`Email ingresado en SuperUsuario: ${email}`);
+                if (email && $('#superUsuarioForm').is(':visible')) {
+                    $.get(`/verificaciones/email?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#superUsuarioEmail').addClass('input-invalid').removeClass('input-valid');
+                            $('#superUsuarioEmail-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
+                        } else {
+                            $('#superUsuarioEmail').addClass('input-valid').removeClass('input-invalid');
+                            $('#superUsuarioEmail-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
+                        }
+                        // Ejecutar validación del formulario de SuperUsuario
+                        validateSuperUsuarioForm();
+                    });
+                }
+            });
+
+            // Verificación del correo electrónico para Veterinaria
+            $('#veterinariaEmail').on('blur', function () {
+                const email = $(this).val();
+                console.log(`Email ingresado en Veterinaria: ${email}`);
+                if (email && $('#veterinariaForm').is(':visible')) {
+                    $.get(`/verificaciones/emailVet?email=${email}`, function (data) {
+                        if (data.exists) {
+                            $('#veterinariaEmail').addClass('input-invalid').removeClass('input-valid');
+                            $('#veterinariaEmail-status').text('El correo ya está registrado.').removeClass('available').addClass('unavailable').show();
+                        } else {
+                            $('#veterinariaEmail').addClass('input-valid').removeClass('input-invalid');
+                            $('#veterinariaEmail-status').text('El correo está disponible.').removeClass('unavailable').addClass('available').show();
+                        }
+                        // Ejecutar validación del formulario de Veterinaria
+                        validateVeterinariaForm();
+                    });
+                }
+            });
+
+            // Validación de contraseñas para SuperUsuario y Veterinaria
+            $('#superUsuarioPassword, #superUsuarioRepeatPassword').on('input', function () {
+                const password = $('#superUsuarioPassword').val();
+                const repeatPassword = $('#superUsuarioRepeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#superUsuario-password-error').show();
+                } else {
+                    $('#superUsuario-password-error').hide();
+                }
+
+                // Validar solo el formulario visible
+                if ($('#superUsuarioForm').is(':visible')) {
+                    validateSuperUsuarioForm(); // Revalidar formulario de SuperUsuario
+                } else if ($('#veterinariaForm').is(':visible')) {
+                    validateVeterinariaForm(); // Revalidar formulario de Veterinaria
+                }
+            });
+
+            // Validación de contraseñas para Veterinaria
+            $('#veterinariaPassword, #veterinariaRepeatPassword').on('input', function () {
+                const password = $('#veterinariaPassword').val();
+                const repeatPassword = $('#veterinariaRepeatPassword').val();
+                if (password !== repeatPassword) {
+                    $('#veterinaria-password-error').show();
+                } else {
+                    $('#veterinaria-password-error').hide();
+                }
+
+                // Validar solo el formulario visible
+                if ($('#superUsuarioForm').is(':visible')) {
+                    validateSuperUsuarioForm(); // Revalidar formulario de SuperUsuario
+                } else if ($('#veterinariaForm').is(':visible')) {
+                    validateVeterinariaForm(); // Revalidar formulario de Veterinaria
+                }
+            });
+
+            // Mostrar y ocultar los formularios dependiendo del tipo de usuario seleccionado
+            $('input[name="userType"]').on('change', function () {
+                const userType = $(this).val();  // Obtiene el valor seleccionado del radio button
+
+                console.log(`Tipo de usuario seleccionado: ${userType}`);
+
+                if (userType === 'SuperUsuario') {
+                    $('#superUsuarioForm').show();  // Muestra el formulario de SuperUsuario
+                    $('#veterinariaForm').hide();   // Oculta el formulario de Veterinaria
+                    validateSuperUsuarioForm(); // Ejecutar validación solo para el formulario de SuperUsuario
+                } else if (userType === 'Veterinaria') {
+                    $('#veterinariaForm').show();   // Muestra el formulario de Veterinaria
+                    $('#superUsuarioForm').hide();  // Oculta el formulario de SuperUsuario
+                    validateVeterinariaForm(); // Ejecutar validación solo para el formulario de Veterinaria
+                } else {
+                    console.log("No se seleccionó un tipo de usuario válido");
+                }
+            });
+
+            // Verifica si se está seleccionando un tipo de usuario y muestra el formulario correspondiente al cargar la página
+            const initialUserType = $('input[name="userType"]:checked').val(); // Obtiene el valor del radio button seleccionado inicialmente
+            console.log(`Tipo de usuario inicial seleccionado: ${initialUserType}`);
+
+            if (initialUserType === 'SuperUsuario') {
+                $('#superUsuarioForm').show();
+                $('#veterinariaForm').hide();
+                validateSuperUsuarioForm(); // Ejecutar validación solo para el formulario de SuperUsuario
+            } else if (initialUserType === 'Veterinaria') {
+                $('#veterinariaForm').show();
+                $('#superUsuarioForm').hide();
+                validateVeterinariaForm(); // Ejecutar validación solo para el formulario de Veterinaria
+            } else {
+                console.log("No se ha seleccionado un tipo de usuario inicial válido");
+            }
+
+            // Enviar el formulario (POST) al hacer clic en el botón de registro
+            $('#superUsuarioForm, #veterinariaForm').on('submit', function (e) {
+                e.preventDefault(); // Evitar el envío tradicional del formulario
+
+                const form = $(this);
+                const actionUrl = form.attr('action');
+
+                // Determinar qué formulario se está enviando
+                let formData;
+                if (form.attr('id') === 'superUsuarioForm') {
+                    formData = {
+                        nombre: $('#superUsuarioNombre').val(),
+                        direccion: $('#superUsuarioDireccion').val(),
+                        municipio: $('#superUsuarioMunicipio').val(),
+                        estado: $('#superUsuarioEstado').val(),
+                        telefono: $('#superUsuarioTelefono').val(),
+                        email: $('#superUsuarioEmail').val(),
+                        password: $('#superUsuarioPassword').val(),
+                    };
+                } else if (form.attr('id') === 'veterinariaForm') {
+                    formData = {
+                        nombre: $('#veterinariaNombre').val(),
+                        direccion: $('#veterinariaDireccion').val(),
+                        municipio: $('#veterinariaMunicipio').val(),
+                        estado: $('#veterinariaEstado').val(),
+                        telefono: $('#veterinariaTelefono').val(),
+                        email: $('#veterinariaEmail').val(),
+                        encargado: $('#veterinariaEncargado').val(),
+                        password: $('#veterinariaPassword').val(),
+                    };
+                }
+
+                // Enviar los datos al backend como JSON usando AJAX
+                $.ajax({
+                    url: actionUrl,
+                    type: 'POST',
+                    contentType: 'application/json',  // Establece el tipo de contenido como JSON
+                    data: JSON.stringify(formData),  // Convierte los datos a JSON
+                    success: function (response) {
+                        showAlert('¡Cuenta creada con éxito!', 'success');
+                        // Redirigir siempre a la página de inicio del SuperUsuario
+                        window.location.href = '/superusuario-home';
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Ocurrió un error al crear la cuenta.';
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMessage = xhr.responseJSON.error; // Mostrar el mensaje de error del servidor
+                        }
+                        showAlert(errorMessage, 'danger'); // Mostrar el mensaje de error al usuario
+                    }
+                });
+            });
+
+            // Alerta estilizada con logo
+            function showAlert(message, type = 'success') {
+                let toastContainer = document.getElementById('toastContainer');
+                if (!toastContainer) {
+                    toastContainer = document.createElement('div');
+                    toastContainer.id = 'toastContainer';
+                    toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                    toastContainer.style.zIndex = '1060';
+                    document.body.appendChild(toastContainer);
+                }
+
+                // Colores pastel para el HEADER con opacidad 0.7
+                const pastelHeaderColors = {
+                    success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                    danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                    warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                    info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                    primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                    secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+                };
+
+                const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+                const toast = document.createElement('div');
+                toast.className = 'toast mb-3 border-0 show shadow';
+                toast.setAttribute('role', 'alert');
+                toast.setAttribute('aria-live', 'assertive');
+                toast.setAttribute('aria-atomic', 'true');
+
+                toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+                toastContainer.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    toast.remove();
+                }, 5000);
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

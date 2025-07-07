@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="generator" content="">
+    <title>Medicos Veterinarios</title>
+
+    <!-- manifest meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Local/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Local/favicon-16x16.png">
+
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- calendar -->
+    <link rel="stylesheet" href="assets/vendor/fullcalendar-5.7/main.min.css">
+
+    <!-- date rage picker -->
+    <link rel="stylesheet" href="assets/vendor/daterangepicker/daterangepicker.css">
+
+    <!-- nouislider CSS -->
+    <link href="assets/vendor/nouislider/nouislider.min.css" rel="stylesheet">
+
+    <!-- CSS de Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.css">
+
+    <!-- style css for this template -->
+    <link href="assets/css/style.css" rel="stylesheet" id="style">
+    <link href="css/alerts.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .bg-green-important {
+            background-color: #d1fae5 !important;
+            /* bg-green-100 */
+        }
+
+        .bg-red-important {
+            background-color: #fecaca !important;
+            /* bg-red-200 */
+        }
+
+        .bg-gray-important {
+            background-color: #e5e7eb !important;
+            /* bg-gray-200 */
+        }
+
+        .text-gray-important {
+            color: #1f2937 !important;
+            /* text-gray-800 */
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            border-radius: 50%;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #fb737c;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+        }
+
+        /* Rounded sliders */
+        .slider.round {
+            border-radius: 20px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        #actionItems {
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        #actionItems .dataTables_length,
+        #actionItems .dataTables_filter {
+            margin-bottom: 0;
+        }
+
+        .action-items label {
+            margin-bottom: 0;
+        }
+
+        .dataTables_length select {
+            padding: 7px !important;
+        }
+
+        .dataTables_length,
+        .dataTables_filter {
+            flex: 1;
+        }
+
+        .dataTables_filter input {
+            padding: 6px !important;
+        }
+
+        .dates-filters-container {
+            align-items: center;
+            flex: 2;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .date-container {
+            align-items: center;
+            display: inline-flex;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .date-container label {
+            margin: 0;
+        }
+
+        .date-container input {
+            width: 140px;
+        }
+
+        .action-items {
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-items {
+                flex-direction: column;
+                align-items: center;
+                /* Cambiar de stretch a center para centrar hijos */
+                gap: 1rem;
+            }
+
+            .controls-group {
+                width: 90%;
+                margin: 0 auto;
+                justify-content: space-between;
+            }
+
+            .dates-filters-container {
+                flex-direction: column;
+                align-items: stretch;
+                width: 90%;
+                margin: 0 auto;
+                /* <- Esto centra el contenedor */
+            }
+
+            .dates-filters-container .flex-grow-1 {
+                width: 100%;
+            }
+        }
+
+        .dates-filters-container label,
+        .dates-filters-container input {
+            color: #212529 !important;
+            /* Texto negro/bootstrap standard */
+        }
+
+        .dates-filters-container input {
+            background-color: #fff !important;
+            /* Fondo blanco */
+            border-color: #ced4da !important;
+            /* Borde gris claro */
+        }
+
+        .dataTables_info {
+            color: #212529 !important;
+            /* color oscuro */
+            padding: 20px;
+        }
+
+        /* Cambia el color del texto de los botones */
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            color: #212529 !important;
+            /* azul Bootstrap por ejemplo */
+            border: none;
+            background-color: transparent;
+        }
+
+        /* Cambia el color del botón activo */
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            color: #212529 !important;
+            border-radius: 0.375rem;
+        }
+
+        /* Cambia el hover de los botones */
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            border-radius: 0.375rem;
+        }
+    </style>
+
+</head>
+
+<body class="body-scroll" data-page="" style="padding-bottom: 80px;">
+
+    <!-- loader section -->
+    <div class="container-fluid loader-wrap">
+        <div class="row h-100">
+            <div class="col-10 col-md-6 col-lg-5 col-xl-3 mx-auto text-center align-self-center">
+                <div class="loader-cube-wrap mx-auto">
+                    <div class="loader-cube1 loader-cube"></div>
+                    <div class="loader-cube2 loader-cube"></div>
+                    <div class="loader-cube4 loader-cube"></div>
+                    <div class="loader-cube3 loader-cube"></div>
+                </div>
+                <p>Cuida y protege a tus mascotas<br><strong>Piimtag</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- loader section ends -->
+
+    <div class="sidebar-wrap sidebar-overlay">
+        <div class="closemenu text-opac">Cerrar Menú</div>
+        <div class="sidebar">
+
+            <!-- Usuario -->
+            <div class="row mt-4 mb-3">
+                <div class="col-auto">
+                    <a href="/Superuser-Profile">
+                        <figure class="avatar avatar-60 rounded mx-auto my-1">
+                            <img id="fotoPerfilPrincipal" src="assets/img/user2.jpg" alt="Perfil">
+                        </figure>
+                    </a>
+                </div>
+                <div class="col align-self-center ps-0">
+                    <h6 class="mb-0">
+                        <a href="/Superuser-Profile" style="text-decoration: none; color: inherit;">{{ .username
+                            }}</a>
+                    </h6>
+                    <p class="text-opac">{{ .municipio }}, {{ .estado }}</p>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="nav nav-pills flex-column">
+
+                <!-- Usuarios y Cuentas -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-people-fill"></i></div>
+                        <div class="col">Usuarios y Cuentas</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/register-SuperUsuario">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-plus-fill"></i></div>
+                                <div class="col">Registrar Usuario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/user-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-person-lines-fill"></i></div>
+                                <div class="col">Lista de Usuarios</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Superuser-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-shield-lock"></i></div>
+                                <div class="col">SuperUsuarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Veterinarias y Médicos -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-clinic-medical"></i></div>
+                        <div class="col">Veterinarias y Médicos</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/SuperuserVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-building"></i></div>
+                                <div class="col">Veterinarias</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link active" href="/MedVets-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-clipboard-heart"></i></div>
+                                <div class="col">Médicos Veterinarios</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Distribución -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-truck-moving"></i></div>
+                        <div class="col">Distribución</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/Dist-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-truck"></i></div>
+                                <div class="col">Distribuidores</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/Subscriptions-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-credit-card-2-front"></i>
+                                </div>
+                                <div class="col">Suscripciones</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Gestión de Tags -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                        <div class="avatar avatar-40 rounded icon"><i class="fas fa-tags"></i></div>
+                        <div class="col">Tags</div>
+                        <div class="arrow"><i class="bi bi-plus plus"></i><i class="bi bi-dash minus"></i></div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item nav-link" href="/tag-list">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-tags-fill"></i></div>
+                                <div class="col">Lista de Tags</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-selling">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-cart"></i></div>
+                                <div class="col">Ventas</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-inventory">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-seam"></i></div>
+                                <div class="col">Inventario</div>
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item nav-link" href="/tag-registers">
+                                <div class="avatar avatar-40 rounded icon"><i class="bi bi-journal-text"></i></div>
+                                <div class="col">Registros</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Cerrar Sesión -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <div class="avatar avatar-40 rounded icon"><i class="bi bi-box-arrow-right"></i></div>
+                        <div class="col">Cerrar Sesión</div>
+                        <div class="arrow"><i class="bi bi-arrow-right-fill"></i></div>
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Logo inferior -->
+            <div class="sidebar-logo-container mt-4">
+                <img src="assets/img/logos/logo.png" alt="Logo Piimtag" class="sidebar-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin page -->
+    <main class="h-100 has-header">
+
+        <!-- Header -->
+        <header class="container-fluid header">
+            <div class="row">
+                <div class="col-auto align-self-center">
+                    <button type="button" class="btn btn-link menu-btn text-color-theme"
+                        style="transform: translateY(6px);">
+                        <i class="bi bi-list size-24"></i>
+                    </button>
+                </div>
+                <div class="col text-center">
+                    <div class="logo-small">
+                        <img src="assets/img/logos/logo_salmon.png" alt="" class="img">
+                    </div>
+                </div>
+                <div class="col-auto align-self-center">
+                    <div class="link text-color-theme" tabindex="0">
+                        <img id="fotoPerfilIcono" src="assets/img/user2.jpg" class="rounded-circle"
+                            style="width: 35px; height: 35px; transform: translateY(5px);" alt="Foto de perfil">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Header ends -->
+
+        <!-- main page content -->
+        <div class="main-container container">
+            <div id="alertContainer"></div>
+            <div class="row">
+                <div class="card-body shadow-sm p-3">
+                    <div class="d-flex justify-content-center align-items-center mb-3 flex-wrap gap-2">
+                        <h6 class="card-title mb-0" style="font-size: 1.5rem; color: purple;">
+                            Lista de Medicos Veterinarios
+                        </h6>
+                    </div>
+
+                    <div class="table-responsive rounded shadow-sm" style="background-color: rgba(255, 255, 255, 0.5);">
+                        <table id="dataTable" class="table table-hover align-middle mb-0 text-sm text-dark-emphasis">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Encargado</th>
+                                    <th>Dirección</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Estado</th>
+                                    <th>¿Activar?</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Las filas se llenarán dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- main page content ends -->
+
+        <footer class="footer">
+            <div class="container">
+                <ul class="nav nav-pills nav-justified">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superusuario-home">
+                            <span>
+                                <i class="nav-icon bi bi-house"></i>
+                                <span class="nav-text">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/SuperuserVets-list">
+                            <span>
+                                <i class="nav-icon bi bi-hospital-fill"></i>
+                                <span class="nav-text">Stats</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item center-item">
+                        <a class="nav-link" href="/register-SuperUsuario">
+                            <span class="icon-wrapper">
+                                <i class="bi bi-person-plus-fill main-icon"></i>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tag-list">
+                            <span>
+                                <i class="nav-icon bi bi-tags-fill"></i>
+                                <span class="nav-text">Style</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tag-selling">
+                            <span>
+                                <i class="nav-icon bi bi-cart"></i>
+                                <span class="nav-text">Settings</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+
+    </main>
+    <!-- Page ends-->
+
+
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- cookie js -->
+    <script src="assets/js/jquery.cookie.js"></script>
+
+    <!-- swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@6.6.2/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        let currentStatusFilter = ''; // por defecto "Todos"
+
+        function loadUsers(status = '') {
+            const url = `/MedVetsList`; // Endpoint para obtener usuarios
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error al cargar los usuarios');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const usersTableBody = document.getElementById('usersTableBody');
+                    usersTableBody.innerHTML = '';  // Limpiar las filas antes de agregar nuevas
+                    // Si la tabla ya está inicializada, destrúyela antes de volver a inicializar
+                    if ($.fn.dataTable.isDataTable('#dataTable')) {
+                        $('#dataTable').DataTable().clear().destroy(); // Destruir la instancia anterior y limpiar
+                    }
+
+                    data.forEach(user => {
+                        if (status === '' || user.status.toString() === status) {
+
+                            // Define clases para fila
+                            let statusClass = {
+                                background: 'bg-gray-important',
+                                text: 'text-gray-important',
+                            };
+                            // Define clases y texto para el badge
+                            let badgeClass = '';
+                            let badgeText = '';
+
+                            switch (user.status) {
+                                case 2:
+                                    statusClass = {
+                                        background: 'bg-red-important',
+                                        text: 'text-gray-important',
+                                    };
+                                    badgeClass = 'bg-red-500 text-white';
+                                    badgeText = 'Inhabilitado';
+                                    break;
+                                case 1:
+                                    statusClass = {
+                                        background: 'bg-green-important',
+                                        text: 'text-gray-important',
+                                    };
+                                    badgeClass = 'bg-green-500 text-white';
+                                    badgeText = 'Activo';
+                                    break;
+                                case 0:
+                                    statusClass = {
+                                        background: 'bg-gray-important',
+                                        text: 'text-gray-important',
+                                    };
+                                    badgeClass = 'bg-gray-500 text-white';
+                                    badgeText = 'Inactivo';
+                                    break;
+                                default:
+                                    badgeClass = 'bg-gray-500 text-white';
+                                    badgeText = 'Desconocido';
+                                    break;
+                            }
+
+                            // Crear fila y agregar clases para color de fondo y borde
+                            const row = document.createElement('tr');
+                            row.classList.add(statusClass.background, statusClass.text);
+
+                            row.innerHTML = `
+                        <td class="px-4 py-2">${user.nombre}</td>
+                        <td class="px-4 py-2">${user.encargado || 'N/A'}</td>
+                        <td class="px-4 py-2">${user.direccion || 'N/A'}</td>
+                        <td class="px-4 py-2">${user.telefono || 'N/A'}</td>
+                        <td class="px-4 py-2">${user.email}</td>
+                        <td class="px-4 py-2">
+                            <span class="inline-block py-1 px-3 rounded-full text-sm font-semibold ${badgeClass}">
+                                ${badgeText}
+                            </span>
+                        </td>
+                        <td class="px-4 py-2">
+                            <label class="switch">
+                                <input type="checkbox" onchange="updateStatus(this, '${user.email}')" ${user.status === 1 ? 'checked' : ''}>
+                                <span class="slider round"></span>
+                            </label>
+                        </td>
+                    `;
+
+                            usersTableBody.appendChild(row);
+                        }
+                    });
+                    // Inicializar DataTables después de llenar las filas
+                    $('#dataTable').DataTable({
+                        responsive: true,
+                        language: {
+                            "sEmptyTable": "No hay datos disponibles en la tabla",
+                            "sInfo": "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+                            "sInfoEmpty": "Mostrando 0 a 0 de 0 entradas",
+                            "sInfoFiltered": "(filtrado de _MAX_ entradas totales)",
+                            "sLengthMenu": "Mostrar _MENU_ entradas",
+                            "sLoadingRecords": "Cargando...",
+                            "sProcessing": "Procesando...",
+                            "sSearch": "Buscar:",
+                            "sZeroRecords": "No se encontraron resultados",
+                            "oPaginate": {
+                                "sFirst": "Primero",
+                                "sLast": "Último",
+                                "sNext": "Siguiente",
+                                "sPrevious": "Anterior"
+                            },
+                            "oAria": {
+                                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                            }
+                        },
+                        initComplete: () => {
+                            // Contenedor principal
+                            $("#dataTable_length").before("<div id='actionItems' class='action-items mb-3'></div>");
+
+                            // Mostrar entradas
+                            const $lengthSelect = $("#dataTable_length select")
+                                .addClass("form-select form-select-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm w-auto")
+                                .detach();
+
+                            const $lengthContainer = $(`
+        <div class="d-flex flex-row align-items-lg-center justify-content-center gap-2 text-dark">
+            <label class="form-label text-dark mb-0">Mostrar</label>
+        </div>
+    `).append($lengthSelect).append('<label class="form-label text-dark mb-0">entradas</label>');
+
+                            // Campo de búsqueda
+                            const $filterInput = $("#dataTable_filter input")
+                                .addClass("form-control form-control-sm text-dark bg-white border-secondary-subtle rounded-2 shadow-sm")
+                                .attr("placeholder", "Buscar...");
+                            const $filterContainer = $(`
+        <div class="d-flex flex-row align-items-lg-center gap-2">
+            <label class="form-label text-dark mb-0">Buscar:</label>
+        </div>
+    `).append($filterInput);
+
+                            // Filtro de estado del usuario
+                            const $estadoFilter = $(`
+    <div class="d-flex flex-row align-items-center gap-2">
+        <label for="userTypeSelect" class="form-label text-dark mb-0 text-nowrap">Estado del usuario</label>
+        <select id="userTypeSelect" class="form-select form-select-sm rounded-2 shadow-sm text-dark bg-white border-secondary-subtle">
+            <option value="all">Todos</option>
+            <option value="0">Inactivos</option>
+            <option value="1">Activos</option>
+            <option value="2">Inhabilitados</option>
+        </select>
+    </div>
+`);
+
+                            // Establecer el valor seleccionado después de añadir el elemento al DOM
+                            setTimeout(() => {
+                                $('#userTypeSelect').val(currentStatusFilter || 'all');
+                            }, 0);
+
+                            // Grupo de controles
+                            const $controlsGroup = $(`
+        <div class="controls-group d-flex flex-column flex-lg-row flex-wrap gap-2 align-items-stretch align-items-lg-end justify-content-lg-between mx-auto" style="width: 95%;"></div>
+    `)
+                                .append($lengthContainer)
+                                .append($estadoFilter)
+                                .append($filterContainer);
+
+                            // Insertar controles en el contenedor
+                            $("#actionItems").append($controlsGroup);
+                            $('#userTypeSelect').on('change', handleStatusFilterChange);
+
+                            // Ocultar elementos originales
+                            $('#dataTable_length, #dataTable_filter').hide();
+                        }
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('No se pudieron cargar los usuarios.', 'danger');
+                });
+        }
+
+        function handleStatusFilterChange() {
+            const selectedStatus = $('#userTypeSelect').val();
+            currentStatusFilter = selectedStatus === 'all' ? '' : selectedStatus;
+            loadUsers(currentStatusFilter);
+        }
+
+        function updateStatus(checkbox, email) {
+            const activo = checkbox.checked; // Estado del checkbox
+
+            // Preparar el objeto de datos a enviar
+            const data = {
+                email: email,
+                status_field: "Status",
+                status: activo
+            };
+
+            // Enviar la solicitud a la API
+            fetch('/Account/Status', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error al actualizar el estado');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Éxito:', data);
+                    loadUsers();
+                    showAlert('Estado actualizado correctamente', 'success');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('No se pudo actualizar el estado.', 'danger');
+                });
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
+
+        // Función para mostrar alertas estilizadas con logo y nombre de la app
+        function showAlert(message, type = 'success') {
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'position-fixed top-0 start-50 translate-middle-x z-3 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Colores pastel para el HEADER con opacidad 0.7
+            const pastelHeaderColors = {
+                success: 'rgba(144, 238, 144, 0.7)',    // Verde pastel
+                danger: 'rgba(255, 182, 193, 0.7)',     // Rosa pastel
+                warning: 'rgba(255, 239, 150, 0.7)',    // Amarillo pastel
+                info: 'rgba(173, 216, 230, 0.7)',       // Azul pastel
+                primary: 'rgba(179, 205, 255, 0.7)',    // Celeste pastel
+                secondary: 'rgba(221, 221, 221, 0.7)'   // Gris claro pastel
+            };
+
+            const headerColor = pastelHeaderColors[type] || pastelHeaderColors.info;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast mb-3 border-0 show shadow';
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+
+            toast.innerHTML = `
+                <div class="toast-header text-dark" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                    <img src="assets/img/logos/logo_salmon.png" class="rounded me-2" style="width: 32px; height: 32px;" alt="Logo">
+                    <strong class="me-auto">Piimtag</strong>
+                    <small class="text-muted">Ahora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+                </div>
+                <div class="toast-body text-dark rounded-bottom" style="background-color: ${headerColor};">
+                    ${message}
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.remove();
+            }, 5000);
+        }
+
+        // --- Cargar imagen del perfil al inicio ---
+        function cargarFotoPerfil(email) {
+            fetch(`/vet/profile/images/${email}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.files && data.files.length > 0) {
+                        const imageUrl = data.files[0];
+
+                        // Actualizar la imagen principal
+                        const principalImg = document.getElementById("fotoPerfilPrincipal");
+                        if (principalImg) {
+                            principalImg.src = imageUrl;
+                        }
+
+                        // Actualizar el ícono superior derecho
+                        const iconImg = document.getElementById("fotoPerfilIcono");
+                        if (iconImg) {
+                            iconImg.src = imageUrl;
+                        }
+                    } else {
+                        console.log("No se encontraron imágenes para este usuario.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar la foto de perfil:', error);
+                });
+        }
+
+        // Esperamos que el DOM se cargue completamente antes de ejecutar el script
+        $(document).ready(function () {
+            const email = "{{ .email }}";
+            cargarFotoPerfil(email);
+            loadUsers();
+        });
+    </script>
+
+</body>
+
+</html>

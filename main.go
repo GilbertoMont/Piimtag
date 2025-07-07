@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 
@@ -106,6 +105,8 @@ func main() {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
 		email := session.Get("email")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -127,15 +128,19 @@ func main() {
 		session.Set("last_activity", time.Now())
 		session.Save()
 
-		c.HTML(http.StatusOK, "users-list.html", gin.H{
-			"username": username,
-			"email":    email,
+		c.HTML(http.StatusOK, "superuserUsersList.html", gin.H{
+			"username":  username,
+			"email":     email,
+			"municipio": municipio,
+			"estado":    estado,
 		})
 	})
 	router.GET("/Superuser-list", func(c *gin.Context) {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
 		email := session.Get("email")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -156,15 +161,19 @@ func main() {
 		// Actualizar la hora de la última actividad
 		session.Set("last_activity", time.Now())
 		session.Save()
-		c.HTML(http.StatusOK, "Superusers-List.html", gin.H{
-			"username": username,
-			"email":    email,
+		c.HTML(http.StatusOK, "superusersList.html", gin.H{
+			"username":  username,
+			"email":     email,
+			"municipio": municipio,
+			"estado":    estado,
 		})
 	})
 	router.GET("/MedVets-list", func(c *gin.Context) {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
 		email := session.Get("email")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -186,15 +195,19 @@ func main() {
 		session.Set("last_activity", time.Now())
 		session.Save()
 
-		c.HTML(http.StatusOK, "MedVets-List.html", gin.H{
-			"username": username,
-			"email":    email,
+		c.HTML(http.StatusOK, "superuserMedList.html", gin.H{
+			"username":  username,
+			"email":     email,
+			"municipio": municipio,
+			"estado":    estado,
 		})
 	})
 	router.GET("/Dist-list", func(c *gin.Context) {
 		session := sessions.Default(c)
 		username := session.Get("nombre")
 		email := session.Get("email")
+		municipio := session.Get("municipio")
+		estado := session.Get("estado")
 
 		lastActivity := session.Get("last_activity")
 		if lastActivity != nil {
@@ -216,9 +229,11 @@ func main() {
 		session.Set("last_activity", time.Now())
 		session.Save()
 
-		c.HTML(http.StatusOK, "distributorList.html", gin.H{
-			"username": username,
-			"email":    email,
+		c.HTML(http.StatusOK, "superuserDistList.html", gin.H{
+			"username":  username,
+			"email":     email,
+			"municipio": municipio,
+			"estado":    estado,
 		})
 	})
 	router.GET("/SuperuserVets-list", func(c *gin.Context) {
@@ -426,22 +441,7 @@ func main() {
 	router.GET("/getVetList", bd.GetVets)
 	router.POST("/api/enviar-qr", email.EnviarQRHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func cancelHandler(c *gin.Context) {
@@ -504,6 +504,8 @@ func showTagRegisters(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -525,9 +527,11 @@ func showTagRegisters(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "inventory-register.html", gin.H{
-		"username": username,
-		"email":    email,
+	c.HTML(http.StatusOK, "superuserInventoryRegister.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 
@@ -535,6 +539,8 @@ func showSubscriptions(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -556,9 +562,11 @@ func showSubscriptions(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "suscription-list.html", gin.H{
-		"username": username,
-		"email":    email,
+	c.HTML(http.StatusOK, "superuserSubsList.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 
@@ -566,6 +574,8 @@ func showTagInventory(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -587,9 +597,11 @@ func showTagInventory(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "tag-inventory.html", gin.H{
-		"username": username,
-		"email":    email,
+	c.HTML(http.StatusOK, "superuserTagInventory.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 
@@ -597,6 +609,8 @@ func showTagSells(c *gin.Context) {
 	session := sessions.Default(c)
 	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -618,9 +632,11 @@ func showTagSells(c *gin.Context) {
 	session.Set("last_activity", time.Now())
 	session.Save()
 
-	c.HTML(http.StatusOK, "Sell-List.html", gin.H{
-		"username": username,
-		"email":    email,
+	c.HTML(http.StatusOK, "superuserSellList.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 
@@ -855,7 +871,10 @@ func showRegisterVetPage(c *gin.Context) {
 
 func showSuperUserRegisterPage(c *gin.Context) {
 	session := sessions.Default(c)
+	username := session.Get("nombre")
 	email := session.Get("email")
+	municipio := session.Get("municipio")
+	estado := session.Get("estado")
 
 	lastActivity := session.Get("last_activity")
 	if lastActivity != nil {
@@ -876,8 +895,12 @@ func showSuperUserRegisterPage(c *gin.Context) {
 	// Actualizar la hora de la última actividad
 	session.Set("last_activity", time.Now())
 	session.Save()
-	c.HTML(http.StatusOK, "register-superU.html", gin.H{
-		"email": email,
+
+	c.HTML(http.StatusOK, "superuserVetRegister.html", gin.H{
+		"username":  username,
+		"email":     email,
+		"municipio": municipio,
+		"estado":    estado,
 	})
 }
 

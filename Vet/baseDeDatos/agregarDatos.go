@@ -1102,7 +1102,7 @@ func CrearDistribuidor(c *gin.Context) {
 		Domicilio:     datosEntrada.Domicilio,
 		Municipio:     datosEntrada.Municipio,
 		Estado:        datosEntrada.Estado,
-		Status:        true, // 1
+		Status:        1, // 1
 	}
 
 	if err := setup.DB.Create(&entidad).Error; err != nil {

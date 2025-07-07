@@ -510,7 +510,7 @@
                     <div class="card card-light shadow-sm mb-4">
                         <div class="card-body">
                             <div class="row align-items-center">
-                                <!-- Ícono reloj a la izquierda -->
+                                <!-- Ícono a la izquierda -->
                                 <div class="col-auto">
                                     <figure class="text-center mb-0 avatar avatar-50 page-bg rounded">
                                         <i class="fas fa-heartbeat fs-2 text-color-theme"></i>
@@ -519,11 +519,19 @@
 
                                 <!-- Texto principal -->
                                 <div class="col">
-                                    <h5 class="mb-1">Condición Medica</h5>
+                                    <h5 class="mb-1">Condición Médica</h5>
                                     <p class="mb-0">
                                         <span class="text-opac">{{ .mascota.CondicionMedica }}</span>
                                     </p>
                                 </div>
+
+                                <!-- Botón historial clínico -->
+                                <div class="col-auto">
+                                    <div class="d-flex align-items-center text-danger fw-semibold" role="button" onclick="openFileUploadModal()">
+                                        <span class="me-2">Historial Clínico</span>
+                                        <i class="bi bi-journal-medical fs-3"></i>
+                                    </div>
+                                </div>                                
                             </div>
                         </div>
                     </div>
@@ -821,6 +829,32 @@
                 </div>
             </div>
 
+            <div class="modal fade" id="clinicUploadModal" tabindex="-1" aria-labelledby="clinicUploadModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content rounded-3 shadow">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-danger fw-bold" id="clinicUploadModalLabel">Historial Clínico</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body px-3 pt-4 pb-2">
+                            <ul id="uploadedFilesList" class="list-group mb-4">
+                                <!-- Dinámicamente cargados vía JS -->
+                            </ul>
+
+                            <!-- Vista previa -->
+                            <div id="filePreviewContainer" style="display:none;">
+                                <h6 class="fw-bold">Vista Previa del Archivo Seleccionado:</h6>
+                                <button class="btn btn-secondary text-white mb-3" onclick="closePreview()">Cerrar Vista
+                                    Previa</button>
+                                <div id="filePreview"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
         <!-- main page content ends -->
 
@@ -897,6 +931,159 @@
     <script src="https://cdn.jsdelivr.net/npm/qr-code-styling/lib/qr-code-styling.js"></script>
 
     <script>
+        function previewFile(fileUrl) {
+            var previewContainer = document.getElementById('filePreviewContainer');
+            var previewElement = document.getElementById('filePreview');
+            previewContainer.style.display = 'block';
+
+            previewElement.innerHTML = '';  // Limpiar el contenedor de vista previa
+            var fileType = getFileType(fileUrl);  // Obtener el tipo de archivo
+
+            // Si el archivo es un PDF y estamos en móvil, abrir en una nueva ventana
+            if (fileType === 'application/pdf' && isMobileDevice()) {
+                console.log("Abriendo PDF en una nueva ventana...");
+                window.open(fileUrl, '_blank');  // Abre en una nueva ventana del navegador
+                previewContainer.style.display = 'none'; 
+                return;  // Detener la ejecución de la función para no cargarlo en el modal
+            }
+
+            // Si el archivo es una imagen
+            if (fileType.startsWith('image/')) {
+                var img = document.createElement('img');
+                img.src = fileUrl;
+                img.style.maxWidth = '100%';  // Ajusta la imagen al contenedor
+                img.style.maxHeight = '700px';  // Controla la altura máxima de la imagen
+                img.style.display = 'block';  // Asegura que la imagen se muestre
+
+                // Manejo de errores al cargar la imagen
+                img.onerror = function () {
+                    previewElement.innerHTML = "<p>No se pudo cargar la imagen. Verifique la URL o el formato del archivo.</p>";
+                };
+
+                previewElement.appendChild(img);
+            }
+            // Si el archivo es un PDF y estamos en escritorio, mostrar en un iframe
+            else if (fileType === 'application/pdf') {
+                var iframe = document.createElement('iframe');
+                iframe.src = fileUrl;
+                iframe.style.width = '100%';
+                iframe.style.height = '700px';
+                previewElement.appendChild(iframe);
+            }
+            // Si el archivo es de texto
+            else if (fileType === 'text/plain') {
+                fetch(fileUrl)
+                    .then(response => response.text())
+                    .then(text => {
+                        var pre = document.createElement('pre');
+                        pre.textContent = text;
+                        previewElement.appendChild(pre);
+                    })
+                    .catch(error => {
+                        previewElement.innerHTML = "<p>No se pudo cargar el archivo de texto.</p>";
+                    });
+            } else {
+                previewElement.innerHTML = '<p>No se puede previsualizar este tipo de archivo.</p>';
+            }
+        }
+
+        // Función para determinar el tipo de archivo basado en la URL
+        function getFileType(fileUrl) {
+            const extension = fileUrl.split('.').pop().toLowerCase();
+            if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(extension)) {
+                return 'image/' + extension;
+            } else if (extension === 'pdf') {
+                return 'application/pdf';
+            } else if (extension === 'txt') {
+                return 'text/plain';
+            } else {
+                return 'unknown';
+            }
+        }
+
+        // Función para detectar si el usuario está en un dispositivo móvil
+        function isMobileDevice() {
+            return /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile/i.test(navigator.userAgent);
+        }
+
+        function openFileUploadModal() {
+            $('#clinicUploadModal').modal('show');  // Abre el modal con jQuery
+        }
+
+        // Función para cerrar la vista previa y restaurar el modal
+        function closePreview() {
+            var previewContainer = document.getElementById('filePreviewContainer');
+            var uploadFormContainer = document.getElementById('clinicUploadForm');
+
+            previewContainer.style.display = 'none';
+        }
+
+        function loadUploadedFiles(uid) {
+            console.log("Cargando archivos para la mascota con UID:", uid); // Depuración: Verificar UID
+
+            fetch(`/mascotas/historial/${uid}`)
+                .then(response => {
+                    console.log("Respuesta recibida:", response); // Depuración: Verificar la respuesta de la API
+                    return response.json(); // Convertir la respuesta a JSON
+                })
+                .then(data => {
+                    console.log("Datos recibidos:", data); // Depuración: Verificar los datos recibidos
+
+                    var uploadedFilesList = document.getElementById('uploadedFilesList');
+                    uploadedFilesList.innerHTML = '';  // Limpiar la lista actual
+
+                    // Verificar si 'fileUrls' existe y tiene elementos
+                    if (data.fileUrls && data.fileUrls.length > 0) {
+                        console.log("Archivos encontrados:", data.fileUrls); // Depuración: Verificar los archivos disponibles
+
+                        data.fileUrls.forEach(fileUrl => {
+                            console.log("Procesando archivo:", fileUrl); // Depuración: Verificar cada archivo
+
+                            // Extraer el nombre del archivo a partir del URL
+                            var fileName = fileUrl.split('/').pop();  // Obtiene el nombre del archivo desde el URL
+
+                            var listItem = document.createElement('li');
+                            listItem.classList.add('list-group-item');
+                            listItem.style.display = 'flex';  // Usar flex para alinear el nombre y el botón
+                            listItem.style.justifyContent = 'space-between';
+                            listItem.style.alignItems = 'center';
+
+                            // Crear el nombre del archivo
+                            var fileNameElement = document.createElement('span');
+                            fileNameElement.textContent = fileName;  // Asumiendo que el archivo tiene nombre extraído del URL
+                            fileNameElement.style.flex = 1;  // Permite que el nombre ocupe el espacio disponible
+
+                            var previewButton = document.createElement('button');
+                            previewButton.classList.add('btn', 'btn-primary', 'text-white');
+                            previewButton.textContent = 'Ver archivo';
+                            previewButton.style.marginLeft = '10px';  // Espaciado entre el nombre del archivo y el botón
+                            previewButton.style.height = '35px';  // Ajustar la altura del botón
+                            previewButton.style.fontSize = '14px';  // Tamaño de la fuente del botón
+                            previewButton.style.display = 'flex';  // Usar flexbox para centrar el contenido
+                            previewButton.style.justifyContent = 'center';  // Centrar horizontalmente
+                            previewButton.style.alignItems = 'center';  // Centrar verticalmente
+                            previewButton.onclick = function () {
+                                previewFile(fileUrl);  // Usar la URL del archivo para la vista previa
+                            };
+
+
+                            // Añadir el nombre y el botón al listItem
+                            listItem.appendChild(fileNameElement);
+                            listItem.appendChild(previewButton);
+
+                            // Agregar el item a la lista
+                            uploadedFilesList.appendChild(listItem);
+                        });
+                    } else {
+                        console.log("No hay archivos disponibles."); // Depuración: Si no hay archivos
+                        uploadedFilesList.innerHTML = '<li class="list-group-item">No hay archivos disponibles.</li>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar archivos:', error); // Depuración: Mostrar error si ocurre un fallo
+                });
+        }
+
         function cargarVets() {
             fetch('/getVets')
                 .then(response => {
@@ -1632,6 +1819,8 @@
             const email = "{{ .email }}";
             cargarFotoPerfil(email);
             cargarVets();
+            const uid = "{{ .mascota.UID }}";
+            loadUploadedFiles(uid);
         });
 
         // Función para cerrar sesión
@@ -1860,6 +2049,25 @@
                 });
         }
 
+        function logout() {
+            fetch('/logout', {
+                method: 'GET', // Método para cerrar sesión
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si el cierre de sesión fue exitoso, redirigir a la página de inicio o a la página de login
+                        window.location.href = '/login'; // Cambia '/' a la ruta deseada
+                    } else {
+                        // Si hubo un error, mostrar una alerta estilizada
+                        showAlert('Error al cerrar sesión. Intenta nuevamente.', 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Si hay un error de red, mostrar una alerta estilizada
+                    showAlert('Error de red. Intenta nuevamente.', 'danger');
+                });
+        }
     </script>
 </body>
 

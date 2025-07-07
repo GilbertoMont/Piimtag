@@ -225,7 +225,7 @@ func ShowSuperuserProfile(c *gin.Context) {
 
 	// Verificar si el usuario está autenticado
 	if userEmail == nil {
-		c.HTML(http.StatusUnauthorized, "superuser-profile.html", gin.H{
+		c.HTML(http.StatusUnauthorized, "superuserSettings.html", gin.H{
 			"error": "Usuario no autenticado, por favor inicia sesión.",
 		})
 		return
@@ -234,7 +234,7 @@ func ShowSuperuserProfile(c *gin.Context) {
 	// Convertir a string
 	username, ok := userEmail.(string)
 	if !ok {
-		c.HTML(http.StatusInternalServerError, "superuser-profile.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "superuserSettings.html", gin.H{
 			"error": "Error al procesar el usuario en la sesión.",
 		})
 		return
@@ -243,7 +243,7 @@ func ShowSuperuserProfile(c *gin.Context) {
 	// Obtener información del usuario
 	userInfo, err := FetchUserInfo(username)
 	if err != nil {
-		c.HTML(http.StatusInternalServerError, "superuser-profile.html", gin.H{
+		c.HTML(http.StatusInternalServerError, "superuserSettings.html", gin.H{
 			"error": "Error al obtener la información del usuario.",
 		})
 		return
@@ -252,7 +252,7 @@ func ShowSuperuserProfile(c *gin.Context) {
 	fmt.Printf("Usuario: %+v\n", userInfo) // Esto imprimirá la información del usuario en la consola
 
 	// Renderizar la plantilla HTML con los datos del usuario y de las mascotas
-	c.HTML(http.StatusOK, "superuser-profile.html", gin.H{
+	c.HTML(http.StatusOK, "superuserSettings.html", gin.H{
 		"usuario": userInfo,
 	})
 }

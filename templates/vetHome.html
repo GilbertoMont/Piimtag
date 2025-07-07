@@ -530,19 +530,19 @@
                 <div class="col-xl-12 col-lg-12">
                     <div class="card card-light shadow mb-4">
                         <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                            <h6 class="m-0 font-weight-bold text-danger">Nuevo Cliente</h6>
+                            <h6 class="m-0 font-weight-bold text-danger">Nuevo Dueño</h6>
                             <!-- Botón para abrir el modal -->
                             <!-- Bootstrap 5 compatible version -->
                             <button class="btn btn-danger text-white" data-bs-toggle="modal"
                                 data-bs-target="#clientModal">
-                                Cliente sin Piimtag
+                                Dueño sin Piimtag
                             </button>
                         </div>
                         <div class="card-body">
                             <form id="newClientForm" method="POST" action="/accesos/register">
                                 <div class="input-group">
                                     <input type="email" class="form-control" id="clientEmail" name="cliente"
-                                        placeholder="Ingresa el correo del Cliente" required>
+                                        placeholder="Ingresa el correo del Dueño" required>
                                     <input type="hidden" name="UIDVets" id="UIDVets" value="{{.UIDVets}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-danger text-white" type="submit" id="submitButton"
@@ -1475,7 +1475,7 @@
                         <li class="list-group-item cita-header"
                             style="background: linear-gradient(to right, #f5c0c0 0%, #FFA07A 50%, #d45c4e 100%) !important; border: none !important; cursor: pointer; font-size: 1.1rem;">
                             <div class="d-flex justify-content-between align-items-center">
-                                <strong>Clientes Recientes</strong>
+                                <strong>Dueños Recientes</strong>
                                 <i class="bi bi-chevron-down" id="accesosChevron"></i>
                             </div>
                         </li>
