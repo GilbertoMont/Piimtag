@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
@@ -441,7 +442,22 @@ func main() {
 	router.GET("/getVetList", bd.GetVets)
 	router.POST("/api/enviar-qr", email.EnviarQRHandler)
 
-	router.Run(":8080")
+	go func() {
+		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
+		})); err != nil {
+			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
+		}
+	}()
+
+	// Rutas SSL
+	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
+	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
+
+	// Inicia el servidor en HTTPS
+	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
+		log.Fatalf("Error al iniciar el servidor: %v", err)
+	}
 }
 
 func cancelHandler(c *gin.Context) {
