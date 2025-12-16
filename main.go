@@ -661,7 +661,7 @@ func showLandingHome(c *gin.Context) {
 	c.HTML(http.StatusOK, "index.html", nil)
 }
 func showCheckoutHome(c *gin.Context) {
-	c.HTML(http.StatusOK, "cheackout.html", nil)
+	c.HTML(http.StatusOK, "checkout.html", nil)
 }
 func showLandingHome2(c *gin.Context) {
 	c.HTML(http.StatusOK, "home.html", nil)
