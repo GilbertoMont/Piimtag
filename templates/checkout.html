@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout – Plaquitas NFC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f7f7fb;
+    }
+
+    /* --- Wizard steps --- */
+    .steps-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      background: #fff;
+      color: #999;
+    }
+    .step-circle.active { border-color: #000; color: #000; }
+    .step-circle.completed { background: #000; border-color: #000; color: #fff; }
+
+    /* --- Preview plaquita --- */
+    .tag-preview {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      position: relative;
+      background: #ff9fb6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+    .tag-hole {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f7f7fb;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+    }
+    .tag-preview img {
+      margin-top: 20px;
+      width: 70%;
+      height: 70%;
+      object-fit: contain;
+      display: none; /* Oculto cuando es Redonda */
+    }
+
+    .tag-shape-label {
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Opciones de forma */
+    .shape-option {
+      border: 2px solid transparent;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      text-align: center;
+      background: #fff;
+    }
+    .shape-option.selected { border-color: #000; box-shadow: 0 0 0 2px #00000022; }
+    .shape-option:hover { border-color: #ddd; transform: translateY(-2px); }
+
+    .shape-icon-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Paleta de colores */
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-block;
+      margin: 0.25rem;
+      transition: all 0.15s ease-in-out;
+    }
+    .color-dot.selected {
+      border-color: #000;
+      box-shadow: 0 0 0 2px #00000033;
+    }
+
+    /* Paso visual tarjeta */
+    .card-preview {
+      background: linear-gradient(135deg, #111 0%, #333 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 1.5rem;
+      min-height: 200px;
+    }
+    .card-chip {
+      width: 42px;
+      height: 30px;
+      border-radius: 6px;
+      background: #d8d8d8;
+      margin-bottom: 1.5rem;
+    }
+    .card-number { letter-spacing: 2px; font-size: 1.1rem; margin-bottom: 1rem; }
+    .card-footer { display: flex; justify-content: space-between; }
+
+    .checkout-step { display: none; }
+    .checkout-step.active { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <h1 class="text-center mb-2">Personaliza tu plaquita NFC</h1>
+  <p class="text-center text-muted mb-4">
+    Personaliza la forma, color y opciones de tu plaquita para que tu mascota siempre esté protegida.
+  </p>
+
+  <!-- Steps indicator -->
+  <div class="steps-indicator">
+    <div class="step-circle active" data-step="1">1</div>
+    <div class="step-circle" data-step="2">2</div>
+    <div class="step-circle" data-step="3">3</div>
+    <div class="step-circle" data-step="4">4</div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="text-center mb-4">
+    <div class="tag-preview" id="tagPreview">
+      <div class="tag-hole"></div>
+      <img id="tagPreviewShapeImg" src="">
+    </div>
+    <div class="tag-shape-label">
+      Forma: <span id="summaryShape">Redonda</span> ·
+      Color: <span id="summaryColor">Rosa pastel</span>
+    </div>
+  </div>
+
+  <!-- PASO 1 (original) -->
+  <div class="checkout-step active" data-step="1">
+    <h3 class="mb-3">1. Elige el diseño de la plaquita</h3>
+
+    <div class="row g-3">
+
+      <!-- Redonda (sin SVG) -->
+      <div class="col-6 col-md-3">
+        <div class="shape-option selected"
+             data-shape="Redonda"
+             data-svg="">
+          <img src="assets/img/tags/tag-circle.svg"
+               class="shape-icon-img"
+               alt="Redonda">
+          <div>Redonda clásica</div>
+        </div>
+      </div>
+
+      <!-- Gato -->
+      <div class="col-6 col-md-3">
+        <div class="shape-option"
+             data-shape="Gato"
+             data-svg="assets/img/tags/tag-cat.svg">
+          <img src="assets/img/tags/tag-cat.svg" class="shape-icon-img">
+          <div>Gato</div>
+        </div>
+      </div>
+
+      <!-- Hueso -->
+      <div class="col-6 col-md-3">
+        <div class="shape-option"
+             data-shape="Hueso"
+             data-svg="assets/img/tags/tag-bone.svg">
+          <img src="assets/img/tags/tag-bone.svg" class="shape-icon-img">
+          <div>Hueso</div>
+        </div>
+      </div>
+
+      <!-- Corazón -->
+      <div class="col-6 col-md-3">
+        <div class="shape-option"
+             data-shape="Corazón"
+             data-svg="assets/img/tags/tag-heart.svg">
+          <img src="assets/img/tags/tag-heart.svg" class="shape-icon-img">
+          <div>Corazón</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <button class="btn btn-dark" id="nextStep1">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- PASO 2 (original) -->
+  <div class="checkout-step" data-step="2">
+    <h3 class="mb-3">2. Elige el color</h3>
+
+    <div class="mb-4">
+      <span class="color-dot" data-color="#111111" data-color-name="Obsidian" style="background:#111111;"></span>
+      <span class="color-dot" data-color="#e63946" data-color-name="Rojo" style="background:#e63946;"></span>
+      <span class="color-dot" data-color="#3a86ff" data-color-name="Azul cielo" style="background:#3a86ff;"></span>
+      <span class="color-dot" data-color="#006d3b" data-color-name="Verde bosque" style="background:#006d3b;"></span>
+      <span class="color-dot selected" data-color="#ff9fb6" data-color-name="Rosa pastel" style="background:#ff9fb6;"></span>
+      <span class="color-dot" data-color="#c9a227" data-color-name="Oro" style="background:#c9a227;"></span>
+      <span class="color-dot" data-color="#d7d7d7" data-color-name="Plata" style="background:#d7d7d7;"></span>
+      <span class="color-dot" data-color="#ff7b00" data-color-name="Naranja" style="background:#ff7b00;"></span>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-outline-secondary" data-prev="2">Atrás</button>
+      <button class="btn btn-dark" data-next="2">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="checkout-step" data-step="3">
+    <h3 class="mb-3">3. Personaliza tu plaquita</h3>
+
+    <!-- Nombre grabado -->
+    <div class="mb-3">
+      <label class="form-label" for="optNombre">Nombre grabado</label>
+      <select id="optNombre" class="form-select">
+        <option value="none" selected>Sin nombre</option>
+        <option value="with">Con nombre</option>
+      </select>
+      <input type="text"
+             class="form-control mt-2"
+             id="petNameInput"
+             placeholder="Nombre de tu mascota"
+             disabled>
+    </div>
+
+    <!-- Material ultra resistente -->
+    <div class="mb-3">
+      <label class="form-label" for="optMaterial">Material</label>
+      <select id="optMaterial" class="form-select">
+        <option value="standard" selected>Material estándar</option>
+        <option value="ultra">Material ultra resistente</option>
+      </select>
+    </div>
+
+    <!-- Collar -->
+    <div class="mb-3">
+      <label class="form-label" for="optCollar">Collar</label>
+      <select id="optCollar" class="form-select">
+        <option value="none" selected>Sin collar</option>
+        <option value="with">Con collar</option>
+      </select>
+    </div>
+
+    <!-- Entrega -->
+    <div class="mb-3">
+      <label class="form-label" for="optEntrega">Entrega</label>
+      <select id="optEntrega" class="form-select">
+        <option value="pickup" selected>Recoger en punto de entrega</option>
+        <option value="home">Entrega a domicilio (zona metropolitana)</option>
+      </select>
+    </div>
+
+    <!-- Total actual con desglose -->
+    <div class="alert alert-light border mt-3">
+      <strong>Total actual:</strong>
+      $<span id="step3Total">999</span> MXN/año
+      <div class="small text-muted mt-1">
+        <span id="step3Breakdown">Plan Premium $999</span>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+      <button class="btn btn-outline-secondary" data-prev="3">Atrás</button>
+      <button class="btn btn-dark" data-next="3">Ir a pago</button>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="checkout-step" data-step="4">
+    <h3 class="mb-3">4. Datos de pago</h3>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Resumen</h5>
+            <ul class="list-unstyled">
+              <li>Plan: <strong>Premium</strong></li>
+              <li>Forma: <strong id="resumeShape"></strong></li>
+              <li>Color: <strong id="resumeColor"></strong></li>
+              <li>Nombre grabado: <strong id="resumeName"></strong></li>
+              <li>Material: <strong id="resumeMaterial"></strong></li>
+              <li>Collar: <strong id="resumeCollar"></strong></li>
+              <li>Entrega: <strong id="resumeEntrega"></strong></li>
+            </ul>
+            <hr>
+            <strong>Total: $<span id="resumeTotal">999</span> MXN/año</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta -->
+      <div class="col-md-6">
+        <div class="card-preview mb-3">
+          <div class="card-chip"></div>
+          <div class="card-number" id="cardNumberPreview">•••• •••• •••• ••••</div>
+          <div class="card-footer">
+            <div>
+              <div>TITULAR</div>
+              <div id="cardNamePreview">NOMBRE</div>
+            </div>
+            <div>
+              <div>VENC.</div>
+              <div id="cardExpPreview">MM/AA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+
+            <label class="form-label">Número de tarjeta</label>
+            <input type="text" class="form-control mb-2" id="cardNumberInput">
+
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control mb-2" id="cardNameInput">
+
+            <label class="form-label">Vencimiento</label>
+            <input type="text" class="form-control mb-2" id="cardExpInput" maxlength="5">
+
+            <button class="btn btn-dark w-100 mt-2">Pagar ahora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline-secondary mt-3" data-prev="4">Atrás</button>
+  </div>
+
+</div>
+
+<!-- Script -->
+<script>
+  // PLAN BASE
+  const basePrice = 999;
+
+  // PRECIOS DE PERSONALIZACIÓN
+  const priceNombre   = 99;   // Elegir con nombre
+  const priceColor    = 99;   // Color a elegir (si NO es el predeterminado)
+  const priceMaterial = 99;   // Material ultra resistente
+  const priceCollar   = 199;  // Con collar
+  const priceEntrega  = 199;  // Entrega a domicilio dentro de la zona metropolitana
+
+  let selectedShape = 'Redonda';
+  let selectedSVG = '';
+  let selectedColor = '#ff9fb6';
+  let selectedColorName = 'Rosa pastel';
+  const defaultColor = '#ff9fb6'; // color que NO cobra extra
+
+  // Estado de personalización
+  let optNombreValue   = 'none';
+  let optMaterialValue = 'standard';
+  let optCollarValue   = 'none';
+  let optEntregaValue  = 'pickup';
+
+  const preview   = document.getElementById('tagPreview');
+  const previewImg = document.getElementById('tagPreviewShapeImg');
+
+  function calculateTotal() {
+    let t = basePrice;
+    const breakdown = [`Plan Premium $${basePrice}`];
+
+    // Nombre grabado
+    const optNombreEl = document.getElementById('optNombre');
+    const petNameInput = document.getElementById('petNameInput');
+    if (optNombreEl) {
+      optNombreValue = optNombreEl.value;
+    }
+
+    if (optNombreValue === 'with') {
+      t += priceNombre;
+      breakdown.push('Nombre grabado');
+      if (petNameInput) {
+        petNameInput.disabled = false;
+      }
+    } else {
+      if (petNameInput) {
+        petNameInput.disabled = true;
+        petNameInput.value = '';
+      }
+    }
+
+    // Color: se cobra solo si NO es el color predeterminado (paso 2)
+    if (selectedColor !== defaultColor) {
+      t += priceColor;
+      breakdown.push('Color personalizado');
+    }
+
+    // Material
+    const optMaterialEl = document.getElementById('optMaterial');
+    if (optMaterialEl) {
+      optMaterialValue = optMaterialEl.value;
+    }
+    if (optMaterialValue === 'ultra') {
+      t += priceMaterial;
+      breakdown.push('Material ultra resistente');
+    }
+
+    // Collar
+    const optCollarEl = document.getElementById('optCollar');
+    if (optCollarEl) {
+      optCollarValue = optCollarEl.value;
+    }
+    if (optCollarValue === 'with') {
+      t += priceCollar;
+      breakdown.push('Con collar');
+    }
+
+    // Entrega
+    const optEntregaEl = document.getElementById('optEntrega');
+    if (optEntregaEl) {
+      optEntregaValue = optEntregaEl.value;
+    }
+    if (optEntregaValue === 'home') {
+      t += priceEntrega;
+      breakdown.push('Entrega a domicilio');
+    }
+
+    // Actualizar totales (con checks por si no existe summaryTotal)
+    const summaryTotalEl = document.getElementById('summaryTotal');
+    const step3TotalEl   = document.getElementById('step3Total');
+    const resumeTotalEl  = document.getElementById('resumeTotal');
+
+    if (summaryTotalEl) summaryTotalEl.innerText = t;
+    if (step3TotalEl)   step3TotalEl.innerText   = t;
+    if (resumeTotalEl)  resumeTotalEl.innerText  = t;
+
+    // Desglose
+    const breakdownEl = document.getElementById('step3Breakdown');
+    if (breakdownEl) {
+      breakdownEl.innerText = breakdown.join(' + ');
+    }
+  }
+
+  // FIGURAS
+  document.querySelectorAll('.shape-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.shape-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+
+      selectedShape = opt.dataset.shape;
+      selectedSVG = opt.dataset.svg;
+
+      if (selectedShape === 'Redonda') {
+        previewImg.style.display = 'none';
+      } else {
+        previewImg.style.display = 'block';
+        previewImg.src = selectedSVG;
+      }
+
+      document.getElementById('summaryShape').innerText = selectedShape;
+    });
+  });
+
+  // COLORES (paso 2)
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      dot.classList.add('selected');
+
+      selectedColor = dot.dataset.color;
+      selectedColorName = dot.dataset.colorName;
+
+      preview.style.backgroundColor = selectedColor;
+      document.getElementById('summaryColor').innerText = selectedColorName;
+
+      calculateTotal();
+    });
+  });
+
+  // Personalización: recalcular al cambiar selects
+  ['optNombre', 'optMaterial', 'optCollar', 'optEntrega'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('change', calculateTotal);
+    }
+  });
+
+  // NAVEGACIÓN
+  function goToStep(s) {
+    document.querySelectorAll('.checkout-step').forEach(step => {
+      step.classList.toggle('active', Number(step.dataset.step) === s);
+    });
+
+    document.querySelectorAll('.step-circle').forEach(st => {
+      const n = Number(st.dataset.step);
+      st.classList.remove('active','completed');
+      if (n < s) st.classList.add('completed');
+      else if (n == s) st.classList.add('active');
+    });
+  }
+
+  document.getElementById('nextStep1').onclick = () => goToStep(2);
+
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.onclick = () => {
+      const current = Number(btn.dataset.next);
+
+      if (current === 3) {
+        // Preparar resumen para paso 4
+        const petNameInput = document.getElementById('petNameInput');
+
+        const materialOpcion = (optMaterialValue === 'ultra') ? 'Ultra resistente' : 'Estándar';
+        const collarOpcion   = (optCollarValue === 'with') ? 'Con collar' : 'Sin collar';
+        const entregaOpcion  = (optEntregaValue === 'home')
+          ? 'Entrega a domicilio (zona metropolitana)'
+          : 'Recoger en punto de entrega';
+
+        let nombreResumen = 'No';
+        if (optNombreValue === 'with') {
+          nombreResumen = petNameInput && petNameInput.value
+            ? petNameInput.value
+            : 'Sí';
+        }
+
+        document.getElementById('resumeShape').innerText = selectedShape;
+        document.getElementById('resumeColor').innerText = selectedColorName;
+        document.getElementById('resumeName').innerText = nombreResumen;
+        document.getElementById('resumeMaterial').innerText = materialOpcion;
+        document.getElementById('resumeCollar').innerText = collarOpcion;
+        document.getElementById('resumeEntrega').innerText = entregaOpcion;
+      }
+
+      goToStep(current + 1);
+    };
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.onclick = () => goToStep(Number(btn.dataset.prev) - 1);
+  });
+
+  // TARJETA
+  document.getElementById('cardNumberInput').oninput = (e) => {
+    let val = e.target.value.replace(/\D/g, '').slice(0,16);
+    e.target.value = val.replace(/(.{4})/g, '$1 ').trim();
+    document.getElementById('cardNumberPreview').innerText = e.target.value || '•••• •••• •••• ••••';
+  };
+
+  document.getElementById('cardNameInput').oninput = (e) => {
+    document.getElementById('cardNamePreview').innerText =
+      e.target.value.toUpperCase() || 'NOMBRE';
+  };
+
+  document.getElementById('cardExpInput').oninput = (e) => {
+    let v = e.target.value.replace(/\D/g, '').slice(0,4);
+    if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+    e.target.value = v;
+    document.getElementById('cardExpPreview').innerText = v || 'MM/AA';
+  };
+
+  // INIT
+  preview.style.backgroundColor = selectedColor;
+  previewImg.style.display = 'none'; // Redonda por defecto
+  calculateTotal();
+</script>
+
+</body>
+</html>

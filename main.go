@@ -71,6 +71,7 @@ func main() {
 	// Rutas
 	router.GET("/Suscripciones-vigencia", bd.ActualizarEstadoVeterinariasHandler)
 	router.GET("/", showLandingHome)
+	router.GET("/checkout", showCheckoutHome)
 	router.GET("/home2", showLandingHome2)
 	router.GET("/login", showLoginPage)
 	router.GET("/messages", showMessagesPage)
@@ -657,9 +658,11 @@ func showTagSells(c *gin.Context) {
 }
 
 func showLandingHome(c *gin.Context) {
-	c.HTML(http.StatusOK, "index-home.html", nil)
+	c.HTML(http.StatusOK, "index.html", nil)
 }
-
+func showCheckoutHome(c *gin.Context) {
+	c.HTML(http.StatusOK, "cheackout.html", nil)
+}
 func showLandingHome2(c *gin.Context) {
 	c.HTML(http.StatusOK, "home.html", nil)
 }
