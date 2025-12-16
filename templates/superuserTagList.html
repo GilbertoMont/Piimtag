@@ -681,15 +681,19 @@
                     <span class="slider round"></span>
                 </label>
             </td>
-            <td>${formatDate(tag.FechaAsignacion)}</td>
-            <td>${formatDateOnly(tag.FechaCreacion)}<br><small class="text-muted">${formatTimeOnly(tag.FechaCreacion)}</small></td>
+            <td data-order="${tag.FechaAsignacion ? new Date(tag.FechaAsignacion).getTime() : ''}">
+    ${formatDate(tag.FechaAsignacion)}
+</td>
+            <td data-order="${new Date(tag.FechaCreacion).getTime()}">
+    ${formatDateOnly(tag.FechaCreacion)}<br>
+    <small class="text-muted">${formatTimeOnly(tag.FechaCreacion)}</small>
+</td>
         `;
                             tagsTableBody.appendChild(row);
                         });
 
                         $('#dataTable').DataTable({
                             responsive: true,
-                            order: [[4, 'desc']],
                             paging: true,
                             searching: true,
                             info: true,
