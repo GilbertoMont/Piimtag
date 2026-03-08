@@ -2,139 +2,180 @@ package handlers
 
 import (
 	"net/http"
-	"strings"
-	"time"
+
+	mobilemodels "Vet-Unificado/internal/mobile/models"
+	"Vet-Unificado/internal/mobile/services"
 
 	"github.com/gin-gonic/gin"
-
-	"Vet-Unificado/internal/mobile/dto"
-	"Vet-Unificado/internal/mobile/utils"
-
-	models "Vet-Unificado/Vet/Models"
-	setup "Vet-Unificado/Vet/Setup"
 )
 
-type PetsHandler struct{}
+type PetsHandler struct {
+	service *services.PetsService
+}
 
 func NewPetsHandler() *PetsHandler {
-	return &PetsHandler{}
+	return &PetsHandler{
+		service: services.NewPetsService(),
+	}
 }
 
-func formatDateString(dateStr string) string {
-	if strings.TrimSpace(dateStr) == "" {
-		return ""
-	}
+func (h *PetsHandler) GetMyPets(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
 
-	// Intenta parsear YYYY-MM-DD y devolver igual
-	t, err := time.Parse("2006-01-02", dateStr)
+	pets, err := h.service.GetPetsByOwnerEmail(email)
 	if err != nil {
-		return dateStr
-	}
-	return t.Format("2006-01-02")
-}
-
-func formatTimePtr(t *time.Time) *string {
-	if t == nil {
-		return nil
-	}
-	s := t.Format("2006-01-02 15:04:05")
-	return &s
-}
-
-func (h *PetsHandler) List(c *gin.Context) {
-	userEmailValue, exists := c.Get("user_email")
-	if !exists {
-		utils.Fail(c, http.StatusUnauthorized, "No autorizado", "MISSING_USER_EMAIL", "")
-		return
-	}
-
-	email, ok := userEmailValue.(string)
-	if !ok || strings.TrimSpace(email) == "" {
-		utils.Fail(c, http.StatusUnauthorized, "No autorizado", "INVALID_USER_EMAIL", "")
-		return
-	}
-
-	var pets []models.Mascotas
-	if err := setup.DB.
-		Where("Email = ?", email).
-		Order("CreatedAt DESC").
-		Find(&pets).Error; err != nil {
-		utils.Fail(c, http.StatusInternalServerError, "No se pudieron obtener las mascotas", "PETS_FETCH_ERROR", err.Error())
-		return
-	}
-
-	response := make([]dto.PetListItemResponse, 0, len(pets))
-	for _, pet := range pets {
-		response = append(response, dto.PetListItemResponse{
-			UID:             pet.UID,
-			NombreMascota:   pet.NombreM,
-			NombreDueno:     pet.Nombre,
-			Especie:         pet.Especie,
-			Raza:            pet.Raza,
-			Sexo:            pet.Sexo,
-			Talla:           pet.Talla,
-			FechaNacimiento: formatDateString(pet.FechaNacimiento),
-			Extraviado:      pet.Extraviado,
-			RutaImagen:      pet.RutaImagen,
+		c.JSON(http.StatusInternalServerError, mobilemodels.APIResponse{
+			Success: false,
+			Message: "No se pudieron obtener las mascotas",
+			Error:   err.Error(),
 		})
+		return
 	}
 
-	utils.Success(c, http.StatusOK, "Mascotas obtenidas correctamente", response)
+	c.JSON(http.StatusOK, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Mascotas obtenidas correctamente",
+		Data:    pets,
+	})
 }
 
-func (h *PetsHandler) Detail(c *gin.Context) {
-	userEmailValue, exists := c.Get("user_email")
-	if !exists {
-		utils.Fail(c, http.StatusUnauthorized, "No autorizado", "MISSING_USER_EMAIL", "")
+func (h *PetsHandler) GetPetDetail(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
+	uid := c.Param("uid")
+
+	pet, err := h.service.GetPetByUIDAndOwner(uid, email)
+	if err != nil {
+		c.JSON(http.StatusNotFound, mobilemodels.APIResponse{
+			Success: false,
+			Message: "Mascota no encontrada",
+			Error:   err.Error(),
+		})
 		return
 	}
 
-	email, ok := userEmailValue.(string)
-	if !ok || strings.TrimSpace(email) == "" {
-		utils.Fail(c, http.StatusUnauthorized, "No autorizado", "INVALID_USER_EMAIL", "")
+	c.JSON(http.StatusOK, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Mascota obtenida correctamente",
+		Data:    pet,
+	})
+}
+
+func (h *PetsHandler) CreatePet(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
+	name := c.GetString("mobile_user_name")
+
+	var req mobilemodels.CreatePetRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, mobilemodels.APIResponse{
+			Success: false,
+			Message: "Datos inválidos",
+			Error:   err.Error(),
+		})
 		return
 	}
 
-	uid := strings.TrimSpace(c.Param("uid"))
-	if uid == "" {
-		utils.Fail(c, http.StatusBadRequest, "UID inválido", "INVALID_UID", "")
+	pet, err := h.service.CreatePet(email, name, req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, mobilemodels.APIResponse{
+			Success: false,
+			Message: "No se pudo crear la mascota",
+			Error:   err.Error(),
+		})
 		return
 	}
 
-	var pet models.Mascotas
-	if err := setup.DB.
-		Where("Uid = ?", uid).
-		Where("Email = ?", email).
-		First(&pet).Error; err != nil {
-		utils.Fail(c, http.StatusNotFound, "Mascota no encontrada", "PET_NOT_FOUND", "")
+	c.JSON(http.StatusCreated, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Mascota creada correctamente",
+		Data:    pet,
+	})
+}
+
+func (h *PetsHandler) UpdatePet(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
+	uid := c.Param("uid")
+
+	var req mobilemodels.UpdatePetRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, mobilemodels.APIResponse{
+			Success: false,
+			Message: "Datos inválidos",
+			Error:   err.Error(),
+		})
 		return
 	}
 
-	response := dto.PetDetailResponse{
-		UID:               pet.UID,
-		NombreMascota:     pet.NombreM,
-		NombreDueno:       pet.Nombre,
-		Email:             pet.Email,
-		Especie:           pet.Especie,
-		Raza:              pet.Raza,
-		Sexo:              pet.Sexo,
-		Talla:             pet.Talla,
-		Pedigree:          pet.Pedigree,
-		RasgosEspecificos: pet.RasgosEspecificos,
-		FechaNacimiento:   formatDateString(pet.FechaNacimiento),
-		Vacunacion:        pet.Vacunacion,
-		UltimaVezVisto:    formatTimePtr(pet.UltimaVezVisto),
-		Ubicacion:         pet.Ubicacion,
-		Latitud:           pet.Latitud,
-		Longitud:          pet.Longitud,
-		Caracteristicas:   pet.Caracteristicas,
-		Recomendaciones:   pet.Recomendaciones,
-		CondicionMedica:   pet.CondicionMedica,
-		Extraviado:        pet.Extraviado,
-		FechaExtraviado:   pet.FechaExtraviado,
-		RutaImagen:        pet.RutaImagen,
-		HistorialClinico:  pet.HistorialClinico,
+	pet, err := h.service.UpdatePet(uid, email, req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, mobilemodels.APIResponse{
+			Success: false,
+			Message: "No se pudo actualizar la mascota",
+			Error:   err.Error(),
+		})
+		return
 	}
 
-	utils.Success(c, http.StatusOK, "Mascota obtenida correctamente", response)
+	c.JSON(http.StatusOK, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Mascota actualizada correctamente",
+		Data:    pet,
+	})
+}
+
+func (h *PetsHandler) UpdatePetLocation(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
+	uid := c.Param("uid")
+
+	var req mobilemodels.UpdatePetLocationRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, mobilemodels.APIResponse{
+			Success: false,
+			Message: "Datos inválidos",
+			Error:   err.Error(),
+		})
+		return
+	}
+
+	if err := h.service.UpdatePetLocation(uid, email, req); err != nil {
+		c.JSON(http.StatusInternalServerError, mobilemodels.APIResponse{
+			Success: false,
+			Message: "No se pudo actualizar la ubicación",
+			Error:   err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Ubicación actualizada correctamente",
+	})
+}
+
+func (h *PetsHandler) UpdateLostStatus(c *gin.Context) {
+	email := c.GetString("mobile_user_email")
+	uid := c.Param("uid")
+
+	var req mobilemodels.UpdateLostStatusRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, mobilemodels.APIResponse{
+			Success: false,
+			Message: "Datos inválidos",
+			Error:   err.Error(),
+		})
+		return
+	}
+
+	if err := h.service.UpdateLostStatus(uid, email, req.IsLost); err != nil {
+		c.JSON(http.StatusInternalServerError, mobilemodels.APIResponse{
+			Success: false,
+			Message: "No se pudo actualizar el estado de extravío",
+			Error:   err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, mobilemodels.APIResponse{
+		Success: true,
+		Message: "Estado de extravío actualizado correctamente",
+	})
 }

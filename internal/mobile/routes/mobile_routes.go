@@ -33,8 +33,12 @@ func RegisterMobileRoutes(router *gin.Engine) {
 		protected.Use(middleware.MobileAuth(tokenService))
 		{
 			protected.GET("/me", meHandler.Me)
-			protected.GET("/pets", petsHandler.List)
-			protected.GET("/pets/:uid", petsHandler.Detail)
+			protected.GET("/pets", petsHandler.GetMyPets)
+			protected.GET("/pets/:uid", petsHandler.GetPetDetail)
+			protected.POST("/pets", petsHandler.CreatePet)
+			protected.PUT("/pets/:uid", petsHandler.UpdatePet)
+			protected.PATCH("/pets/:uid/location", petsHandler.UpdatePetLocation)
+			protected.PATCH("/pets/:uid/lost", petsHandler.UpdateLostStatus)
 		}
 	}
 }

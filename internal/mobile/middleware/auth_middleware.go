@@ -32,8 +32,14 @@ func MobileAuth(tokenService *services.TokenService) gin.HandlerFunc {
 			return
 		}
 
-		c.Set("user_email", claims.Email)
-		c.Set("user_role", claims.Role)
+		if claims.Role != "Cliente" {
+			utils.Fail(c, 403, "Acceso denegado", "INVALID_ROLE", "Solo clientes pueden usar la app móvil")
+			c.Abort()
+			return
+		}
+
+		c.Set("mobile_user_email", claims.Email)
+		c.Set("mobile_user_role", claims.Role)
 
 		c.Next()
 	}
