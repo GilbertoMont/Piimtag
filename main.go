@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 
@@ -15,6 +14,8 @@ import (
 	bdf "Vet-Unificado/gin-vet-front/BaseDeDatos"
 	user "Vet-Unificado/gin-vet-front/Usuarios"
 	mas "Vet-Unificado/gin-vet-front/mascotas"
+
+	mobileRoutes "Vet-Unificado/internal/mobile/routes"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-contrib/sessions"
@@ -30,6 +31,8 @@ func main() {
 	setup.ConectarBD()
 
 	router := gin.Default()
+
+	mobileRoutes.RegisterMobileRoutes(router)
 
 	config := cors.Config{
 		AllowOrigins:     []string{"*"},                                       // Permite todos los orígenes, puedes cambiar "*" por URLs específicas si es necesario
@@ -443,22 +446,7 @@ func main() {
 	router.GET("/getVetList", bd.GetVets)
 	router.POST("/api/enviar-qr", email.EnviarQRHandler)
 
-	go func() {
-		if err := http.ListenAndServe(":80", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "https://"+r.Host+r.RequestURI, http.StatusMovedPermanently)
-		})); err != nil {
-			log.Fatalf("Error al iniciar el servidor HTTP: %v", err)
-		}
-	}()
-
-	// Rutas SSL
-	certFile := "/etc/letsencrypt/live/piimtag.com/fullchain.pem"
-	keyFile := "/etc/letsencrypt/live/piimtag.com/privkey.pem"
-
-	// Inicia el servidor en HTTPS
-	if err := router.RunTLS(":443", certFile, keyFile); err != nil {
-		log.Fatalf("Error al iniciar el servidor: %v", err)
-	}
+	router.Run(":8080")
 }
 
 func cancelHandler(c *gin.Context) {
